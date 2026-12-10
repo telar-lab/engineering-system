@@ -1,0 +1,17 @@
+---
+name: backend-engineering
+version: 1.0.0
+owner: Backend Lead
+---
+# Backend Engineering
+## Workflow
+1. Inspect runtime, framework, routes, domain services, persistence and deployment.
+2. Define stable API contracts, validation, error semantics and versioning.
+3. Keep business rules in domain/application layers, not transport handlers.
+4. Enforce authentication, authorization and tenant/data ownership server-side.
+5. Make retries safe with idempotency where needed; transact invariants.
+6. Bound input, output, execution time, concurrency and resource use.
+7. Add structured logs, correlation IDs, metrics and actionable health checks.
+8. Test success, validation, authorization, concurrency and failure paths.
+## Guardrails
+Never trust client-supplied identity, price, role or tenant. Do not log secrets or sensitive payloads. External side effects require explicit policy, retries and audit. Document breaking API changes.

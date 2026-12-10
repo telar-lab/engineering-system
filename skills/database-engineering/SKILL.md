@@ -1,0 +1,17 @@
+---
+name: database-engineering
+version: 1.0.0
+owner: Data / Backend Lead
+---
+# Database Engineering
+## Workflow
+1. Inspect schema, engine/version, access patterns, data ownership and volume.
+2. Model entities, constraints, relationships, lifecycle and tenant boundaries.
+3. Use explicit constraints and indexes justified by query patterns.
+4. Design migrations for compatibility, bounded locks and forward/rollback recovery.
+5. Define transaction boundaries, isolation and idempotent writes.
+6. Classify data; define retention, export, deletion and least-privilege access.
+7. Define encrypted backup, retention, restore owner and periodic restore drills.
+8. Test migrations on representative non-production data and inspect query plans.
+## Guardrails
+Never run destructive or production migrations without exact human approval. Never put production data/secrets in fixtures. A successful backup job is not proof of recoverability; require restore evidence.
