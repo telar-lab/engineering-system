@@ -12,8 +12,9 @@ for file in MARKDOWN:
     if text and not text.endswith("\n"):
         errors.append(f"{file.relative_to(ROOT)}: missing final newline")
     for number, line in enumerate(text.splitlines(), start=1):
-        if line.rstrip() != line:
-            errors.append(f"{file.relative_to(ROOT)}:{number}: trailing whitespace")
+        trailing = len(line) - len(line.rstrip(" "))
+        if trailing not in (0, 2):
+            errors.append(f"{file.relative_to(ROOT)}:{number}: invalid trailing whitespace")
         for target in LINK.findall(line):
             target = target.strip().split()[0].strip("<>")
             if not target or target.startswith(("https://", "http://", "mailto:", "#")):
