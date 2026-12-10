@@ -41,6 +41,11 @@
 - [Release Readiness](templates/release-readiness.md)
 - [Incident & Postmortem](templates/incident.md)
 - [Exception / Risk Acceptance](templates/exception.md)
+- [Project Engineering Profile](templates/project-profile.md)
+- [Security Review](templates/security-review.md)
+- [AI Evaluation](templates/ai-evaluation.md)
+- [Change Request](templates/change-request.md)
+- [Client Acceptance & Handover](templates/client-acceptance.md)
 
 ## Source of truth
 - این Repository: نسخه‌بندی و تاریخچه استانداردهای مشترک مهندسی، کنترل‌ها و Templateها.
