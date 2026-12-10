@@ -36,6 +36,16 @@ Not Assessed؛ Planned؛ Implemented؛ Verified؛ Exception؛ Not Applicable. Im
 | AI-02 | Evaluation/cost/latency | Product + Technical | Evaluation report |
 | DEL-01 | Scope/acceptance/change control | Product Lead | Proposal/Contract/CR |
 | DEL-02 | Customer handover/exit | Growth Ops + Technical | Handover record |
+| UX-01 | User roles, jobs and critical journeys identified | Product Lead | Discovery / journey record |
+| UX-02 | Information architecture, navigation and terminology reviewed | Product + Design Owner | Sitemap / IA review |
+| UX-03 | User-facing forms and record semantics reviewed | Product + Design Owner | UX/UI review / acceptance |
+| UX-04 | Product visual tokens and reusable component patterns documented | Design + Technical Lead | Design system / component docs |
+| UX-05 | Responsive behavior checked at project viewports | Frontend + QA | Viewport evidence |
+| UX-06 | Accessibility baseline checked for critical journeys | Frontend + QA | Accessibility report / checklist |
+| UX-07 | Empty, loading, error, success and permission states covered | Frontend + Product | UI state review / tests |
+| UX-08 | Design-to-code deviations and visual regressions reviewed | Frontend + QA | Visual diff / review evidence |
+| UX-09 | Critical UX defects resolved or time-bounded exception approved | Product Owner | Issue / exception record |
+| UX-10 | Design source, version and handoff ownership recorded | Product / Design Owner | Project Profile / design link |
 
 ## Evidence quality
 Evidence must identify source, date, version/SHA, environment, result and owner. A screenshot without context, old report or verbal statement alone is insufficient.
