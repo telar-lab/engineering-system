@@ -23,6 +23,7 @@
 | Architecture | [03-architecture](docs/03-architecture.md) |
 | Development | [04-development](docs/04-development.md) |
 | Quality Engineering | [05-quality](docs/05-quality.md) |
+| Product Design & UX Engineering | [16-product-design-ux](docs/16-product-design-ux.md) |
 | Release & Operations | [06-release-operations](docs/06-release-operations.md) |
 | Security & Privacy | [07-security-privacy](docs/07-security-privacy.md) |
 | Incident & Vulnerability | [08-incident-vulnerability](docs/08-incident-vulnerability.md) |
@@ -46,6 +47,7 @@
 - [AI Evaluation](templates/ai-evaluation.md)
 - [Change Request](templates/change-request.md)
 - [Client Acceptance & Handover](templates/client-acceptance.md)
+- [UX/UI Review & Design Handoff](templates/ux-ui-review.md)
 
 ## Source of truth
 - این Repository: نسخه‌بندی و تاریخچه استانداردهای مشترک مهندسی، کنترل‌ها و Templateها.
