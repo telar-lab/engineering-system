@@ -14,6 +14,10 @@ If sources conflict, stop and report the conflict. Do not silently choose.
 
 ## Required behavior
 - Read README, relevant standard and project instructions before changing a project.
+- For any user-facing feature, read `docs/16-product-design-ux.md` and the project's UX/UI review template; treat usability, information clarity, visual consistency, responsive behavior and accessibility as acceptance requirements.
+- Start UI work from user tasks and information architecture; do not jump directly from a feature list to styled screens.
+- Preserve the project's established stack and business behavior; do not replace UI libraries or rewrite working flows without evidence and an ADR when the change is material.
+- Do not claim Figma artifacts, usability tests, accessibility checks or visual regression passed unless the exact file, review or test evidence exists.
 - Distinguish observed facts, accepted decisions, proposals, assumptions and unverified claims.
 - Use evidence links, exact SHA, environment and timestamps for verification claims.
 - Use a branch and PR; never push directly to protected/default branches.
