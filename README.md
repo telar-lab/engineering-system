@@ -1,2 +1,67 @@
-# engineering-system
-Shared Engineering Standards, Governance, Workflows, Templates and Automation for Telar Lab Projects
+# Telar Otragh Lab — Engineering System
+
+نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
+
+> **وضعیت این نسخه: Draft v1.0 — Ready for Owner Review.** این مخزن مجموعه استانداردهای پیشنهادی و کنترل‌های قابل‌اثبات را نگه می‌دارد. ایجاد فایل یا Merge آن به معنی تصویب سیاست، تعهد حقوقی یا اثبات اجرای کنترل نیست.
+
+## هدف
+یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
+
+## شروع سریع
+1. [منشور و اصول](docs/00-charter.md)
+2. [حاکمیت و حق تصمیم](docs/01-governance.md)
+3. [چرخه عمر، DoR و DoD](docs/02-lifecycle.md)
+4. [پروفایل مهندسی پروژه](docs/14-project-profile.md)
+5. [رجیستری کنترل‌ها و شواهد](docs/12-controls-evidence.md)
+6. [وضعیت و تصویب سیاست‌ها](docs/15-policy-register.md)
+
+## استانداردها
+| حوزه | سند |
+| --- | --- |
+| Governance | [01-governance](docs/01-governance.md) |
+| Lifecycle | [02-lifecycle](docs/02-lifecycle.md) |
+| Architecture | [03-architecture](docs/03-architecture.md) |
+| Development | [04-development](docs/04-development.md) |
+| Quality Engineering | [05-quality](docs/05-quality.md) |
+| Release & Operations | [06-release-operations](docs/06-release-operations.md) |
+| Security & Privacy | [07-security-privacy](docs/07-security-privacy.md) |
+| Incident & Vulnerability | [08-incident-vulnerability](docs/08-incident-vulnerability.md) |
+| AI Engineering | [09-ai-engineering](docs/09-ai-engineering.md) |
+| Project & Client Delivery | [10-project-client-delivery](docs/10-project-client-delivery.md) |
+| Documentation & Knowledge | [11-documentation-knowledge](docs/11-documentation-knowledge.md) |
+| Controls & Evidence | [12-controls-evidence](docs/12-controls-evidence.md) |
+| Metrics & Improvement | [13-metrics](docs/13-metrics.md) |
+| Project Tailoring | [14-project-profile](docs/14-project-profile.md) |
+| Policy Register | [15-policy-register](docs/15-policy-register.md) |
+
+## Templates
+- [Issue](templates/issue.md)
+- [Pull Request](templates/pull-request.md)
+- [ADR](templates/adr.md)
+- [Release Readiness](templates/release-readiness.md)
+- [Incident & Postmortem](templates/incident.md)
+- [Exception / Risk Acceptance](templates/exception.md)
+
+## Source of truth
+- این Repository: نسخه‌بندی و تاریخچه استانداردهای مشترک مهندسی، کنترل‌ها و Templateها.
+- Notion Software Business OS: تصمیم‌های راهبردی شرکت، صفحه‌های راهنما، وضعیت اجرا و پیوند به منابع.
+- مخزن هر پروژه: کد، Issue، PR، CI، Release و مستندات فنی اختصاصی.
+- Word/PDF: اسناد رسمی مشتری، پیشنهاد، قرارداد و صورت‌جلسه تحویل.
+- ابزار مالی مصوب: سوابق رسمی مالی.
+
+اگر نسخه Notion و GitHub تعارض داشتند، تعارض باید ثبت و حل شود؛ هیچ‌کدام بی‌صدا بازنویسی دیگری نیست.
+
+## مرزهای مهم
+- Production، داده واقعی، Migration، Restore، پرداخت/SMS/Email واقعی، انتشار عمومی، هزینه‌کرد و تغییر دسترسی نیازمند مجوز انسانی مستقل و دقیق‌اند.
+- AI Agent اختیار Approval، پذیرش ریسک یا ارتقای مجوز خود را ندارد.
+- Otragh یک نمونه پروژه‌ای است؛ محدودیت‌های cPanel، بدون SSH، Branchها و Cron آن به سایر پروژه‌ها تعمیم داده نمی‌شوند.
+- این نظام ادعای گواهی ISO، NIST یا OWASP و انطباق حقوقی رسمی ندارد.
+
+## منابع روش‌شناختی
+- [DORA metrics](https://dora.dev/guides/dora-metrics/)
+- [DORA continuous delivery](https://dora.dev/capabilities/continuous-delivery/)
+- [NIST SSDF SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [OWASP SAMM](https://owaspsamm.org/model/)
+
+## مشارکت و تغییر
+هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های Draft تا تأیید مرجع شرکت Accepted نمی‌شوند.
