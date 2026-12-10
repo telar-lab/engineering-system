@@ -69,4 +69,8 @@
 - [OWASP SAMM](https://owaspsamm.org/model/)
 
 ## مشارکت و تغییر
+
+- [راهنمای مشارکت](CONTRIBUTING.md)
+- Pull Request template: [.github/pull_request_template.md](.github/pull_request_template.md)
+- GitHub Issue templates: [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/engineering-task.md)
 هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های Draft تا تأیید مرجع شرکت Accepted نمی‌شوند.
