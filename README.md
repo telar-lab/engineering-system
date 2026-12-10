@@ -76,3 +76,10 @@
 - Pull Request template: [.github/pull_request_template.md](.github/pull_request_template.md)
 - GitHub Issue templates: [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/engineering-task.md)
 هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های Draft تا تأیید مرجع شرکت Accepted نمی‌شوند.
+
+
+## Company Engineering Skills
+The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17-skills-governance.md) and stored under [`skills/`](skills/). Each skill has a `SKILL.md`, semantic version and explicit authority guardrails.
+
+## Project Engineering Profiles
+See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
