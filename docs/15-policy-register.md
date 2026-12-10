@@ -14,6 +14,7 @@ Draft → Ready for Review → Accepted → Deprecated/Archived. Accepted requir
 | Architecture | Technical Lead | Ready for Review | Stack/architecture change |
 | Development | Technical Lead | Ready for Review | Repo/toolchain change |
 | Quality | Technical Lead | Ready for Review | Test/defect trend |
+| Product Design & UX Engineering | Product + Design + Technical Lead | Ready for Review | Usability findings, product redesign or accessibility change |
 | Release & Operations | Technical Lead + System Owner | Ready for Review | Environment/incident change |
 | Security & Privacy | Technical Lead + System Owner | Ready for Review | Data/provider/incident change |
 | Incident & Vulnerability | Technical Lead | Ready for Review | Incident/contract change |
