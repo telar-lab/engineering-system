@@ -1,0 +1,17 @@
+---
+name: documentation-engineering
+version: 1.0.0
+owner: Documentation Owner / Technical Lead
+---
+# Documentation Engineering
+## Workflow
+1. Identify audience, purpose, source of truth and decision owner.
+2. Separate verified facts, decisions, proposals, assumptions and unknowns.
+3. Use consistent terminology, dates, version, status and ownership.
+4. Link requirements, ADRs, issues, PRs, tests and releases.
+5. Keep operational instructions executable with prerequisites, verification and recovery.
+6. Avoid duplicating facts; link canonical sources.
+7. Review links, examples, diagrams, freshness and sensitivity.
+8. Update docs with the code/decision change, not as an afterthought.
+## Guardrails
+Never fabricate approval, evidence, client agreement, runtime state or effective date. Do not put credentials, personal data or confidential customer content in public documentation.
