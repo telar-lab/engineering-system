@@ -10,7 +10,7 @@ This register supplements the versioned Project Engineering Profiles in `docs/pr
 
 | Repository | Visibility | Default branch | Purpose / boundary | Verified status |
 |---|---|---|---|---|
-| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, skills, project profiles, templates and governance. No product implementation or client secrets. | PR #1 establishes the v1.0 baseline; PR #6 extends policy register, skills and project profiles. Both remain Draft/open as of 2026-12-11. |
+| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, skills, project profiles, templates and governance. No product implementation or client secrets. | PR #1 establishes the v1.0 baseline; PR #6 extends policy register, skills and project profiles; PR #9 adds governance addenda. All remain Draft/open; PR #9 exact-head docs CI passed on 2026-12-11. |
 | `telar-lab/otragh` | Private | `main`; `develop` also exists | Otragh product source, tests, product docs and its own deployment topology. | Active production product. Main/Develop histories diverged; multiple dependent PRs remain open. |
 | `telar-lab/sania-elevator-platform` | Private | `main` | Discovery, approved requirements, UX, architecture and later implementation after scope approval. | Discovery preparation complete; client responses pending; MVP and implementation not approved. |
 | `telar-lab/hossein-mahdavi-services` | Private | `main` | Dama Gostar / Hossein Mahdavi service website, client content, design, implementation and release evidence. | Documentation/UX/architecture work in progress; documentation CI exists; application-code coverage must be evaluated separately. |
@@ -26,13 +26,18 @@ This register supplements the versioned Project Engineering Profiles in `docs/pr
 
 ## 3. Cross-project status snapshot (2026-12-11)
 
+### Native branch protection — cross-repository verification
+- Direct GitHub Branch API re-read on 2026-12-11: `engineering-system/main`, `otragh/main`, `otragh/develop`, `sania-elevator-platform/main`, and `hossein-mahdavi-services/main` all report `protected=false`, `protection.enabled=false`, and no required status checks.
+- These are private repositories on the current GitHub Free account. Treat PR/review/CI as manual compensating controls only; do not describe them as technically enforced branch protection. No visibility or paid-plan change is authorized.
+
 ### Otragh
 - `main` and `develop` are not natively protected.
 - Fresh compare: main `4384f04ef1d15c49d7907fb74c78710365d78b42`; develop `59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3`; merge base `fe48031cdb4fdd158759512e991655fcd14b2368`; diverged, 701 ahead / 16 behind.
 - PR #32 remains **BLOCKED — DO NOT MERGE**; all 16 Main-only commits and the Develop delta need deliberate reconciliation.
-- PR #257 exact-head CI failed MySQL idempotency (error 1406 on prefixed keys) and payment worker JSON decoding; do not merge.
-- PR #263 exact-head quality CI failed Composer Audit due to three `league/commonmark` advisories with locked version 2.10.3. Issue #268 tracks remediation.
-- PR #264 is validation-only and must never be merged.
+- PR #257 exact-head run #48619965270 exposed MySQL idempotency key-width failures (error 1406) and payment worker JSON decoding failure. Combined validation-only PR #264 later passed all three MySQL 8.4 gates on exact SHA `3af4ef32c5ace9164d2ec19bd3624cd7bc8df423`, including idempotency and payment concurrency; #264 MUST NOT be merged.
+- PRs #262, #263 and #265 contain the isolated candidate fixes. The earlier full green validation run #48632436212 predates the newly surfaced Composer advisories and is not current dependency-security evidence.
+- Latest exact-head PR #263 run #48659672205 failed Composer Audit: `league/commonmark` 2.10.3 is affected by three advisories. Both security lockfile branches #255 (Develop) and #259 (Main) still resolve 2.10.3; Issue #268 tracks Composer-generated lockfile remediation on both branch lineages.
+- PR #267 latest exact-head run #48657379521 failed backend quality at Composer Audit. Earlier green runs for #255, #259, #265 and #266 are stale for current advisory status; rerun after remediation.
 - Production remains FROZEN / NO TOUCH unless explicitly authorized.
 
 ### Sania Elevator
@@ -47,7 +52,8 @@ This register supplements the versioned Project Engineering Profiles in `docs/pr
 - PR #37 documentation-integrity run #48562421038 passed on exact head SHA `61bfc74e3a275fe8189cb3be143d689e0f274724`.
 - This workflow validates documentation only, not application build/test coverage.
 - PR #37 corrects stale wording that `main` is protected; base `main` remains older until the PR is reviewed and merged.
-- Multiple open PRs require refreshed heads and dependency ordering before review/merge.
+- PR #38 visual handoff and PR #40 implementation backlog reference ADR-0001 from PR #37; keep them unmerged until #37 is integrated, then refresh/rebase overlapping documents and rerun checks.
+- PR #41 is stacked on PR #34. A duplicate WhatsApp-verification bullet was corrected on current head SHA `b6cccaae45484b460870714677f0131b37235f17`; no Actions run exists because the docs-quality workflow is not yet on its base branch. PR #37 must land before that check becomes available.
 - No Production deployment is authorized.
 
 ### Engineering System
