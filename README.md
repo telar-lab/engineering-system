@@ -10,7 +10,8 @@ Shared engineering governance, delivery standards, templates, and cross-project 
 2. [Branch Protection and Merge Policy](docs/00-governance/BRANCH_PROTECTION_AND_MERGE_POLICY.md)
 3. [Repository Register](docs/00-governance/REPOSITORY_REGISTER.md)
 4. [Change Control and Evidence Policy](docs/00-governance/CHANGE_AND_EVIDENCE_POLICY.md)
-5. [Pull Request Template](templates/PULL_REQUEST_TEMPLATE.md)
+5. [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md)
+6. [Engineering Event Log](docs/00-governance/EVENT_LOG.md)
 
 ## Governance principles
 
