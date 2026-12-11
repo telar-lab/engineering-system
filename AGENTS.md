@@ -34,3 +34,8 @@ Never put passwords, tokens, OTPs, private keys, payment credentials, session co
 
 ## Definition of done
 Acceptance criteria, risk-appropriate tests, review, exact-SHA CI, documentation, known limitations and handoff evidence are complete. Merge is not deployment or customer acceptance.
+
+
+## Branch protection reality check
+
+As of 2026-12-11, direct GitHub API reads show native branch protection disabled on the inspected private project branches. The repository-level Branch Protection and Merge Policy addendum documents the verified limitation. Until native enforcement is demonstrably enabled, PR/review/CI rules are manual compensating controls and cannot technically prevent an owner/admin direct push or merge. Do not claim a branch is protected or a check is GitHub-required without fresh API/settings evidence.
