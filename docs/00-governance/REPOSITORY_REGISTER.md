@@ -26,9 +26,9 @@
 ### Otragh
 - Main and develop are not natively protected.
 - Open PRs include dependency/security, payment reservation, idempotency, MySQL integration/validation, migration rollback, release evidence, and release governance changes.
-- PR #32 remains blocked due to Main/Develop history divergence; its comparison text is stale and exact refs must be refreshed before integration.
+- Fresh compare on 2026-12-11: main 4384f04ef1d15c49d7907fb74c78710365d78b42; develop 59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3; merge base fe48031cdb4fdd158759512e991655fcd14b2368; diverged, 701 ahead / 16 behind. PR #32 remains BLOCKED — DO NOT MERGE; 16 Main-only commits and the full Develop delta require deliberate reconciliation.
 - PR #257 exact-head Main CI failed MySQL idempotency and payment-reservation concurrency gates; do not merge.
-- PR #263 exact-head quality CI failed Composer Audit due to three league/commonmark advisories; lockfile version observed was 2.10.3. Other reported stages in that run passed.
+- PR #263 exact-head quality CI failed Composer Audit due to three league/commonmark advisories; lockfile version observed was 2.10.3. Issue #268 tracks update to a fixed Composer-resolved version and a fresh audit. Other reported stages in that run passed.
 - PR #264 is validation-only and must never be merged.
 - Production remains frozen/no-touch unless explicitly authorized.
 
