@@ -1,0 +1,39 @@
+# Project Documentation Index
+
+- Project:
+- Project ID:
+- Repository:
+- Project Owner:
+- Product Owner:
+- Technical Owner:
+- Central Engineering System version/tag or immutable commit:
+- Project Profile version:
+- Last conformance review:
+- Current audit outcome: NOT ASSESSED
+
+## Canonical records
+| Record | Canonical path / URL | Owner | Status / last reviewed |
+|---|---|---|---|
+| Project Profile | `docs/project-profile.md` | | |
+| Product requirements / acceptance | | | |
+| Architecture / ADRs | `docs/architecture/adr/` | | |
+| UX / design system | | | |
+| API / data model | | | |
+| Security / privacy / threat model | | | |
+| QA / test strategy | | | |
+| Control register | `docs/engineering/control-register.md` | | |
+| Dependencies / blockers | `docs/engineering/dependencies.md` | | |
+| Engineering event log | `docs/engineering/event-log.md` | | |
+| Release / operations / runbooks | | | |
+| Current handoff | `docs/handoff/current.md` | | |
+| Client / contract decisions (restricted) | secure canonical location | | |
+
+## Project state
+- Lifecycle gate:
+- Approved scope:
+- Current risks:
+- Blocking decisions:
+- Current active Issues / PRs:
+- Next safe action:
+
+Do not duplicate a canonical document; link to its authoritative location.
