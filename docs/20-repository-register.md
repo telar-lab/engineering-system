@@ -1,8 +1,8 @@
 # Repository Register and Cross-Project Baseline
 
-**Version:** 1.0.0  
-**Status:** Proposed — owner review required  
-**Prepared:** 2026-12-11
+**Version:** 1.1.0  
+**Status:** Approved operational register  
+**Prepared:** 2026-12-12
 
 This register supplements the versioned Project Engineering Profiles in `docs/projects/`. Profiles remain the source for project context; this register covers repository boundaries and cross-repository operating status only.
 
@@ -10,7 +10,7 @@ This register supplements the versioned Project Engineering Profiles in `docs/pr
 
 | Repository | Visibility | Default branch | Purpose / boundary | Verified status |
 |---|---|---|---|---|
-| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, skills, project profiles, templates, bootstrap kit and governance. No product implementation or client secrets. | As of 2026-12-12: PRs #1, #6, #9, #11, #13 and #15 are all open, Draft, unmerged and mergeable. Their dependency chain is #1 → #6 → #9, with #11 also based on #9, #13 based on #11, and #15 based on #13. Exact-head Documentation Quality passed for #11 (`3279312...`, run #48954128809), #13 (`f417963...`, run #48954361666) and #15 (`27e2eef...`, run #48954679436). PR #11's earlier run failed due to trailing whitespace; corrected and revalidated. These are docs-only checks, not product or security validation. |
+| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, Skills, Project Profiles, templates, bootstrap kit and governance. No product implementation or client secrets. | As of 2026-12-12: PRs #1, #6, #9, #11 and #13 are merged; PR #15 is the final central bootstrap/versioning/activation candidate. Policy baseline POL-00–POL-18 is approved. PR #15 exact-head Documentation Quality must be verified before merge. |
 | `telar-lab/otragh` | Private | `main`; `develop` also exists | Otragh product source, tests, product docs and its own deployment topology. | Active production product. Main/Develop histories diverged; multiple dependent PRs remain open. |
 | `telar-lab/sania-elevator-platform` | Private | `main` | Discovery, approved requirements, UX, architecture and later implementation after scope approval. | Discovery preparation complete; client responses pending; MVP and implementation not approved. |
 | `telar-lab/hossein-mahdavi-services` | Private | `main` | Dama Gostar / Hossein Mahdavi service website, client content, design, implementation and release evidence. | Documentation/UX/architecture work in progress; documentation CI exists; application-code coverage must be evaluated separately. |
@@ -56,11 +56,14 @@ This register supplements the versioned Project Engineering Profiles in `docs/pr
 - PR #41 is stacked on PR #34. A duplicate WhatsApp-verification bullet was corrected on current head SHA `b6cccaae45484b460870714677f0131b37235f17`; no Actions run exists because the docs-quality workflow is not yet on its base branch. PR #37 must land before that check becomes available.
 - No Production deployment is authorized.
 
-### Engineering System
-- PR #1 is the v1.0 governance baseline, based on main.
-- PR #6 extends that baseline with policy-register controls, company Skills and project profiles; it is stacked on PR #1.
-- Both remain Draft/open and are not yet authoritative/merged.
-- This addendum is intentionally based on PR #6 and must be reviewed as the next layer in that chain.
+### Engineering System — current central state (2026-12-12)
+- PR #1 merged: `ed18a485684158c713a0fbba7836c6df34c9ac58`.
+- PR #6 merged: `aae59a41ca99fb769f077c639858671e3094814c`.
+- PR #9 merged: `dd7e29ba389e474aef9bb370d2cd9334ff492539`.
+- PR #11 merged: `0eca51e97429872cc4030b58103aa7be57923584`.
+- PR #13 merged: `bcf02616886817fe095e755b7a1517f9eb92327c`.
+- PR #15 remains the final central bootstrap, standards lifecycle and activation candidate; its current head and exact-head CI must be read live before merge.
+- POL-00 through POL-18 are accepted and effective 2026-12-12. Project adoption and compliance remain separate and unassessed until project-level evidence exists.
 
 ## 4. Freshness requirements
 
@@ -74,19 +77,25 @@ Before acting on any branch, PR, workflow or project status:
 Never infer that a PR merged because its description says ready, approved or complete.
 
 
-## 5. Engineering System status update (2026-12-12)
+## Central Engineering System merge reconciliation (2026-12-12)
 
-The following central-repository PRs were freshly read through GitHub on 2026-12-12. All remain Draft/open/unmerged and mergeable; no approval or merge is implied:
+- PR #1 merged to `main` by squash; resulting commit: `ed18a485684158c713a0fbba7836c6df34c9ac58`.
+- PR #6 merged to `main` by squash; resulting commit: `aae59a41ca99fb769f077c639858671e3094814c`.
+- PR #9 is the current governance addendum candidate; it is being reconciled against the updated `main` and must pass exact-head Documentation Quality before merge.
+- PRs #11, #13 and #15 remain dependent on the governance chain and will be reconciled in order.
 
-| PR | Base → head | Current head SHA | Exact-head Documentation Quality |
-|---|---|---|---|
-| #1 | `main` → `docs/shared-engineering-system-v1-0` | `58cb0236a4453efbfdb277ebb2911d9ff5e5a8f3` | Historical baseline run; recheck before merge |
-| #6 | `docs/shared-engineering-system-v1-0` → `docs/engineering-system-minimums-v1-1-rebuild` | `6b4f72ae59a66d236c6e4dc251c871be2a372d36` | Historical baseline run; recheck before merge |
-| #9 | `docs/engineering-system-minimums-v1-1-rebuild` → `docs/9-governance-reconciliation` | `6e1a2af008471f60bef5a10a1642d99a024f7c97` | Run #48833082635 passed on recorded prior head; recheck current exact head before merge |
-| #11 | `docs/9-governance-reconciliation` → `docs/10-project-adoption-audit-kit` | `3279312516d1533c19699e15dae4c5f2cda1f241` | Run #48954128809 passed |
-| #13 | `docs/10-project-adoption-audit-kit` → `docs/12-universal-risk-and-project-profiles` | `f417963e67a7dc6508b6ed4263da561544d67f73` | Run #48954361666 passed |
-| #15 | `docs/12-universal-risk-and-project-profiles` → `docs/14-bootstrap-and-standards-lifecycle` | See live PR #15 for current head SHA | Earlier head passed; exact-head checks must be re-read after each subsequent documentation update |
+- PR #11 merged to main on 2026-12-12 by squash; resulting commit: `0eca51e97429872cc4030b58103aa7be57923584`. Project adoption/audit kit is now part of the central baseline; no project has been audited merely by merging it.
 
-Project snapshots for Otragh, Sania Elevator and Hossein Mahdavi Services above were last verified on 2026-12-11; they have not been re-audited in this update. Do not treat those snapshots as current project status.
 
-The register and event log themselves are updated through the current PR branch. Their final candidate SHA and validation are intentionally read from the live PR/Actions state after the last commit, not hardcoded here in advance.
+## 5. Portfolio adoption baseline (2026-12-12)
+
+The initial seven Project Profiles are an inventory, not proof of adoption. Current adoption disposition:
+- Dama Gostar: not yet assessed in the portfolio adoption pass; continue its dedicated workflow.
+- Otragh: not yet assessed; explicitly paused by owner instruction. No product implementation work is authorized.
+- Sania Elevator: not yet assessed; Discovery/client inputs and approved scope remain the governing prerequisites.
+- Banoye Shomal: not yet assessed; reconcile current repository and scope in its dedicated workflow.
+- ResearchOS: not yet assessed; reconcile current PRD, product definition and repository evidence in its dedicated workflow.
+- Sheypoor Shomal: blocked pending verified identity, scope and repository mapping.
+- Hossein Mahdavi: blocked pending verified identity/relationship and repository mapping.
+
+No project is declared compliant. Future projects must receive a Project ID, Project Profile, capability selection and adoption record during intake. Pilot selection remains portfolio-first, not automatically Dama Gostar.
