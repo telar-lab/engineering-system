@@ -87,3 +87,16 @@ This audit used GitHub repository metadata, branch inventories, repository trees
 - PR #18 portfolio audit merge SHA: `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`. PR #20 process-deviation reconciliation merge SHA: `78ede032c15141f5616699cd6e6210ae526b91be`.
 - Post-merge Documentation Quality run #48959711439 passed on PR #18 merge SHA `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`. The three subsequent bookkeeping commits are recorded as an unplanned process deviation in Issue #19. PR #20 reconciled the record and passed exact-head run #48960028866; post-merge run #48960088338 also passed on PR #20 merge SHA `78ede032c15141f5616699cd6e6210ae526b91be`.
 - GitHub tag/release object: not published; projects must pin the approved immutable SHA and label it `Approved baseline — untagged`.
+
+
+## 8. Live central repository verification — 2026-12-12
+
+The following is a live central-repository verification addendum; it does not refresh the project-specific repository snapshots in Sections 1–6:
+
+- Live `engineering-system/main`: `bfc718183bde4e68ac41dd1c8292a2fa760fd694` (verified from GitHub branch API).
+- PR #21 merged at that exact main SHA. PR #21 exact-head Documentation Quality run #48960310291 passed on `66def594f6ee79be10d5b8b17fd33dc209551be0`; post-merge Documentation Quality run #48960363117 passed on live main.
+- The immutable approved policy baseline remains `66d6cc02784a8145c165dcae26908dd74da2dedc`; it is not the same as the current main SHA.
+- `main.protected=false`; manual controls remain compensating process, not GitHub-enforced protection.
+- Issue #3 and Issue #16 remain OPEN because pilot execution and project-local adoption evidence remain incomplete. Their closure gates are consolidated in [Central Readiness and Closure Gates](27-central-readiness-and-closure.md).
+- PR #18, #20 and #21 are merged. PR #21 completed the final documented closure of the direct-push deviation reconciliation; historical commits remain explicitly identified as unreviewed direct pushes, not retroactively validated.
+- Project-specific rows above remain dated audit observations and must be refreshed in each project's dedicated workflow before implementation decisions.

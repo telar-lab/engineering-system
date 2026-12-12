@@ -16,7 +16,7 @@ Update only with verified repository, environment, client and owner evidence. Ne
 
 ## Portfolio adoption
 
-The Engineering System adoption portfolio is tracked in [Issue #16](https://github.com/telar-lab/engineering-system/issues/16). No project is presumed compliant. No single pilot is preselected as the design basis; pilot selection follows a comparative portfolio review. Future projects must receive a Project ID, profile and adoption record during intake.
+The Engineering System adoption portfolio is tracked in [Issue #16](https://github.com/telar-lab/engineering-system/issues/16). No project is presumed compliant. Two complementary pilots have been selected by comparative portfolio review: Dama Gostar for delivery-engineering adoption and Sania Elevator for discovery-governance adoption. Neither is a company-wide stack or architecture template. Future projects must receive a Project ID, profile and adoption record during intake.
 
 
 ## 2026-12-12 portfolio baseline audit
