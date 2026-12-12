@@ -117,3 +117,10 @@ These materials define how each project adopts the shared standards locally and 
 - [Operational Readiness Review template](templates/operational-readiness.md)
 
 These standards provide risk-based gates and composable capability profiles for all current and future projects. They do not mandate a shared technology stack or assert that any project has passed the gates.
+
+## Standards Versioning and Project Bootstrap
+
+- [Standards Versioning, Adoption and Compatibility Lifecycle](docs/25-standards-versioning-and-adoption.md)
+- [Project Bootstrap Kit](project-bootstrap/README.md)
+
+The bootstrap kit is stack-neutral and intentionally does not install dependencies, configure secrets, enable platform protection or deploy applications. Select and adapt only applicable records after inspecting the actual project.
