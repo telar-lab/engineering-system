@@ -92,7 +92,7 @@ If a PR head changes, its old check evidence is stale and must be rerun. Do not 
 - [x] GitHub Free private-repository enforcement limitation documented with manual compensating controls.
 - [x] PRs #1, #6, #9, #11, #13 and #15 merged in dependency order.
 - [x] Initial policy-baseline main SHA and post-merge documentation CI verified: `66d6cc02784a8145c165dcae26908dd74da2dedc`, run #48958172534 success.
-- [x] Current main after activation and portfolio audit verified: PR #18 merge SHA `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`, post-merge Documentation Quality run #48959711439 success.
+- [x] Portfolio audit PR #18 merge checkpoint verified: `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`, post-merge Documentation Quality run #48959711439 success.
 - [x] Direct-push process deviation after PR #18 reconciled and documented through Issue #19, PR #20 and the append-only event log; exact-head and post-merge Documentation Quality checks passed. Subsequent changes return to branch/PR workflow.
 - [x] Approved v1.0.0 baseline pinned to immutable main SHA; GitHub tag/release object remains pending and is not a blocker when projects pin the exact SHA.
 - [x] Initial portfolio baseline audit dispositions recorded for all seven known Project Profiles; detailed project-local adoption and control verification remain open per the audit report.
