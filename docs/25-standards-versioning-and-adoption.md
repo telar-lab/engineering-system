@@ -1,8 +1,8 @@
 # Standards Versioning, Adoption and Compatibility Lifecycle
 
 **Version:** 1.0.0  
-**Status:** Proposed — owner review required  
-**Owner:** Company Engineering System Owner (to be explicitly assigned)
+**Status:** APPROVED — EFFECTIVE 2026-12-12  
+**Owner:** Mohammad Goli Talari — Company Engineering System Owner
 
 ## 1. Purpose
 
@@ -52,7 +52,7 @@ Every project profile records:
 - local extensions and approved exceptions;
 - current conformance audit outcome and evidence reference.
 
-If no central release has been approved, record the exact reviewed commit and label it **unreleased proposal**.
+The approved v1.0.0 baseline is currently adopted by immutable SHA `66d6cc02784a8145c165dcae26908dd74da2dedc` and must be labelled **Approved baseline — untagged** until a GitHub tag/release object is published. This is not an unreleased proposal: policy approval and merge are recorded in the Policy Register and activation record.
 
 ## 6. Update workflow
 
@@ -98,4 +98,4 @@ The central repository may track affected projects, but project owners remain re
 
 ## 10. Review
 
-Review this lifecycle after the first two project adoptions and after the first tagged release. The owner must explicitly approve the release and policy state.
+Review this lifecycle after the first two project adoptions and after the first tagged release. The owner (or explicitly delegated authority) must approve each release and policy state. The v1.0.0 policy state is approved; the GitHub tag/release object remains a separate publication step.
