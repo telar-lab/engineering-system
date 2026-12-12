@@ -1,110 +1,89 @@
 # Repository Register and Cross-Project Baseline
 
-**Version:** 1.1.0  
+**Version:** 1.2.0  
 **Status:** Approved operational register  
-**Prepared:** 2026-12-12
+**Prepared:** 2026-12-12  
+**Central baseline:** Telar Otragh Lab Shared Engineering System v1.0.0 — approved SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`  
+**Current central main:** `7a7ec93d2dde117af55b48167be70326588018f9`
 
-This register supplements the versioned Project Engineering Profiles in `docs/projects/`. Profiles remain the source for project context; this register covers repository boundaries and cross-repository operating status only.
+This register records verified repository boundaries and portfolio adoption status. The central policy baseline is approved; each project remains responsible for its own implementation, evidence, client approvals and local adoption.
 
-## 1. Repository inventory
+## 1. Verified repository inventory
 
-| Repository | Visibility | Default branch | Purpose / boundary | Verified status |
+| Project | Repository | Visibility / access | Default branch / inspected SHA | Current evidence and status |
 |---|---|---|---|---|
-| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, Skills, Project Profiles, templates, bootstrap kit and governance. No product implementation or client secrets. | As of 2026-12-12: PRs #1, #6, #9, #11, #13 and #15 are merged. Policy baseline POL-00–POL-18 is approved and effective. Final main SHA: `66d6cc02784a8145c165dcae26908dd74da2dedc`; post-merge Documentation Quality run #48958172534 passed. |
-| `telar-lab/otragh` | Private | `main`; `develop` also exists | Otragh product source, tests, product docs and its own deployment topology. | Active production product. Main/Develop histories diverged; multiple dependent PRs remain open. |
-| `telar-lab/sania-elevator-platform` | Private | `main` | Discovery, approved requirements, UX, architecture and later implementation after scope approval. | Discovery preparation complete; client responses pending; MVP and implementation not approved. |
-| `telar-lab/hossein-mahdavi-services` | Private | `main` | Dama Gostar / Hossein Mahdavi service website, client content, design, implementation and release evidence. | Documentation/UX/architecture work in progress; documentation CI exists; application-code coverage must be evaluated separately. |
+| Engineering System | `telar-lab/engineering-system` | Private; admin/push | `main` / `7a7ec93d2dde117af55b48167be70326588018f9` | POL-00–POL-18 approved and merged. Approved v1.0.0 baseline pinned to parent SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`; post-merge documentation CI run #48958368017 passed on current main. |
+| Dama Gostar / HM-SERVICE-001 | `telar-lab/hossein-mahdavi-services` | Private; admin/push | `main` / `c9b5959aa74319f3e535bcc4b1a6d50b6081d6fa` | Documentation and design baseline on main. Draft PR #45 contains the first Next.js frontend foundation; exact-head Web Quality run #48950483920 passed on SHA `4676b33f0aabbeacb82118ca68beee6a45ae6b87`. PR #37 documentation workflow passed on SHA `801d4fe87345cf8c6966e64db3c01c8072e3dd01`. PRs #37, #38, #43 and #45 are open; #45 is Draft. No Production authorization. |
+| Sania Elevator | `telar-lab/sania-elevator-platform` | Private; admin/push | `main` / `6c6c5dee6c613baf473d503ff156b07abca48ab5` | Discovery/governance documentation only. No open PRs, no workflow files in inspected main tree, no implementation source. Client Discovery responses pending; MVP, stack, price, timeline and implementation not approved. |
+| Otragh | `telar-lab/otragh` | Private; admin/push | `main` / `4384f04ef1d15c49d7907fb74c78710365d78b42`; `develop` / `59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3` | Production product; many branches and 10 open PRs observed. Owner-directed pause remains controlling. Read-only snapshot only; no audit, merge, issue change or implementation action performed. |
+| Banoye Shomal — candidate A | `Mohammad-GoliTalari/banoye-shomal-web` | Public; connected account read-only | `main`; repository size reported 0 | Same-name candidate; not established as canonical. No write permission in connected GitHub session. |
+| Banoye Shomal — candidate B | `Mohammad-Goli-Talari/banoye-shomal-web` | Public; connected account read-only | `main`; repository size reported 1719 | Same-name candidate; not established as canonical. No write permission in connected GitHub session. |
+| ResearchOS | No verified company repository mapping | Search returned multiple unrelated repositories | Not established | No repository is selected by name similarity. The project profile remains the only verified internal product-context record. |
+| Sheypoor Shomal | No repository match found in current search | Not established | Not established | Identity, approved scope and repository mapping remain unresolved. |
+| Hossein Mahdavi (separate profile) | No separate repository mapping | Not established | Not established | Do not merge this profile with Dama Gostar without verified project/client relationship. The Dama repository itself is mapped to HM-SERVICE-001. |
 
 ## 2. Project boundaries
 
 - Product source, customer data, issues, secrets, environments and deployment credentials stay in their owning project.
-- Shared standards may be referenced by projects; project-specific exceptions must be recorded in the relevant project decision/change log.
-- Otragh's Laravel, payment, SMS, cPanel, no-SSH or deployment topology must not be assumed for another project.
-- Sania scope must come from its Discovery and approved requirements, not other elevator businesses or repositories.
-- Dama Gostar/Hossein client facts and assets must not be reused elsewhere without explicit permission.
-- Engineering System is a governance hub, not an umbrella repository for unrelated application code.
+- Shared standards are maintained only in `engineering-system`; project implementation and evidence remain in the project repository.
+- Otragh's Laravel, payment, SMS, cPanel, deployment and operational topology must not be generalized to another project.
+- Sania scope must come from authorized Discovery evidence, not competitor assumptions.
+- Dama Gostar/Hossein client facts and assets must not be reused elsewhere without permission.
+- A repository found by name similarity is only a candidate until owner, identity and authority are verified.
 
-## 3. Cross-project status snapshot (2026-12-11)
+## 3. Branch protection and merge controls
 
-### Native branch protection — cross-repository verification
-- Direct GitHub Branch API re-read on 2026-12-11: `engineering-system/main`, `otragh/main`, `otragh/develop`, `sania-elevator-platform/main`, and `hossein-mahdavi-services/main` all report `protected=false`, `protection.enabled=false`, and no required status checks.
-- These are private repositories on the current GitHub Free account. Treat PR/review/CI as manual compensating controls only; do not describe them as technically enforced branch protection. No visibility or paid-plan change is authorized.
+Fresh GitHub branch metadata reads on 2026-12-12 show `protected=false` for:
+- `engineering-system/main`
+- `hossein-mahdavi-services/main`
+- `sania-elevator-platform/main`
+- `otragh/main`
 
-### Otragh
-- `main` and `develop` are not natively protected.
-- Fresh compare: main `4384f04ef1d15c49d7907fb74c78710365d78b42`; develop `59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3`; merge base `fe48031cdb4fdd158759512e991655fcd14b2368`; diverged, 701 ahead / 16 behind.
-- PR #32 remains **BLOCKED — DO NOT MERGE**; all 16 Main-only commits and the Develop delta need deliberate reconciliation.
-- PR #257 exact-head run #48619965270 exposed MySQL idempotency key-width failures (error 1406) and payment worker JSON decoding failure. Combined validation-only PR #264 later passed all three MySQL 8.4 gates on exact SHA `3af4ef32c5ace9164d2ec19bd3624cd7bc8df423`, including idempotency and payment concurrency; #264 MUST NOT be merged.
-- PRs #262, #263 and #265 contain the isolated candidate fixes. The earlier full green validation run #48632436212 predates the newly surfaced Composer advisories and is not current dependency-security evidence.
-- Latest exact-head PR #263 run #48659672205 failed Composer Audit: `league/commonmark` 2.10.3 is affected by three advisories. Both security lockfile branches #255 (Develop) and #259 (Main) still resolve 2.10.3; Issue #268 tracks Composer-generated lockfile remediation on both branch lineages.
-- PR #267 latest exact-head run #48657379521 failed backend quality at Composer Audit. Earlier green runs for #255, #259, #265 and #266 are stale for current advisory status; rerun after remediation.
-- Production remains FROZEN / NO TOUCH unless explicitly authorized.
+The Otragh branch inventory also showed `develop` and sampled feature/documentation branches unprotected. The two Banoye candidates are read-only to the connected session; no branch protection claim is made for them.
 
-### Sania Elevator
-- PR #2 and PR #3 were merged on 2026-12-11; project status records merge commits `19b0430...` and `c29619a...`.
-- Client Discovery responses remain pending.
-- MVP, architecture, estimate and implementation are not approved.
-- No feature coding before Discovery and scope approval.
-- Branch protection is off; CI/CD was deferred pending architecture and delivery needs.
+All known `telar-lab` repositories in this audit are private under the owner-confirmed GitHub Free plan. Native branch protection/rulesets are not available as an enforceable control for those private repositories under the current plan. The approved manual compensating procedure is defined in `docs/18-branch-protection-and-merge-policy.md`. These controls are not platform-enforced and do not prevent an owner/admin bypass.
 
-### Hossein Mahdavi Services / Dama Gostar
-- `main` is not natively protected.
-- PR #37 documentation-integrity run #48562421038 passed on exact head SHA `61bfc74e3a275fe8189cb3be143d689e0f274724`.
-- This workflow validates documentation only, not application build/test coverage.
-- PR #37 corrects stale wording that `main` is protected; base `main` remains older until the PR is reviewed and merged.
-- PR #38 visual handoff and PR #40 implementation backlog reference ADR-0001 from PR #37; keep them unmerged until #37 is integrated, then refresh/rebase overlapping documents and rerun checks.
-- PR #41 is stacked on PR #34. A duplicate WhatsApp-verification bullet was corrected on current head SHA `b6cccaae45484b460870714677f0131b37235f17`; no Actions run exists because the docs-quality workflow is not yet on its base branch. PR #37 must land before that check becomes available.
-- No Production deployment is authorized.
+## 4. Portfolio audit outcomes
 
-### Engineering System — current central state (2026-12-12)
-- PR #1 merged: `ed18a485684158c713a0fbba7836c6df34c9ac58`.
-- PR #6 merged: `aae59a41ca99fb769f077c639858671e3094814c`.
-- PR #9 merged: `dd7e29ba389e474aef9bb370d2cd9334ff492539`.
-- PR #11 merged: `0eca51e97429872cc4030b58103aa7be57923584`.
-- PR #13 merged: `bcf02616886817fe095e755b7a1517f9eb92327c`.
-- PR #15 merged the final central bootstrap, standards lifecycle and activation baseline as `66d6cc02784a8145c165dcae26908dd74da2dedc`.
-- POL-00 through POL-18 are accepted and effective 2026-12-12. Project adoption and compliance remain separate and unassessed until project-level evidence exists.
+The read-only baseline audit is recorded in `docs/adoption/2026-12-12-portfolio-baseline-audit.md`.
 
-## 4. Freshness requirements
+| Project | Outcome | Reason / next gate |
+|---|---|---|
+| Dama Gostar | PARTIAL | Strong documentation baseline and active frontend foundation PR; local control/dependency/event/handoff records and current architecture/hosting/QA evidence need reconciliation. |
+| Sania Elevator | PARTIAL | Discovery governance and handoff records exist; local project profile/control/dependency mapping and CI evidence are incomplete; client responses remain pending. |
+| Otragh | NOT ASSESSED | Explicit owner-directed pause; no project work performed. |
+| Banoye Shomal | BLOCKED | Two similarly named candidate repositories, no canonical mapping, and read-only permissions. |
+| ResearchOS | BLOCKED | No verified repository mapping; search results are unrelated/ambiguous. |
+| Sheypoor Shomal | BLOCKED | No repository match or verified identity/scope in current evidence. |
+| Hossein Mahdavi (separate profile) | BLOCKED | Relationship to Dama Gostar and any separate scope/repository unresolved. |
+
+No project is declared PASS or compliant.
+
+## 5. Pilot selection — portfolio-based
+
+Two complementary bounded pilots are selected from the observed portfolio:
+
+1. **Dama Gostar — delivery-engineering adoption pilot.** It is the only currently active, non-paused client implementation candidate with a concrete Project ID, canonical repository, detailed requirements/design documents and a live application-foundation PR. Pilot scope is repository adoption, architecture/hosting/CI/QA traceability and controlled frontend/API delivery. Project changes remain in the Dama repository and its dedicated workflow. R2 controls apply to auth, personal data, API and persistence work. Production remains separately gated.
+2. **Sania Elevator — discovery-governance adoption pilot.** It has a real canonical repository and mature discovery/governance preparation, but client responses and MVP approval are pending. Pilot scope is validating intake, evidence, requirements, decisions and project-local registers before implementation. No feature implementation is authorized.
+
+Otragh is excluded while paused despite its production complexity. Banoye Shomal, ResearchOS and Sheypoor Shomal are not pilot candidates until repository identity and authority are verified. These pilot choices are learning scopes, not a company-wide architecture or technology default.
+
+## 6. Freshness and audit limits
 
 Before acting on any branch, PR, workflow or project status:
 1. Fetch current repository metadata and branch HEAD.
 2. Fetch current PR head/base SHA and state.
 3. Fetch latest relevant workflow run and jobs.
 4. Read current project profile/status and linked Issue.
-5. Update this register through a reviewed change when status materially changes.
+5. Update the register through a reviewed change when status materially changes.
 
-Never infer that a PR merged because its description says ready, approved or complete.
+This audit used GitHub repository metadata, branch inventories, repository trees, selected project documents, open PR metadata and exact-head workflow evidence available on 2026-12-12. It did not execute local builds, tests, security scans, runtime checks, database checks, staging tests, client interviews or production verification. It did not inspect secrets or customer data. Outcomes are preliminary baseline dispositions, not final compliance certification.
 
-
-## Central Engineering System merge reconciliation (2026-12-12)
-
-- PR #1 merged to `main` by squash; resulting commit: `ed18a485684158c713a0fbba7836c6df34c9ac58`.
-- PR #6 merged to `main` by squash; resulting commit: `aae59a41ca99fb769f077c639858671e3094814c`.
-- PR #9 is the current governance addendum candidate; it is being reconciled against the updated `main` and must pass exact-head Documentation Quality before merge.
-- PRs #11, #13 and #15 remain dependent on the governance chain and will be reconciled in order.
-
-- PR #11 merged to main on 2026-12-12 by squash; resulting commit: `0eca51e97429872cc4030b58103aa7be57923584`. Project adoption/audit kit is now part of the central baseline; no project has been audited merely by merging it.
-
-
-## 5. Portfolio adoption baseline (2026-12-12)
-
-The initial seven Project Profiles are an inventory, not proof of adoption. Current adoption disposition:
-- Dama Gostar: not yet assessed in the portfolio adoption pass; continue its dedicated workflow.
-- Otragh: not yet assessed; explicitly paused by owner instruction. No product implementation work is authorized.
-- Sania Elevator: not yet assessed; Discovery/client inputs and approved scope remain the governing prerequisites.
-- Banoye Shomal: not yet assessed; reconcile current repository and scope in its dedicated workflow.
-- ResearchOS: not yet assessed; reconcile current PRD, product definition and repository evidence in its dedicated workflow.
-- Sheypoor Shomal: blocked pending verified identity, scope and repository mapping.
-- Hossein Mahdavi: blocked pending verified identity/relationship and repository mapping.
-
-No project is declared compliant. Future projects must receive a Project ID, Project Profile, capability selection and adoption record during intake. Pilot selection remains portfolio-first, not automatically Dama Gostar.
-
-
-## 6. Approved central baseline reference
+## 7. Approved central baseline reference
 
 - Version: Telar Otragh Lab Shared Engineering System v1.0.0.
-- Approval: POL-00 through POL-18 accepted on 2026-12-12.
-- Canonical immutable main SHA: `66d6cc02784a8145c165dcae26908dd74da2dedc`.
-- Post-merge Documentation Quality: run #48958172534 — success.
-- GitHub tag/release object: not published. Projects may adopt this approved baseline by pinning the exact SHA and labelling it `Approved baseline — untagged`.
+- Policy approval: POL-00 through POL-18 accepted on 2026-12-12.
+- Immutable approved baseline SHA: `66d6cc02784a8145c165dcae26908dd74da2dedc`.
+- Current central main SHA after activation bookkeeping: `7a7ec93d2dde117af55b48167be70326588018f9`.
+- Post-merge Documentation Quality run #48958368017: success on current main.
+- GitHub tag/release object: not published; projects must pin the approved immutable SHA and label it `Approved baseline — untagged`.

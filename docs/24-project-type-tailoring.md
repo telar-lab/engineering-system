@@ -1,7 +1,7 @@
 # Project Type Capability Profiles and Tailoring
 
 **Version:** 1.0.0  
-**Status:** Proposed — owner review required  
+**Status:** APPROVED — EFFECTIVE 2026-12-12  
 **Applies to:** All current and future Telar Otragh Lab projects.
 
 ## 1. Principle
