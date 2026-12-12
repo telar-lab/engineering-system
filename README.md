@@ -82,7 +82,7 @@
 - [راهنمای مشارکت](CONTRIBUTING.md)
 - Pull Request template: [.github/pull_request_template.md](.github/pull_request_template.md)
 - GitHub Issue templates: [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/engineering-task.md)
-هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های Draft تا تأیید مرجع شرکت Accepted نمی‌شوند.
+هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های POL-00 تا POL-18 در Policy Register به وضعیت Approved و Effective رسیده‌اند؛ هر تغییر بعدی نیازمند نسخه‌بندی و PR است.
 
 
 ## Company Engineering Skills
@@ -101,7 +101,7 @@ The v1.0 standards, Policy Register, Skills catalogue and Project Engineering Pr
 - [Repository Register and Cross-Project Baseline](docs/20-repository-register.md)
 - [Engineering Event Log](docs/21-engineering-event-log.md)
 
-These addenda are proposals until explicitly approved. The Policy Register remains the authoritative approval ledger; adding or merging a document does not make it effective.
+These addenda are approved and effective where recorded in the Policy Register. The Policy Register remains the authoritative approval ledger; adding or merging a document alone does not make it effective.
 
 ## Project Adoption & Independent Audit
 
