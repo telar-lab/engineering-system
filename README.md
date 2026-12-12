@@ -138,6 +138,7 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 - [Project bootstrap kit](project-bootstrap/README.md)
 - [Repository and PR status register](docs/20-repository-register.md)
 - [Engineering event log](docs/21-engineering-event-log.md)
+- [Cross-project adoption portfolio — Issue #16](https://github.com/telar-lab/engineering-system/issues/16)
 
 The repository register is a dated snapshot, not a live dashboard. Refresh GitHub state before making decisions. Project-specific status must be reverified in the owning repository.
 
