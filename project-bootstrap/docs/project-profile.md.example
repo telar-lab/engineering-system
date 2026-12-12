@@ -1,0 +1,74 @@
+# Project Engineering Profile
+
+## Identity and authority
+- Project name:
+- Project ID:
+- Product / client:
+- Repository:
+- Default branch:
+- Project Owner:
+- Product Owner:
+- Technical Owner:
+- Security / Operations Owner (if applicable):
+- Client decision authority:
+- Contract / source of truth:
+- Profile version / date:
+
+## Product and scope
+- Problem / business outcome:
+- Target users and roles:
+- Critical user journeys:
+- Approved scope:
+- Explicit non-goals:
+- Acceptance authority:
+- Lifecycle stage:
+
+## Capability profiles
+- Primary capability:
+- Additional applicable profiles:
+- Not applicable profiles and rationale:
+- High-impact side effects (financial, external messaging, public, data, access):
+
+## Architecture and technology
+- Frontend:
+- Backend:
+- Database / storage:
+- Integrations / providers:
+- Hosting / runtime / deployment:
+- Environments:
+- Branch/release topology:
+- Material ADRs:
+- Constraints and verified facts:
+
+## Data, security and privacy
+- Data classification:
+- Data owner / custodian:
+- Trust boundaries / processors:
+- Retention/export/deletion owner:
+- Authentication / authorization model:
+- Threat model:
+- Secrets location reference (never values):
+- Applicable contractual/legal review:
+
+## Quality and operations
+- Risk baseline:
+- NFRs / agreed SLOs:
+- Test strategy:
+- CI and exact required checks (verified platform state):
+- Accessibility / browser/device scope:
+- Backup / restore:
+- RTO / RPO (only if agreed):
+- Monitoring / alerting:
+- Support owner / hours (only if agreed):
+- Incident and rollback path:
+
+## Governance
+- Central Engineering System version/tag or immutable commit:
+- Central standard status: Approved release / Unreleased proposal
+- Local extensions:
+- Exceptions and expiry:
+- Control register:
+- Last audit outcome and evidence:
+- Next review date:
+
+Unknown values must be marked UNKNOWN / PENDING OWNER DECISION, not inferred.
