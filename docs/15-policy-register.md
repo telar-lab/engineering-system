@@ -1,5 +1,5 @@
 # Policy Register & Review Calendar
-**Register version:** 1.1.0 | **Prepared:** 2026-12-10  
+**Register version:** 1.2.0 | **Prepared:** 2026-12-10  
 **Baseline:** Shared Engineering System v1.0 (proposed)  
 **Status:** READY FOR OWNER DECISION — NOT EFFECTIVE  
 **Effective date:** NOT SET. The authorized owner must explicitly select it after approval.
@@ -29,8 +29,11 @@
 | POL-13 | Metrics & Improvement | Product + Technical Lead | Ready for Owner Decision | Baseline/metric change |
 | POL-14 | Project Engineering Profile | Project Owner | Ready for Owner Decision | Project lifecycle change |
 | POL-15 | Product Design, UX & UI Engineering | Product + Design + Technical Lead | Ready for Owner Decision | Usability/accessibility/redesign |
+| POL-16 | Risk Classification and Lifecycle Gates | Product + Technical Lead + Risk Owner | Ready for Owner Decision | Risk model / gate change |
+| POL-17 | Project Type Capability Profiles and Tailoring | Product + Technical Lead | Ready for Owner Decision | New capability / project type |
+| POL-18 | Standards Versioning, Adoption and Compatibility | Engineering System Owner + Project Owners | Ready for Owner Decision | New central release / deprecation |
 
-## Decision ledger
+## Related implementation standards\n\n- POL-16: `docs/23-risk-classification-and-lifecycle-gates.md`\n- POL-17: `docs/24-project-type-tailoring.md`\n- POL-18: `docs/25-standards-versioning-and-adoption.md` and `project-bootstrap/`\n\n## Decision ledger
 | Policy/version | Decision | Approver/authority | Decision date | Effective date | Scope/exceptions | Next review |
 |---|---|---|---|---|---|---|
 | Shared baseline v1.0 | Pending | Not recorded | — | — | No accepted exceptions recorded | Set on approval |
