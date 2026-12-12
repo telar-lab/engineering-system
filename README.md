@@ -105,6 +105,7 @@ These addenda are approved and effective where recorded in the Policy Register. 
 
 ## Project Adoption & Independent Audit
 
+- [Central Readiness, Pilot Execution and Portfolio Closure Gates — 2026-12-12](docs/27-central-readiness-and-closure.md)
 - [Portfolio Baseline Audit — 2026-12-12](docs/adoption/2026-12-12-portfolio-baseline-audit.md)
 
 - [Project Adoption, Conformance and Independent Audit](docs/22-project-adoption-and-conformance.md)
