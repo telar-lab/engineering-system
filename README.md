@@ -83,3 +83,6 @@ The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17
 
 ## Project Engineering Profiles
 See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
+
+
+Policy approval and effective dates are recorded in [the Policy Register](docs/15-policy-register.md); project adoption and conformance are assessed separately.
