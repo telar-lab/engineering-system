@@ -1,7 +1,7 @@
 # Owner Approval and Engineering System Activation
 
 **Version:** 1.1.0  
-**Status:** Policy baseline approved; repository release and project adoption in progress  
+**Status:** Policy baseline approved and merged; immutable baseline pinned; project adoption in progress  
 **Decision date:** 2026-12-12
 
 ## 1. Approval and delegation record
@@ -16,11 +16,11 @@ The engineering reviewer completed the cross-functional review of POL-00 through
 2. **Reviewed:** the engineering reviewer inspected policy content, cross-document consistency, project boundaries, risk gates and evidence model.
 3. **Approved:** the Company Owner's explicit delegation was exercised and the policy decisions were recorded individually.
 4. **Merged:** GitHub reports the central changes merged into `main`.
-5. **Released:** an approved version/tag and release notes exist.
+5. **Released:** an approved version/tag and release notes exist. Until a tag/release object is published, a project may adopt the approved baseline by pinning its exact immutable commit SHA and labelling it `Approved baseline — untagged`; this is not a claim that a GitHub Release/tag exists.
 6. **Adopted:** each project has a verified profile, local records and an adoption decision.
 7. **Verified / Compliant:** evidence demonstrates the applicable controls work; central policy approval alone never proves project compliance.
 
-These states are distinct. At this point, policy approval is recorded; central PR merging/release and project adoption still need completion.
+These states are distinct. Policy approval and central merge are complete. The current approved baseline is pinned to main SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`. A GitHub tag/release object has not been published; projects may begin adoption using this immutable SHA. Project adoption and compliance remain separate.
 
 ## 3. Role assignments and decision boundaries
 
@@ -63,14 +63,16 @@ These controls are manual, not technically enforced. They do not prevent an owne
 
 ## 6. Central PR dependency chain and execution
 
-The six central PRs are stacked in this order:
+The six central PRs were stacked and merged in this order:
 
-1. PR #1 — baseline, base `main`.
-2. PR #6 — base PR #1 head.
-3. PR #9 — base PR #6 head.
-4. PR #11 — base PR #9 head.
-5. PR #13 — base PR #11 head.
-6. PR #15 — base PR #13 head.
+1. PR #1 — baseline, merged as `ed18a485684158c713a0fbba7836c6df34c9ac58`.
+2. PR #6 — Skills and Project Profiles, merged as `aae59a41ca99fb769f077c639858671e3094814c`.
+3. PR #9 — governance controls, merged as `dd7e29ba389e474aef9bb370d2cd9334ff492539`.
+4. PR #11 — adoption and audit kit, merged as `0eca51e97429872cc4030b58103aa7be57923584`.
+5. PR #13 — risk and capability profiles, merged as `bcf02616886817fe095e755b7a1517f9eb92327c`.
+6. PR #15 — standards lifecycle and bootstrap, merged as `66d6cc02784a8145c165dcae26908dd74da2dedc`.
+
+Post-merge Documentation Quality run #48958172534 passed on final main SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`.
 
 The reviewer is authorized to:
 - inspect each live diff and dependency;
@@ -88,11 +90,11 @@ If a PR head changes, its old check evidence is stale and must be rerun. Do not 
 - [x] POL-00 through POL-18 individually reviewed and accepted in the Policy Register.
 - [x] Company-level decision rights and R2/R3 approval boundaries recorded.
 - [x] GitHub Free private-repository enforcement limitation documented with manual compensating controls.
-- [ ] PRs #1, #6, #9, #11, #13 and #15 merged in dependency order.
-- [ ] Final `main` SHA and post-merge documentation CI verified.
-- [ ] v1.0.0 tag/release and release notes published.
+- [x] PRs #1, #6, #9, #11, #13 and #15 merged in dependency order.
+- [x] Final `main` SHA and post-merge documentation CI verified: `66d6cc02784a8145c165dcae26908dd74da2dedc`, run #48958172534 success.
+- [x] Approved v1.0.0 baseline pinned to immutable main SHA; GitHub tag/release object remains pending and is not a blocker when projects pin the exact SHA.
 - [ ] Portfolio adoption records created and baseline audits performed for all known projects.
-- [ ] No project labelled compliant without project-level evidence.
+- [x] No project labelled compliant without project-level evidence.
 
 ## 8. Status vocabulary
 
