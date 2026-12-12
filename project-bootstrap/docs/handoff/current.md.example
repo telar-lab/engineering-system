@@ -1,0 +1,37 @@
+# Current Engineering Handoff
+
+- Project ID / name:
+- Repository:
+- Default branch:
+- Current branch:
+- Exact HEAD SHA:
+- Central standard version/commit:
+- Handoff timestamp/timezone:
+- Prepared by:
+
+## Current approved scope and lifecycle gate
+- 
+
+## Current Issues / PRs / ADRs and dependency order
+- 
+
+## Checks actually run
+| Check / command | Exact SHA | Environment | Result | Evidence |
+|---|---|---|---|---|
+
+## Risks, blockers and decisions
+| ID | Description | Owner | Status | Unblock / decision needed | Evidence |
+|---|---|---|---|---|---|
+
+## Known unknowns / limitations
+- 
+
+## Next safe action
+- Action:
+- Preconditions:
+- Expected output:
+- Validation:
+- Separate human approval required for:
+
+## Prohibited / unauthorized actions
+- 
