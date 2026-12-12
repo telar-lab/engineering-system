@@ -4,7 +4,7 @@
 **Status:** Approved operational register  
 **Prepared:** 2026-12-12  
 **Central baseline:** Telar Otragh Lab Shared Engineering System v1.0.0 — approved SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`  
-**Current central main:** `7a7ec93d2dde117af55b48167be70326588018f9`
+**Current central main:** `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`
 
 This register records verified repository boundaries and portfolio adoption status. The central policy baseline is approved; each project remains responsible for its own implementation, evidence, client approvals and local adoption.
 
@@ -12,7 +12,7 @@ This register records verified repository boundaries and portfolio adoption stat
 
 | Project | Repository | Visibility / access | Default branch / inspected SHA | Current evidence and status |
 |---|---|---|---|---|
-| Engineering System | `telar-lab/engineering-system` | Private; admin/push | `main` / `7a7ec93d2dde117af55b48167be70326588018f9` | POL-00–POL-18 approved and merged. Approved v1.0.0 baseline pinned to parent SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`; post-merge documentation CI run #48958368017 passed on current main. |
+| Engineering System | `telar-lab/engineering-system` | Private; admin/push | `main` / `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03` | POL-00–POL-18 approved and merged. Approved v1.0.0 baseline commit `66d6cc02784a8145c165dcae26908dd74da2dedc` remains the immutable policy reference; portfolio audit PR #18 merged as `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`; post-merge Documentation Quality run #48959711439 passed. |
 | Dama Gostar / HM-SERVICE-001 | `telar-lab/hossein-mahdavi-services` | Private; admin/push | `main` / `c9b5959aa74319f3e535bcc4b1a6d50b6081d6fa` | Documentation and design baseline on main. Draft PR #45 contains the first Next.js frontend foundation; exact-head Web Quality run #48950483920 passed on SHA `4676b33f0aabbeacb82118ca68beee6a45ae6b87`. PR #37 documentation workflow passed on SHA `801d4fe87345cf8c6966e64db3c01c8072e3dd01`. PRs #37, #38, #43 and #45 are open; #45 is Draft. No Production authorization. |
 | Sania Elevator | `telar-lab/sania-elevator-platform` | Private; admin/push | `main` / `6c6c5dee6c613baf473d503ff156b07abca48ab5` | Discovery/governance documentation only. No open PRs, no workflow files in inspected main tree, no implementation source. Client Discovery responses pending; MVP, stack, price, timeline and implementation not approved. |
 | Otragh | `telar-lab/otragh` | Private; admin/push | `main` / `4384f04ef1d15c49d7907fb74c78710365d78b42`; `develop` / `59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3` | Production product; many branches and 10 open PRs observed. Owner-directed pause remains controlling. Read-only snapshot only; no audit, merge, issue change or implementation action performed. |
@@ -84,6 +84,6 @@ This audit used GitHub repository metadata, branch inventories, repository trees
 - Version: Telar Otragh Lab Shared Engineering System v1.0.0.
 - Policy approval: POL-00 through POL-18 accepted on 2026-12-12.
 - Immutable approved baseline SHA: `66d6cc02784a8145c165dcae26908dd74da2dedc`.
-- Current central main SHA after activation bookkeeping: `7a7ec93d2dde117af55b48167be70326588018f9`.
-- Post-merge Documentation Quality run #48958368017: success on current main.
+- Current central main SHA after portfolio audit PR #18: `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`.
+- Post-merge Documentation Quality run #48959711439: success on current main SHA `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`.
 - GitHub tag/release object: not published; projects must pin the approved immutable SHA and label it `Approved baseline — untagged`.
