@@ -1,7 +1,7 @@
 # Risk Classification and Lifecycle Gate Standard
 
 **Version:** 1.0.0  
-**Status:** Proposed — owner review required  
+**Status:** APPROVED — EFFECTIVE 2026-12-12  
 **Applies to:** All current and future company projects; tailor by actual impact, not project label.
 
 ## 1. Purpose
