@@ -93,10 +93,25 @@ This audit used GitHub repository metadata, branch inventories, repository trees
 
 The following is a live central-repository verification addendum; it does not refresh the project-specific repository snapshots in Sections 1–6:
 
-- Live `engineering-system/main` at this follow-up verification: `008def25342e54f38bb40cc9a75a0f9bd5a17e89` (PR #22 merge SHA; verified from GitHub branch API). The prior PR #21 checkpoint SHA `bfc718183bde4e68ac41dd1c8292a2fa760fd694` is retained as historical evidence.
+- Live `engineering-system/main` at this follow-up verification: `0fa89419c6a5965b3920a72350006d34ce23c131` (PR #23 merge SHA; verified from GitHub branch API). PR #22 merge checkpoint: `008def25342e54f38bb40cc9a75a0f9bd5a17e89`; PR #21 checkpoint: `bfc718183bde4e68ac41dd1c8292a2fa760fd694`.
 - PR #21 merged at that exact main SHA. PR #21 exact-head Documentation Quality run #48960310291 passed on `66def594f6ee79be10d5b8b17fd33dc209551be0`; post-merge Documentation Quality run #48960363117 passed on live main.
 - The immutable approved policy baseline remains `66d6cc02784a8145c165dcae26908dd74da2dedc`; it is not the same as the current main SHA.
 - `main.protected=false`; manual controls remain compensating process, not GitHub-enforced protection.
 - Issue #3 and Issue #16 remain OPEN because pilot execution and project-local adoption evidence remain incomplete. Their closure gates are consolidated in [Central Readiness and Closure Gates](27-central-readiness-and-closure.md).
-- PR #18, #20, #21 and #22 are merged. PR #22 adds the central readiness and closure-gate record; exact-head run #48963549482 and post-merge run #48964080537 both passed. PR #21 completed the final documented closure of the direct-push deviation reconciliation; historical commits remain explicitly identified as unreviewed direct pushes, not retroactively validated.
+- PR #18, #20, #21, #22 and #23 are merged. PR #22 adds central readiness and closure gates (exact-head #48963549482; post-merge #48964080537). PR #23 synchronized the central register/event log with the PR #22 merge (exact-head #48964171867; post-merge #48964198988). PR #21 completed the final documented closure of the direct-push deviation reconciliation; historical commits remain explicitly identified as unreviewed direct pushes, not retroactively validated.
 - Project-specific rows above remain dated audit observations and must be refreshed in each project's dedicated workflow before implementation decisions.
+
+
+## 9. Project adoption refresh — Dama Gostar / HM-SERVICE-001 — 2026-12-12
+
+The initial portfolio audit in Sections 1–6 remains a dated snapshot. The following project-local adoption update was verified after that snapshot:
+
+- Canonical repository: `telar-lab/hossein-mahdavi-services`; current main SHA: `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`.
+- PR #37 merged ADR-0001 and documentation-quality CI as `1220bf834439c275330ee4f72526fd88bbd9048a`; exact-head run #48833900582 and post-merge run #48964568665 passed.
+- PR #46 merged project-local adoption records as `2ef150310348c7b585989d79f9edb0cfd68868ef`; exact-head run #48964921908 and post-merge run #48965037651 passed.
+- PR #47 merged the refreshed handoff and event-log evidence as `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`; exact-head run #48965117288 and post-merge run #48965166007 passed.
+- Project Profile, Control Register, Dependency Register, Event Log and Current Handoff now exist on the project main branch. Audit outcome remains PARTIAL; adoption records do not prove all controls are Verified.
+- Project main remains unprotected (`protected=false`). PR #45 remains Draft/open; Web Quality run #48950483920 passed on its exact head, but the branch has no package lockfile and no browser/accessibility QA evidence.
+- Issue #42 / PR #43 contract decisions, Issue #35 / PR #38 UX review, open content PRs #32/#34/#41, hosting verification and operations readiness remain material dependencies.
+
+This update does not close central Issue #3: Dama still needs the authorized R1 end-to-end change, R2 tabletop/sandbox exercise and retrospective. It does not close Issue #16: Sania and the remaining portfolio mapping/adoption work are still outstanding.
