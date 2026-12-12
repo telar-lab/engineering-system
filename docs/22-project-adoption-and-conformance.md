@@ -1,7 +1,7 @@
 # Project Adoption, Conformance and Independent Audit
 
 **Version:** 1.0.0  
-**Status:** Proposed — owner review required  
+**Status:** APPROVED — EFFECTIVE 2026-12-12  
 **Prepared:** 2026-12-12  
 **Applies to:** All Telar Otragh Lab project repositories, with documented tailoring.
 
