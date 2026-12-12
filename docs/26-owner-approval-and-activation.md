@@ -96,7 +96,11 @@ If a PR head changes, its old check evidence is stale and must be rerun. Do not 
 - [x] Initial portfolio baseline audit dispositions recorded for all seven known Project Profiles; detailed project-local adoption and control verification remain open per the audit report.
 - [x] No project labelled compliant without project-level evidence.
 
-## 8. Portfolio adoption disposition (2026-12-12)\n\nThe initial portfolio baseline audit is recorded in `docs/adoption/2026-12-12-portfolio-baseline-audit.md`. Dama Gostar and Sania Elevator are the complementary bounded adoption pilots; Otragh remains excluded while paused. The four unresolved project mappings remain BLOCKED. This does not imply project-local adoption or compliance.\n\n## 9. Status vocabulary
+## 8. Portfolio adoption disposition (2026-12-12)
+
+The initial portfolio baseline audit is recorded in `docs/adoption/2026-12-12-portfolio-baseline-audit.md`. Dama Gostar and Sania Elevator are the complementary bounded adoption pilots; Otragh remains excluded while paused. The four unresolved project mappings remain BLOCKED. This does not imply project-local adoption or compliance.
+
+## 9. Status vocabulary
 
 - **Authored:** content exists.
 - **Validated:** a named check passed on an exact SHA.
