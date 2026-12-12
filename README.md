@@ -140,3 +140,10 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 - [Engineering event log](docs/21-engineering-event-log.md)
 
 The repository register is a dated snapshot, not a live dashboard. Refresh GitHub state before making decisions. Project-specific status must be reverified in the owning repository.
+
+## Owner Approval and Activation
+
+- [Owner Approval and Engineering System Activation](docs/26-owner-approval-and-activation.md)
+- [Policy Decision Record template](templates/policy-decision-record.md)
+
+These documents separate authored, validated, reviewed, approved, merged, released, adopted and verified states. They do not authorize merges or account/platform changes by themselves.
