@@ -72,3 +72,11 @@ Before acting on any branch, PR, workflow or project status:
 5. Update this register through a reviewed change when status materially changes.
 
 Never infer that a PR merged because its description says ready, approved or complete.
+
+
+## Central Engineering System merge reconciliation (2026-12-12)
+
+- PR #1 merged to `main` by squash; resulting commit: `ed18a485684158c713a0fbba7836c6df34c9ac58`.
+- PR #6 merged to `main` by squash; resulting commit: `aae59a41ca99fb769f077c639858671e3094814c`.
+- PR #9 is the current governance addendum candidate; it is being reconciled against the updated `main` and must pass exact-head Documentation Quality before merge.
+- PRs #11, #13 and #15 remain dependent on the governance chain and will be reconciled in order.
