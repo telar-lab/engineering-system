@@ -85,4 +85,13 @@ The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17
 See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
 
 
-Policy approval and effective dates are recorded in [the Policy Register](docs/15-policy-register.md); project adoption and conformance are assessed separately.
+## Operational Governance Addenda
+
+The v1.0 standards, Policy Register, Skills catalogue and Project Engineering Profiles remain the foundational baseline. These supplemental documents record verified cross-repository operating constraints:
+
+- [Branch Protection and Merge Policy](docs/18-branch-protection-and-merge-policy.md)
+- [Change Control and Evidence Policy](docs/19-change-and-evidence-policy.md)
+- [Repository Register and Cross-Project Baseline](docs/20-repository-register.md)
+- [Engineering Event Log](docs/21-engineering-event-log.md)
+
+These addenda are proposals until explicitly approved. The Policy Register remains the authoritative approval ledger; adding or merging a document does not make it effective.
