@@ -80,3 +80,5 @@ Never infer that a PR merged because its description says ready, approved or com
 - PR #6 merged to `main` by squash; resulting commit: `aae59a41ca99fb769f077c639858671e3094814c`.
 - PR #9 is the current governance addendum candidate; it is being reconciled against the updated `main` and must pass exact-head Documentation Quality before merge.
 - PRs #11, #13 and #15 remain dependent on the governance chain and will be reconciled in order.
+
+- PR #11 merged to main on 2026-12-12 by squash; resulting commit: `0eca51e97429872cc4030b58103aa7be57923584`. Project adoption/audit kit is now part of the central baseline; no project has been audited merely by merging it.
