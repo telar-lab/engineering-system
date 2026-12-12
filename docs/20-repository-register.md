@@ -1,10 +1,10 @@
 # Repository Register and Cross-Project Baseline
 
-**Version:** 1.2.0  
+**Version:** 1.3.0  
 **Status:** Approved operational register  
 **Prepared:** 2026-12-12  
 **Central baseline:** Telar Otragh Lab Shared Engineering System v1.0.0 — approved SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`  
-**Latest portfolio/reconciliation evidence:** PR #20 merged as `78ede032c15141f5616699cd6e6210ae526b91be`
+**Latest portfolio/reconciliation evidence:** PR #23 merged as `0fa89419c6a5965b3920a72350006d34ce23c131`; Dama pilot refresh tracked in PR #24 (pending)
 
 This register records verified repository boundaries and portfolio adoption status. The central policy baseline is approved; each project remains responsible for its own implementation, evidence, client approvals and local adoption.
 
@@ -13,7 +13,7 @@ This register records verified repository boundaries and portfolio adoption stat
 | Project | Repository | Visibility / access | Default branch / inspected SHA | Current evidence and status |
 |---|---|---|---|---|
 | Engineering System | `telar-lab/engineering-system` | Private; admin/push | `main` (re-read live before acting) | POL-00–POL-18 approved and merged. Approved v1.0.0 baseline commit `66d6cc02784a8145c165dcae26908dd74da2dedc` remains the immutable policy reference; portfolio audit PR #18 merged as `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`; process-deviation reconciliation PR #20 merged as `78ede032c15141f5616699cd6e6210ae526b91be`, with post-merge Documentation Quality run #48960088338 passed. |
-| Dama Gostar / HM-SERVICE-001 | `telar-lab/hossein-mahdavi-services` | Private; admin/push | `main` / `c9b5959aa74319f3e535bcc4b1a6d50b6081d6fa` | Documentation and design baseline on main. Draft PR #45 contains the first Next.js frontend foundation; exact-head Web Quality run #48950483920 passed on SHA `4676b33f0aabbeacb82118ca68beee6a45ae6b87`. PR #37 documentation workflow passed on SHA `801d4fe87345cf8c6966e64db3c01c8072e3dd01`. PRs #37, #38, #43 and #45 are open; #45 is Draft. No Production authorization. |
+| Dama Gostar / HM-SERVICE-001 | `telar-lab/hossein-mahdavi-services` | Private; admin/push | `main` / `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe` | Project-local adoption PRs #46/#47 merged; Draft PR #45 contains the Next.js public frontend foundation. Last validated code-bearing SHA `165ab6fac15ebd5feba79cf639ab4e4e04f69d5e` passed Web Quality #129 (25 source tests, npm ci, npm audit 0 vulnerabilities, lint/type/build), Documentation Quality #153, and Browser Quality #43 (20 passed, 4 intentional skips; axe WCAG 2.2 A/AA zero violations; 18 screenshots artifact #16630760872). Later PR-only changes are documentation updates; latest observed head `4e0f5a7d8878cbc603a37b8d16dcf42b0807427a` has Actions attempts #143/#167/#57 failing before runner allocation (runner_id=0, zero steps/logs), so current-head CI is NOT VERIFIED. About/service details remain withheld pending client approval; service slugs return 404; no backend, Staging or Production. Vercel bot Preview identity is unresolved (DEP-014); unpinned browser tools (DEP-013); Actions runner allocation issue (DEP-015). PRs #37, #38, #43 and #45 are open; #45 is Draft. Pilot outcome remains PARTIAL. |
 | Sania Elevator | `telar-lab/sania-elevator-platform` | Private; admin/push | `main` / `6c6c5dee6c613baf473d503ff156b07abca48ab5` | Discovery/governance documentation only. No open PRs, no workflow files in inspected main tree, no implementation source. Client Discovery responses pending; MVP, stack, price, timeline and implementation not approved. |
 | Otragh | `telar-lab/otragh` | Private; admin/push | `main` / `4384f04ef1d15c49d7907fb74c78710365d78b42`; `develop` / `59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3` | Production product; many branches and 10 open PRs observed. Owner-directed pause remains controlling. Read-only snapshot only; no audit, merge, issue change or implementation action performed. |
 | Banoye Shomal — candidate A | `Mohammad-GoliTalari/banoye-shomal-web` | Public; connected account read-only | `main`; repository size reported 0 | Same-name candidate; not established as canonical. No write permission in connected GitHub session. |
@@ -104,14 +104,15 @@ The following is a live central-repository verification addendum; it does not re
 
 ## 9. Project adoption refresh — Dama Gostar / HM-SERVICE-001 — 2026-12-12
 
-The initial portfolio audit in Sections 1–6 remains a dated snapshot. The following project-local adoption update was verified after that snapshot:
+The initial portfolio audit and project-local adoption merges remain valid historical milestones. The current delivery-engineering pilot status is:
 
-- Canonical repository: `telar-lab/hossein-mahdavi-services`; current main SHA: `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`.
-- PR #37 merged ADR-0001 and documentation-quality CI as `1220bf834439c275330ee4f72526fd88bbd9048a`; exact-head run #48833900582 and post-merge run #48964568665 passed.
-- PR #46 merged project-local adoption records as `2ef150310348c7b585989d79f9edb0cfd68868ef`; exact-head run #48964921908 and post-merge run #48965037651 passed.
-- PR #47 merged the refreshed handoff and event-log evidence as `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`; exact-head run #48965117288 and post-merge run #48965166007 passed.
-- Project Profile, Control Register, Dependency Register, Event Log and Current Handoff now exist on the project main branch. Audit outcome remains PARTIAL; adoption records do not prove all controls are Verified.
-- Project main remains unprotected (`protected=false`). PR #45 remains Draft/open; Web Quality run #48950483920 passed on its exact head, but the branch has no package lockfile and no browser/accessibility QA evidence.
+- Canonical repository: telar-lab/hossein-mahdavi-services; project main SHA: 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe.
+- Project-local adoption records merged through PR #46 (control/dependency/profile records) and PR #47 (handoff/event-log synchronization). Both exact-head and post-merge documentation checks passed.
+- PR #45 remains Draft/open/unmerged. Last validated code-bearing SHA 165ab6fac15ebd5feba79cf639ab4e4e04f69d5e passed Web Quality #129, Documentation Quality #153 and Browser Quality #43. Web Quality: npm ci, 25 source tests, ESLint, TypeScript, Production Build, npm audit (0 vulnerabilities at high threshold). Browser Quality: 20 passed / 4 intentional skips, WCAG 2.2 A/AA axe scan with zero violations, 18 screenshots (artifact #16630760872).
+- Later documentation-only updates on PR #45 were followed by Actions runs #143/#167/#57, which completed in failure before runner allocation. GitHub job API shows runner_id=0, empty runner_name and steps=[]; no tests executed and no logs exist. Current PR-head CI is therefore NOT VERIFIED. See project DEP-015.
+- About copy and detailed service catalogue remain withheld pending client approval; service-detail slugs return 404; Portfolio/Blog remain empty; request submission remains inactive.
+- Browser-test tooling is not version-pinned (DEP-013). A Vercel bot comment references a Ready deployment, but the connected Vercel context cannot resolve a project linked to the current repository/commit (DEP-014).
 - Issue #42 / PR #43 contract decisions, Issue #35 / PR #38 UX review, open content PRs #32/#34/#41, hosting verification and operations readiness remain material dependencies.
+- Last observed main.protected=false in the prior repository audit; the current connected GitHub App cannot read the branch-protection endpoint due missing administration permission. Treat the earlier result as last known, not a fresh verification.
 
-This update does not close central Issue #3: Dama still needs the authorized R1 end-to-end change, R2 tabletop/sandbox exercise and retrospective. It does not close Issue #16: Sania and the remaining portfolio mapping/adoption work are still outstanding.
+This update does not close central Issue #3: Dama still needs the authorized R1 end-to-end change, R2 tabletop/sandbox exercise and retrospective. It does not close Issue #16 or declare the project compliant. No Production authorization is granted.
