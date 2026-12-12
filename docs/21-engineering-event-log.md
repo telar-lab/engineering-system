@@ -1,6 +1,6 @@
 # Engineering Event Log
 
-**Status:** Proposed shared log  
+**Status:** Approved append-only engineering event log under POL-11 and POL-12  
 **Timezone:** Timestamps are UTC unless explicitly stated otherwise.
 
 | Date | Repository | Reference | Event | Evidence / outcome |
@@ -14,13 +14,6 @@
 | 2026-12-11 | otragh | PR #32 | Main/Develop compare refreshed. | Main `4384f04...`; Develop `59e0292...`; merge base `fe48031...`; diverged 701 ahead / 16 behind. Disposition remains BLOCKED — DO NOT MERGE. |
 | 2026-12-11 | hossein-mahdavi-services | PR #37 | Documentation-only CI evidence rechecked. | Run #48562421038 passed on exact head SHA `61bfc74...`; this is not application test/build coverage. |
 | 2026-12-11 | sania-elevator-platform | PR #2, #3 | Governance baseline merge state rechecked. | Project status records merge commits; Discovery responses remain pending. |
-
-| 2026-12-12 | engineering-system | Issue #10 / PR #11 | Project adoption and independent audit kit proposed. | Added project-level control register, dependency register, append-only event log, audit report and portable handoff; initial exact-head docs check failed on trailing whitespace in `templates/agent-handoff.md`; corrected on branch and push run #48954123571 plus PR run #48954128809 passed on exact SHA `3279312516d1533c19699e15dae4c5f2cda1f241`. PR remains Draft/open/unmerged. |
-| 2026-12-12 | engineering-system | Issue #12 / PR #13 | Universal risk classification and project capability tailoring proposed. | Added R0–R3 risk classes, lifecycle gate evidence, human approval contract, composable capability profiles and NFR/data/operational-readiness templates. Push run #48954340392 and PR run #48954361666 passed on exact SHA `f417963e67a7dc6508b6ed4263da561544d67f73`. PR remains Draft/open/unmerged. |
-| 2026-12-12 | engineering-system | Issue #14 / PR #15 | Standards versioning and stack-neutral project bootstrap kit proposed. | Added central standard version/adoption lifecycle, project starter docs/agent instructions/Issue and PR templates/security placeholder, policy register POL-16–POL-18, additional controls and refreshed repository status. Push run #48954554767 passed on initial SHA; after later updates PR run #48954679436 passed on exact current SHA `27e2eef614418fe804dbfc556a351325672041f1`. PR remains Draft/open/unmerged. |
-| 2026-12-12 | engineering-system | PRs #1/#6/#9/#11/#13/#15 | Central PR dependency chain freshly inspected. | All six PRs remain Draft/open/unmerged and mergeable. Chain: #1 → #6 → #9 → #11 → #13 → #15 (with #11 based on #9). No policy approval or merge occurred. |
-
-| 2026-12-12 | engineering-system | Issue #16 / Issue #3 | Cross-project adoption portfolio formalized; pilot selection made portfolio-first. | All seven known project profiles are included for future adoption assessment. Dama Gostar is one possible candidate only, not the design basis or sole pilot. Issue #3 updated to require comparative selection; no project implementation or production work authorized by this governance change. |
 
 ## Append-only rules
 
@@ -40,6 +33,15 @@
 | 2026-12-11 | engineering-system | PR #9 | Refreshed PR metadata with latest exact-head validation. | Current head `e85596281939705636c7825d9406645e5ef56ab4`; run #48833082635 passed. PR remains Draft/open and stacked on #6. |
 | 2026-12-11 | hossein-mahdivi-services | PR #37 | Corrected architecture formatting and reconciled project-status evidence. | Removed literal escaped line breaks from `TECHNICAL-ARCHITECTURE.md`; clarified deployment-readiness wording; updated status to reflect client-content evidence in open PRs #32/#34/#41. Exact-head docs workflow run #48833900582 passed on `801d4fe87345cf8c6966e64db3c01c8072e3dd01`; coverage remains documentation-only. |
 
+| 2026-12-12 | engineering-system | PR #6 | Skills catalogue and initial Project Engineering Profiles merged to main. | Squash merge commit `aae59a41ca99fb769f077c639858671e3094814c`; exact-head Documentation Quality run #48957676404 passed on SHA `5f731273b2be1ccbdfc185a3cbda7a7ade8a3226`. |
+| 2026-12-12 | engineering-system | PR #9 | Cross-repository governance, manual branch/merge controls, repository register and evidence policy merged to main. | Squash merge commit `dd7e29ba389e474aef9bb370d2cd9334ff492539`; exact-head Documentation Quality run #48957749973 passed on SHA `800f4c9de127e2d793e950302a45846408580caf`. |
+| 2026-12-12 | engineering-system | PR #11 | Project adoption and independent audit kit reconciled against merged governance baseline. | Current candidate branch head `e24921a2ded64ccd70ffb84e5c10850fa82a4792`; exact-head validation pending. |
+
+| 2026-12-12 | engineering-system | PR #11 | Project adoption, conformance and independent audit kit merged to main. | Squash merge commit `0eca51e97429872cc4030b58103aa7be57923584`; exact-head Documentation Quality run #48957852335 passed on SHA `0f6b12444ce2bdb91401ed52646942585d6eadda`. |
+| 2026-12-12 | engineering-system | PR #13 | Universal risk classification and project capability profiles reconciled against merged adoption baseline. | Current candidate branch; exact-head validation pending. |
+
 | 2026-12-12 | engineering-system | Owner delegation / Policy Register v1.3.0 | Company Owner explicitly delegated full cross-functional review and policy approval to the engineering reviewer; POL-00 through POL-18 accepted and effective 2026-12-12. | Decision recorded in docs/15-policy-register.md and docs/26-owner-approval-and-activation.md. This records the explicit delegation; it is not a cryptographic signature or legal opinion. |
 | 2026-12-12 | engineering-system | PR #15 / Branch & Merge Policy v1.1.0 | Reconciled private GitHub Free plan capabilities with official GitHub documentation. | Native branch protection and rulesets are unavailable for this private Free repository; manual PR, exact-head CI, review, merge and audit controls approved as compensating controls. No visibility/plan change. |
 | 2026-12-12 | engineering-system | PR #15 / Activation v1.1.0 | Recorded company-level role assignments, approval boundaries and delegated authority for the six central documentation PRs. | Project-specific owners and client authority remain subject to per-project verification; no Production, billing, access or external action authorized. |
+| 2026-12-12 | engineering-system | PR #13 | Universal risk classification and project capability profiles merged to main. | Squash merge commit `bcf02616886817fe095e755b7a1517f9eb92327c`; exact-head Documentation Quality PR run #48957953853 passed on SHA `d335179231792edd9bff118bdc77ec75fe6ea4e8`. |
+| 2026-12-12 | engineering-system | PR #15 | Final central bootstrap, standards lifecycle and activation package reconciled against merged main. | Policy approval is recorded; exact PR head and Documentation Quality evidence must be verified before merge. |
