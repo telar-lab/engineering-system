@@ -4,7 +4,7 @@
 **Status:** Approved operational register  
 **Prepared:** 2026-12-12  
 **Central baseline:** Telar Otragh Lab Shared Engineering System v1.0.0 — approved SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`  
-**Latest portfolio/reconciliation evidence:** PR #23 merged as `0fa89419c6a5965b3920a72350006d34ce23c131`; Dama pilot refresh tracked in PR #24 (pending)
+**Latest portfolio/reconciliation evidence:** PR #23 merged as `0fa89419c6a5965b3920a72350006d34ce23c131`; Dama pilot refresh tracked in PR #25 (pending)
 
 This register records verified repository boundaries and portfolio adoption status. The central policy baseline is approved; each project remains responsible for its own implementation, evidence, client approvals and local adoption.
 
