@@ -10,7 +10,7 @@ This register supplements the versioned Project Engineering Profiles in `docs/pr
 
 | Repository | Visibility | Default branch | Purpose / boundary | Verified status |
 |---|---|---|---|---|
-| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, skills, project profiles, templates and governance. No product implementation or client secrets. | PR #1 establishes the v1.0 baseline; PR #6 extends policy register, skills and project profiles; PR #9 adds governance addenda. All remain Draft/open; PR #9 exact-head docs CI passed on 2026-12-11. |
+| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, skills, project profiles, templates, bootstrap kit and governance. No product implementation or client secrets. | As of 2026-12-12: PRs #1, #6, #9, #11, #13 and #15 are all open, Draft, unmerged and mergeable. Their dependency chain is #1 → #6 → #9, with #11 also based on #9, #13 based on #11, and #15 based on #13. Exact-head Documentation Quality passed for #11 (`3279312...`, run #48954128809), #13 (`f417963...`, run #48954361666) and #15 (`27e2eef...`, run #48954679436). PR #11's earlier run failed due to trailing whitespace; corrected and revalidated. These are docs-only checks, not product or security validation. |
 | `telar-lab/otragh` | Private | `main`; `develop` also exists | Otragh product source, tests, product docs and its own deployment topology. | Active production product. Main/Develop histories diverged; multiple dependent PRs remain open. |
 | `telar-lab/sania-elevator-platform` | Private | `main` | Discovery, approved requirements, UX, architecture and later implementation after scope approval. | Discovery preparation complete; client responses pending; MVP and implementation not approved. |
 | `telar-lab/hossein-mahdavi-services` | Private | `main` | Dama Gostar / Hossein Mahdavi service website, client content, design, implementation and release evidence. | Documentation/UX/architecture work in progress; documentation CI exists; application-code coverage must be evaluated separately. |
@@ -72,3 +72,19 @@ Before acting on any branch, PR, workflow or project status:
 5. Update this register through a reviewed change when status materially changes.
 
 Never infer that a PR merged because its description says ready, approved or complete.
+
+
+## 5. Engineering System status update (2026-12-12)
+
+The following central-repository PRs were freshly read through GitHub on 2026-12-12. All remain Draft/open/unmerged and mergeable; no approval or merge is implied:
+
+| PR | Base → head | Current head SHA | Exact-head Documentation Quality |
+|---|---|---|---|
+| #1 | `main` → `docs/shared-engineering-system-v1-0` | `58cb0236a4453efbfdb277ebb2911d9ff5e5a8f3` | Historical baseline run; recheck before merge |
+| #6 | `docs/shared-engineering-system-v1-0` → `docs/engineering-system-minimums-v1-1-rebuild` | `6b4f72ae59a66d236c6e4dc251c871be2a372d36` | Historical baseline run; recheck before merge |
+| #9 | `docs/engineering-system-minimums-v1-1-rebuild` → `docs/9-governance-reconciliation` | `6e1a2af008471f60bef5a10a1642d99a024f7c97` | Run #48833082635 passed on recorded prior head; recheck current exact head before merge |
+| #11 | `docs/9-governance-reconciliation` → `docs/10-project-adoption-audit-kit` | `3279312516d1533c19699e15dae4c5f2cda1f241` | Run #48954128809 passed |
+| #13 | `docs/10-project-adoption-audit-kit` → `docs/12-universal-risk-and-project-profiles` | `f417963e67a7dc6508b6ed4263da561544d67f73` | Run #48954361666 passed |
+| #15 | `docs/12-universal-risk-and-project-profiles` → `docs/14-bootstrap-and-standards-lifecycle` | `27e2eef614418fe804dbfc556a351325672041f1` | Run #48954679436 passed |
+
+Project snapshots for Otragh, Sania Elevator and Hossein Mahdavi Services above were last verified on 2026-12-11; they have not been re-audited in this update. Do not treat those snapshots as current project status.
