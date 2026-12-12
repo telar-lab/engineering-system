@@ -85,6 +85,8 @@ The following central-repository PRs were freshly read through GitHub on 2026-12
 | #9 | `docs/engineering-system-minimums-v1-1-rebuild` → `docs/9-governance-reconciliation` | `6e1a2af008471f60bef5a10a1642d99a024f7c97` | Run #48833082635 passed on recorded prior head; recheck current exact head before merge |
 | #11 | `docs/9-governance-reconciliation` → `docs/10-project-adoption-audit-kit` | `3279312516d1533c19699e15dae4c5f2cda1f241` | Run #48954128809 passed |
 | #13 | `docs/10-project-adoption-audit-kit` → `docs/12-universal-risk-and-project-profiles` | `f417963e67a7dc6508b6ed4263da561544d67f73` | Run #48954361666 passed |
-| #15 | `docs/12-universal-risk-and-project-profiles` → `docs/14-bootstrap-and-standards-lifecycle` | `27e2eef614418fe804dbfc556a351325672041f1` | Run #48954679436 passed |
+| #15 | `docs/12-universal-risk-and-project-profiles` → `docs/14-bootstrap-and-standards-lifecycle` | See live PR #15 for current head SHA | Earlier head passed; exact-head checks must be re-read after each subsequent documentation update |
 
 Project snapshots for Otragh, Sania Elevator and Hossein Mahdavi Services above were last verified on 2026-12-11; they have not been re-audited in this update. Do not treat those snapshots as current project status.
+
+The register and event log themselves are updated through the current PR branch. Their final candidate SHA and validation are intentionally read from the live PR/Actions state after the last commit, not hardcoded here in advance.
