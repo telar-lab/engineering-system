@@ -2,7 +2,7 @@
 
 نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
 
-> **وضعیت این نسخه: Draft v1.0 — Ready for Owner Review.** این مخزن مجموعه استانداردهای پیشنهادی و کنترل‌های قابل‌اثبات را نگه می‌دارد. ایجاد فایل یا Merge آن به معنی تصویب سیاست، تعهد حقوقی یا اثبات اجرای کنترل نیست.
+> **وضعیت: Policy Baseline Approved — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 با تفویض صریح مالک شرکت تصویب شده‌اند. ادغام و انتشار نسخه مرکزی و Adoption پروژه‌ها مراحل جداگانه‌اند؛ تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست.
 
 ## هدف
 یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
@@ -34,6 +34,13 @@
 | Metrics & Improvement | [13-metrics](docs/13-metrics.md) |
 | Project Tailoring | [14-project-profile](docs/14-project-profile.md) |
 | Policy Register | [15-policy-register](docs/15-policy-register.md) |
+| Skills Governance | [17-skills-governance](docs/17-skills-governance.md) |
+| Branch & Merge Governance | [18-branch-protection-and-merge-policy](docs/18-branch-protection-and-merge-policy.md) |
+| Change & Evidence | [19-change-and-evidence-policy](docs/19-change-and-evidence-policy.md) |
+| Project Adoption & Audit | [22-project-adoption-and-conformance](docs/22-project-adoption-and-conformance.md) |
+| Risk Classification & Lifecycle Gates | [23-risk-classification-and-lifecycle-gates](docs/23-risk-classification-and-lifecycle-gates.md) |
+| Project Capability Profiles | [24-project-type-tailoring](docs/24-project-type-tailoring.md) |
+| Standards Versioning & Adoption | [25-standards-versioning-and-adoption](docs/25-standards-versioning-and-adoption.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -117,3 +124,27 @@ These materials define how each project adopts the shared standards locally and 
 - [Operational Readiness Review template](templates/operational-readiness.md)
 
 These standards provide risk-based gates and composable capability profiles for all current and future projects. They do not mandate a shared technology stack or assert that any project has passed the gates.
+
+## Standards Versioning and Project Bootstrap
+
+- [Standards Versioning, Adoption and Compatibility Lifecycle](docs/25-standards-versioning-and-adoption.md)
+- [Project Bootstrap Kit](project-bootstrap/README.md)
+
+The bootstrap kit is stack-neutral and intentionally does not install dependencies, configure secrets, enable platform protection or deploy applications. Select and adapt only applicable records after inspecting the actual project.
+
+## Engineering System Maintenance
+
+- [Standards versioning and adoption](docs/25-standards-versioning-and-adoption.md)
+- [Project bootstrap kit](project-bootstrap/README.md)
+- [Repository and PR status register](docs/20-repository-register.md)
+- [Engineering event log](docs/21-engineering-event-log.md)
+- [Cross-project adoption portfolio — Issue #16](https://github.com/telar-lab/engineering-system/issues/16)
+
+The repository register is a dated snapshot, not a live dashboard. Refresh GitHub state before making decisions. Project-specific status must be reverified in the owning repository.
+
+## Owner Approval and Activation
+
+- [Owner Approval and Engineering System Activation](docs/26-owner-approval-and-activation.md)
+- [Policy Decision Record template](templates/policy-decision-record.md)
+
+These documents separate authored, validated, reviewed, approved, merged, released, adopted and verified states. They do not authorize merges or account/platform changes by themselves.

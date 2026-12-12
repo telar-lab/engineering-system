@@ -1,0 +1,31 @@
+## Change summary
+
+## Traceability
+- Project ID:
+- Issue / requirement:
+- Base branch and starting SHA:
+- Head SHA:
+- Related ADR / risk / exception:
+
+## Scope and non-goals
+
+## Risk and impact
+- Risk class:
+- Affected modules / APIs / data / integrations / environments:
+- Security / privacy / UX / accessibility impact:
+
+## Validation
+| Check / command | Environment | Exact SHA | Result | Evidence |
+|---|---|---|---|---|
+
+## Review
+- [ ] Diff and dependencies reviewed.
+- [ ] Exact-head CI verified.
+- [ ] Tests match risk and acceptance.
+- [ ] Documentation / ADR / event log / handoff updated.
+- [ ] Known limitations and follow-up Issues recorded.
+- [ ] Rollback/recovery considered where applicable.
+
+## Release / merge
+- [ ] Merge approval recorded (merge is not deployment).
+- [ ] Release/deployment is separately authorized where required.

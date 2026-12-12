@@ -1,0 +1,19 @@
+# Security Policy — [PROJECT NAME]
+
+## Supported versions
+- [List supported release branches/versions and support status.]
+
+## Reporting a vulnerability
+Report privately to [approved security contact or secure reporting channel]. Do not publish exploit details or customer data in public Issues.
+
+Include affected version/SHA, impact, reproducible evidence, prerequisites and safe mitigation where known. Do not include passwords, tokens, private keys or production personal data.
+
+## Response expectations
+- Security Owner:
+- Escalation contact:
+- Response window: [Owner-approved commitment; do not invent]
+- Coordinated disclosure policy:
+- Supported versions:
+- Last reviewed:
+
+This template is not active until the placeholders and private reporting route are approved.

@@ -1,0 +1,11 @@
+# Engineering Event Log
+
+- Project ID:
+- Repository:
+- Log owner:
+- Timezone: UTC unless stated otherwise.
+
+| Timestamp | Actor | Event | Issue/PR/ADR/Release/Incident | Branch/SHA/Environment | Evidence | Outcome / follow-up |
+|---|---|---|---|---|---|---|
+
+Append material events; corrections identify superseded entries. Never record secret values or unnecessary personal/customer data.

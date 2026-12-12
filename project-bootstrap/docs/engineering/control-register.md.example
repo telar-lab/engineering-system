@@ -1,0 +1,22 @@
+# Project Control Register
+
+- Project ID:
+- Central standard version/commit:
+- Register owner:
+- Last assessed:
+- Next review:
+
+| Control ID | Requirement | Applicable? | Status (Not Assessed / Planned / Implemented / Verified / Exception) | Enforcement (Platform / CI / App / Manual / Absent / Unknown) | Owner | Exact evidence (SHA/env/date/result) | Finding / exception / expiry |
+|---|---|---|---|---|---|---|---|
+
+## Summary
+- Applicable:
+- Verified:
+- Implemented, not verified:
+- Planned / not assessed:
+- Exceptions:
+- Not applicable:
+- Critical/high findings:
+- Overall result: PASS / PARTIAL / FAIL / BLOCKED / NOT ASSESSED
+
+Implemented is not Verified. A document is not a technical enforcement control. N/A and exceptions require rationale and authorized approval.

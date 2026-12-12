@@ -1,0 +1,36 @@
+# Agent Instructions — [PROJECT NAME]
+
+## Read first
+1. This file and `docs/README.md`.
+2. Current Project Profile and approved scope.
+3. Relevant central Engineering System version/commit and applicable standards.
+4. Current Issue, PR, ADR, control register and handoff.
+
+## Source hierarchy
+1. Applicable law, signed contract and explicit authorized owner decisions.
+2. Accepted company policies in the referenced Engineering System release.
+3. Approved project profile and ADRs.
+4. Project standards and implementation docs.
+5. Draft proposals and agent suggestions.
+
+Escalate conflicts; do not silently select a source.
+
+## Working rules
+- Preserve the existing stack, conventions, architecture and working behavior unless an approved decision authorizes change.
+- Separate facts, assumptions, unknowns and recommendations.
+- Use an Issue, dedicated branch and PR for material changes.
+- Record exact branch/base/head SHA and link all evidence.
+- Run only relevant checks; report commands, environment and actual result.
+- Never claim tests, security, accessibility, backup, restore, monitoring, merge or deployment passed without current evidence.
+- Update ADRs, control register, dependencies, event log and handoff when affected.
+- Read relevant UX, security, data, AI and operations standards before changing those domains.
+- Do not copy another project's stack, secrets, customer data or deployment assumptions.
+
+## Human approval required
+Do not perform production deployments, destructive migrations/restores, real payments or customer messaging, public publication, spending, access/permission changes, secret rotation, data deletion/export or legal/customer commitments without explicit approval for the exact action and target.
+
+## Data handling
+Never commit passwords, tokens, OTPs, private keys, payment credentials, session cookies or restricted customer data. Store secure references only.
+
+## Completion
+A task is complete only when acceptance, required validation, review, evidence, documentation and handoff are updated. Merge, release, deployment and customer acceptance are separate states.
