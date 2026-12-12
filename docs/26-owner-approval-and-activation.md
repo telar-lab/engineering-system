@@ -20,7 +20,7 @@ The engineering reviewer completed the cross-functional review of POL-00 through
 6. **Adopted:** each project has a verified profile, local records and an adoption decision.
 7. **Verified / Compliant:** evidence demonstrates the applicable controls work; central policy approval alone never proves project compliance.
 
-These states are distinct. Policy approval and central merge are complete. The current approved baseline is pinned to main SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`. A GitHub tag/release object has not been published; projects may begin adoption using this immutable SHA. Project adoption and compliance remain separate.
+These states are distinct. Policy approval and central merge are complete. The approved v1.0.0 policy baseline commit is `66d6cc02784a8145c165dcae26908dd74da2dedc`, an immutable ancestor of current main. Current main after portfolio audit PR #18 is `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`. A GitHub tag/release object has not been published; projects may begin adoption using the exact approved baseline SHA. Project adoption and compliance remain separate.
 
 ## 3. Role assignments and decision boundaries
 
@@ -91,14 +91,14 @@ If a PR head changes, its old check evidence is stale and must be rerun. Do not 
 - [x] Company-level decision rights and R2/R3 approval boundaries recorded.
 - [x] GitHub Free private-repository enforcement limitation documented with manual compensating controls.
 - [x] PRs #1, #6, #9, #11, #13 and #15 merged in dependency order.
-- [x] Final `main` SHA and post-merge documentation CI verified: `66d6cc02784a8145c165dcae26908dd74da2dedc`, run #48958172534 success.
+- [x] Initial policy-baseline main SHA and post-merge documentation CI verified: `66d6cc02784a8145c165dcae26908dd74da2dedc`, run #48958172534 success.\n- [x] Current main after activation and portfolio audit verified: `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`, post-merge Documentation Quality run #48959711439 success.
 - [x] Approved v1.0.0 baseline pinned to immutable main SHA; GitHub tag/release object remains pending and is not a blocker when projects pin the exact SHA.
 - [x] Initial portfolio baseline audit dispositions recorded for all seven known Project Profiles; detailed project-local adoption and control verification remain open per the audit report.
 - [x] No project labelled compliant without project-level evidence.
 
 ## 8. Portfolio adoption disposition (2026-12-12)
 
-The initial portfolio baseline audit is recorded in `docs/adoption/2026-12-12-portfolio-baseline-audit.md`. Dama Gostar and Sania Elevator are the complementary bounded adoption pilots; Otragh remains excluded while paused. The four unresolved project mappings remain BLOCKED. This does not imply project-local adoption or compliance.
+The initial portfolio baseline audit is recorded in `docs/adoption/2026-12-12-portfolio-baseline-audit.md` and merged via PR #18 as `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`. Dama Gostar and Sania Elevator are the complementary bounded adoption pilots; Otragh remains excluded while paused. The four unresolved project mappings remain BLOCKED. This does not imply project-local adoption or compliance.
 
 ## 9. Status vocabulary
 
