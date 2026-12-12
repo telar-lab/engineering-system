@@ -52,7 +52,7 @@ Every project profile records:
 - local extensions and approved exceptions;
 - current conformance audit outcome and evidence reference.
 
-The approved v1.0.0 baseline is currently adopted by immutable SHA `66d6cc02784a8145c165dcae26908dd74da2dedc` and must be labelled **Approved baseline — untagged** until a GitHub tag/release object is published. This is not an unreleased proposal: policy approval and merge are recorded in the Policy Register and activation record.
+The approved v1.0.0 baseline is identified by immutable SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`. Each project that has not yet completed local adoption must record this reference and label it **Approved baseline — untagged** until a GitHub tag/release object is published. This is not an unreleased proposal: central policy approval and merge are recorded in the Policy Register and activation record; project adoption remains separate.
 
 ## 6. Update workflow
 
