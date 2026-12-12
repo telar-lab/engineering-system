@@ -1,0 +1,14 @@
+---
+name: security-engineering
+version: 1.0.0
+owner: Technical Lead / Security Owner
+---
+# Security Engineering
+1. Identify assets, actors, trust boundaries, entry points and abuse cases.
+2. Classify data and map collection, processing, storage, sharing and deletion.
+3. Apply least privilege, secure defaults, server-side authorization and secret management.
+4. Review injection, XSS, CSRF, SSRF, access control, dependency and supply-chain risks.
+5. Threat-model sensitive flows: auth, payment, uploads, admin, tenant isolation and AI tools.
+6. Define logging, alerting, incident response and vulnerability remediation.
+7. Verify fixes with tests/evidence; record residual risk and owner.
+**Guardrails:** Do not test systems outside authorized scope. Never disclose secrets. Agents cannot accept risk, approve exceptions or declare legal compliance.

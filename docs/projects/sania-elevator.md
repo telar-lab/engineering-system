@@ -1,0 +1,26 @@
+# Project Engineering Profile — Sania Elevator
+**ID:** SANIA-ELEVATOR | **Version:** 0.1.0 | **Prepared:** 2026-12-10  
+**Status:** Discovery / intake — no implementation authorization implied
+
+## Known context
+The owner has referenced a project for a large elevator manufacturing company, with a substantial corporate website and broad functionality including online sales. The conversation context is titled “Sania Elevator”; legal company name and approved brand spelling must be confirmed from customer materials.
+
+## Governance
+Customer approver, business owner, project owner, technical owner, support contact, contract, budget and acceptance criteria: Unknown / not verified.
+
+## Product scope
+Known high-level need: large corporate website with multiple capabilities and online sales. Product catalog, product variants, quote/request workflows, checkout/payment, customer accounts, content management, integrations, inventory/ERP, logistics, localization and post-sale service are discovery topics—not approved requirements.
+
+## Technical baseline
+Repository, stack, architecture, data stores, payment provider, integrations, hosting, environments, CI, tests, security classification and deployment: Unknown / not verified.
+
+## Readiness gates
+1. Confirm customer identity, brand and decision-makers.
+2. Run structured discovery and map user roles/journeys.
+3. Separate corporate content, catalog/commerce and service workflows.
+4. Define data, payment, integration, security and compliance requirements.
+5. Inspect repository/hosting constraints and document architecture ADRs.
+6. Establish UX/UI system, acceptance criteria, QA, CI/Staging and release governance.
+
+## Next review
+Continue discovery in the dedicated project conversation; update this profile only from confirmed requirements and repository evidence.

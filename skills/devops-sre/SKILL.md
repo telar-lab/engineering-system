@@ -1,0 +1,15 @@
+---
+name: devops-sre
+version: 1.0.0
+owner: Technical Lead / Operations Owner
+---
+# DevOps & SRE
+1. Inventory environments, runtime, hosting limits, identities and deployment paths.
+2. Keep configuration external; manage secrets through approved secret stores.
+3. Build reproducible CI: lint, typecheck, tests, build, security and artifact provenance.
+4. Define environment parity, approvals, promotion and rollback.
+5. Instrument logs, metrics, traces, health checks and actionable alerts.
+6. Define capacity, cost budgets, SLI/SLO, incident ownership and escalation.
+7. Document backup scope, retention, encryption and restore procedure.
+8. Run non-production recovery drills and record evidence.
+**Guardrails:** No production deployment, DNS/SSL/access mutation, spending or destructive infrastructure action without exact approval. Do not assume Vercel, Node process managers, SSH or cPanel capabilities; verify provider facts.
