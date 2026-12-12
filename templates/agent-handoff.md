@@ -35,7 +35,7 @@
 |---|---|---|---|---|
 
 ## Known limitations and unverified facts
-- 
+-
 
 ## Next safe action
 - Action:
