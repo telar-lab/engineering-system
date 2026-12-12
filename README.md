@@ -131,3 +131,12 @@ These standards provide risk-based gates and composable capability profiles for 
 - [Project Bootstrap Kit](project-bootstrap/README.md)
 
 The bootstrap kit is stack-neutral and intentionally does not install dependencies, configure secrets, enable platform protection or deploy applications. Select and adapt only applicable records after inspecting the actual project.
+
+## Engineering System Maintenance
+
+- [Standards versioning and adoption](docs/25-standards-versioning-and-adoption.md)
+- [Project bootstrap kit](project-bootstrap/README.md)
+- [Repository and PR status register](docs/20-repository-register.md)
+- [Engineering event log](docs/21-engineering-event-log.md)
+
+The repository register is a dated snapshot, not a live dashboard. Refresh GitHub state before making decisions. Project-specific status must be reverified in the owning repository.
