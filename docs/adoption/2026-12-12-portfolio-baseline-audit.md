@@ -35,7 +35,7 @@ The audit did **not** run local builds, test suites, security scanners, database
 
 **Repository:** [telar-lab/hossein-mahdavi-services](https://github.com/telar-lab/hossein-mahdavi-services)  
 **Inspected default branch:** `main`  
-**Exact main SHA:** `c9b5959aa74319f3e535bcc4b1a6d50b6081d6fa)  
+**Exact main SHA:** `c9b5959aa74319f3e535bcc4b1a6d50b6081d6fa  
 **Visibility / access:** private; connected GitHub session has admin/push permission.  
 **Branch protection:** `main.protected=false`; manual PR controls only.
 
@@ -72,7 +72,7 @@ The audit did **not** run local builds, test suites, security scanners, database
 
 **Repository:** [telar-lab/sania-elevator-platform](https://github.com/telar-lab/sania-elevator-platform)  
 **Inspected default branch:** `main`  
-**Exact main SHA:** `6c6c5dee6c613baf473d503ff156b07abca48ab5)  
+**Exact main SHA:** `6c6c5dee6c613baf473d503ff156b07abca48ab5  
 **Visibility / access:** private; connected GitHub session has admin/push permission.  
 **Branch protection:** `main.protected=false`; manual PR controls only.
 
