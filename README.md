@@ -106,3 +106,14 @@ These addenda are proposals until explicitly approved. The Policy Register remai
 - [Portable Agent Handoff template](templates/agent-handoff.md)
 
 These materials define how each project adopts the shared standards locally and how an independent reviewer verifies actual evidence. They do not imply that any project has already adopted or passed an audit.
+
+## Universal Risk, Lifecycle and Project Tailoring
+
+- [Risk Classification and Lifecycle Gate Standard](docs/23-risk-classification-and-lifecycle-gates.md)
+- [Project Type Capability Profiles and Tailoring](docs/24-project-type-tailoring.md)
+- [Project Start and Adoption Checklist](templates/project-start-checklist.md)
+- [Non-Functional Requirements template](templates/non-functional-requirements.md)
+- [Project Data Inventory template](templates/data-inventory.md)
+- [Operational Readiness Review template](templates/operational-readiness.md)
+
+These standards provide risk-based gates and composable capability profiles for all current and future projects. They do not mandate a shared technology stack or assert that any project has passed the gates.
