@@ -20,6 +20,8 @@
 | 2026-12-12 | engineering-system | Issue #14 / PR #15 | Standards versioning and stack-neutral project bootstrap kit proposed. | Added central standard version/adoption lifecycle, project starter docs/agent instructions/Issue and PR templates/security placeholder, policy register POL-16–POL-18, additional controls and refreshed repository status. Push run #48954554767 passed on initial SHA; after later updates PR run #48954679436 passed on exact current SHA `27e2eef614418fe804dbfc556a351325672041f1`. PR remains Draft/open/unmerged. |
 | 2026-12-12 | engineering-system | PRs #1/#6/#9/#11/#13/#15 | Central PR dependency chain freshly inspected. | All six PRs remain Draft/open/unmerged and mergeable. Chain: #1 → #6 → #9 → #11 → #13 → #15 (with #11 based on #9). No policy approval or merge occurred. |
 
+| 2026-12-12 | engineering-system | Issue #16 / Issue #3 | Cross-project adoption portfolio formalized; pilot selection made portfolio-first. | All seven known project profiles are included for future adoption assessment. Dama Gostar is one possible candidate only, not the design basis or sole pilot. Issue #3 updated to require comparative selection; no project implementation or production work authorized by this governance change. |
+
 ## Append-only rules
 
 - Append material events; do not delete or silently rewrite historical entries.
