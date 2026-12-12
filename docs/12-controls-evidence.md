@@ -12,6 +12,14 @@ Not Assessed؛ Planned؛ Implemented؛ Verified؛ Exception؛ Not Applicable. Im
 | GOV-02 | Risk classification برای هر تغییر | Work Owner | Issue/Change |
 | GOV-03 | R3 exact approval | Authorized Owner | Action/Target/Env/SHA approval |
 | GOV-04 | Exception دارای mitigation و expiry | Risk Owner | Exception record |
+| GOV-05 | Central standard version/immutable reference and compatibility review recorded | Project Owner | Project Profile / adoption record |
+| GOV-06 | Applicable project capability profiles and exclusions declared | Product Lead | Project Profile |
+| GOV-07 | Requirement-to-Issue/PR/SHA/check/release traceability retained | Work Owner | Issue/PR/release evidence |
+| GOV-08 | Independent baseline or periodic conformance audit recorded | Project Owner | Audit report |
+| DATA-01 | Data inventory, classification, ownership and lifecycle documented | Data Owner | Data inventory |
+| QA-04 | Material NFRs are measurable and have acceptance evidence | Product + Technical | NFR record / test report |
+| OPS-05 | Operational readiness and go/no-go evidence completed before applicable release | System Owner | Operational readiness review |
+| AI-03 | Agent autonomy, tool permissions and human approval boundary verified | AI Use-case Owner | Permission matrix / evaluation report |
 | ARC-01 | ADR برای تصمیم پایدار | Technical Lead | ADR |
 | ARC-02 | R2/R3 design/failure review | Technical Lead | Design review |
 | DEV-01 | Issue/Branch/PR برای تغییر کد | Technical Lead | Issue/PR/SHA |
