@@ -20,7 +20,7 @@ The engineering reviewer completed the cross-functional review of POL-00 through
 6. **Adopted:** each project has a verified profile, local records and an adoption decision.
 7. **Verified / Compliant:** evidence demonstrates the applicable controls work; central policy approval alone never proves project compliance.
 
-These states are distinct. Policy approval and central merge are complete. The approved v1.0.0 policy baseline commit is `66d6cc02784a8145c165dcae26908dd74da2dedc`, an immutable ancestor of current main. Current main after portfolio audit PR #18 and subsequent documentation bookkeeping is `d34ecc6e903b1c1281639507316750ec4f7567c1`; the direct-push process deviation is recorded in Issue #19. A GitHub tag/release object has not been published; projects may begin adoption using the exact approved baseline SHA. Project adoption and compliance remain separate.
+These states are distinct. Policy approval and central merge are complete. The approved v1.0.0 policy baseline commit is `66d6cc02784a8145c165dcae26908dd74da2dedc`, an immutable ancestor of current main. The process-deviation reconciliation PR #20 merged as `78ede032c15141f5616699cd6e6210ae526b91be`; exact-head run #48960028866 and post-merge run #48960088338 passed. The deviation is recorded in Issue #19 and the event log. A GitHub tag/release object has not been published; projects may begin adoption using the exact approved baseline SHA. Project adoption and compliance remain separate.
 
 ## 3. Role assignments and decision boundaries
 
@@ -92,8 +92,8 @@ If a PR head changes, its old check evidence is stale and must be rerun. Do not 
 - [x] GitHub Free private-repository enforcement limitation documented with manual compensating controls.
 - [x] PRs #1, #6, #9, #11, #13 and #15 merged in dependency order.
 - [x] Initial policy-baseline main SHA and post-merge documentation CI verified: `66d6cc02784a8145c165dcae26908dd74da2dedc`, run #48958172534 success.
-- [x] Current main after activation and portfolio audit verified: PR #18 merge SHA `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`, post-merge Documentation Quality run #48959711439 success.
-- [ ] Direct-push process deviation after PR #18 reconciled and documented through Issue #19 and PR #20; subsequent changes return to branch/PR workflow.
+- [x] Portfolio audit PR #18 merge checkpoint verified: `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`, post-merge Documentation Quality run #48959711439 success.
+- [x] Direct-push process deviation after PR #18 reconciled and documented through Issue #19, PR #20 and the append-only event log; exact-head and post-merge Documentation Quality checks passed. Subsequent changes return to branch/PR workflow.
 - [x] Approved v1.0.0 baseline pinned to immutable main SHA; GitHub tag/release object remains pending and is not a blocker when projects pin the exact SHA.
 - [x] Initial portfolio baseline audit dispositions recorded for all seven known Project Profiles; detailed project-local adoption and control verification remain open per the audit report.
 - [x] No project labelled compliant without project-level evidence.
