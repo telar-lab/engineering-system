@@ -95,3 +95,14 @@ The v1.0 standards, Policy Register, Skills catalogue and Project Engineering Pr
 - [Engineering Event Log](docs/21-engineering-event-log.md)
 
 These addenda are proposals until explicitly approved. The Policy Register remains the authoritative approval ledger; adding or merging a document does not make it effective.
+
+## Project Adoption & Independent Audit
+
+- [Project Adoption, Conformance and Independent Audit](docs/22-project-adoption-and-conformance.md)
+- [Project Control Register template](templates/project-control-register.md)
+- [Dependency and Blocker Register template](templates/project-dependency-register.md)
+- [Project Engineering Event Log template](templates/engineering-event-log.md)
+- [Independent Project Audit template](templates/project-audit-report.md)
+- [Portable Agent Handoff template](templates/agent-handoff.md)
+
+These materials define how each project adopts the shared standards locally and how an independent reviewer verifies actual evidence. They do not imply that any project has already adopted or passed an audit.
