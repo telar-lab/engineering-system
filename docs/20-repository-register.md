@@ -93,10 +93,10 @@ This audit used GitHub repository metadata, branch inventories, repository trees
 
 The following is a live central-repository verification addendum; it does not refresh the project-specific repository snapshots in Sections 1–6:
 
-- Live `engineering-system/main`: `bfc718183bde4e68ac41dd1c8292a2fa760fd694` (verified from GitHub branch API).
+- Live `engineering-system/main` at this follow-up verification: `008def25342e54f38bb40cc9a75a0f9bd5a17e89` (PR #22 merge SHA; verified from GitHub branch API). The prior PR #21 checkpoint SHA `bfc718183bde4e68ac41dd1c8292a2fa760fd694` is retained as historical evidence.
 - PR #21 merged at that exact main SHA. PR #21 exact-head Documentation Quality run #48960310291 passed on `66def594f6ee79be10d5b8b17fd33dc209551be0`; post-merge Documentation Quality run #48960363117 passed on live main.
 - The immutable approved policy baseline remains `66d6cc02784a8145c165dcae26908dd74da2dedc`; it is not the same as the current main SHA.
 - `main.protected=false`; manual controls remain compensating process, not GitHub-enforced protection.
 - Issue #3 and Issue #16 remain OPEN because pilot execution and project-local adoption evidence remain incomplete. Their closure gates are consolidated in [Central Readiness and Closure Gates](27-central-readiness-and-closure.md).
-- PR #18, #20 and #21 are merged. PR #21 completed the final documented closure of the direct-push deviation reconciliation; historical commits remain explicitly identified as unreviewed direct pushes, not retroactively validated.
+- PR #18, #20, #21 and #22 are merged. PR #22 adds the central readiness and closure-gate record; exact-head run #48963549482 and post-merge run #48964080537 both passed. PR #21 completed the final documented closure of the direct-push deviation reconciliation; historical commits remain explicitly identified as unreviewed direct pushes, not retroactively validated.
 - Project-specific rows above remain dated audit observations and must be refreshed in each project's dedicated workflow before implementation decisions.
