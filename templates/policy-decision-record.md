@@ -15,7 +15,7 @@
 - [ ] Changes Requested
 
 ## Rationale
-- 
+-
 
 ## Scope
 - Company-wide / selected projects / capability-specific:
