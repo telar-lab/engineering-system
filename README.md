@@ -105,6 +105,8 @@ These addenda are approved and effective where recorded in the Policy Register. 
 
 ## Project Adoption & Independent Audit
 
+- [Portfolio Baseline Audit — 2026-12-12](docs/adoption/2026-12-12-portfolio-baseline-audit.md)
+
 - [Project Adoption, Conformance and Independent Audit](docs/22-project-adoption-and-conformance.md)
 - [Project Control Register template](templates/project-control-register.md)
 - [Dependency and Blocker Register template](templates/project-dependency-register.md)
