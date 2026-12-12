@@ -10,7 +10,7 @@ This register supplements the versioned Project Engineering Profiles in `docs/pr
 
 | Repository | Visibility | Default branch | Purpose / boundary | Verified status |
 |---|---|---|---|---|
-| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, Skills, Project Profiles, templates, bootstrap kit and governance. No product implementation or client secrets. | As of 2026-12-12: PRs #1, #6, #9, #11 and #13 are merged; PR #15 is the final central bootstrap/versioning/activation candidate. Policy baseline POL-00–POL-18 is approved. PR #15 exact-head Documentation Quality must be verified before merge. |
+| `telar-lab/engineering-system` | Private | `main` | Shared engineering standards, policy register, Skills, Project Profiles, templates, bootstrap kit and governance. No product implementation or client secrets. | As of 2026-12-12: PRs #1, #6, #9, #11, #13 and #15 are merged. Policy baseline POL-00–POL-18 is approved and effective. Final main SHA: `66d6cc02784a8145c165dcae26908dd74da2dedc`; post-merge Documentation Quality run #48958172534 passed. |
 | `telar-lab/otragh` | Private | `main`; `develop` also exists | Otragh product source, tests, product docs and its own deployment topology. | Active production product. Main/Develop histories diverged; multiple dependent PRs remain open. |
 | `telar-lab/sania-elevator-platform` | Private | `main` | Discovery, approved requirements, UX, architecture and later implementation after scope approval. | Discovery preparation complete; client responses pending; MVP and implementation not approved. |
 | `telar-lab/hossein-mahdavi-services` | Private | `main` | Dama Gostar / Hossein Mahdavi service website, client content, design, implementation and release evidence. | Documentation/UX/architecture work in progress; documentation CI exists; application-code coverage must be evaluated separately. |
@@ -62,7 +62,7 @@ This register supplements the versioned Project Engineering Profiles in `docs/pr
 - PR #9 merged: `dd7e29ba389e474aef9bb370d2cd9334ff492539`.
 - PR #11 merged: `0eca51e97429872cc4030b58103aa7be57923584`.
 - PR #13 merged: `bcf02616886817fe095e755b7a1517f9eb92327c`.
-- PR #15 remains the final central bootstrap, standards lifecycle and activation candidate; its current head and exact-head CI must be read live before merge.
+- PR #15 merged the final central bootstrap, standards lifecycle and activation baseline as `66d6cc02784a8145c165dcae26908dd74da2dedc`.
 - POL-00 through POL-18 are accepted and effective 2026-12-12. Project adoption and compliance remain separate and unassessed until project-level evidence exists.
 
 ## 4. Freshness requirements
@@ -99,3 +99,12 @@ The initial seven Project Profiles are an inventory, not proof of adoption. Curr
 - Hossein Mahdavi: blocked pending verified identity/relationship and repository mapping.
 
 No project is declared compliant. Future projects must receive a Project ID, Project Profile, capability selection and adoption record during intake. Pilot selection remains portfolio-first, not automatically Dama Gostar.
+
+
+## 6. Approved central baseline reference
+
+- Version: Telar Otragh Lab Shared Engineering System v1.0.0.
+- Approval: POL-00 through POL-18 accepted on 2026-12-12.
+- Canonical immutable main SHA: `66d6cc02784a8145c165dcae26908dd74da2dedc`.
+- Post-merge Documentation Quality: run #48958172534 — success.
+- GitHub tag/release object: not published. Projects may adopt this approved baseline by pinning the exact SHA and labelling it `Approved baseline — untagged`.
