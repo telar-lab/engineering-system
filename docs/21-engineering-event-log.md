@@ -15,6 +15,11 @@
 | 2026-12-11 | hossein-mahdavi-services | PR #37 | Documentation-only CI evidence rechecked. | Run #48562421038 passed on exact head SHA `61bfc74...`; this is not application test/build coverage. |
 | 2026-12-11 | sania-elevator-platform | PR #2, #3 | Governance baseline merge state rechecked. | Project status records merge commits; Discovery responses remain pending. |
 
+| 2026-12-12 | engineering-system | Issue #10 / PR #11 | Project adoption and independent audit kit proposed. | Added project-level control register, dependency register, append-only event log, audit report and portable handoff; initial exact-head docs check failed on trailing whitespace in `templates/agent-handoff.md`; corrected on branch and push run #48954123571 plus PR run #48954128809 passed on exact SHA `3279312516d1533c19699e15dae4c5f2cda1f241`. PR remains Draft/open/unmerged. |
+| 2026-12-12 | engineering-system | Issue #12 / PR #13 | Universal risk classification and project capability tailoring proposed. | Added R0–R3 risk classes, lifecycle gate evidence, human approval contract, composable capability profiles and NFR/data/operational-readiness templates. Push run #48954340392 and PR run #48954361666 passed on exact SHA `f417963e67a7dc6508b6ed4263da561544d67f73`. PR remains Draft/open/unmerged. |
+| 2026-12-12 | engineering-system | Issue #14 / PR #15 | Standards versioning and stack-neutral project bootstrap kit proposed. | Added central standard version/adoption lifecycle, project starter docs/agent instructions/Issue and PR templates/security placeholder, policy register POL-16–POL-18, additional controls and refreshed repository status. Push run #48954554767 passed on initial SHA; after later updates PR run #48954679436 passed on exact current SHA `27e2eef614418fe804dbfc556a351325672041f1`. PR remains Draft/open/unmerged. |
+| 2026-12-12 | engineering-system | PRs #1/#6/#9/#11/#13/#15 | Central PR dependency chain freshly inspected. | All six PRs remain Draft/open/unmerged and mergeable. Chain: #1 → #6 → #9 → #11 → #13 → #15 (with #11 based on #9). No policy approval or merge occurred. |
+
 ## Append-only rules
 
 - Append material events; do not delete or silently rewrite historical entries.
