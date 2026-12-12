@@ -2,7 +2,7 @@
 
 نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
 
-> **وضعیت این نسخه: Draft v1.0 — Ready for Owner Review.** این مخزن مجموعه استانداردهای پیشنهادی و کنترل‌های قابل‌اثبات را نگه می‌دارد. ایجاد فایل یا Merge آن به معنی تصویب سیاست، تعهد حقوقی یا اثبات اجرای کنترل نیست.
+> **وضعیت: Draft / Proposed — Owner Review Required.** این مخزن نسخه پایه و افزوده‌های پیشنهادی نظام مهندسی را نگه می‌دارد. هنوز Release مصوب و تاریخ اجرای سیاست‌ها تعیین نشده است. ایجاد فایل، CI موفق، Tag یا Merge به‌تنهایی به معنی تصویب سیاست، تعهد حقوقی یا اثبات اجرای کنترل نیست.
 
 ## هدف
 یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
@@ -34,6 +34,13 @@
 | Metrics & Improvement | [13-metrics](docs/13-metrics.md) |
 | Project Tailoring | [14-project-profile](docs/14-project-profile.md) |
 | Policy Register | [15-policy-register](docs/15-policy-register.md) |
+| Skills Governance | [17-skills-governance](docs/17-skills-governance.md) |
+| Branch & Merge Governance | [18-branch-protection-and-merge-policy](docs/18-branch-protection-and-merge-policy.md) |
+| Change & Evidence | [19-change-and-evidence-policy](docs/19-change-and-evidence-policy.md) |
+| Project Adoption & Audit | [22-project-adoption-and-conformance](docs/22-project-adoption-and-conformance.md) |
+| Risk Classification & Lifecycle Gates | [23-risk-classification-and-lifecycle-gates](docs/23-risk-classification-and-lifecycle-gates.md) |
+| Project Capability Profiles | [24-project-type-tailoring](docs/24-project-type-tailoring.md) |
+| Standards Versioning & Adoption | [25-standards-versioning-and-adoption](docs/25-standards-versioning-and-adoption.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
