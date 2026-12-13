@@ -14,3 +14,6 @@ reviewed: 2026-12-13
 6. Define logging, alerting, incident response and vulnerability remediation.
 7. Verify fixes with tests/evidence; record residual risk and owner.
 **Guardrails:** Do not test systems outside authorized scope. Never disclose secrets. Agents cannot accept risk, approve exceptions or declare legal compliance.
+
+## Completion criteria
+Assets, trust boundaries, threat scenarios, applicable controls, findings, remediation evidence and residual risks are documented with an accountable human risk owner. No out-of-scope testing or autonomous risk acceptance occurs.
