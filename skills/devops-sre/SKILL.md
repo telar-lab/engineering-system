@@ -15,3 +15,6 @@ reviewed: 2026-12-13
 7. Document backup scope, retention, encryption and restore procedure.
 8. Run non-production recovery drills and record evidence.
 **Guardrails:** No production deployment, DNS/SSL/access mutation, spending or destructive infrastructure action without exact approval. Do not assume Vercel, Node process managers, SSH or cPanel capabilities; verify provider facts.
+
+## Completion criteria
+Environment and provider capabilities are verified; deployment, monitoring, backup/restore and rollback procedures are documented; operational checks and unresolved gaps are tied to the exact environment and version. No production action is implied.
