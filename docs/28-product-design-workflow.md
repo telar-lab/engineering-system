@@ -1,6 +1,6 @@
 # Product Design Workflow — Company Standard
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Proposed implementation standard; governed by POL-15 and Skills Governance  
 **Prepared:** 2026-12-13  
 **Applies to:** New products, major redesigns, UX modernization and material user-facing features.
@@ -81,7 +81,7 @@ Skills are reusable instructions, not permissions. Read project instructions and
 
 ## 9. Dama Gostar pilot adoption
 
-Dama Gostar is the first pilot for this workflow. The project-specific profile and repository remain authoritative for scope, architecture, brand assets and implementation state.
+Dama Gostar is one of two complementary pilots selected in central Issue #3: it is the delivery-engineering pilot; Sania Elevator is the discovery-governance pilot. This standard may be exercised in Dama Gostar only for user-facing work within its separately authorized project scope. It is not the sole portfolio pilot and does not authorize implementation, client-content changes or Production actions. The project-specific profile and repository remain authoritative for scope, architecture, brand assets and implementation state.
 
 Pilot sequence:
 1. Reconcile this workflow with the current Dama Gostar project profile and live repository.
@@ -94,7 +94,7 @@ Pilot sequence:
 8. Run visual-design-qa and functional/accessibility checks on exact commits.
 9. Record findings, decisions, screenshots, deviations and lessons in the project repository and central event log.
 
-This plan records intended adoption only. It does not claim the pilot has passed any gate.
+This plan records intended adoption only. It does not claim the pilot has passed any gate. Any material UI work must first be authorized through the project's own issue/approval process; a central Skill or standard does not grant that authority.
 
 ## 10. Governance and change control
 
