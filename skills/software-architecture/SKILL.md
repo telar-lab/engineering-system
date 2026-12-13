@@ -1,7 +1,10 @@
 ---
 name: software-architecture
 version: 1.0.0
+description: "Use when assessing or changing system structure, module boundaries, architecture decisions, API contracts, quality attributes, deployment topology or technical trade-offs."
+version: 1.0.0
 owner: Technical Lead
+reviewed: 2026-12-13
 ---
 # Software Architecture
 1. Inspect repo, runtime, constraints, requirements and existing architecture.
