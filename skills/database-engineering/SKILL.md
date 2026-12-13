@@ -1,7 +1,10 @@
 ---
 name: database-engineering
 version: 1.0.0
+description: "Use when designing or changing schemas, data models, indexes, migrations, transactions, data retention, backup or recovery procedures."
+version: 1.0.0
 owner: Data / Backend Lead
+reviewed: 2026-12-13
 ---
 # Database Engineering
 1. Inspect schema, engine/version, access patterns, data ownership and volume.
