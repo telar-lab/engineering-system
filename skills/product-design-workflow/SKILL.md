@@ -36,5 +36,5 @@ The workflow standardizes process and quality, not brand or technology. Use each
 ## Stop conditions
 Stop and report BLOCKED when repository/branch identity is uncertain, critical requirements conflict, approved brand assets are missing or unclear, a design decision requires client approval, or a required environment/tool is unavailable. Continue independent low-risk documentation and analysis without fabricating completion.
 
-## Authority
+## Guardrails
 This Skill grants no permission to alter production, credentials, DNS, billing, access, customer data, payment/SMS providers or public content. Obtain exact human authorization for consequential external actions. Never claim a design, test, review or deployment exists without a verifiable artifact.
