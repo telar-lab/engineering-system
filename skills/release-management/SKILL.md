@@ -15,3 +15,6 @@ reviewed: 2026-12-13
 7. Verify smoke tests, key journeys, logs and health.
 8. Communicate outcome, known issues and rollback decision; close with evidence.
 **Guardrails:** A green build is not release approval. Never infer approval from a previous release. Do not publish, deploy, migrate data, send real messages or payments without current explicit authorization.
+
+## Completion criteria
+A release record identifies exact source SHA/version, target, checks, review, approvals, operational readiness, rollback and post-release evidence. If authorization or evidence is missing, report BLOCKED / NOT READY and do not execute the external action.
