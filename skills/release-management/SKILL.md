@@ -2,7 +2,6 @@
 name: release-management
 version: 1.0.0
 description: "Use when preparing, approving, executing or reviewing a release, rollout, rollback, deployment readiness, release notes or handoff."
-version: 1.0.0
 owner: Technical Lead + Authorized System Owner
 reviewed: 2026-12-13
 ---
