@@ -2,7 +2,7 @@
 
 نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
 
-> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 تصویب و در `main` ادغام شده‌اند. مرجع تغییرناپذیر نسخه فعلی: `66d6cc02784a8145c165dcae26908dd74da2dedc`. Tag/Release رسمی GitHub هنوز منتشر نشده؛ پروژه‌ها می‌توانند با Pin کردن همین SHA فرآیند Adoption را آغاز کنند. تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست.
+> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 تصویب و در main ادغام شده‌اند. مرجع تغییرناپذیر نسخه فعلی: 66d6cc02784a8145c165dcae26908dd74da2dedc. Tag/Release رسمی GitHub هنوز منتشر نشده؛ پروژه‌ها می‌توانند با Pin کردن همین SHA فرآیند Adoption را آغاز کنند. تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست.
 
 ## هدف
 یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
@@ -24,6 +24,7 @@
 | Development | [04-development](docs/04-development.md) |
 | Quality Engineering | [05-quality](docs/05-quality.md) |
 | Product Design & UX Engineering | [16-product-design-ux](docs/16-product-design-ux.md) |
+| Product Design Workflow | [28-product-design-workflow](docs/28-product-design-workflow.md) |
 | Release & Operations | [06-release-operations](docs/06-release-operations.md) |
 | Security & Privacy | [07-security-privacy](docs/07-security-privacy.md) |
 | Incident & Vulnerability | [08-incident-vulnerability](docs/08-incident-vulnerability.md) |
@@ -78,24 +79,19 @@
 - [OWASP SAMM](https://owaspsamm.org/model/)
 
 ## مشارکت و تغییر
-
 - [راهنمای مشارکت](CONTRIBUTING.md)
 - Pull Request template: [.github/pull_request_template.md](.github/pull_request_template.md)
 - GitHub Issue templates: [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/engineering-task.md)
 هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های POL-00 تا POL-18 در Policy Register به وضعیت Approved و Effective رسیده‌اند؛ هر تغییر بعدی نیازمند نسخه‌بندی و PR است.
 
-
 ## Company Engineering Skills
-The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17-skills-governance.md) and stored under [`skills/`](skills/). Each skill has a `SKILL.md`, semantic version and explicit authority guardrails.
+The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17-skills-governance.md) and stored under [skills/](skills/). Each skill has a SKILL.md, required discovery metadata, SemVer and explicit authority guardrails. See [Product Design Workflow](docs/28-product-design-workflow.md) for the end-to-end design-to-code lifecycle.
 
 ## Project Engineering Profiles
 See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
 
-
 ## Operational Governance Addenda
-
 The v1.0 standards, Policy Register, Skills catalogue and Project Engineering Profiles remain the foundational baseline. These supplemental documents record verified cross-repository operating constraints:
-
 - [Branch Protection and Merge Policy](docs/18-branch-protection-and-merge-policy.md)
 - [Change Control and Evidence Policy](docs/19-change-and-evidence-policy.md)
 - [Repository Register and Cross-Project Baseline](docs/20-repository-register.md)
@@ -104,10 +100,8 @@ The v1.0 standards, Policy Register, Skills catalogue and Project Engineering Pr
 These addenda are approved and effective where recorded in the Policy Register. The Policy Register remains the authoritative approval ledger; adding or merging a document alone does not make it effective.
 
 ## Project Adoption & Independent Audit
-
 - [Central Readiness, Pilot Execution and Portfolio Closure Gates — 2026-12-12](docs/27-central-readiness-and-closure.md)
 - [Portfolio Baseline Audit — 2026-12-12](docs/adoption/2026-12-12-portfolio-baseline-audit.md)
-
 - [Project Adoption, Conformance and Independent Audit](docs/22-project-adoption-and-conformance.md)
 - [Project Control Register template](templates/project-control-register.md)
 - [Dependency and Blocker Register template](templates/project-dependency-register.md)
@@ -118,7 +112,6 @@ These addenda are approved and effective where recorded in the Policy Register. 
 These materials define how each project adopts the shared standards locally and how an independent reviewer verifies actual evidence. They do not imply that any project has already adopted or passed an audit.
 
 ## Universal Risk, Lifecycle and Project Tailoring
-
 - [Risk Classification and Lifecycle Gate Standard](docs/23-risk-classification-and-lifecycle-gates.md)
 - [Project Type Capability Profiles and Tailoring](docs/24-project-type-tailoring.md)
 - [Project Start and Adoption Checklist](templates/project-start-checklist.md)
@@ -129,14 +122,12 @@ These materials define how each project adopts the shared standards locally and 
 These standards provide risk-based gates and composable capability profiles for all current and future projects. They do not mandate a shared technology stack or assert that any project has passed the gates.
 
 ## Standards Versioning and Project Bootstrap
-
 - [Standards Versioning, Adoption and Compatibility Lifecycle](docs/25-standards-versioning-and-adoption.md)
 - [Project Bootstrap Kit](project-bootstrap/README.md)
 
 The bootstrap kit is stack-neutral and intentionally does not install dependencies, configure secrets, enable platform protection or deploy applications. Select and adapt only applicable records after inspecting the actual project.
 
 ## Engineering System Maintenance
-
 - [Standards versioning and adoption](docs/25-standards-versioning-and-adoption.md)
 - [Project bootstrap kit](project-bootstrap/README.md)
 - [Repository and PR status register](docs/20-repository-register.md)
@@ -146,7 +137,6 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 The repository register is a dated snapshot, not a live dashboard. Refresh GitHub state before making decisions. Project-specific status must be reverified in the owning repository.
 
 ## Owner Approval and Activation
-
 - [Owner Approval and Engineering System Activation](docs/26-owner-approval-and-activation.md)
 - [Policy Decision Record template](templates/policy-decision-record.md)
 
