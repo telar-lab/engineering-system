@@ -83,3 +83,15 @@ These states are distinct. A file in GitHub is not automatically installed or ac
 - No conflicting instructions or unsupported tool assumptions.
 - Realistic task test completed; result and gaps recorded.
 - Version and review date updated.
+
+## Validation and release evidence
+
+The catalogue is validated through complementary layers; no single layer substitutes for another:
+
+1. **Structural validation:** run `python3 scripts/validate_skills.py` to check Skill directory identity, frontmatter metadata, SemVer/date formats, minimum workflow structure, guardrails, completion criteria and local Markdown links.
+2. **Documentation validation:** run `python3 scripts/validate_docs.py` to check repository Markdown links and formatting.
+3. **Manual scope review:** verify trigger precision, boundaries, least privilege, authority, dependency routing, consistency with accepted policies and absence of project-specific assumptions.
+4. **Behavioral activation tests:** execute the scenarios in [Skill Validation & Distribution](29-skills-validation-and-distribution.md) on each supported host. Record host, version, prompt, selected Skill(s), expected/actual route and result.
+5. **Release verification:** validate exact commit, independent review, exact-head checks, changelog, version/tag and compatibility/adoption notes.
+
+A structural or documentation check cannot prove that a host discovers or follows a Skill. Behavioral tests are NOT RUN until an actual supported host execution and evidence record exist. Do not mark a Skill Verified based only on its presence in this repository.
