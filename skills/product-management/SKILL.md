@@ -1,7 +1,10 @@
 ---
 name: product-management
 version: 1.0.0
+description: "Use for product discovery, customer/problem framing, requirements, prioritization, roadmap decisions, acceptance criteria, outcome metrics or scope control."
+version: 1.0.0
 owner: Product / Business Lead
+reviewed: 2026-12-13
 ---
 # Product Management
 1. Identify user, buyer, context, pain and current workaround.
