@@ -3,9 +3,17 @@ name: devops-sre
 version: 1.0.0
 description: "Use when inspecting or changing environments, CI/CD, hosting, deployments, observability, reliability, backup/restore, capacity or operational readiness."
 owner: Technical Lead / Operations Owner
+standards: "POL-06; POL-12"
 reviewed: 2026-12-13
 ---
 # DevOps & SRE
+## Required inputs
+- Verified hosting/provider and environment inventory
+- runtime and deployment path
+- CI workflows
+- access boundaries
+- reliability, recovery and cost constraints.
+
 1. Inventory environments, runtime, hosting limits, identities and deployment paths.
 2. Keep configuration external; manage secrets through approved secret stores.
 3. Build reproducible CI: lint, typecheck, tests, build, security and artifact provenance.
