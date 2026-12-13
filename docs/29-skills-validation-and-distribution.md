@@ -79,12 +79,13 @@ No state is inferred from another. In particular, merge is not release, project 
 ## 6. Current audit checkpoint — 2026-12-13
 
 - The central `main` branch contains 12 Skills; this PR proposes three additions, for a 15-Skill catalogue.
-- All 15 proposed Skill files passed the independent source-read structural predicate audit on Skill-content SHA `3cf67b04b89ac3e27f6728c3f7cd7ddcb4465590`: directory/name, kebab-case identity, trigger description, SemVer, owner, review date, standards traceability, required inputs, workflow steps, guardrails and completion criteria.
-- A GitHub compare confirms that the three commits after that audit and before current PR head `24be17e5d2d0ca418bfcaa77ee9d91a07b79c2dc` changed only `docs/21-engineering-event-log.md`; no Skill content changed. The 15/15 read-back result therefore remains applicable to the current PR head.
-- This is an API source-read audit, not execution of `scripts/validate_skills.py`, a complete YAML parser, or behavioral activation evidence.
-- Documentation Quality run #240 (`49117964201`) on exact PR head `24be17e5d2d0ca418bfcaa77ee9d91a07b79c2dc` completed as failure. Its job reports `steps=null`; the steps endpoint returns an empty list and the logs endpoint returns BlobNotFound/404. No validation command execution is evidenced. Result: **BLOCKED / NOT VERIFIED**, not a content failure and not a pass.
-- The dependency-free structural validator and behavioral matrix are in the branch and the validator is wired into Documentation Quality. The Python validator has not been executed in this environment; the available local container has no network access to clone the private repository, and the hosted job exposes no executable steps.
-- No Skill is marked Released, Adopted or Behaviorally Verified by this document. The PR remains Draft.
+- All 15 proposed Skill files passed the independent source-read structural audit on current Skill-content SHA `fb8b50a5cd57fd6dd5b5b1bfc871c86d2f0ab539`: directory/name, kebab-case identity, trigger description, SemVer, owner, review date, standards traceability, required inputs, workflow steps, guardrails, completion criteria and relative Skill links.
+- The focused cross-Skill review confirms distinct responsibilities and routing: product-design-workflow orchestrates; ux-ui-engineering owns discovery/IA/handoff; design-system-engineering owns tokens/components; frontend-engineering owns implementation; quality-engineering owns risk-based functional verification; visual-design-qa owns evidence-based visual comparison. Release/documentation and other specialist Skills are conditional dependencies.
+- Independent read-back checks of the changed workflow/governance Markdown files found no broken local links, invalid trailing whitespace or missing final newlines in the inspected files. This is scoped source-read validation, not a run of `scripts/validate_docs.py` over the full repository.
+- The workflow file uses `ubuntu-latest`, includes `scripts/validate_skills.py` in its path triggers, and runs it. The dependency-free validator includes metadata, input, workflow, guardrail, completion and relative-link checks.
+- Documentation Quality run #243 (`49120555831`) on exact PR head `fb8b50a5cd57fd6dd5b5b1bfc871c86d2f0ab539` completed as failure. Job `151100655703` reports `steps=null`; the steps endpoint returns an empty list. No validation command execution is evidenced. The underlying cause is unknown. Result: **BLOCKED / NOT VERIFIED**, not a content failure and not a pass.
+- The Python validator and full-repository documentation validator have not been executed in this environment. The hosted job exposes no executable steps; the local container cannot clone this private repository because outbound network access is unavailable.
+- No Skill is marked Released, Adopted or Behaviorally Verified. Host activation tests remain NOT RUN. PR #27 remains Draft.
 
 
 ## 7. Closure criteria
