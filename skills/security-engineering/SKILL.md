@@ -1,7 +1,10 @@
 ---
 name: security-engineering
 version: 1.0.0
+description: "Use for threat modeling, security reviews, privacy/data-flow assessment, authorization, dependency/supply-chain risk, vulnerability remediation or secure design."
+version: 1.0.0
 owner: Technical Lead / Security Owner
+reviewed: 2026-12-13
 ---
 # Security Engineering
 1. Identify assets, actors, trust boundaries, entry points and abuse cases.
