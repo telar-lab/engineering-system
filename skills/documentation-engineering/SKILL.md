@@ -15,3 +15,6 @@ reviewed: 2026-12-13
 7. Review links, examples, diagrams, freshness and sensitivity.
 8. Update docs with the code/decision change, not as an afterthought.
 **Guardrails:** Never fabricate approval, evidence, client agreement, runtime state or effective date. Do not put credentials, personal data or confidential customer content in public documentation.
+
+## Completion criteria
+The document identifies its audience, owner, status and canonical source; claims are traceable to evidence; relative links and instructions are checked; sensitive data is excluded; related handoffs and records are reconciled without creating duplicate sources of truth.
