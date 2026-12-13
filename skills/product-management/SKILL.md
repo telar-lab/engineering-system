@@ -3,9 +3,18 @@ name: product-management
 version: 1.0.0
 description: "Use for product discovery, customer/problem framing, requirements, prioritization, roadmap decisions, acceptance criteria, outcome metrics or scope control."
 owner: Product / Business Lead
+standards: "POL-02; POL-10"
 reviewed: 2026-12-13
 ---
 # Product Management
+## Required inputs
+- Business/product objective
+- user and buyer evidence
+- current product/market context
+- known constraints and dependencies
+- existing roadmap/backlog
+- decision owner.
+
 1. Identify user, buyer, context, pain and current workaround.
 2. Separate evidence, assumptions, constraints and unknowns.
 3. Define measurable outcome and baseline; avoid vanity metrics.
