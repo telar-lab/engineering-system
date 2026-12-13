@@ -3,9 +3,17 @@ name: documentation-engineering
 version: 1.0.0
 description: "Use when creating or updating project documentation, architecture records, operational runbooks, evidence links, decision logs, handoffs or source-of-truth navigation."
 owner: Documentation Owner / Technical Lead
+standards: "POL-11; POL-12"
 reviewed: 2026-12-13
 ---
 # Documentation Engineering
+## Required inputs
+- Intended audience and purpose
+- authoritative source material
+- accountable owner and approval state
+- related issues/PRs/ADRs
+- sensitivity and retention constraints.
+
 1. Identify audience, purpose, source of truth and decision owner.
 2. Separate verified facts, decisions, proposals, assumptions and unknowns.
 3. Use consistent terminology, dates, version, status and ownership.
