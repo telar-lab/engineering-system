@@ -84,6 +84,8 @@ def main() -> int:
 
         if not re.search(r"^#\s+.+", body, re.MULTILINE):
             fail(path, "main heading is missing")
+        if not re.search(r"^##\s+(Required inputs|Inputs|Entry conditions)\b", body, re.MULTILINE):
+            fail(path, "required inputs or entry conditions are missing")
         if len(re.findall(r"^\s*\d+\.\s+\S", body, re.MULTILINE)) < 3:
             fail(path, "workflow must contain at least three actionable numbered steps")
         if not re.search(r"guardrails?", body, re.IGNORECASE):
