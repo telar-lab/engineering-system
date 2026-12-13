@@ -13,10 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
-SEMVER = re.compile(r"^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$")
-LINK_RE = re.compile(r"!??\\[[^\\]]*\\]\\(([^)]+)\\)")
+SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
+LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 errors: list[str] = []
-warnings: list[str] = []
 
 
 def fail(path: Path, message: str) -> None:
@@ -24,7 +23,7 @@ def fail(path: Path, message: str) -> None:
 
 
 def metadata_value(frontmatter: str, key: str) -> str | None:
-    match = re.search(rf"^{re.escape(key)}:\\s*(.*?)\\s*$", frontmatter, re.MULTILINE)
+    match = re.search(rf"^{re.escape(key)}:\s*(.*?)\s*$", frontmatter, re.MULTILINE)
     if not match:
         return None
     value = match.group(1).strip()
@@ -46,8 +45,7 @@ def main() -> int:
     seen_names: dict[str, Path] = {}
     for path in files:
         content = path.read_text(encoding="utf-8")
-        rel = path.relative_to(ROOT)
-        if not content.startswith("---\\n"):
+        if not content.startswith("---\n"):
             fail(path, "missing YAML frontmatter opening delimiter")
             continue
         parts = content.split("---", 2)
@@ -84,13 +82,13 @@ def main() -> int:
             except ValueError:
                 fail(path, f"reviewed date '{reviewed}' must be YYYY-MM-DD")
 
-        if not re.search(r"^#\\s+.+", body, re.MULTILINE):
+        if not re.search(r"^#\s+.+", body, re.MULTILINE):
             fail(path, "main heading is missing")
-        if len(re.findall(r"^\\s*\\d+\\.\\s+\\S", body, re.MULTILINE)) < 3:
-            fail(path, "workflow must contain at least three numbered actionable steps")
+        if len(re.findall(r"^\s*\d+\.\s+\S", body, re.MULTILINE)) < 3:
+            fail(path, "workflow must contain at least three actionable numbered steps")
         if not re.search(r"guardrails?", body, re.IGNORECASE):
             fail(path, "explicit guardrails section/content is missing")
-        if not re.search(r"(required outputs|completion criteria|definition of .*completion|acceptance|\\*\\*outputs\\*\\*)", body, re.IGNORECASE):
+        if not re.search(r"(required outputs|completion criteria|definition of .*completion|acceptance|\*\*outputs\*\*)", body, re.IGNORECASE):
             fail(path, "outputs or completion/acceptance criteria are missing")
 
         for target in LINK_RE.findall(body):
@@ -109,8 +107,6 @@ def main() -> int:
     print(f"Structural errors: {len(errors)}")
     for item in errors:
         print(f"ERROR: {item}")
-    for item in warnings:
-        print(f"WARNING: {item}")
     if errors:
         print("RESULT: FAIL")
         return 1
