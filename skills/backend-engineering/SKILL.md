@@ -2,7 +2,6 @@
 name: backend-engineering
 version: 1.0.0
 description: "Use when implementing or reviewing server-side APIs, domain logic, authorization, validation, integrations, background jobs, reliability or backend tests."
-version: 1.0.0
 owner: Backend Lead
 reviewed: 2026-12-13
 ---
