@@ -3,9 +3,19 @@ name: release-management
 version: 1.0.0
 description: "Use when preparing, approving, executing or reviewing a release, rollout, rollback, deployment readiness, release notes or handoff."
 owner: Technical Lead + Authorized System Owner
+standards: "POL-06"
 reviewed: 2026-12-13
 ---
 # Release Management
+## Required inputs
+- Release scope and owner
+- exact source SHA/version
+- target environment
+- acceptance and check results
+- review status
+- operational, monitoring and rollback details
+- required approvals.
+
 1. Confirm release scope, target environment, version/SHA and release owner.
 2. Verify acceptance criteria, review independence, CI and required tests.
 3. Review security, migrations, dependencies, configuration and operational readiness.
