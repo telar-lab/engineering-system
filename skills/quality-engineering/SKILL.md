@@ -8,6 +8,13 @@ standards: "POL-05; POL-15"
 ---
 # Quality Engineering
 
+## Required inputs
+- Observable acceptance criteria
+- risk classification
+- critical user journeys
+- repository/test stack and exact target SHA
+- environment and required evidence.
+
 ## Workflow
 1. Derive verification from requirements, risk classification, acceptance criteria and critical user journeys.
 2. Inspect the existing test stack and choose the lowest effective layer: unit, component, integration, contract, E2E or manual.
