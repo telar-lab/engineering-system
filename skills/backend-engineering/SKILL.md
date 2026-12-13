@@ -3,9 +3,18 @@ name: backend-engineering
 version: 1.0.0
 description: "Use when implementing or reviewing server-side APIs, domain logic, authorization, validation, integrations, background jobs, reliability or backend tests."
 owner: Backend Lead
+standards: "POL-03; POL-04; POL-05; POL-07"
 reviewed: 2026-12-13
 ---
 # Backend Engineering
+## Required inputs
+- Repository/runtime and framework versions
+- existing API/domain conventions
+- authentication and authorization model
+- data ownership
+- external integration contracts
+- acceptance criteria.
+
 1. Inspect runtime, framework, routes, domain services, persistence and deployment.
 2. Define stable API contracts, validation, error semantics and versioning.
 3. Keep business rules in domain/application layers, not transport handlers.
