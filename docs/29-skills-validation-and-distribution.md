@@ -78,14 +78,14 @@ No state is inferred from another. In particular, merge is not release, project 
 
 ## 6. Current audit checkpoint — 2026-12-13
 
-- The central `main` branch contains 12 Skills.
-- PR #27 adds three Skills, bringing the proposed catalogue to 15.
-- All 15 proposed Skill files were read back. Their directory/name, non-empty description, version, owner and review-date metadata were present; no obvious duplicate names or duplicate frontmatter keys were observed in the read-back review.
-- This manual read-back is not a full parser or behavioral test.
-- An independent GitHub API read-back audit using the structural validator's metadata, naming, workflow, guardrail and completion-criteria predicates passed **15/15 Skills** on SHA `8f2291758a00f9cd47a3ca7d2bbccb16b8a25871`. This is a source-read audit, not execution of the Python validator or a full YAML parser.
-- Documentation Quality run #231 (`49117063364`) on that same exact SHA failed with the job's `steps` field unavailable (`steps=null`, no logs URL). No validation command execution is evidenced. Result: **BLOCKED / NOT VERIFIED**, not a content failure and not a pass.
-- The dependency-free structural validator and behavioral matrix are now in the branch. The Python validator has not yet been executed because the available hosted runner did not expose executable steps; its local execution remains pending.
-- No Skill is marked Released, Adopted or Behaviorally Verified by this document.
+- The central `main` branch contains 12 Skills; this PR proposes three additions, for a 15-Skill catalogue.
+- All 15 proposed Skill files passed the independent source-read structural predicate audit on Skill-content SHA `3cf67b04b89ac3e27f6728c3f7cd7ddcb4465590`: directory/name, kebab-case identity, trigger description, SemVer, owner, review date, standards traceability, required inputs, workflow steps, guardrails and completion criteria.
+- A GitHub compare confirms that the three commits after that audit and before current PR head `24be17e5d2d0ca418bfcaa77ee9d91a07b79c2dc` changed only `docs/21-engineering-event-log.md`; no Skill content changed. The 15/15 read-back result therefore remains applicable to the current PR head.
+- This is an API source-read audit, not execution of `scripts/validate_skills.py`, a complete YAML parser, or behavioral activation evidence.
+- Documentation Quality run #240 (`49117964201`) on exact PR head `24be17e5d2d0ca418bfcaa77ee9d91a07b79c2dc` completed as failure. Its job reports `steps=null`; the steps endpoint returns an empty list and the logs endpoint returns BlobNotFound/404. No validation command execution is evidenced. Result: **BLOCKED / NOT VERIFIED**, not a content failure and not a pass.
+- The dependency-free structural validator and behavioral matrix are in the branch and the validator is wired into Documentation Quality. The Python validator has not been executed in this environment; the available local container has no network access to clone the private repository, and the hosted job exposes no executable steps.
+- No Skill is marked Released, Adopted or Behaviorally Verified by this document. The PR remains Draft.
+
 
 ## 7. Closure criteria
 
