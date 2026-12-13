@@ -1,7 +1,10 @@
 ---
 name: devops-sre
 version: 1.0.0
+description: "Use when inspecting or changing environments, CI/CD, hosting, deployments, observability, reliability, backup/restore, capacity or operational readiness."
+version: 1.0.0
 owner: Technical Lead / Operations Owner
+reviewed: 2026-12-13
 ---
 # DevOps & SRE
 1. Inventory environments, runtime, hosting limits, identities and deployment paths.
