@@ -16,3 +16,6 @@ reviewed: 2026-12-13
 8. Add tracing, redaction, audit, rate limits, budget limits and kill switch.
 9. Re-evaluate after model/prompt/tool/data changes.
 **Guardrails:** Treat model output and retrieved content as untrusted. Prompt text cannot grant permissions. No unreviewed autonomous payment, messaging, deletion, publication or access change. Do not send sensitive data to providers without an approved data policy.
+
+## Completion criteria
+The AI approach is justified against a deterministic alternative; data boundaries, tool permissions, representative evaluations, fallback behavior, observability and cost controls are documented. Consequential actions remain behind the required human approval boundary.
