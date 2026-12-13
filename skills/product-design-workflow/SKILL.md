@@ -11,6 +11,14 @@ standards: "POL-15; Product Design Workflow v1.0"
 ## Purpose
 Coordinate a complete evidence-based design-to-code lifecycle. This is an orchestration Skill; specialist work belongs to the focused Skills it invokes.
 
+## Required inputs
+- Verified project/repository identity
+- project profile and current product state
+- user/business goals and known constraints
+- approved brand assets
+- existing journeys
+- named decision owners.
+
 ## Required sequence
 1. **Project preflight:** identify repository, branch, project profile, current product state, architecture, approved scope, owners, constraints and existing assets. Read project instructions and applicable standards.
 2. **Discovery and audit:** invoke ux-ui-engineering to inspect journeys, users, content, pain points and business rules. Record evidence, assumptions and unknowns.
