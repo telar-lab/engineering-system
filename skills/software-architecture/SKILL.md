@@ -16,3 +16,6 @@ reviewed: 2026-12-13
 8. Review against security, reliability, cost and operability.
 **Outputs:** Context/container diagrams where useful, domain boundaries, ADRs, interface contracts and risk register.
 **Guardrails:** No architecture by fashion. Do not assume hosting capabilities or introduce distributed systems without concrete need. Separate proposed decisions from verified implementation.
+
+## Completion criteria
+Architecture options and trade-offs are documented against verified constraints; material decisions have an ADR and explicit status; interfaces, data/trust boundaries, operational consequences and migration risks are recorded. Proposed architecture is never represented as implemented without repository evidence.
