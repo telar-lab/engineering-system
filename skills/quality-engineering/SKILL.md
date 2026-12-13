@@ -21,3 +21,6 @@ standards: "POL-05; POL-15"
 
 ## Guardrails
 Do not claim tests ran when they did not. Do not hide flaky tests or weaken assertions to get green CI. Mocks do not prove external integration. Production verification needs separate approval. A green build does not prove visual fidelity, usability or accessibility.
+
+## Completion criteria
+Acceptance criteria and risk-based checks are mapped to evidence on the exact commit. Each check is reported as PASS, FAIL, BLOCKED or NOT RUN; defects, limitations and retest outcomes are recorded. Missing CI logs never count as a pass.
