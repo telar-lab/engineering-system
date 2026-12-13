@@ -3,9 +3,17 @@ name: security-engineering
 version: 1.0.0
 description: "Use for threat modeling, security reviews, privacy/data-flow assessment, authorization, dependency/supply-chain risk, vulnerability remediation or secure design."
 owner: Technical Lead / Security Owner
+standards: "POL-07; POL-08"
 reviewed: 2026-12-13
 ---
 # Security Engineering
+## Required inputs
+- Authorized assessment scope
+- assets and data classifications
+- architecture/data-flow information
+- identities and trust boundaries
+- applicable contracts and security requirements.
+
 1. Identify assets, actors, trust boundaries, entry points and abuse cases.
 2. Classify data and map collection, processing, storage, sharing and deletion.
 3. Apply least privilege, secure defaults, server-side authorization and secret management.
