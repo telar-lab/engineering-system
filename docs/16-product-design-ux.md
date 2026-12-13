@@ -1,6 +1,7 @@
 # Product Design, UX & UI Engineering Standard
 
-**Version:** Draft v1.0 — Ready for Owner Review  
+**Version:** 1.0.0  
+**Status:** Approved — Effective 2026-12-12 (POL-15)  
 **Applies to:** All customer-facing and internal software products, web apps, dashboards, admin panels and mobile experiences built by Telar Otragh Lab.
 
 ## 1. Purpose and quality principle
@@ -202,6 +203,6 @@ Tools are means, not quality evidence. A project may use alternatives, but it mu
 
 ## 14. Governance and exceptions
 
-This document is Draft until approved by the authorized company owner. A new tool, plugin or AI-generated design does not bypass product discovery, human review, accessibility, security, testing or client approval requirements.
+This standard was accepted as POL-15 and is effective from 2026-12-12. Its operational workflow is detailed in docs/28-product-design-workflow.md and the governed Skills catalogue. A new tool, plugin or AI-generated design does not bypass product discovery, human review, accessibility, security, testing or client approval requirements. Future material amendments must follow the Policy Register and versioned change-control process.
 
 Exceptions must identify the affected product/flow, reason, user impact, risk, mitigation, owner, approver, expiry and follow-up. No exception may silently waive legal obligations, security controls or explicit customer commitments.
