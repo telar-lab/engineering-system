@@ -2,7 +2,6 @@
 name: documentation-engineering
 version: 1.0.0
 description: "Use when creating or updating project documentation, architecture records, operational runbooks, evidence links, decision logs, handoffs or source-of-truth navigation."
-version: 1.0.0
 owner: Documentation Owner / Technical Lead
 reviewed: 2026-12-13
 ---
