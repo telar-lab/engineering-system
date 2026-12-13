@@ -3,9 +3,18 @@ name: software-architecture
 version: 1.0.0
 description: "Use when assessing or changing system structure, module boundaries, architecture decisions, API contracts, quality attributes, deployment topology or technical trade-offs."
 owner: Technical Lead
+standards: "POL-03"
 reviewed: 2026-12-13
 ---
 # Software Architecture
+## Required inputs
+- Repository/runtime and current architecture.
+- Product/domain requirements and system constraints.
+- Quality attributes and measurable targets.
+- Verified deployment/environment facts.
+- Security, cost, team and operational constraints.
+
+## Workflow
 1. Inspect repo, runtime, constraints, requirements and existing architecture.
 2. Define quality attributes and measurable constraints.
 3. Identify domain boundaries, ownership, data flows and trust boundaries.
