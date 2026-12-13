@@ -1,7 +1,7 @@
 ---
 name: product-design-workflow
 description: "Use to coordinate an end-to-end product UI/UX initiative: new product design, major redesign, UX modernization, design-system creation or design-to-code delivery. Orchestrates discovery, UX/UI engineering, design-system engineering, frontend engineering and visual design QA in the required order."
-version: 1.0.0
+version: 1.0.1
 owner: Product + Design + Technical Lead
 reviewed: 2026-12-13
 standards: "POL-15; Product Design Workflow v1.0"
@@ -37,6 +37,21 @@ Coordinate a complete evidence-based design-to-code lifecycle. This is an orches
 G0 Preflight complete; G1 Discovery and product definition evidenced; G2 UX architecture and critical journeys reviewed; G3 Brand direction and design system defined; G4 Screens/prototype and design handoff accepted; G5 Frontend implementation complete; G6 Functional, visual and accessibility QA passed; G7 Release readiness and documentation complete.
 
 A gate may be tailored for low-risk changes, but skipped work must be justified and recorded. Critical journeys, accessibility, required states and evidence cannot be silently waived.
+
+## Required outputs
+- Project preflight record with repository, branch, owner, scope, constraints and exact source references.
+- Evidence-based product brief with users, outcomes, requirements, non-goals, assumptions and unresolved decisions.
+- UX architecture package: sitemap, critical journeys, states, content/data requirements and acceptance criteria.
+- Product-specific visual direction, token/component specification and approved design source for material UI changes.
+- Implementation handoff with responsive/RTL behavior, assets, component states, accessibility requirements and traceable acceptance criteria.
+- Implementation and verification record with exact SHA, test/screenshot evidence, defects, deviations and limitations.
+- Release-readiness and operational handoff record when release work is in scope.
+
+## Completion criteria
+The workflow is complete only when each applicable gate G0–G7 has objective evidence or a justified, owner-approved skip; material design decisions and handoff are approved before implementation; implementation and QA evidence refer to the exact commit; no unresolved Critical/High UX, visual or accessibility defect remains; documentation and known limitations are recorded; and any release action has its own explicit authorization. A readiness record is not a deployment approval.
+
+## Dependency handling
+The core sequence uses ux-ui-engineering, design-system-engineering, frontend-engineering, quality-engineering and visual-design-qa. Use product-management, software-architecture, backend/database, security, documentation and release-management when the task scope requires them. If a host does not have a named specialist Skill available, do not claim it was invoked; use the corresponding approved company standard and report the host limitation.
 
 ## Project-specific tailoring
 The workflow standardizes process and quality, not brand or technology. Use each project's own approved identity, architecture, content, users, language, hosting and client constraints. Shared patterns may be reused only when meaning and behavior match.
