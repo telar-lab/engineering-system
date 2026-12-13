@@ -15,3 +15,6 @@ reviewed: 2026-12-13
 7. Add structured logs, correlation IDs, metrics and actionable health checks.
 8. Test success, validation, authorization, concurrency and failure paths.
 **Guardrails:** Never trust client-supplied identity, price, role or tenant. Do not log secrets or sensitive payloads. External side effects require explicit policy, retries and audit. Document breaking API changes.
+
+## Completion criteria
+The API/domain change has a documented contract, server-side authorization and validation, bounded failure behavior, relevant tests for success and denial/error paths, and an exact-SHA record of checks and known limitations.
