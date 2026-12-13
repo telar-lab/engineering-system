@@ -82,8 +82,9 @@ No state is inferred from another. In particular, merge is not release, project 
 - PR #27 adds three Skills, bringing the proposed catalogue to 15.
 - All 15 proposed Skill files were read back. Their directory/name, non-empty description, version, owner and review-date metadata were present; no obvious duplicate names or duplicate frontmatter keys were observed in the read-back review.
 - This manual read-back is not a full parser or behavioral test.
-- The latest exact-head Documentation Quality run observed during this audit (#221, SHA `909e06633123df5e314aaa9b2fb3e1d100de0cc3`) failed with the job's `steps` field unavailable. No validation command execution is evidenced. Result: **BLOCKED / NOT VERIFIED**, not a content failure and not a pass.
-- The structural validator and behavioral matrix are introduced by this change; their execution is pending until a local run or an available hosted runner produces evidence.
+- An independent GitHub API read-back audit using the structural validator's metadata, naming, workflow, guardrail and completion-criteria predicates passed **15/15 Skills** on SHA `8f2291758a00f9cd47a3ca7d2bbccb16b8a25871`. This is a source-read audit, not execution of the Python validator or a full YAML parser.
+- Documentation Quality run #231 (`49117063364`) on that same exact SHA failed with the job's `steps` field unavailable (`steps=null`, no logs URL). No validation command execution is evidenced. Result: **BLOCKED / NOT VERIFIED**, not a content failure and not a pass.
+- The dependency-free structural validator and behavioral matrix are now in the branch. The Python validator has not yet been executed because the available hosted runner did not expose executable steps; its local execution remains pending.
 - No Skill is marked Released, Adopted or Behaviorally Verified by this document.
 
 ## 7. Closure criteria
