@@ -85,7 +85,7 @@
 هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های POL-00 تا POL-18 در Policy Register به وضعیت Approved و Effective رسیده‌اند؛ هر تغییر بعدی نیازمند نسخه‌بندی و PR است.
 
 ## Company Engineering Skills
-The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17-skills-governance.md) and stored under [skills/](skills/). Each skill has a SKILL.md, required discovery metadata, SemVer and explicit authority guardrails. See [Product Design Workflow](docs/28-product-design-workflow.md) for the end-to-end design-to-code lifecycle.
+The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17-skills-governance.md) and stored under [skills/](skills/). The [Skill Catalogue](skills/README.md) lists all canonical Skills. The [Skill Validation & Distribution Standard](docs/29-skills-validation-and-distribution.md) defines structural checks, per-Skill behavioral test cases, host compatibility and release gates. Each Skill has a SKILL.md, discovery metadata, SemVer and authority guardrails. See [Product Design Workflow](docs/28-product-design-workflow.md) for the end-to-end design-to-code lifecycle.
 
 ## Project Engineering Profiles
 See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
