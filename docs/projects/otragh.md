@@ -68,6 +68,11 @@ Production and deploy/production remain **FROZEN / NO TOUCH** until the applicab
 - #273 — measured performance analysis for order creation, invoice modal and general admin delays.
 - #275 — replace delivery truck icon with motorcycle/scooter.
 
+### Backlog disposition
+- Issue #39 (branch protection) was closed as not planned under the current GitHub Free plan. The branches remain unprotected; this closure does not mean governance enforcement is active. The exception remains documented here and in the register.
+- Issue #56 (customer Zibal/card-to-card choice) was closed as not planned for the current release because card-to-card is deferred. Existing implementation is outside this stabilization scope.
+- Detailed triage report: https://github.com/telar-lab/otragh/blob/fix/97-invoice-editability-audit-corrections/docs/reports/2026-12-14-owner-bug-stabilization-triage.md
+
 ### Current implementation PR
 - Otragh PR #274: https://github.com/telar-lab/otragh/pull/274
 - Branch: fix/97-invoice-editability-audit-corrections
