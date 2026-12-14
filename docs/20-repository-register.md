@@ -133,3 +133,10 @@ The owner has superseded the previous Otragh pause for a narrowly scoped bug-sta
 ### Cross-repository Actions runner blocker — 2026-12-14
 
 The same no-runner failure has now been observed on Otragh PR #274 and central Engineering System PR #28: GitHub job metadata reports runner_id=0, empty runner_name and steps=[]. A rerun of Otragh's failed job returned the same result. GitHub Status currently reports Actions operational and no current incident; this does not prove account health or identify the root cause. Treat included compute/budget, repository/organization Actions policy and runner provisioning as unresolved checks. No workflow test result is available until a runner actually starts and records steps. GitHub's billing documentation states that private-repository hosted-runner usage draws from plan-included compute and that usage is blocked after the included amount is consumed when no valid payment method is on file; verify actual account usage before drawing a conclusion. No plan upgrade or spending is authorized by this record.
+
+
+### Otragh historical backlog disposition — 2026-12-14
+
+- Issue #39 closed as not planned under the current GitHub Free plan. Branch protection remains disabled; the closure is not a compliance pass and the manual governance exception remains in force.
+- Issue #56 closed as not planned for the current release because card-to-card is deferred. This does not authorize or promote the existing card-to-card implementation.
+- Detailed triage report: https://github.com/telar-lab/otragh/blob/fix/97-invoice-editability-audit-corrections/docs/reports/2026-12-14-owner-bug-stabilization-triage.md
