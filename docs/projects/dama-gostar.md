@@ -68,7 +68,7 @@ At the latest source-read assessment (2026-12-14; see project PR #49 and `docs/e
 - PR #45 remains Draft/open at `863a42e79ab88b879759bb9e8ba09314cf3de989`. It contains the Next.js foundation, package.json/package-lock, Web/Browser workflows and tests. Its base SHA is `7a9251f...`; current main has two commits absent and GitHub reports `mergeable_state=dirty` / `mergeable=false`.
 - Historical green code evidence at `165ab6fac15ebd5feba79cf639ab4e4e04f69d5e` does not apply to current PR #45 head. Current exact-head jobs fail before steps/logs; NOT VERIFIED.
 - PR #48 is Draft/open at `b366b44f6bbb47700f2f6ecf7f441f332b7fb662`, stacked on PR #45. It contains material Art Direction v2 UI changes and provisional local Skills; G4 design handoff remains BLOCKED and no further material UI work should proceed until accepted handoff.
-- PR #43 is Draft/open at `2a4ba76ed0f7054db5aa0bda7f2bd9ac66a91f52`; DB/API contract reconciliation remains branch-only. Contract freeze is BLOCKED.
+- PR #43 is Draft/open at `6b83bd8941c9556fce1c57e9dc7a5cc8e004c200`; DB/API contract reconciliation remains branch-only. Contract freeze is BLOCKED.
 - No Laravel application, migrations, live API, admin authentication, request persistence, Staging evidence or authorized Production release is established on main.
 - Main Documentation Quality #321 and current PR #43/#45/#48 workflows failed before exposing executable steps/logs. No current exact-head test/build/browser/accessibility PASS is established.
 
@@ -114,3 +114,8 @@ The project repository was freshly re-read after the previous profile snapshot. 
 PR #45 is dirty/non-mergeable against current main; PR #48 is stacked on #45 and G4 design handoff remains blocked; PR #43 contract changes remain unmerged. Exact-head Actions on current branches fail before steps/logs. The project main branch remains unprotected. See the project R0 audit PR #49 and its detailed evidence record.
 
 The previous statement that PR #45 had no package lock is superseded: `package-lock.json` and `npm ci` exist on the PR branch, not on main. The previous statement that no application source existed anywhere is also superseded: partial source exists on main, and the complete frontend foundation exists on the unmerged PR #45 branch. Neither fact establishes an accepted, merged or verified application.
+
+
+## PR #43 exact-head update — 2026-12-14
+
+The contract branch received a final append-only Event Log correction for the canonical admin route. Current head is `6b83bd8941c9556fce1c57e9dc7a5cc8e004c200`. Documentation Quality #432 (`49277905573`) failed before steps/logs; no validator execution is evidenced. PR #43 remains Draft/open and contract freeze remains BLOCKED.
