@@ -115,7 +115,7 @@ For each change:
 
 ## 8. Current CI and operational disposition
 
-- PR #274 Actions jobs currently complete as failure before runner allocation: runner_id=0, runner_name empty and steps=[]; one rerun showed the same behavior. The exact cause is not available in the observed GitHub job response. No test suite result can be inferred from these runs.
+- PR #274 Actions jobs currently complete as failure before runner allocation: runner_id=0, runner_name empty and steps=[]; one rerun showed the same behavior. The central engineering-system PR #28 shows the same runner_id=0 / steps=[] failure, so this is not isolated to Otragh. GitHub Status currently reports Actions operational and no current incident; exact cause remains unverified. Account-level included compute/budget or runner provisioning must be checked before inferring code failure. No test suite result can be inferred from these runs.
 - The PR must remain Draft until a real runner executes the workflow and all quality gates pass.
 - No Staging dispatch/runtime QC, real payment, SMS, Production deployment, DB write, cPanel/Cron/env change or Production mutation has been performed under this authorization.
 - Existing security PRs #255 (Develop Composer lockfile) and #259 (Main Composer lockfile) remain separate dependencies and must not be bypassed.
