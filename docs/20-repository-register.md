@@ -1,8 +1,8 @@
 # Repository Register and Cross-Project Baseline
 
-**Version:** 1.2.0  
+**Version:** 1.3.0  
 **Status:** Approved operational register  
-**Prepared:** 2026-12-12  
+**Prepared:** 2026-12-14  
 **Central baseline:** Telar Otragh Lab Shared Engineering System v1.0.0 — approved SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`  
 **Latest portfolio/reconciliation evidence:** PR #20 merged as `78ede032c15141f5616699cd6e6210ae526b91be`
 
@@ -15,7 +15,7 @@ This register records verified repository boundaries and portfolio adoption stat
 | Engineering System | `telar-lab/engineering-system` | Private; admin/push | `main` (re-read live before acting) | POL-00–POL-18 approved and merged. Approved v1.0.0 baseline commit `66d6cc02784a8145c165dcae26908dd74da2dedc` remains the immutable policy reference; portfolio audit PR #18 merged as `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`; process-deviation reconciliation PR #20 merged as `78ede032c15141f5616699cd6e6210ae526b91be`, with post-merge Documentation Quality run #48960088338 passed. |
 | Dama Gostar / HM-SERVICE-001 | `telar-lab/hossein-mahdavi-services` | Private; admin/push | `main` / `c9b5959aa74319f3e535bcc4b1a6d50b6081d6fa` | Documentation and design baseline on main. Draft PR #45 contains the first Next.js frontend foundation; exact-head Web Quality run #48950483920 passed on SHA `4676b33f0aabbeacb82118ca68beee6a45ae6b87`. PR #37 documentation workflow passed on SHA `801d4fe87345cf8c6966e64db3c01c8072e3dd01`. PRs #37, #38, #43 and #45 are open; #45 is Draft. No Production authorization. |
 | Sania Elevator | `telar-lab/sania-elevator-platform` | Private; admin/push | `main` / `6c6c5dee6c613baf473d503ff156b07abca48ab5` | Discovery/governance documentation only. No open PRs, no workflow files in inspected main tree, no implementation source. Client Discovery responses pending; MVP, stack, price, timeline and implementation not approved. |
-| Otragh | `telar-lab/otragh` | Private; admin/push | `main` / `4384f04ef1d15c49d7907fb74c78710365d78b42`; `develop` / `59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3` | Production product; many branches and 10 open PRs observed. Owner-directed pause remains controlling. Read-only snapshot only; no audit, merge, issue change or implementation action performed. |
+| Otragh | `telar-lab/otragh` | Private; admin/push | `main` / `4384f04ef1d15c49d7907fb74c78710365d78b42`; `develop` / `59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3` | Production product; owner authorized scoped bug stabilization on 2026-12-14. 11 open PRs observed; PR #274 is Draft. Issues #97/#83/#27/#29/#158 updated and new Issues #269–#273/#275 created. No Staging runtime QC or Production action performed; CI for #274 currently fails before runner allocation, so no test result is available. See Section 10 and `docs/projects/otragh.md`. |
 | Banoye Shomal — candidate A | `Mohammad-GoliTalari/banoye-shomal-web` | Public; connected account read-only | `main`; repository size reported 0 | Same-name candidate; not established as canonical. No write permission in connected GitHub session. |
 | Banoye Shomal — candidate B | `Mohammad-Goli-Talari/banoye-shomal-web` | Public; connected account read-only | `main`; repository size reported 1719 | Same-name candidate; not established as canonical. No write permission in connected GitHub session. |
 | ResearchOS | No verified company repository mapping | Search returned multiple unrelated repositories | Not established | No repository is selected by name similarity. The project profile remains the only verified internal product-context record. |
@@ -115,3 +115,16 @@ The initial portfolio audit in Sections 1–6 remains a dated snapshot. The foll
 - Issue #42 / PR #43 contract decisions, Issue #35 / PR #38 UX review, open content PRs #32/#34/#41, hosting verification and operations readiness remain material dependencies.
 
 This update does not close central Issue #3: Dama still needs the authorized R1 end-to-end change, R2 tabletop/sandbox exercise and retrospective. It does not close Issue #16: Sania and the remaining portfolio mapping/adoption work are still outstanding.
+
+
+## 10. Otragh owner-authorized stabilization refresh — 2026-12-14
+
+The owner has superseded the previous Otragh pause for a narrowly scoped bug-stabilization program. The authorization is recorded in `docs/projects/otragh.md`; it does not authorize unrelated feature expansion, Production deployment, live payment/SMS or operational data mutation.
+
+- Verified repository state: main `4384f04ef1d15c49d7907fb74c78710365d78b42`; develop `59e0292d3c8a03f98f8b68ff7249ac6f78b7a1d3`; both currently report native branch protection disabled.
+- Production baseline recorded by project docs: package SHA `bcf21678f2268abaea0b6fdab5a3d7e8663bc81a`; source SHA `f4f0c9c19be380e145de57523004a31ec090b365`; production remains FROZEN / NO TOUCH.
+- Existing Issues #97, #83, #27, #29 and #158 were updated to reflect owner reports. New Issues #269, #270, #271, #272, #273 and #275 were created for multi-instance workspace, receivables/reconciliation, table scroll, POS card overflow, performance profiling and delivery scooter icon.
+- Otragh PR #274 is Draft and not merged. It covers the first invoice-edit correction slice. PR #255 and #259 remain open security dependency work; #274 temporarily includes the exact Composer lockfile content from #255 for CI evaluation and must not be merged before #255 is merged and the diff is rechecked.
+- Latest PR #274 Actions jobs completed with failure before runner allocation (runner_id=0, no steps). This is not a test result. The exact cause is not available in the observed job metadata; restore a functioning runner before treating CI as passed/failed.
+- Staging preparation is authorized after development gates; any dispatch/runtime test must use a pinned SHA and synthetic data, with real payment/SMS disabled. Production promotion requires separate exact-action owner approval.
+- Otragh remains excluded from the central adoption pilot and no portfolio compliance status is inferred from this stabilization authorization.
