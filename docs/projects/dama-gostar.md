@@ -68,7 +68,7 @@ At the latest source-read assessment (2026-12-14; see project PR #49 and `docs/e
 - PR #45 remains Draft/open at `863a42e79ab88b879759bb9e8ba09314cf3de989`. It contains the Next.js foundation, package.json/package-lock, Web/Browser workflows and tests. Its base SHA is `7a9251f...`; current main has two commits absent and GitHub reports `mergeable_state=dirty` / `mergeable=false`.
 - Historical green code evidence at `165ab6fac15ebd5feba79cf639ab4e4e04f69d5e` does not apply to current PR #45 head. Current exact-head jobs fail before steps/logs; NOT VERIFIED.
 - PR #48 is Draft/open at `b366b44f6bbb47700f2f6ecf7f441f332b7fb662`, stacked on PR #45. It contains material Art Direction v2 UI changes and provisional local Skills; G4 design handoff remains BLOCKED and no further material UI work should proceed until accepted handoff.
-- PR #43 is Draft/open at `e0b23dd10da22f4240fff8b0b7c0452b61a9629e`; DB/API contract reconciliation remains branch-only. Contract freeze is BLOCKED.
+- PR #43 is Draft/open at `7b647760036b46856249d899ab993f0393595db9`; DB/API contract reconciliation remains branch-only. Contract freeze is BLOCKED.
 - No Laravel application, migrations, live API, admin authentication, request persistence, Staging evidence or authorized Production release is established on main.
 - Main Documentation Quality #321 and current PR #43/#45/#48 workflows failed before exposing executable steps/logs. No current exact-head test/build/browser/accessibility PASS is established.
 
@@ -118,12 +118,12 @@ The previous statement that PR #45 had no package lock is superseded: `package-l
 
 ## PR #43 exact-head update — 2026-12-14
 
-The contract branch received a final append-only Event Log correction for the canonical admin route. Current head is `e0b23dd10da22f4240fff8b0b7c0452b61a9629e`. Documentation Quality #432 (`49277905573`) failed before steps/logs; no validator execution is evidenced. PR #43 remains Draft/open and contract freeze remains BLOCKED.
+The contract branch received a final append-only Event Log correction for the canonical admin route. Current head is `7b647760036b46856249d899ab993f0393595db9`. Documentation Quality #432 (`49277905573`) failed before steps/logs; no validator execution is evidenced. PR #43 remains Draft/open and contract freeze remains BLOCKED.
 
 
 ## Latest project PR head refresh — 2026-12-14
 
-- PR #43: `e0b23dd10da22f4240fff8b0b7c0452b61a9629e`; Documentation Quality #442 (`49278799637`) failed before steps/logs.
+- PR #43: `7b647760036b46856249d899ab993f0393595db9`; Documentation Quality #442 (`49278799637`) failed before steps/logs.
 - PR #48: `0dca3a9afca2f63cd82a3421927f4064d4052faf`; Web #383 (`49278666744`), Docs #438 (`49278666835`), Browser #297 (`49278666914`) failed before steps/logs.
 - Project audit PR #49: `0a27c7b091b2f3c7f2ded3b91bfa209baa9d503d`; Docs #445 (`49278991852`) failed before steps/logs.
 - All job records expose no executable steps or logs. Exact-head validation remains NOT VERIFIED; no PASS is claimed.
@@ -132,3 +132,8 @@ The contract branch received a final append-only Event Log correction for the ca
 ## PR #48 handoff refresh — 2026-12-14
 
 PR #48 current head is `0dca3a9afca2f63cd82a3421927f4064d4052faf`. The branch handoff was corrected to state that public UI source changes are present but unaccepted while G4 remains blocked. No workflow run has yet been returned for this new exact head; previous Web #383, Docs #438 and Browser #297 failed before steps/logs. Do not claim validation PASS.
+
+
+## Phase 1 owner decision pack — latest project head
+
+PR #43 current head `7b647760036b46856249d899ab993f0393595db9` includes an unsent draft `docs/04-architecture/PHASE-1-CLIENT-DECISION-REQUEST-2026-12-14.md`. It is not sent or approved. Documentation Quality #449 (`49279275542`) failed before steps/logs; no validator execution is evidenced. Project audit PR #49 current head is `ed2c92e28fd40ebf10f028da403c9cd4d4b94240`; no workflow run has yet been returned for this new head.
