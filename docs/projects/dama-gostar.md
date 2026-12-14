@@ -124,6 +124,11 @@ The contract branch received a final append-only Event Log correction for the ca
 ## Latest project PR head refresh — 2026-12-14
 
 - PR #43: `e0b23dd10da22f4240fff8b0b7c0452b61a9629e`; Documentation Quality #442 (`49278799637`) failed before steps/logs.
-- PR #48: `c764cf9f9b0a8f8050db43b16f5c172cc70c3282`; Web #383 (`49278666744`), Docs #438 (`49278666835`), Browser #297 (`49278666914`) failed before steps/logs.
+- PR #48: `0dca3a9afca2f63cd82a3421927f4064d4052faf`; Web #383 (`49278666744`), Docs #438 (`49278666835`), Browser #297 (`49278666914`) failed before steps/logs.
 - Project audit PR #49: `0a27c7b091b2f3c7f2ded3b91bfa209baa9d503d`; Docs #445 (`49278991852`) failed before steps/logs.
 - All job records expose no executable steps or logs. Exact-head validation remains NOT VERIFIED; no PASS is claimed.
+
+
+## PR #48 handoff refresh — 2026-12-14
+
+PR #48 current head is `0dca3a9afca2f63cd82a3421927f4064d4052faf`. The branch handoff was corrected to state that public UI source changes are present but unaccepted while G4 remains blocked. No workflow run has yet been returned for this new exact head; previous Web #383, Docs #438 and Browser #297 failed before steps/logs. Do not claim validation PASS.
