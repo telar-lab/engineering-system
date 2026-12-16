@@ -18,9 +18,9 @@ Adopt a three-plane CI model:
 
 1. **Local CI Engine** — a portable, developer-invoked orchestrator for fast checks on a trusted local working copy. It reports local evidence and never claims to replace authoritative CI.
 2. **Authoritative Linux CI** — GitHub Actions on GitHub-hosted Linux when the account allowance is available, or another explicitly approved Linux execution environment. Linux is the reference platform for Docker service containers, MySQL-backed integration, PHP/Composer and browser automation.
-3. **Optional private Linux self-hosted runner** — a later, separately approved capability. The existing Intel Mac may be evaluated as a VM host, but must not run a generic macOS self-hosted runner for company workflows.
+3. **Private Linux self-hosted runner — required target capability.** The company will establish a zero-purchase, self-hosted Linux runner for trusted CI workloads. The existing Intel Mac is the first VM-host candidate; it must not run a generic macOS self-hosted runner for company workflows. Runner activation remains gated by host-security, isolation and pilot evidence.
 
-The current Mac is suitable for local Node/documentation-oriented work after each tool's compatibility is verified. It is not currently a safe or compatible general-purpose CI runner.
+The current Mac is suitable for local Node/documentation-oriented work after each tool's compatibility is verified. It is not currently a safe general-purpose runner host; it may host an isolated Linux runner VM only after the security and feasibility gates pass.
 
 ### 1.1 Why this model
 
@@ -124,9 +124,11 @@ When GitHub-hosted Linux is available, retain the existing repository workflows 
 
 Do not buy a plan, paid runner or external service under this design. Any future paid option requires a separate business decision.
 
-### 3.3 Plane C — Optional private Linux runner
+### 3.3 Plane C — Private Linux self-hosted runner (required target)
 
-The first candidate is a Linux VM hosted on the existing Mac, not a macOS runner. This is only a feasibility candidate.
+A private Linux self-hosted runner is a required company capability because GitHub-hosted Actions may be unavailable under the strict zero-purchase constraint. The first implementation candidate is a Linux VM hosted on the existing Intel Mac, not a macOS runner. UTM is a verified free/open-source VM candidate: its official macOS installation documentation identifies v4.7.5 as the last version supporting macOS 11; obtain the release from the official GitHub releases page, not a paid store. This establishes a compatible candidate, not proof that the VM will perform adequately. [UTM macOS installation](https://docs.getutm.app/installation/macos/)
+
+No paid plan, paid runner, paid VM product, external compute service or account spending-limit increase is permitted. The runner must use the existing hardware and free/open-source software. Ordinary existing internet connectivity is assumed; any new recurring cost is out of scope.
 
 **Indicative proof-of-concept ceiling:**
 - One VM, x86_64 Linux.
@@ -251,7 +253,7 @@ No gate is considered passed based on a plan or successful VM boot alone.
 - Record host inventory and current constraints.
 - Refresh repository, branch, workflow and billing facts.
 - Approve the architecture and document project adapters.
-- **Status:** inventory completed; architecture draft in progress.
+- **Status:** inventory completed; architecture draft in progress. Zero-cost Linux runner is a required outcome.
 
 ### Phase 1 — Local CI Engine specification and MVP
 - Define a versioned project profile schema.
@@ -265,33 +267,38 @@ No gate is considered passed based on a plan or successful VM boot alone.
 - Reconfirm GitHub Actions quota and reset.
 - Preserve the existing Linux workflows and all tests.
 - Resume exact-SHA authoritative validation only when the account can allocate runners.
-- **Status:** availability not verified in this design record.
+- **Status:** GitHub-hosted allowance is blocked/unavailable; no purchase or limit increase. The private self-hosted Linux runner is the zero-cost execution path being established.
 
 ### Phase 3 — Host security readiness
 - Verify a current backup and recovery path.
 - Review FileVault enablement and recovery-key custody.
 - Create a dedicated host account and define host update/maintenance responsibilities.
-- **Status:** blocked pending explicit operational authorization.
+- **Status:** BLOCKED pending verified backup and FileVault/recovery readiness; no runner credentials or VM provisioning before this gate.
 
-### Phase 4 — Linux VM proof of concept
-- Verify VM product compatibility with macOS 11.7.11 and Intel x64 from official vendor sources.
-- Provision only after approval; use encrypted storage and no host personal-data mounts.
-- Benchmark one representative, non-production workload.
-- Destroy/rebuild the guest and verify clean-state recovery.
-- **Status:** not authorized / not started.
+### Phase 4 — Free Linux VM proof of concept
+- Use UTM v4.7.5 as the first free candidate for macOS 11 Big Sur; confirm the downloaded release signature/checksum and Intel x64 compatibility before installation.
+- Complete the host-security gate first: verified backup, FileVault/recovery-key procedure and dedicated host account.
+- Provision one Ubuntu LTS x86_64 guest with encrypted guest storage, no shared folders, no personal-data mounts and no host credential forwarding.
+- Start with a bounded 2-vCPU / 4–6-GB RAM / 40–50-GB disk allocation and one job at a time.
+- Benchmark CPU, memory, disk, thermals, network and host responsiveness with a disposable non-production workload.
+- Verify snapshot/rebuild cleanup and guest isolation before installing runner credentials.
+- **Status:** UTM candidate identified; host-security gate BLOCKED; VM not installed.
 
-### Phase 5 — Self-hosted runner pilot
-- Perform a separate R2 security review and owner approval.
-- Register a narrowly scoped runner only for an approved repository and workflow.
-- Run one trusted, non-production, non-secret-bearing task.
-- Verify exact SHA, cleanup, runner removal and credential revocation.
-- **Status:** not authorized / not started.
+### Phase 5 — Self-hosted runner setup and pilot
+- Create a dedicated non-root Linux account inside the VM; install the official GitHub Actions runner from GitHub's runner release and verify its checksum.
+- Register at repository scope first, beginning with `engineering-system`; do not create an organization-wide runner until the pilot passes.
+- Restrict labels, repositories and workflow dispatch to reviewed trusted branches; never execute fork/untrusted PR code.
+- Grant read-only `GITHUB_TOKEN` permissions; add no secrets, deployment credentials, staging publisher credentials or Production access.
+- Run one manual, non-production documentation-validation job against a reviewed exact SHA.
+- Verify job evidence, VM reset/cleanup, runner removal and registration-token revocation before widening scope.
+- Only after a successful pilot, onboard Otragh, Dama Gostar and Sania through separate project Issues/PRs and explicit workflow changes.
+- **Status:** required; not installed or registered. Blocked by G2 host security and G3 VM proof.
 
 ### Phase 6 — Project adoption and operations
 - Adopt profiles one repository at a time.
 - Keep project-specific Issues/PRs and deployment approvals.
 - Review budget, runner patching, access, evidence retention, incidents and capacity monthly.
-- **Status:** not started.
+- **Status:** not started; this phase follows the runner pilot.
 
 ## 9. Open risks and decisions
 
