@@ -1,0 +1,46 @@
+# GitHub Usage and CI Budget Record (Project Template)
+
+- Project:
+- Repository:
+- Central standard: [GitHub Usage and CI Budget Control Standard](../../../docs/30-github-usage-and-ci-cost-control.md)
+- Central standard version / immutable commit:
+- Adoption owner:
+- Last review date:
+- Next review date:
+
+## Workflow and trigger inventory
+
+| Workflow | Trigger | Scope (branches / paths) | Classification | Justification or exception ID |
+|---|---|---|---|---|
+| | | | docs / PR gate / app quality / heavy integration / manual-deploy | |
+
+## Rule compliance
+
+- [ ] GHU-01: All workflows have explicit narrow triggers.
+- [ ] GHU-02: Any unfiltered `pull_request` trigger is a documented required PR gate.
+- [ ] GHU-03: No duplicate runs for one change.
+- [ ] GHU-04: Documentation-only changes do not start application, deploy or heavy workflows.
+- [ ] GHU-05: Expensive and environment workflows are manual or narrowly approved.
+- [ ] GHU-06: Concurrency with `cancel-in-progress: true` is set where required.
+- [ ] GHU-07: Every job sets `timeout-minutes`.
+- [ ] GHU-08: Minimal `permissions` and actions pinned to commit SHA.
+- [ ] GHU-09: No unapproved schedules, new workflows or temporary workflows.
+- [ ] GHU-10: Local checks run first; changes are pushed in coherent batches.
+- [ ] GHU-11: No unapproved or shared-host runner.
+- [ ] GHU-12: No test, audit, scan or gate is weakened.
+
+## Monthly budget check
+
+| Month | Included Actions minutes | Used | Percent | Top workflow | Action taken |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## Approved exceptions
+
+| Exception ID | Rule | Scope | Approver | Expiry |
+|---|---|---|---|---|
+| | | | | |
+
+## Notes and deviations
+
+-
