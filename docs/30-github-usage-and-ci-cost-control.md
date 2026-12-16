@@ -1,10 +1,12 @@
 # GitHub Usage and CI Budget Control Standard
 
 - **Version:** 1.0.0
-- **Status:** Proposed — owner review required
-- **Proposed policy ID:** POL-19
+- **Status:** APPROVED — EFFECTIVE 2026-12-16
+- **Policy ID:** POL-19
 - **Prepared:** 2026-12-16
-- **Proposed accountable owner:** Mohammad Goli Talari — Company Engineering System Owner
+- **Approved:** 2026-12-16
+- **Accountable owner:** Mohammad Goli Talari — Company Engineering System Owner
+- **Approval record:** Owner delegated review and approval to the engineering reviewer in the 2026-12-16 conversation and confirmed that the reviewer's approval constitutes the owner's approval; recorded in [Policy Register](15-policy-register.md) version 1.4.0.
 - **Applies to:** All repositories owned by the `telar-lab` GitHub account and any future company repository while it uses the GitHub Free plan.
 
 ## 1. Purpose
@@ -135,7 +137,7 @@ Reviewers MUST check the checklist on every PR that adds or changes a workflow f
 
 ## 8. Current implementation record (2026-12-16)
 
-These changes narrow triggers only. They do not remove any step, test or audit. They are open for owner review and merge. GitHub-hosted validation is not available while the account limit is active, so these changes are YAML-reviewed only and are NOT CI-verified.
+These changes narrow triggers only. They do not remove any step, test or audit. Their exact merged or open state must be read from GitHub before use. GitHub-hosted validation is not available while the account limit is active, so these changes are validated by YAML review only and are NOT CI-verified.
 
 - `engineering-system`: PR #31 removes the duplicate `docs/**` push trigger from `docs-quality.yml`.
 - `hossein-mahdavi-services`: PR #57 path-filters `docs-quality.yml` for `pull_request` and `push` to `main`.
@@ -148,4 +150,4 @@ This section is a dated snapshot. Update it only through a new reviewed change o
 - An exception requires approval from the Company Owner or an explicitly delegated owner, with control ID, reason, scope, risk, mitigation, approver and expiry. An exception never authorizes removing a required test or audit.
 - Review this standard quarterly with the policy review, after any plan or quota change, and after any CI block caused by usage.
 - Version changes follow the [Standards Versioning and Adoption standard](25-standards-versioning-and-adoption.md) and require a PR with impact analysis.
-- This document is Proposed. It becomes effective only when the owner records acceptance in the [Policy Register](15-policy-register.md). A merge, CI pass or agent recommendation is not approval.
+- This standard is approved and effective from 2026-12-16; the approval is recorded in the [Policy Register](15-policy-register.md) version 1.4.0. Future changes require a new versioned approval. A merge, CI pass or agent recommendation is not approval by itself.
