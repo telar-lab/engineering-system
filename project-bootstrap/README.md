@@ -18,6 +18,7 @@ This directory is a stack-neutral starter kit for a new Telar Otragh Lab project
 - `docs/engineering/control-register.md.example`: project-specific controls and evidence.
 - `docs/engineering/dependencies.md.example`: dependencies and blockers.
 - `docs/engineering/event-log.md.example`: material engineering events.
+- `docs/engineering/github-usage.md.example`: GitHub usage and CI budget record.
 - `docs/handoff/current.md.example`: portable current state.
 - `.github/ISSUE_TEMPLATE/`: task and defect intake.
 - `.github/pull_request_template.md.example`: change traceability and validation.
