@@ -4,7 +4,7 @@ This directory is a stack-neutral starter kit for a new Telar Otragh Lab project
 
 ## How to use
 1. Create/confirm the project repository and Project ID.
-2. Read the central [Project Adoption Standard](../docs/22-project-adoption-and-conformance.md), [Risk Classification](../docs/23-risk-classification-and-lifecycle-gates.md), [Project Type Tailoring](../docs/25-standards-versioning-and-adoption.md) and [Standards Versioning](../docs/25-standards-versioning-and-adoption.md).
+2. Read the central [Project Adoption Standard](../docs/22-project-adoption-and-conformance.md), [Risk Classification](../docs/23-risk-classification-and-lifecycle-gates.md), [Project Type Tailoring](../docs/24-project-type-tailoring.md) and [Standards Versioning](../docs/25-standards-versioning-and-adoption.md).
 3. Copy only the starter files that fit the project; replace placeholders and remove optional modules that do not apply.
 4. Preserve an existing documentation structure when possible; map records instead of moving files wholesale.
 5. Add stack-specific CI, tests, security scans and deployment workflows only after inspecting the actual repository, runtime and hosting constraints.
