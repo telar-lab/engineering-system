@@ -136,6 +136,10 @@ These standards provide risk-based gates and composable capability profiles for 
 
 The bootstrap kit is stack-neutral and intentionally does not install dependencies, configure secrets, enable platform protection or deploy applications. Select and adapt only applicable records after inspecting the actual project.
 
+## Multi-Device Development and Runner Standard
+- [Multi-Device Development and Runner Standard — proposal / Issue #38](docs/31-multi-device-development-and-runner-standard.md)
+- The proposal defines two full development workstations (MSI and Mac), mobile companion scope, safe Git handoff, workflow portability and mandatory self-hosted-runner security gates. It is not approved/adopted until the change-control process is complete.
+
 ## Engineering System Maintenance
 - [GitHub usage and CI budget control](docs/30-github-usage-and-ci-cost-control.md)
 
