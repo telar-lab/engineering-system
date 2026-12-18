@@ -1,12 +1,12 @@
 # GitHub Usage and CI Budget Control Standard
 
-- **Version:** 1.0.0
-- **Status:** APPROVED — EFFECTIVE 2026-12-16
+- **Version:** 1.1.0
+- **Status:** APPROVED — EFFECTIVE 2026-12-16; GHU-13 addendum APPROVED — EFFECTIVE 2026-12-18
 - **Policy ID:** POL-19
 - **Prepared:** 2026-12-16
 - **Approved:** 2026-12-16
 - **Accountable owner:** Mohammad Goli Talari — Company Engineering System Owner
-- **Approval record:** Owner delegated review and approval to the engineering reviewer in the 2026-12-16 conversation and confirmed that the reviewer's approval constitutes the owner's approval; recorded in [Policy Register](15-policy-register.md) version 1.4.0.
+- **Approval record:** Owner delegated review and approval to the engineering reviewer in the 2026-12-16 conversation and confirmed that the reviewer's approval constitutes the owner's approval; recorded in [Policy Register](15-policy-register.md) version 1.5.0.
 - **Applies to:** All repositories owned by the `telar-lab` GitHub account and any future company repository while it uses the GitHub Free plan.
 
 ## 1. Purpose
@@ -55,6 +55,8 @@ This is dated evidence, not a live dashboard. Re-read GitHub state before making
 **GHU-11 — Runner choice.** Do not add self-hosted or paid runners without owner approval and a security review. A self-hosted machine only needs to be on while jobs run, but queued jobs wait for it; do not install a runner on shared hosting such as cPanel.
 
 **GHU-12 — Preserve every gate.** Usage reduction MUST NOT remove, skip or weaken tests, audits, scans, quality gates or required evidence. Trigger narrowing is the allowed change unless the owner separately approves a change to the gate itself.
+
+**GHU-13 — Controlled self-hosted runner security baseline.** Self-hosted runners MUST satisfy the approval, repository isolation, trusted-code, dedicated OS identity, least-privilege, immutable Action pinning, resource, host-security, evidence, deployment-boundary, incident and expansion controls in [Controlled Self-hosted GitHub Actions Runner Security Baseline](31-self-hosted-runner-security-baseline.md). A successful smoke test does not prove sustained host stability or authorize production/secret-bearing jobs. The initial Otragh runner is a limited pilot only; its QEMU/clocksource reliability risk remains open.
 
 ## 5. Trigger patterns
 
@@ -143,6 +145,8 @@ These changes narrow triggers only. They do not remove any step, test or audit. 
 - `hossein-mahdavi-services`: PR #57 path-filters `docs-quality.yml` for `pull_request` and `push` to `main`.
 - `otragh`: PR #280 adds documentation `paths-ignore` to the `push` trigger on `develop` in `backend-quality.yml` (the required unfiltered `pull_request` gate is kept under GHU-02) and to `frontend-cpanel.yml` on `main`; PR #281 adds the same filter to `frontend-cpanel.yml` on `main` from the `main` base.
 
+- `otragh`: PR #284 merged with private self-hosted runner smoke workflow; run #50325234143 attempt 2 SUCCESS on the dedicated UTM/QEMU Ubuntu VM. The runner is repository-scoped and limited to trusted Otragh CI; sustained clock/kernel stability remains unverified. Otragh PR #285 records the operational runbook and pins `actions/checkout` to an immutable SHA.
+
 This section is a dated snapshot. Update it only through a new reviewed change or record later results in the event log.
 
 ## 9. Exceptions, review and change control
@@ -150,4 +154,4 @@ This section is a dated snapshot. Update it only through a new reviewed change o
 - An exception requires approval from the Company Owner or an explicitly delegated owner, with control ID, reason, scope, risk, mitigation, approver and expiry. An exception never authorizes removing a required test or audit.
 - Review this standard quarterly with the policy review, after any plan or quota change, and after any CI block caused by usage.
 - Version changes follow the [Standards Versioning and Adoption standard](25-standards-versioning-and-adoption.md) and require a PR with impact analysis.
-- This standard is approved and effective from 2026-12-16; the approval is recorded in the [Policy Register](15-policy-register.md) version 1.4.0. Future changes require a new versioned approval. A merge, CI pass or agent recommendation is not approval by itself.
+- This standard v1.0.0 was approved and effective from 2026-12-16. Version 1.1.0 adds GHU-13, approved and effective 2026-12-18 for the scoped Otragh pilot; the approval is recorded in the [Policy Register](15-policy-register.md) version 1.5.0. Future changes require a new versioned approval. A merge, CI pass or agent recommendation is not approval by itself.
