@@ -4,9 +4,9 @@
 - **Status:** APPROVED — EFFECTIVE 2026-12-16; GHU-13 addendum APPROVED — EFFECTIVE 2026-12-18
 - **Policy ID:** POL-19
 - **Prepared:** 2026-12-16
-- **Approved:** 2026-12-16
+- **Approved:** 2026-12-16 (v1.0.0); 2026-12-18 (v1.1.0 / GHU-13)
 - **Accountable owner:** Mohammad Goli Talari — Company Engineering System Owner
-- **Approval record:** Owner delegated review and approval to the engineering reviewer in the 2026-12-16 conversation and confirmed that the reviewer's approval constitutes the owner's approval; recorded in [Policy Register](15-policy-register.md) version 1.5.0.
+- **Approval record:** Owner delegated review and approval to the engineering reviewer in the 2026-12-16 conversation and confirmed that the reviewer's approval constitutes the owner's approval. GHU-13 v1.1.0 was separately approved for the scoped Otragh pilot on 2026-12-18; both decisions are recorded in [Policy Register](15-policy-register.md) version 1.5.0.
 - **Applies to:** All repositories owned by the `telar-lab` GitHub account and any future company repository while it uses the GitHub Free plan.
 
 ## 1. Purpose
