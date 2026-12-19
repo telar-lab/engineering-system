@@ -81,6 +81,7 @@ The catalogue intentionally does not create separate Skills for every technology
 | Company strategy, market, competition, pricing hypotheses | business-strategy-and-market-intelligence | product-management, cost-and-resource-optimization |
 | Offer, product discovery, roadmap, prioritization | product-management | business-strategy-and-market-intelligence, requirements-and-systems-analysis |
 | Project planning, client delivery and handoff | project-and-delivery-management | product-management, sales-and-crm, documentation-engineering, release-management |
+| Project planning, client delivery and handoff | project-and-delivery-management | product-management, sales-and-crm, documentation-engineering, release-management |
 | Lead acquisition and sales operations | marketing-and-growth, sales-and-crm | content-strategy-and-seo, customer-success-and-support |
 | Content, organic search and discoverability | content-strategy-and-seo | marketing-and-growth, product-management |
 | Customer onboarding, support and retention | customer-success-and-support | sales-and-crm, incident-management |
