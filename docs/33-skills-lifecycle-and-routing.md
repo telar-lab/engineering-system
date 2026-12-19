@@ -27,6 +27,7 @@ Do not load the whole library. Do not invoke an orchestrator for a one-step task
 | Market / customer discovery | business-strategy-and-market-intelligence + product-management | research, interviews, competitive evidence or prioritization is required |
 | Sales / acquisition | sales-and-crm or marketing-and-growth | content, SEO, onboarding or support workflows are involved |
 | Product definition | product-management | requirements, process maps, domain rules or technical feasibility need deeper analysis |
+| Project/client delivery | project-and-delivery-management | milestones, capacity, dependencies, risk, scope changes or handoff need active coordination |
 | Requirements baseline | requirements-and-systems-analysis | system boundaries, data, integrations or NFRs need formalization |
 | UX/product design | product-design-workflow | use the named design specialists in its sequence |
 | Architecture | software-architecture | security, data, performance, platform or AI constraints affect trade-offs |
@@ -40,7 +41,7 @@ Do not load the whole library. Do not invoke an orchestrator for a one-step task
 ## 3. Common workflow recipes
 
 ### New software product
-`agent-operating-protocol → business-strategy-and-market-intelligence → product-management → requirements-and-systems-analysis → software-architecture → product-design-workflow (if UI) → implementation specialists → quality/security/accessibility/performance as applicable → devops-sre → documentation-engineering → release-management`
+`agent-operating-protocol → business-strategy-and-market-intelligence → product-management → requirements-and-systems-analysis → software-architecture → project-and-delivery-management → product-design-workflow (if UI) → implementation specialists → quality/security/accessibility/performance as applicable → devops-sre → documentation-engineering → release-management`
 
 ### Small scoped feature
 `agent-operating-protocol → relevant implementation Skill → quality-engineering → documentation-engineering`
