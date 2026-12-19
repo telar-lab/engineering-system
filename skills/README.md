@@ -1,6 +1,6 @@
 # Company Engineering Skills Catalogue
 
-**Proposed catalogue:** 34 Skills  
+**Proposed catalogue:** 35 Skills  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
 **Governance:** [Company Skills Governance](../docs/17-skills-governance.md)  
 **Architecture:** [Company Skills Architecture](../docs/32-company-skills-architecture.md)  
@@ -19,6 +19,7 @@ This is the single canonical source for company-wide Skills. Project repositorie
 |---|---|
 | [business-strategy-and-market-intelligence](business-strategy-and-market-intelligence/SKILL.md) | Strategy, market/competitor research, business models, pricing hypotheses and unit economics |
 | [product-management](product-management/SKILL.md) | Product discovery, requirements, prioritization, roadmap and acceptance |
+| [project-and-delivery-management](project-and-delivery-management/SKILL.md) | Project planning, milestones, dependencies, risk, status, change control and handoff |
 | [requirements-and-systems-analysis](requirements-and-systems-analysis/SKILL.md) | Process analysis, domain rules, system requirements and traceability |
 | [sales-and-crm](sales-and-crm/SKILL.md) | Lead lifecycle, CRM, pipeline, proposals and sales measurement |
 | [marketing-and-growth](marketing-and-growth/SKILL.md) | Positioning, acquisition, campaigns and growth experiments |
