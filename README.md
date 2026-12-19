@@ -90,7 +90,7 @@
 
 
 ## Company Engineering Skills
-The proposed 35-Skill company library is governed by [Skill Governance](docs/17-skills-governance.md), organized by [Company Skills Architecture](docs/32-company-skills-architecture.md), indexed in [skills/](skills/README.md), and routed by [Skills Lifecycle & Routing](docs/33-skills-lifecycle-and-routing.md). [Product Design Workflow](docs/28-product-design-workflow.md) defines the design-to-code lifecycle; [Skills Validation & Distribution](docs/29-skills-validation-and-distribution.md) defines structural, specialist, behavioral and host-adoption gates. The canonical library is not automatically activated in every host; consult the lifecycle and exact release evidence before claiming adoption.
+The proposed 38-Skill company library is governed by [Skill Governance](docs/17-skills-governance.md), organized by [Company Skills Architecture](docs/32-company-skills-architecture.md), indexed in [skills/](skills/README.md), and routed by [Skills Lifecycle & Routing](docs/33-skills-lifecycle-and-routing.md). [Product Design Workflow](docs/28-product-design-workflow.md) defines the design-to-code lifecycle; [Skills Validation & Distribution](docs/29-skills-validation-and-distribution.md) defines structural, specialist, behavioral and host-adoption gates. The canonical library is not automatically activated in every host; consult the lifecycle and exact release evidence before claiming adoption.
 
 ## Project Engineering Profiles
 See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
