@@ -66,3 +66,15 @@
 | 2026-12-12 | engineering-system | Dama Gostar adoption progress | Project-local adoption records merged in HM-SERVICE-001 PR #46 and handoff/event-log synchronization merged in PR #47. | Project main SHA `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`; PR #46 exact/post CI #48964921908 / #48965037651 passed; PR #47 exact/post CI #48965117288 / #48965166007 passed. Project outcome PARTIAL; R1/R2 pilot evidence remains outstanding. |
 
 | 2026-12-18 | engineering-system / portfolio | POL-20 approval and adoption rollout | Approved and recorded POL-20 v1.0.0 in Policy Register v1.5.0; opened central PR #41 and local adoption PRs Dama #58 and Sania #5. Central run #310 and Dama run #527 failed before runner allocation (`runner_id=0`, `steps=[]`); Sania returned no PR workflow run. Otragh remains PAUSED and unchanged; ResearchOS repository mapping remains unresolved. | Central PR #41 head `aea6ca0ea3a502cee93b321a5674d610f5619d7d`; Dama PR #58 head `b41973eaafcab62ae3d4a017585eaf8f1f594bd9`; Sania PR #5 head `ee65037913e91a2884bfbce81f146d67e0337b70`. | Central policy approved; all three PRs remain open/unmerged; no CI PASS or project conformance claim. |
+
+## 2026-12-19 — Company Skills Architecture v2 consolidation
+
+- Workstream branch: `feat/company-skills-architecture-v2`, based on `docs/pol-20-agent-api-efficiency` (POL-20 policy proposal branch / PR #41 dependency).
+- Reconciled the earlier design-to-code Skills workstream (15-Skill proposal, product-design-workflow, design-system-engineering, visual-design-qa, docs/28, docs/29 and structural validator) with the newer POL-20 baseline. The older PR #27 remains a separate historical Draft until its live state is refreshed; no claim of merge/release is made.
+- Expanded the canonical proposal to 34 Skills across universal operations, business/product/customer lifecycle, design, software/data engineering, quality/security/platform operations, AI/knowledge systems and documentation/release.
+- Added company Skills architecture (docs/32), lifecycle/routing guide (docs/33), complete catalogue index, full 34-Skill behavioral test matrix and structural validation workflow.
+- Updated Skills Governance to v1.2.0 and Agent Operating Protocol to v1.1.0; retained POL-20 boundaries and no-repeat/API-efficiency requirements.
+- Source-read structural audit executed across all 34 Skill files: 34/34 passed frontmatter delimiter, description, SemVer, owner, reviewed date, inputs/entry conditions, at least three workflow steps, guardrails and outputs/completion criteria checks. This is a source-read check, not execution of `scripts/validate_skills.py` or `scripts/validate_docs.py`.
+- Hosted exact-head CI, complete local validators, independent specialist review and host behavioral activation tests remain pending. No Skill is Approved, Merged, Released, Adopted or Behaviorally Verified by this entry.
+- No project repository, application source, Production environment, billing, account access or external customer system was changed.
+
