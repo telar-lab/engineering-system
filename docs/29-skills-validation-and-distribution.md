@@ -134,3 +134,15 @@ The workstream may be declared **centrally released** only when:
 - adoption guidance pins the release and records host/project installation evidence.
 
 Missing host activation evidence prevents claims of universal availability. Missing runner execution prevents claims of hosted CI PASS. No stage may be silently waived.
+
+## 9. Latest consolidated checkpoint — 2026-12-19
+
+- Current proposal: **38 Skills**; Governance v1.2.3, architecture v1.0.2, routing v1.0.1 and this validation standard v1.1.2.
+- Source-read structural audit: 35 existing Skills plus 3 new business/privacy Skills passed the required metadata, input, workflow, guardrail and output checks (38/38). This is a source-read audit, not a local execution of the Python script.
+- Exact PR #42 head: `f95c3d0c24517c606dc53a5a2a6309ead2e44104`.
+- GitHub Actions Documentation Quality run #326 failed before any job step ran; job steps were empty. This is BLOCKED / NOT VERIFIED, not a content-test failure and not a PASS.
+- The approved/effective POL-15 Product Design, UX & UI Engineering Standard is preserved in the consolidated branch.
+- Prior PR #27 is closed as superseded by PR #42. Its separate proposed Free-Tier Operating Policy was intentionally excluded and remains a separate, unapproved policy item on the historical branch.
+- The central Otragh self-hosted runner is repository-scoped and not authorized for this repository. Do not route central Skill validation to it. The MSI workstation is not yet verified as an approved central CI runner.
+- Independent specialist review and host behavioral activation remain NOT RUN. No Skill is Approved, Released, Adopted or Behaviorally Verified by this proposal.
+
