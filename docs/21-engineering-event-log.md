@@ -79,3 +79,11 @@
 - No project repository, application source, Production environment, billing, account access or external customer system was changed.
 
 - Central Skills Architecture v2 Draft PR created: [PR #42](https://github.com/telar-lab/engineering-system/pull/42), head `c3c27a8c59db0ec39b4d7065a684fc05bb2b4c53`, stacked on PR #41's `docs/pol-20-agent-api-efficiency` branch. PR #42 is open/Draft/unmerged; no workflow run was returned at the first exact-head lookup. Keep hosted CI NOT VERIFIED until a run with executable steps is observed.
+
+## 2026-12-19 — Project delivery Skill added; catalogue corrected to 35
+
+- Added `project-and-delivery-management` as a distinct capability for milestones, dependencies, risk, capacity, scope control, evidence-based status and handoff; it is not duplicated by product management or sales.
+- Updated Governance to v1.2.1, architecture, lifecycle routing, catalogue index, README and the behavioral test matrix to 35 Skills.
+- The 34 previously audited Skills passed the source-read structural checks in four batches; the additional Skill separately passed the same metadata/input/workflow/guardrail/output checks. Aggregate source-read result: **35/35**. This is not a Python validator execution or documentation link check.
+- PR #42 current head before this log entry: `c12d914482c138cc6eafde3e030f2e1124e22587`; PR remains Draft/open/unmerged and stacked on PR #41. Hosted CI, specialist review and host activation remain NOT VERIFIED / NOT RUN.
+
