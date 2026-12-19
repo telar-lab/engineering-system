@@ -43,6 +43,8 @@
 | Standards Versioning & Adoption | [25-standards-versioning-and-adoption](docs/25-standards-versioning-and-adoption.md) |
 | GitHub Usage & CI Budget Control | [30-github-usage-and-ci-cost-control](docs/30-github-usage-and-ci-cost-control.md) |
 | Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |
+| Company Skills Architecture | [32-company-skills-architecture](docs/32-company-skills-architecture.md) |
+| Skills Lifecycle & Routing | [33-skills-lifecycle-and-routing](docs/33-skills-lifecycle-and-routing.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -88,7 +90,7 @@
 
 
 ## Company Engineering Skills
-The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17-skills-governance.md) and stored under [`skills/`](skills/). Each skill has a `SKILL.md`, semantic version and explicit authority guardrails.
+The proposed 34-Skill company library is governed by [Skill Governance](docs/17-skills-governance.md), organized by [Company Skills Architecture](docs/32-company-skills-architecture.md), indexed in [skills/](skills/README.md), and routed by [Skills Lifecycle & Routing](docs/33-skills-lifecycle-and-routing.md). [Product Design Workflow](docs/28-product-design-workflow.md) defines the design-to-code lifecycle; [Skills Validation & Distribution](docs/29-skills-validation-and-distribution.md) defines structural, specialist, behavioral and host-adoption gates. The canonical library is not automatically activated in every host; consult the lifecycle and exact release evidence before claiming adoption.
 
 ## Project Engineering Profiles
 See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
