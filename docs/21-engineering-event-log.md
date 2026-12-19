@@ -78,3 +78,4 @@
 - Hosted exact-head CI, complete local validators, independent specialist review and host behavioral activation tests remain pending. No Skill is Approved, Merged, Released, Adopted or Behaviorally Verified by this entry.
 - No project repository, application source, Production environment, billing, account access or external customer system was changed.
 
+- Central Skills Architecture v2 Draft PR created: [PR #42](https://github.com/telar-lab/engineering-system/pull/42), head `c3c27a8c59db0ec39b4d7065a684fc05bb2b4c53`, stacked on PR #41's `docs/pol-20-agent-api-efficiency` branch. PR #42 is open/Draft/unmerged; no workflow run was returned at the first exact-head lookup. Keep hosted CI NOT VERIFIED until a run with executable steps is observed.
