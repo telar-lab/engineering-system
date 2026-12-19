@@ -1,6 +1,6 @@
 # Company Engineering Skills Governance
 
-**Version:** 1.2.2  
+**Version:** 1.2.3  
 **Prepared:** 2026-12-19  
 **Status:** Proposed controlled catalogue — approval and release pending  
 **Canonical location:** `skills/`  
@@ -10,7 +10,7 @@ Skills are reusable, versioned instructions that help humans and agents perform 
 
 ## 1. Canonical catalogue
 
-The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The current proposal contains 35 Skills:
+The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The current proposal contains 38 Skills:
 
 ### Universal operating protocol
 - [agent-operating-protocol](../skills/agent-operating-protocol/SKILL.md) — mandatory documentation-first orientation, Skill selection, safe autonomous execution, approval boundaries and API/token efficiency.
@@ -19,6 +19,8 @@ The central `telar-lab/engineering-system` repository is the only canonical sour
 - [business-strategy-and-market-intelligence](../skills/business-strategy-and-market-intelligence/SKILL.md) — strategy, market/competitor evidence, business models, pricing hypotheses and unit economics.
 - [product-management](../skills/product-management/SKILL.md) — product discovery, requirements, prioritization, roadmap and acceptance.
 - [project-and-delivery-management](../skills/project-and-delivery-management/SKILL.md) — project planning, dependencies, risk, capacity, status, scope control and handoff.
+- [finance-and-commercial-operations](../skills/finance-and-commercial-operations/SKILL.md) — budgets, cash flow, project margin, invoicing, receivables and commercial reporting.
+- [contract-and-legal-operations](../skills/contract-and-legal-operations/SKILL.md) — contract lifecycle, obligation tracking, change orders and qualified legal-review handoff.
 - [requirements-and-systems-analysis](../skills/requirements-and-systems-analysis/SKILL.md) — workflows, domain rules, requirements and traceability.
 - [sales-and-crm](../skills/sales-and-crm/SKILL.md) — lead lifecycle, pipeline, CRM, proposals and sales measurement.
 - [marketing-and-growth](../skills/marketing-and-growth/SKILL.md) — positioning, acquisition, campaigns and growth experiments.
@@ -45,6 +47,7 @@ The central `telar-lab/engineering-system` repository is the only canonical sour
 - [accessibility-engineering](../skills/accessibility-engineering/SKILL.md) — semantic, keyboard, assistive technology, contrast and inclusive interaction.
 - [performance-engineering](../skills/performance-engineering/SKILL.md) — measured application, API, database and capacity performance.
 - [security-engineering](../skills/security-engineering/SKILL.md) — threat modeling, privacy, secure design and vulnerability handling.
+- [privacy-and-data-governance](../skills/privacy-and-data-governance/SKILL.md) — data inventory, privacy-by-design, retention, processors and data-governance controls.
 - [devops-sre](../skills/devops-sre/SKILL.md) — environments, CI/CD, hosting, observability and operational readiness.
 - [git-and-github-operations](../skills/git-and-github-operations/SKILL.md) — safe Git, branch, PR, review, merge and API/CLI operations.
 - [incident-management](../skills/incident-management/SKILL.md) — incident response, stabilization, restoration and postmortems.
@@ -156,4 +159,4 @@ Review quarterly and after material policy, security, provider, model, host-disc
 
 ## 9. Current proposal state
 
-The 35-Skill architecture, routing, validator and documentation are being consolidated on a dedicated branch alongside POL-20. This is an authored proposal, not yet approved, merged, released, adopted or behaviorally verified. See the active central PR and its exact-head evidence for current state.
+The 38-Skill architecture, routing, validator and documentation are being consolidated on a dedicated branch alongside POL-20. This is an authored proposal, not yet approved, merged, released, adopted or behaviorally verified. See the active central PR and its exact-head evidence for current state.
