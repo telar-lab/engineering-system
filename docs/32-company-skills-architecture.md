@@ -1,0 +1,149 @@
+# Company Skills Architecture
+
+**Version:** 1.0.0  
+**Status:** Proposed controlled architecture — subject to central PR review and approval  
+**Prepared:** 2026-12-19  
+**Owner:** Company Engineering System Owner  
+**Canonical implementation:** `skills/`  
+**Applies to:** All current and future Telar Otagh Lab functions, products and delivery projects.
+
+## 1. Purpose and design principles
+
+The Company Skills Library is the reusable execution layer between company policy/standards and day-to-day human or agent work. It should make the right specialist method discoverable and executable without creating a monolithic instruction, duplicating standards or granting new authority.
+
+Principles:
+1. **Policy first:** Policies, contracts, project instructions and human approvals outrank Skills. A Skill never grants permission.
+2. **One canonical source:** Shared Skills are maintained only in this repository. Project copies are pinned installations, not forks.
+3. **Focused scope:** One Skill owns one coherent capability. Orchestrators sequence specialist Skills; they do not duplicate their detailed workflows.
+4. **Progressive disclosure:** Keep `SKILL.md` actionable and concise; move deep reference material, templates and scripts into supporting files only when they add value.
+5. **Evidence over assertion:** Inputs, outputs, completion criteria, stop conditions and evidence are explicit.
+6. **Project tailoring:** The process is shared; brand, stack, architecture, providers, customer commitments and project constraints remain project-specific.
+7. **Host portability:** A GitHub file is not automatically installed or activated in every assistant/agent host.
+8. **Risk-based adoption:** Load only Skills needed for the task and its actual risk/dependencies.
+
+## 2. Architecture layers
+
+### Layer A — Universal operating protocol
+- `agent-operating-protocol`: mandatory orientation, source-of-truth lookup, Skill selection, safe autonomous execution, evidence, approvals and API efficiency.
+
+### Layer B — Business and product capabilities
+- `business-strategy-and-market-intelligence`
+- `product-management`
+- `requirements-and-systems-analysis`
+- `sales-and-crm`
+- `marketing-and-growth`
+- `content-strategy-and-seo`
+- `customer-success-and-support`
+
+### Layer C — Product experience and design
+- `product-design-workflow` (orchestrator)
+- `ux-ui-engineering`
+- `design-system-engineering`
+- `visual-design-qa`
+
+### Layer D — Software and data engineering
+- `software-architecture`
+- `frontend-engineering`
+- `backend-engineering`
+- `api-and-integration-engineering`
+- `database-engineering`
+- `data-analytics-engineering`
+- `mobile-and-cross-platform-engineering` (optional capability when a project has a mobile/native/PWA requirement)
+
+### Layer E — Quality, security and platform operations
+- `quality-engineering`
+- `accessibility-engineering`
+- `performance-engineering`
+- `security-engineering`
+- `devops-sre`
+- `git-and-github-operations`
+- `incident-management`
+- `backup-and-disaster-recovery`
+- `cost-and-resource-optimization`
+
+### Layer F — AI and knowledge systems
+- `ai-engineering`
+- `rag-and-knowledge-systems`
+- `agent-orchestration-and-tooling`
+- `ai-evaluation-and-observability`
+
+### Layer G — Knowledge and delivery
+- `documentation-engineering`
+- `release-management`
+
+The catalogue intentionally does not create separate Skills for every technology, framework, provider or feature. Those belong in project profiles, references, examples or narrowly scoped supporting material unless a genuinely independent workflow emerges.
+
+## 3. Capability coverage
+
+| Lifecycle / business capability | Primary Skill(s) | Typical supporting Skills |
+|---|---|---|
+| Company strategy, market, competition, pricing hypotheses | business-strategy-and-market-intelligence | product-management, cost-and-resource-optimization |
+| Offer, product discovery, roadmap, prioritization | product-management | business-strategy-and-market-intelligence, requirements-and-systems-analysis |
+| Lead acquisition and sales operations | marketing-and-growth, sales-and-crm | content-strategy-and-seo, customer-success-and-support |
+| Content, organic search and discoverability | content-strategy-and-seo | marketing-and-growth, product-management |
+| Customer onboarding, support and retention | customer-success-and-support | sales-and-crm, incident-management |
+| Requirements and process/system analysis | requirements-and-systems-analysis | product-management, software-architecture |
+| UX discovery through design-to-code | product-design-workflow | ux-ui-engineering, design-system-engineering, frontend-engineering, quality-engineering, visual-design-qa |
+| Architecture and technical decisions | software-architecture | security-engineering, performance-engineering, devops-sre |
+| Frontend/web implementation | frontend-engineering | accessibility-engineering, performance-engineering, quality-engineering |
+| Backend/domain/API implementation | backend-engineering | api-and-integration-engineering, database-engineering, security-engineering |
+| Data model and migrations | database-engineering | backend-engineering, backup-and-disaster-recovery |
+| Reporting, events and analytics | data-analytics-engineering | database-engineering, product-management |
+| Mobile/native/PWA | mobile-and-cross-platform-engineering | frontend-engineering, backend-engineering, accessibility-engineering |
+| Testing and acceptance | quality-engineering | accessibility-engineering, performance-engineering, visual-design-qa |
+| Security and privacy | security-engineering | api-and-integration-engineering, ai-engineering |
+| CI/CD, hosting and reliability | devops-sre | git-and-github-operations, backup-and-disaster-recovery, cost-and-resource-optimization |
+| Git, branches, PRs and merge operations | git-and-github-operations | agent-operating-protocol, quality-engineering |
+| Incident response and recovery | incident-management | security-engineering, devops-sre, backup-and-disaster-recovery |
+| Backup and disaster recovery | backup-and-disaster-recovery | database-engineering, devops-sre |
+| Infrastructure/API/AI/CI spend | cost-and-resource-optimization | devops-sre, ai-engineering |
+| AI feature and model selection | ai-engineering | ai-evaluation-and-observability, security-engineering |
+| Knowledge retrieval and grounded answers | rag-and-knowledge-systems | ai-engineering, security-engineering, data-analytics-engineering |
+| Multi-agent and tool workflow | agent-orchestration-and-tooling | ai-engineering, security-engineering, ai-evaluation-and-observability |
+| AI quality and operational traces | ai-evaluation-and-observability | ai-engineering, quality-engineering |
+| Documentation, handoff and decisions | documentation-engineering | agent-operating-protocol, software-architecture |
+| Release readiness and controlled rollout | release-management | quality-engineering, security-engineering, devops-sre |
+
+## 4. Mandatory Skill contract
+
+Every Skill must contain:
+- Valid YAML frontmatter: stable `name`, trigger-oriented `description`, SemVer `version`, accountable role `owner`, ISO `reviewed` date and relevant `standards`.
+- Purpose and scope, including what it does not own where overlap is likely.
+- Required inputs and prerequisites.
+- Ordered, actionable workflow.
+- Required outputs and observable completion criteria.
+- Guardrails, stop/escalation conditions and explicit authority boundaries.
+- Named dependencies and sequence where it orchestrates or depends on other Skills.
+- References/templates/scripts only when needed; links must resolve.
+- Version/change history in the central catalogue release record.
+
+Skills must not embed secrets, customer-specific confidential data, unverified provider instructions or claims of universal host activation.
+
+## 5. Selection and execution model
+
+1. Load `agent-operating-protocol` for every material task.
+2. Identify the task's lifecycle stage, expected artifact, project capability profile and risk class.
+3. Select one primary Skill; add only necessary specialist Skills and explicit dependencies.
+4. For multi-stage work, use the relevant orchestrator (currently `product-design-workflow`) and keep specialist execution in focused Skills.
+5. Use project profile and repository standards to tailor tools, stack and acceptance.
+6. Record any missing Skill/host capability as a limitation; do not invent an invoked specialist.
+7. Do not load every Skill by default. Unused catalogue entries remain discoverable but inactive.
+
+## 6. Deliberate boundaries and non-goals
+
+- This library is not a substitute for company policies, project profiles, contracts, qualified professional advice or human decision rights.
+- It does not assert ISO/IEC, SOC 2, PCI DSS, GDPR or other legal/certification compliance.
+- It does not define one shared stack, visual identity, provider or deployment topology.
+- It does not authorize Production, payments, customer communications, public publication, spending, access changes, data deletion or risk acceptance.
+- Legal, tax, accounting, investment and regulated advice remain outside autonomous Skill authority and require qualified human review.
+- Skills do not replace product-specific runbooks, API documentation, provider manuals or code-level source of truth.
+
+## 7. Extension and retirement criteria
+
+Add a new Skill only when the capability has a distinct trigger, workflow, accountable owner, output and quality/authority boundary that cannot be maintained clearly within an existing Skill. Otherwise extend the existing Skill or add a reference.
+
+Retire or merge Skills when triggers overlap materially, no independent owner/workflow exists, the capability is obsolete or maintenance cost exceeds value. Preserve redirects/migration notes and update routing/tests before removal.
+
+## 8. Governance status
+
+This architecture and the 34-Skill catalogue are proposed in a controlled branch. They are not effective company-wide until the relevant PR is reviewed, approved, merged and released through the central governance process. Structural validation, specialist review, behavioral host tests and adoption are separate states.
