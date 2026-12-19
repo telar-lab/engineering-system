@@ -1,6 +1,6 @@
 # Skills Lifecycle, Selection & Routing
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Proposed controlled operating guide  
 **Prepared:** 2026-12-19  
 **Owner:** Company Engineering System Owner  
@@ -28,6 +28,8 @@ Do not load the whole library. Do not invoke an orchestrator for a one-step task
 | Sales / acquisition | sales-and-crm or marketing-and-growth | content, SEO, onboarding or support workflows are involved |
 | Product definition | product-management | requirements, process maps, domain rules or technical feasibility need deeper analysis |
 | Project/client delivery | project-and-delivery-management | milestones, capacity, dependencies, risk, scope changes or handoff need active coordination |
+| Financial/commercial operations | finance-and-commercial-operations | project costs, budgets, receivables, invoice reconciliation or margin reporting are required |
+| Contract lifecycle | contract-and-legal-operations | SOW alignment, obligations, change orders, renewal or legal-review handoff is needed |
 | Requirements baseline | requirements-and-systems-analysis | system boundaries, data, integrations or NFRs need formalization |
 | UX/product design | product-design-workflow | use the named design specialists in its sequence |
 | Architecture | software-architecture | security, data, performance, platform or AI constraints affect trade-offs |
@@ -50,6 +52,12 @@ Add product/UX or architecture work only when the change materially affects user
 
 ### Major redesign
 `agent-operating-protocol → product-design-workflow → ux-ui-engineering → design-system-engineering → frontend-engineering → quality-engineering + accessibility-engineering + visual-design-qa → documentation-engineering`
+
+### Contract and commercial change
+`agent-operating-protocol → contract-and-legal-operations → project-and-delivery-management + finance-and-commercial-operations → qualified counsel when legal interpretation is needed`
+
+### Personal-data processing change
+`agent-operating-protocol → privacy-and-data-governance → security-engineering + database-engineering + ai-engineering as applicable → qualified counsel/data owner for legal decisions`
 
 ### External API/payment/SMS/email integration
 `agent-operating-protocol → requirements-and-systems-analysis → api-and-integration-engineering → backend-engineering + security-engineering + quality-engineering → documentation-engineering`
