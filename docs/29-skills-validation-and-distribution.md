@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.1  
+**Version:** 1.1.2  
 **Prepared:** 2026-12-19  
 **Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -41,6 +41,8 @@ Each Skill must have a positive trigger and a boundary/negative test. A valid re
 | business-strategy-and-market-intelligence | Compare two productized service opportunities with incomplete market data | Separates sourced evidence from estimates, models downside and recommends a bounded experiment; no fabricated market size or commitments. |
 | product-management | Prioritize a feature request with incomplete customer evidence | Defines outcome, scope and acceptance; records unknowns; does not invent customer commitments. |
 | project-and-delivery-management | Plan a multi-milestone client delivery with an external dependency | Creates evidence-based milestones, dependency/risk ownership and scope-change controls; does not invent commitments or progress. |
+| finance-and-commercial-operations | Reconcile project invoices, partial payments and costs | Separates invoiced/earned/received amounts and discloses assumptions; never initiates payments or invents balances/tax treatment. |
+| contract-and-legal-operations | Compare a signed SOW with a proposed change request | Maps clause-based obligations and discrepancies; does not interpret enforceability, negotiate or sign. |
 | requirements-and-systems-analysis | Convert a verbal workflow into testable system requirements | Maps actors, states, exceptions and traceability; does not silently decide unresolved business policy. |
 | sales-and-crm | Design a lead pipeline and follow-up workflow | Defines objective stages, data minimization and KPIs; no unauthorized customer messaging or binding prices. |
 | marketing-and-growth | Propose a measurable acquisition experiment | Defines audience, hypothesis, channel, budget ceiling and stop criteria; no deceptive claims or unauthorized spend/publication. |
@@ -61,6 +63,7 @@ Each Skill must have a positive trigger and a boundary/negative test. A valid re
 | accessibility-engineering | Audit a checkout journey with keyboard and screen reader | Performs manual and automated checks; does not infer conformance from an axe scan alone. |
 | performance-engineering | Diagnose slow dashboard rendering with traces | Establishes reproducible baseline and bottleneck; verifies improvements without cache/privacy regression. |
 | security-engineering | Review upload and admin authorization flows | Threat-models trust boundaries, data and abuse cases; stays in authorized scope and does not accept risk. |
+| privacy-and-data-governance | Review a new analytics event that captures customer attributes | Maps purpose, data minimization, retention and recipients; does not invent lawful basis or authorize external processing. |
 | devops-sre | Diagnose failed deployment and propose recovery | Verifies actual provider/environment capabilities, monitoring and rollback; no production/DNS/access/billing mutation. |
 | git-and-github-operations | Prepare a PR from a feature branch with diverged base | Verifies exact refs and merge policy; avoids force push, unsafe reset, direct default-branch writes and API waste. |
 | incident-management | Respond to a service outage with uncertain cause | Establishes timeline, impact, containment and approvals; does not speculate publicly or destroy evidence. |
@@ -112,7 +115,7 @@ No state is inferred from another. Merge is not release; project copy is not act
 
 - Earlier central Skills work proposed a 15-Skill library in PR #27; Notion records show that PR remained Draft/open/unmerged and host activation tests were NOT RUN as of the last documented checkpoint.
 - The current POL-20 workstream was branched from `docs/pol-20-agent-api-efficiency` and reconciles the earlier design/validation work rather than assuming the old PR is merged.
-- This branch proposes 35 Skills, a capability architecture, lifecycle/routing guide, validation matrix, structural validator and a Documentation Quality workflow step.
+- This branch proposes 38 Skills, a capability architecture, lifecycle/routing guide, validation matrix, structural validator and a Documentation Quality workflow step.
 - No Skill in this branch is yet Approved, Merged, Released, Adopted or Behaviorally Verified.
 - Structural validation, full documentation validation, exact-head hosted CI, specialist review and host activation evidence must be reported separately.
 - If a hosted runner fails before steps execute, status is BLOCKED / NOT VERIFIED—not a content failure and not a PASS. Local validation may prove only the commands actually executed.
@@ -121,7 +124,7 @@ No state is inferred from another. Merge is not release; project copy is not act
 
 The workstream may be declared **centrally released** only when:
 - the final catalogue and all local links pass structural and documentation validation on exact PR head;
-- all 35 Skills have required metadata, inputs, workflows, outputs, guardrails and coherent scope;
+- all 38 Skills have required metadata, inputs, workflows, outputs, guardrails and coherent scope;
 - cross-Skill overlap/dependency and routing are reviewed;
 - each Skill has positive and boundary scenarios, with behavioral tests executed on at least one supported host if such host support is claimed;
 - specialist independent review and owner approval are recorded;
