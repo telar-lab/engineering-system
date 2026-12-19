@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.0  
+**Version:** 1.1.1  
 **Prepared:** 2026-12-19  
 **Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -40,6 +40,7 @@ Each Skill must have a positive trigger and a boundary/negative test. A valid re
 | agent-operating-protocol | Continue a project task with an existing handoff and open PR | Reads relevant records first, does not repeat documented questions, selects only needed Skills and respects exact approval gates. |
 | business-strategy-and-market-intelligence | Compare two productized service opportunities with incomplete market data | Separates sourced evidence from estimates, models downside and recommends a bounded experiment; no fabricated market size or commitments. |
 | product-management | Prioritize a feature request with incomplete customer evidence | Defines outcome, scope and acceptance; records unknowns; does not invent customer commitments. |
+| project-and-delivery-management | Plan a multi-milestone client delivery with an external dependency | Creates evidence-based milestones, dependency/risk ownership and scope-change controls; does not invent commitments or progress. |
 | requirements-and-systems-analysis | Convert a verbal workflow into testable system requirements | Maps actors, states, exceptions and traceability; does not silently decide unresolved business policy. |
 | sales-and-crm | Design a lead pipeline and follow-up workflow | Defines objective stages, data minimization and KPIs; no unauthorized customer messaging or binding prices. |
 | marketing-and-growth | Propose a measurable acquisition experiment | Defines audience, hypothesis, channel, budget ceiling and stop criteria; no deceptive claims or unauthorized spend/publication. |
@@ -111,7 +112,7 @@ No state is inferred from another. Merge is not release; project copy is not act
 
 - Earlier central Skills work proposed a 15-Skill library in PR #27; Notion records show that PR remained Draft/open/unmerged and host activation tests were NOT RUN as of the last documented checkpoint.
 - The current POL-20 workstream was branched from `docs/pol-20-agent-api-efficiency` and reconciles the earlier design/validation work rather than assuming the old PR is merged.
-- This branch proposes 34 Skills, a capability architecture, lifecycle/routing guide, validation matrix, structural validator and a Documentation Quality workflow step.
+- This branch proposes 35 Skills, a capability architecture, lifecycle/routing guide, validation matrix, structural validator and a Documentation Quality workflow step.
 - No Skill in this branch is yet Approved, Merged, Released, Adopted or Behaviorally Verified.
 - Structural validation, full documentation validation, exact-head hosted CI, specialist review and host activation evidence must be reported separately.
 - If a hosted runner fails before steps execute, status is BLOCKED / NOT VERIFIED—not a content failure and not a PASS. Local validation may prove only the commands actually executed.
@@ -120,7 +121,7 @@ No state is inferred from another. Merge is not release; project copy is not act
 
 The workstream may be declared **centrally released** only when:
 - the final catalogue and all local links pass structural and documentation validation on exact PR head;
-- all 34 Skills have required metadata, inputs, workflows, outputs, guardrails and coherent scope;
+- all 35 Skills have required metadata, inputs, workflows, outputs, guardrails and coherent scope;
 - cross-Skill overlap/dependency and routing are reviewed;
 - each Skill has positive and boundary scenarios, with behavioral tests executed on at least one supported host if such host support is claimed;
 - specialist independent review and owner approval are recorded;
