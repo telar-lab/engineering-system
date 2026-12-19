@@ -1,9 +1,19 @@
 ---
 name: database-engineering
 version: 1.0.0
+description: "Use when designing or changing schemas, data models, indexes, migrations, transactions, data retention, backup or recovery procedures."
 owner: Data / Backend Lead
+standards: "POL-03; POL-04; POL-07; POL-12"
+reviewed: 2026-12-13
 ---
 # Database Engineering
+## Required inputs
+- Current schema and engine/version
+- entity ownership and data classification
+- access/query patterns and expected volume
+- migration constraints
+- backup and recovery expectations.
+
 1. Inspect schema, engine/version, access patterns, data ownership and volume.
 2. Model entities, constraints, relationships, lifecycle and tenant boundaries.
 3. Use explicit constraints and indexes justified by query patterns.
@@ -13,3 +23,6 @@ owner: Data / Backend Lead
 7. Define encrypted backup, retention, restore owner and periodic restore drills.
 8. Test migrations on representative non-production data and inspect query plans.
 **Guardrails:** Never run destructive or production migrations without exact human approval. Never put production data/secrets in fixtures. A successful backup job is not proof of recoverability; require restore evidence.
+
+## Completion criteria
+The data model and migration/recovery plan are reviewed; integrity, access and retention rules are explicit; representative non-production validation and query-plan evidence are recorded. Production changes remain separately approval-gated.
