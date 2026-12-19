@@ -1,6 +1,6 @@
 # Company Engineering Skills Governance
 
-**Version:** 1.2.1  
+**Version:** 1.2.2  
 **Prepared:** 2026-12-19  
 **Status:** Proposed controlled catalogue — approval and release pending  
 **Canonical location:** `skills/`  
@@ -156,4 +156,4 @@ Review quarterly and after material policy, security, provider, model, host-disc
 
 ## 9. Current proposal state
 
-The 34-Skill architecture, routing, validator and documentation are being consolidated on a dedicated branch alongside POL-20. This is an authored proposal, not yet approved, merged, released, adopted or behaviorally verified. See the active central PR and its exact-head evidence for current state.
+The 35-Skill architecture, routing, validator and documentation are being consolidated on a dedicated branch alongside POL-20. This is an authored proposal, not yet approved, merged, released, adopted or behaviorally verified. See the active central PR and its exact-head evidence for current state.
