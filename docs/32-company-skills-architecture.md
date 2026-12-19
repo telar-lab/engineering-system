@@ -1,6 +1,6 @@
 # Company Skills Architecture
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Proposed controlled architecture — subject to central PR review and approval  
 **Prepared:** 2026-12-19  
 **Owner:** Company Engineering System Owner  
@@ -81,7 +81,6 @@ The catalogue intentionally does not create separate Skills for every technology
 | Company strategy, market, competition, pricing hypotheses | business-strategy-and-market-intelligence | product-management, cost-and-resource-optimization |
 | Offer, product discovery, roadmap, prioritization | product-management | business-strategy-and-market-intelligence, requirements-and-systems-analysis |
 | Project planning, client delivery and handoff | project-and-delivery-management | product-management, sales-and-crm, documentation-engineering, release-management |
-| Project planning, client delivery and handoff | project-and-delivery-management | product-management, sales-and-crm, documentation-engineering, release-management |
 | Lead acquisition and sales operations | marketing-and-growth, sales-and-crm | content-strategy-and-seo, customer-success-and-support |
 | Content, organic search and discoverability | content-strategy-and-seo | marketing-and-growth, product-management |
 | Customer onboarding, support and retention | customer-success-and-support | sales-and-crm, incident-management |
@@ -149,4 +148,4 @@ Retire or merge Skills when triggers overlap materially, no independent owner/wo
 
 ## 8. Governance status
 
-This architecture and the 34-Skill catalogue are proposed in a controlled branch. They are not effective company-wide until the relevant PR is reviewed, approved, merged and released through the central governance process. Structural validation, specialist review, behavioral host tests and adoption are separate states.
+This architecture and the 35-Skill catalogue are proposed in a controlled branch. They are not effective company-wide until the relevant PR is reviewed, approved, merged and released through the central governance process. Structural validation, specialist review, behavioral host tests and adoption are separate states.
