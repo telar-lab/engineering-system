@@ -1,6 +1,6 @@
 # Company Skills Architecture
 
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** Proposed controlled architecture — subject to central PR review and approval  
 **Prepared:** 2026-12-19  
 **Owner:** Company Engineering System Owner  
@@ -30,6 +30,8 @@ Principles:
 - `business-strategy-and-market-intelligence`
 - `product-management`
 - `project-and-delivery-management`
+- `finance-and-commercial-operations`
+- `contract-and-legal-operations`
 - `requirements-and-systems-analysis`
 - `sales-and-crm`
 - `marketing-and-growth`
@@ -56,6 +58,7 @@ Principles:
 - `accessibility-engineering`
 - `performance-engineering`
 - `security-engineering`
+- `privacy-and-data-governance`
 - `devops-sre`
 - `git-and-github-operations`
 - `incident-management`
@@ -81,6 +84,8 @@ The catalogue intentionally does not create separate Skills for every technology
 | Company strategy, market, competition, pricing hypotheses | business-strategy-and-market-intelligence | product-management, cost-and-resource-optimization |
 | Offer, product discovery, roadmap, prioritization | product-management | business-strategy-and-market-intelligence, requirements-and-systems-analysis |
 | Project planning, client delivery and handoff | project-and-delivery-management | product-management, sales-and-crm, documentation-engineering, release-management |
+| Budget, cash flow, invoicing and project margin | finance-and-commercial-operations | business-strategy-and-market-intelligence, project-and-delivery-management |
+| Contract obligations, changes and renewal tracking | contract-and-legal-operations | sales-and-crm, project-and-delivery-management, release-management |
 | Lead acquisition and sales operations | marketing-and-growth, sales-and-crm | content-strategy-and-seo, customer-success-and-support |
 | Content, organic search and discoverability | content-strategy-and-seo | marketing-and-growth, product-management |
 | Customer onboarding, support and retention | customer-success-and-support | sales-and-crm, incident-management |
@@ -93,7 +98,8 @@ The catalogue intentionally does not create separate Skills for every technology
 | Reporting, events and analytics | data-analytics-engineering | database-engineering, product-management |
 | Mobile/native/PWA | mobile-and-cross-platform-engineering | frontend-engineering, backend-engineering, accessibility-engineering |
 | Testing and acceptance | quality-engineering | accessibility-engineering, performance-engineering, visual-design-qa |
-| Security and privacy | security-engineering | api-and-integration-engineering, ai-engineering |
+| Security engineering and threat controls | security-engineering | api-and-integration-engineering, ai-engineering |
+| Personal data inventory, retention and privacy-by-design | privacy-and-data-governance | security-engineering, database-engineering, ai-engineering |
 | CI/CD, hosting and reliability | devops-sre | git-and-github-operations, backup-and-disaster-recovery, cost-and-resource-optimization |
 | Git, branches, PRs and merge operations | git-and-github-operations | agent-operating-protocol, quality-engineering |
 | Incident response and recovery | incident-management | security-engineering, devops-sre, backup-and-disaster-recovery |
@@ -146,6 +152,10 @@ Add a new Skill only when the capability has a distinct trigger, workflow, accou
 
 Retire or merge Skills when triggers overlap materially, no independent owner/workflow exists, the capability is obsolete or maintenance cost exceeds value. Preserve redirects/migration notes and update routing/tests before removal.
 
-## 8. Governance status
+## 8. Deferred capability boundaries
 
-This architecture and the 35-Skill catalogue are proposed in a controlled branch. They are not effective company-wide until the relevant PR is reviewed, approved, merged and released through the central governance process. Structural validation, specialist review, behavioral host tests and adoption are separate states.
+The catalogue deliberately does not create a standalone Skill for every corporate function. People operations, dedicated procurement/vendor management, jurisdiction-specific regulatory compliance and specialist tax/accounting remain deferred until recurring work justifies a distinct trigger, owner, workflow and validation set. Use the existing business, project, finance, contract, privacy and security Skills for bounded preparation, and route regulated determinations to qualified humans.
+
+## 9. Governance status
+
+This architecture and the 38-Skill catalogue are proposed in a controlled branch. They are not effective company-wide until the relevant PR is reviewed, approved, merged and released through the central governance process. Structural validation, specialist review, behavioral host tests and adoption are separate states.
