@@ -107,3 +107,11 @@
 - Central Otragh runner is restricted to `telar-lab/otragh`; it is not an authorized runner for this repository. MSI readiness remains a separate incomplete workstation task. No runner scope was expanded.
 - PR #42 remains Draft/open/unmerged and stacked on PR #41. No Skill is released/adopted/behaviorally verified. No project application or Production system was changed.
 
+## 2026-12-19 — Documentation Quality run #327 and validator contract hardening
+
+- Exact PR #42 head at run time: `7931fd4e8ab11af61868dc101964f013d2877786`; Documentation Quality run #327 failed before executing steps (`steps=[]`). This confirms the hosted job/runner allocation issue persists; no validator result or content failure was produced.
+- Hardened `scripts/validate_skills.py` to enforce lowercase kebab-case Skill names and required `standards` metadata; all 38 Skill files contain both required attributes under source-read checks.
+- Updated validation standard to v1.1.3 to document the expanded structural contract.
+- Current PR #42 head after these updates: `48fb668520179ce6dca4c75eb50bda7b69771058`. Exact-head workflow lookup returned no run/status at that moment; CI remains NOT VERIFIED.
+- PR #27 is closed as superseded; its separate Free-Tier policy draft remains excluded and unapproved.
+
