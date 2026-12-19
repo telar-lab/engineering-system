@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.2  
+**Version:** 1.1.3  
 **Prepared:** 2026-12-19  
 **Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -23,8 +23,8 @@ python3 scripts/validate_docs.py
 The dependency-free Skills validator checks:
 - one `skills/<skill-name>/SKILL.md` per Skill;
 - required YAML frontmatter fields and matching directory/name;
-- unique kebab-case identity and trigger-oriented description;
-- SemVer, accountable owner and ISO review date;
+- unique lowercase kebab-case identity and trigger-oriented description;
+- SemVer, accountable owner, relevant standards/policies metadata and ISO review date;
 - main heading, required inputs/entry conditions and actionable workflow steps;
 - explicit guardrails and outputs/completion criteria;
 - resolvable relative Markdown links.
