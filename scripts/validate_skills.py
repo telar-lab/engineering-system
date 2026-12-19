@@ -64,6 +64,8 @@ def main() -> int:
         elif name != path.parent.name:
             fail(path, f"name '{name}' does not match directory '{path.parent.name}'")
         if name:
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+                fail(path, f"Skill name '{name}' must use lowercase kebab-case")
             if name in seen_names:
                 fail(path, f"duplicate Skill name also used by {seen_names[name].relative_to(ROOT)}")
             seen_names[name] = path
@@ -74,6 +76,8 @@ def main() -> int:
             fail(path, "version must use SemVer")
         if not owner:
             fail(path, "accountable owner role is missing")
+        if not metadata_value(frontmatter, "standards"):
+            fail(path, "relevant company standards/policies metadata is missing")
         if not reviewed:
             fail(path, "reviewed date is missing")
         else:
