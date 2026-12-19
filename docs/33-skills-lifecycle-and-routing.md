@@ -1,0 +1,129 @@
+# Skills Lifecycle, Selection & Routing
+
+**Version:** 1.0.0  
+**Status:** Proposed controlled operating guide  
+**Prepared:** 2026-12-19  
+**Owner:** Company Engineering System Owner  
+**Related:** POL-20, POL-19, docs/17-skills-governance.md, docs/29-skills-validation-and-distribution.md, docs/32-company-skills-architecture.md
+
+## 1. Standard invocation
+
+For material work, the default sequence is:
+
+1. `agent-operating-protocol` — orient, inspect authoritative context, classify risk and select relevant Skills.
+2. One primary task Skill — own the requested outcome.
+3. Specialist Skills — only where the task crosses a distinct discipline.
+4. `quality-engineering` and other relevant verification Skills — prove acceptance.
+5. `documentation-engineering` — update canonical records and handoff.
+6. `release-management` — only when release readiness or release execution is in scope.
+
+Do not load the whole library. Do not invoke an orchestrator for a one-step task. Do not repeat the same instructions across Skills.
+
+## 2. Lifecycle routing
+
+| Lifecycle stage | Primary route | Add specialists when |
+|---|---|---|
+| Company direction / portfolio | business-strategy-and-market-intelligence | pricing, market evidence, unit economics or portfolio trade-offs are material |
+| Market / customer discovery | business-strategy-and-market-intelligence + product-management | research, interviews, competitive evidence or prioritization is required |
+| Sales / acquisition | sales-and-crm or marketing-and-growth | content, SEO, onboarding or support workflows are involved |
+| Product definition | product-management | requirements, process maps, domain rules or technical feasibility need deeper analysis |
+| Requirements baseline | requirements-and-systems-analysis | system boundaries, data, integrations or NFRs need formalization |
+| UX/product design | product-design-workflow | use the named design specialists in its sequence |
+| Architecture | software-architecture | security, data, performance, platform or AI constraints affect trade-offs |
+| Implementation | frontend-engineering / backend-engineering / mobile-and-cross-platform-engineering | API, DB, analytics, accessibility, performance or security work is present |
+| Verification | quality-engineering | accessibility, visual, performance, security or integration-specific evidence is required |
+| Platform / operations | devops-sre | GitHub, cost, incident or recovery workflows are distinct |
+| AI / knowledge | ai-engineering | RAG, agent orchestration or formal AI evaluation is in scope |
+| Documentation / handoff | documentation-engineering | any material change to decisions, operations, release or project state |
+| Release | release-management | all release gates, operational checks and exact approvals apply |
+
+## 3. Common workflow recipes
+
+### New software product
+`agent-operating-protocol → business-strategy-and-market-intelligence → product-management → requirements-and-systems-analysis → software-architecture → product-design-workflow (if UI) → implementation specialists → quality/security/accessibility/performance as applicable → devops-sre → documentation-engineering → release-management`
+
+### Small scoped feature
+`agent-operating-protocol → relevant implementation Skill → quality-engineering → documentation-engineering`
+
+Add product/UX or architecture work only when the change materially affects user behavior, domain boundaries or quality attributes.
+
+### Major redesign
+`agent-operating-protocol → product-design-workflow → ux-ui-engineering → design-system-engineering → frontend-engineering → quality-engineering + accessibility-engineering + visual-design-qa → documentation-engineering`
+
+### External API/payment/SMS/email integration
+`agent-operating-protocol → requirements-and-systems-analysis → api-and-integration-engineering → backend-engineering + security-engineering + quality-engineering → documentation-engineering`
+
+Real payment/message and provider account changes remain separately approval-gated.
+
+### AI/RAG/agent capability
+`agent-operating-protocol → ai-engineering → (rag-and-knowledge-systems and/or agent-orchestration-and-tooling) → security-engineering → ai-evaluation-and-observability + quality-engineering → cost-and-resource-optimization → documentation-engineering`
+
+### Production incident
+`agent-operating-protocol → incident-management → devops-sre / security-engineering / database-engineering as relevant → backup-and-disaster-recovery when recovery is needed → documentation-engineering`
+
+### Release
+`agent-operating-protocol → release-management → quality-engineering + security-engineering + devops-sre + documentation-engineering`
+
+A readiness result is not permission to deploy. Obtain exact human authorization before the high-impact action.
+
+## 4. Risk and approval overlay
+
+Skill selection never changes risk class or decision rights. Apply the stricter applicable company policy and project contract.
+
+| Risk / action | Required overlay |
+|---|---|
+| Read-only research, code inspection, local docs, reversible draft | Execute within scope; record sources and uncertainty |
+| Code changes and PR creation | Follow branch/PR policy, tests, review and exact-SHA evidence |
+| Production deploy/configuration, DNS, access, secrets, billing | Exact human approval for target, environment, version and action |
+| Destructive migration, deletion, restore, export of production/sensitive data | Exact approval, recovery plan and evidence preservation |
+| Real payment or external customer messaging | Exact approval and verified recipient/content/provider context |
+| Public publication, contractual/pricing/legal commitment, spending | Exact authorized human approval |
+| Risk acceptance or control exception | Authorized human risk owner; agent cannot accept on their behalf |
+
+## 5. Host capability handling
+
+- The central GitHub directory is the canonical source, not proof of runtime activation.
+- Load only Skills that the current host actually exposes or has installed.
+- If a required Skill is unavailable, use the relevant central standard and disclose the host limitation; do not claim activation.
+- Project-level installations must pin an immutable release/tag or commit and record source, install path, date, local modifications and update owner.
+- ChatGPT, Codex and third-party hosts have different installation/discovery mechanisms; never claim universal activation.
+
+## 6. Lifecycle states
+
+| State | Meaning | Minimum evidence |
+|---|---|---|
+| Draft | Authored, not yet quality-checked | Branch/file exists |
+| Structurally Validated | Metadata and required structure pass | Validator output on exact SHA |
+| Reviewed | Specialist scope, safety, conflicts and references reviewed | Reviewer and review record |
+| Approved | Authorized governance owner accepts exact catalogue version | Approval record |
+| Merged | Change is in canonical default branch | Merge SHA |
+| Released | Immutable tag/release and changelog published | Release URL/tag and compatibility notes |
+| Adopted | Project/host pins and installs the release | Adoption record and immutable source |
+| Behaviorally Verified | Supported host discovers and follows Skill in positive and boundary tests | Host/version/prompt/expected/observed/evidence/reviewer |
+
+No state is inferred from another. Merge is not release; release is not adoption; structural validation is not behavioral verification.
+
+## 7. Skill quality review
+
+Review each Skill for:
+- Precise triggers and explicit non-triggers.
+- One coherent capability and no duplicated ownership.
+- Required inputs and verifiable prerequisites.
+- Actionable, ordered workflow and decision criteria.
+- Required outputs and completion/acceptance criteria.
+- Stop conditions, failure handling and authority guardrails.
+- Dependencies and cross-Skill routing.
+- Current references and supported policy versions.
+- Project/host neutrality unless explicitly scoped.
+- Evidence of structural, specialist and behavioral validation.
+
+## 8. Maintenance cadence
+
+- Review the catalogue quarterly and after material changes to policy, host discovery, model/tool behavior, provider contracts, security posture or delivery workflow.
+- Each Skill owner reviews the Skill's content, references and supported standards; stale Skills are marked for review, not silently assumed current.
+- Update routing, validation scenarios and adoption notes whenever a Skill is added, split, merged, renamed or retired.
+- Record changes through Issue, branch, PR, validation, review, approval and release.
+
+## 9. Completion rule
+
+A task is complete only when its relevant Skills and project gates have been applied or justified as not applicable; evidence is recorded; limitations and approvals are explicit; and the project handoff is updated. The existence of this guide does not mean any project or host has adopted it.
