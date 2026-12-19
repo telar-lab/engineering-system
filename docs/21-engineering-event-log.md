@@ -98,3 +98,12 @@
 - Exact-head GitHub Actions run #320 for PR #42 failed before any job step ran (`steps=[]`). This is an execution/runner allocation failure, not evidence that content checks failed. Hosted CI remains NOT VERIFIED.
 - PR #27 also contains a separate proposed Free-Tier Operating Policy. It is not silently folded into the Skills architecture because it is a separate policy proposal; it remains a separate governance item pending disposition.
 
+## 2026-12-19 — Exact-head validation checkpoint and duplicate PR closure
+
+- PR #42 exact head: `f95c3d0c24517c606dc53a5a2a6309ead2e44104`; Documentation Quality run #326 completed with failure before any steps ran. The job returned an empty step list. No content-level validator result exists; hosted CI remains NOT VERIFIED.
+- Source-read structural audit across all 38 Skill files: **38/38** passed required metadata, input/entry condition, workflow, guardrail and output/completion criteria checks. This is not execution of `scripts/validate_skills.py`.
+- The approved/effective POL-15 standard (docs/16) was carried from the prior design-workflow proposal into PR #42, preserving its 2026-12-12 approval state.
+- Prior Draft PR #27 was closed as superseded by PR #42 after comparing changed-file lists. All design/Skills files were carried forward; only the separate proposed `docs/policies/FREE-TIER-OPERATING-POLICY.md` was intentionally excluded pending its own policy review. The old branch remains available.
+- Central Otragh runner is restricted to `telar-lab/otragh`; it is not an authorized runner for this repository. MSI readiness remains a separate incomplete workstation task. No runner scope was expanded.
+- PR #42 remains Draft/open/unmerged and stacked on PR #41. No Skill is released/adopted/behaviorally verified. No project application or Production system was changed.
+
