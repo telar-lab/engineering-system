@@ -1,6 +1,6 @@
 # Company Engineering Skills Governance
 
-**Version:** 1.2.0  
+**Version:** 1.2.1  
 **Prepared:** 2026-12-19  
 **Status:** Proposed controlled catalogue — approval and release pending  
 **Canonical location:** `skills/`  
@@ -10,7 +10,7 @@ Skills are reusable, versioned instructions that help humans and agents perform 
 
 ## 1. Canonical catalogue
 
-The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The current proposal contains 34 Skills:
+The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The current proposal contains 35 Skills:
 
 ### Universal operating protocol
 - [agent-operating-protocol](../skills/agent-operating-protocol/SKILL.md) — mandatory documentation-first orientation, Skill selection, safe autonomous execution, approval boundaries and API/token efficiency.
@@ -18,6 +18,7 @@ The central `telar-lab/engineering-system` repository is the only canonical sour
 ### Business, product and customer lifecycle
 - [business-strategy-and-market-intelligence](../skills/business-strategy-and-market-intelligence/SKILL.md) — strategy, market/competitor evidence, business models, pricing hypotheses and unit economics.
 - [product-management](../skills/product-management/SKILL.md) — product discovery, requirements, prioritization, roadmap and acceptance.
+- [project-and-delivery-management](../skills/project-and-delivery-management/SKILL.md) — project planning, dependencies, risk, capacity, status, scope control and handoff.
 - [requirements-and-systems-analysis](../skills/requirements-and-systems-analysis/SKILL.md) — workflows, domain rules, requirements and traceability.
 - [sales-and-crm](../skills/sales-and-crm/SKILL.md) — lead lifecycle, pipeline, CRM, proposals and sales measurement.
 - [marketing-and-growth](../skills/marketing-and-growth/SKILL.md) — positioning, acquisition, campaigns and growth experiments.
