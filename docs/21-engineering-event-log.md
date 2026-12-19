@@ -87,3 +87,14 @@
 - The 34 previously audited Skills passed the source-read structural checks in four batches; the additional Skill separately passed the same metadata/input/workflow/guardrail/output checks. Aggregate source-read result: **35/35**. This is not a Python validator execution or documentation link check.
 - PR #42 current head before this log entry: `c12d914482c138cc6eafde3e030f2e1124e22587`; PR remains Draft/open/unmerged and stacked on PR #41. Hosted CI, specialist review and host activation remain NOT VERIFIED / NOT RUN.
 
+## 2026-12-19 — Additional company capability gap closure
+
+- Re-audited the company-wide catalogue beyond software delivery. Three distinct recurring company workflows were not adequately owned by the 35-Skill proposal: operational finance/commercial reporting, contract lifecycle/obligation tracking, and privacy/data governance.
+- Added `finance-and-commercial-operations`, `contract-and-legal-operations` and `privacy-and-data-governance` as bounded Skills with qualified-human review and no payment/signature/legal-opinion/data-processing authority.
+- Catalogue expanded to **38 Skills**; updated Governance v1.2.3, architecture v1.0.2, routing v1.0.1, validation matrix v1.1.2, catalogue index and README.
+- Restored the approved/effective POL-15 Product Design, UX & UI Engineering Standard from the prior design-workflow proposal into this consolidated branch. This prevents a Draft-only downgrade in the consolidation branch.
+- Corrected the duplicate project-delivery capability row and stale 34-Skill governance reference in the architecture document.
+- Revalidated the 35 previously existing Skill files and the three additions against the structural validator's required fields and workflow/content rules through source-read checks. The exact Python validator and full repository Markdown validator have not yet been executed in a local runtime.
+- Exact-head GitHub Actions run #320 for PR #42 failed before any job step ran (`steps=[]`). This is an execution/runner allocation failure, not evidence that content checks failed. Hosted CI remains NOT VERIFIED.
+- PR #27 also contains a separate proposed Free-Tier Operating Policy. It is not silently folded into the Skills architecture because it is a separate policy proposal; it remains a separate governance item pending disposition.
+
