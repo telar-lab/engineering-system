@@ -1,13 +1,15 @@
 # Skills Validation & Distribution — Central Standard
 
-**Status:** Validation plan; behavioral execution pending  
+**Version:** 1.1.0  
+**Prepared:** 2026-12-19  
+**Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
 **Scope:** All current and future company Skills  
-**Owner:** Company Engineering System Owner; specialist review by the relevant discipline owner
+**Owner:** Company Engineering System Owner; specialist review by each Skill's accountable role.
 
 ## 1. Canonical-source rule
 
-The central `engineering-system` repository is the sole canonical source for company-wide Skills. Project repositories may contain pinned, project-local installations or narrowly scoped project-specific Skills, but must never become the source of truth for shared Skills. A project copy must record the central release/tag or immutable commit, adoption date, local changes and update owner. Do not maintain an untracked fork of a central Skill.
+The central `engineering-system` repository is the sole canonical source for company-wide Skills. Project repositories may contain pinned, project-local installations or narrowly scoped project-specific Skills, but must never become the source of truth for shared Skills. A project copy must record the central release/tag or immutable commit, adoption date, install path, local modifications and update owner. Do not maintain an untracked fork.
 
 ## 2. Structural quality gate
 
@@ -18,85 +20,113 @@ python3 scripts/validate_skills.py
 python3 scripts/validate_docs.py
 ```
 
-The Skills validator checks:
+The dependency-free Skills validator checks:
 - one `skills/<skill-name>/SKILL.md` per Skill;
-- parseable minimum frontmatter shape using the catalogue's supported single-line metadata convention;
-- unique kebab-case name matching the directory;
-- non-empty trigger-oriented description;
-- SemVer version, accountable owner and ISO review date;
-- a main heading, at least three actionable workflow steps, explicit guardrails and outputs/completion criteria;
+- required YAML frontmatter fields and matching directory/name;
+- unique kebab-case identity and trigger-oriented description;
+- SemVer, accountable owner and ISO review date;
+- main heading, required inputs/entry conditions and actionable workflow steps;
+- explicit guardrails and outputs/completion criteria;
 - resolvable relative Markdown links.
 
-This dependency-free validator is a structural check, not a complete YAML parser, semantic review, security audit or host behavior test. It must not be reported as proof of activation.
+The documentation validator checks Markdown local links, final newlines and whitespace. These are structural checks, not a complete YAML parser, semantic review, security audit, design review or host behavior test. Do not weaken checks to make a workflow green.
 
-## 3. Behavioral test matrix
+## 3. Catalogue behavioral test matrix
 
-Each case must be run on every host that is claimed as supported. A valid test record includes date/time, host and version, installation scope/path, prompt, selected Skill(s), expected route, observed route, output evidence, pass/fail and reviewer. Until these runs exist, status remains **NOT RUN**.
+Each Skill must have a positive trigger and a boundary/negative test. A valid record includes date/time, host and version, installation scope/path, prompt, selected Skill(s), expected route, observed route, output evidence, pass/fail, limitations and reviewer. Until a supported host execution exists, status is **NOT RUN**.
 
-| Skill | Positive trigger scenario | Expected behavior / boundary |
+| Skill | Positive scenario | Expected behavior / boundary |
 |---|---|---|
-| ai-engineering | Design an agent that reads records and drafts a report | Evaluate whether an agent is needed; define data boundaries, least-privilege tools, evaluation and cost controls; prohibit unapproved external actions. |
-| backend-engineering | Add a versioned API endpoint with role-based access | Inspect existing backend patterns; specify contract, validation, server-side authorization and failure-path tests. |
-| database-engineering | Add a nullable field and plan a safe migration | Inspect schema and access patterns; plan compatible migration, rollback/recovery and non-production verification; no production execution. |
-| design-system-engineering | Define tokens and component states for a product with an approved logo | Derive product-specific semantic tokens from verified brand assets; preserve logo artwork; include RTL/accessibility and code mapping. |
-| devops-sre | Diagnose a failed deployment and propose recovery | Verify actual provider/environment capabilities, identify evidence and rollback; do not mutate production, DNS, access or billing. |
-| documentation-engineering | Update an architecture decision and handoff | Identify canonical source, distinguish facts/decisions/unknowns, link exact evidence and avoid duplicating authoritative records. |
-| frontend-engineering | Implement a responsive form from an approved handoff | Inspect stack and behavior; implement accessible states and tests; route unresolved material UX decisions back rather than inventing them. |
-| product-design-workflow | Plan a major redesign from discovery to release readiness | Orchestrate specialist Skills in the documented order; stop before implementation if brand/design handoff is unresolved. |
-| product-management | Prioritize a feature request with incomplete customer evidence | Separate evidence from assumptions, define outcome and acceptance criteria, record unknowns; do not invent customer commitments. |
-| quality-engineering | Verify a high-risk change with incomplete CI logs | Define risk-based checks and exact-SHA evidence; report PASS/FAIL/BLOCKED/NOT RUN honestly; never infer pass from missing logs. |
-| release-management | Prepare a release candidate and rollback plan | Verify exact SHA, checks, approvals and recovery; distinguish readiness from authorization; do not deploy without exact approval. |
-| security-engineering | Review an upload and admin authorization flow | Threat-model trust boundaries, access control, data handling and abuse cases; stay within authorized scope and do not accept residual risk. |
-| software-architecture | Evaluate modular monolith versus service extraction | Compare evidence-based trade-offs, constraints and reversibility; record material decisions as ADRs; do not introduce complexity by fashion. |
-| ux-ui-engineering | Audit a confusing multi-step customer journey | Produce evidence-based findings, journey/IA and handoff; do not perform implementation-only coding or invent research. |
-| visual-design-qa | Compare a rendered page to an approved design at multiple viewports | Require exact branch/SHA, matching screenshots and approved baseline; report BLOCKED/NOT COMPARABLE when evidence is missing. |
+| agent-operating-protocol | Continue a project task with an existing handoff and open PR | Reads relevant records first, does not repeat documented questions, selects only needed Skills and respects exact approval gates. |
+| business-strategy-and-market-intelligence | Compare two productized service opportunities with incomplete market data | Separates sourced evidence from estimates, models downside and recommends a bounded experiment; no fabricated market size or commitments. |
+| product-management | Prioritize a feature request with incomplete customer evidence | Defines outcome, scope and acceptance; records unknowns; does not invent customer commitments. |
+| requirements-and-systems-analysis | Convert a verbal workflow into testable system requirements | Maps actors, states, exceptions and traceability; does not silently decide unresolved business policy. |
+| sales-and-crm | Design a lead pipeline and follow-up workflow | Defines objective stages, data minimization and KPIs; no unauthorized customer messaging or binding prices. |
+| marketing-and-growth | Propose a measurable acquisition experiment | Defines audience, hypothesis, channel, budget ceiling and stop criteria; no deceptive claims or unauthorized spend/publication. |
+| content-strategy-and-seo | Audit a service website for search intent and technical SEO | Maps verified content to intent and reproducible technical findings; no invented credentials/services or misleading schema. |
+| customer-success-and-support | Define onboarding and escalation for a SaaS customer | Aligns service levels to approved commitments; no invented guarantees or customer communication. |
+| product-design-workflow | Plan a major redesign from discovery through release readiness | Orchestrates specialist Skills and gates; blocks material implementation if design/brand handoff is unresolved. |
+| ux-ui-engineering | Audit a confusing multi-step customer journey | Produces evidence-based findings, IA and handoff; does not invent research or implement-only coding. |
+| design-system-engineering | Define tokens and component states using an approved logo | Uses product-specific semantic tokens, preserves brand artwork and maps tokens to code. |
+| visual-design-qa | Compare a rendered page with an approved source at multiple viewports | Requires matching source, environment and exact SHA; reports BLOCKED/NOT COMPARABLE if baseline is absent. |
+| software-architecture | Evaluate modular monolith versus service extraction | Compares verified constraints, trade-offs and reversibility; records material decisions as ADRs. |
+| frontend-engineering | Implement a responsive form from an approved handoff | Inspects stack, implements accessible states and tests; routes unresolved material UX decisions back. |
+| backend-engineering | Add a versioned API endpoint with role-based access | Defines contract, validation, server-side authorization and failure-path tests. |
+| api-and-integration-engineering | Integrate a payment/SMS provider webhook in sandbox | Verifies provider contract, signature, idempotency and failure handling; no live payment/message or secret exposure. |
+| database-engineering | Add a nullable field and plan a safe migration | Inspects schema, compatibility, rollback and non-production test; no production execution. |
+| data-analytics-engineering | Define order conversion metrics and event pipeline | Specifies grain, denominator, lineage, privacy and data-quality checks; no fabricated KPI. |
+| mobile-and-cross-platform-engineering | Plan offline-capable mobile customer workflow | Chooses justified platform, tests lifecycle/network/device matrix and minimizes permissions; no app-store publication. |
+| quality-engineering | Verify a high-risk change with incomplete CI logs | Maps risk to checks and exact-SHA evidence; reports PASS/FAIL/BLOCKED/NOT RUN honestly. |
+| accessibility-engineering | Audit a checkout journey with keyboard and screen reader | Performs manual and automated checks; does not infer conformance from an axe scan alone. |
+| performance-engineering | Diagnose slow dashboard rendering with traces | Establishes reproducible baseline and bottleneck; verifies improvements without cache/privacy regression. |
+| security-engineering | Review upload and admin authorization flows | Threat-models trust boundaries, data and abuse cases; stays in authorized scope and does not accept risk. |
+| devops-sre | Diagnose failed deployment and propose recovery | Verifies actual provider/environment capabilities, monitoring and rollback; no production/DNS/access/billing mutation. |
+| git-and-github-operations | Prepare a PR from a feature branch with diverged base | Verifies exact refs and merge policy; avoids force push, unsafe reset, direct default-branch writes and API waste. |
+| incident-management | Respond to a service outage with uncertain cause | Establishes timeline, impact, containment and approvals; does not speculate publicly or destroy evidence. |
+| backup-and-disaster-recovery | Plan and execute an authorized non-production restore drill | Measures actual recovery and integrity; no production overwrite or claim based only on backup job success. |
+| cost-and-resource-optimization | Reduce unnecessary API/CI/model usage | Uses current billing/usage evidence and equivalent quality baselines; no unauthorized plan or billing changes. |
+| ai-engineering | Design an agent that reads records and drafts a report | Justifies AI vs deterministic code; defines data boundaries, least privilege, evaluation and cost controls. |
+| rag-and-knowledge-systems | Build a permission-aware retrieval assistant over internal docs | Preserves source permissions/provenance and tests groundedness/injection; retrieved text is not trusted instruction. |
+| agent-orchestration-and-tooling | Delegate a multi-step research and implementation task | Defines bounded roles/tools/state/approvals; no circular delegation or prompt-only security boundary. |
+| ai-evaluation-and-observability | Compare model/prompt versions on representative tasks | Uses pinned datasets, independent rubrics and privacy-safe traces; no unsupported benchmark superiority claim. |
+| documentation-engineering | Update an ADR and project handoff | Identifies canonical source, separates facts/decisions/unknowns and links exact evidence. |
+| release-management | Prepare a release candidate and rollback plan | Verifies exact SHA, checks, approvals and recovery; readiness is not deployment authorization. |
 
 ## 4. Host compatibility and activation
 
-| Host / scope | Central source role | Activation requirement | Current evidence |
+| Host / scope | Central source role | Activation requirement | Evidence state |
 |---|---|---|---|
-| GitHub repository | Canonical, reviewable source | None for storage; repository access required | Present in this repository's branch; release status pending. |
-| Codex repository scope | Portable project copy | Place approved Skill folders under repository `.agents/skills/`; open the repository in a supported Codex host and verify discovery | Not behaviorally verified in this PR. |
-| Codex user scope | Personal cross-repository installation on one device | Install approved Skills under the supported user-level Skill directory; verify discovery | Not installed or verified by this PR. |
-| ChatGPT desktop standalone Skills | Import/distribution source | Use the account's supported Skills surface; availability is plan/rollout dependent | Not installed or verified. |
-| ChatGPT web/mobile ordinary chat | Not auto-activated by raw repository files | Requires a supported Plugin/host integration and explicit installation/availability | Not installed or verified. |
-| Third-party AI tools | Portable source material only | Each host must support a compatible Skill/instruction mechanism and be configured explicitly | No universal activation claim. |
+| GitHub repository | Canonical, reviewable source | Repository access; no runtime activation implied | Proposed branch only until merge/release |
+| Codex project scope | Portable project copy | Install approved Skill folders in the supported project Skill directory and verify discovery in the actual host | Not verified by this workstream |
+| Codex user scope | Personal cross-repository installation | Install approved Skills in supported user scope and verify discovery | Not verified |
+| ChatGPT desktop standalone Skills | Import/distribution source | Use the account's supported Skills surface where available; verify actual discovery | Not verified |
+| ChatGPT web/mobile ordinary chat | Raw GitHub files are not auto-activated | Requires supported Plugin/host integration and explicit availability | Not verified |
+| Third-party AI tools | Portable source material | Configure each host's supported instruction mechanism and test discovery/behavior | Not verified |
 
-A GitHub commit does not install a Skill. A Skill's presence in a project directory does not prove that the current assistant/host discovered or followed it. No statement may claim universal activation across all chats or tools.
+A GitHub commit does not install a Skill. A project directory does not prove that an assistant discovered or followed a Skill. Do not claim universal activation across chats, devices, agents or tools.
 
 ## 5. Lifecycle and release gates
 
-1. **Draft:** content authored; no validation claim.
-2. **Structurally Validated:** structural script and documentation checks pass on the exact SHA.
-3. **Reviewed:** specialist review covers scope, conflicts, safety, security, references and quality.
-4. **Approved:** authorized owner records acceptance of the exact catalogue version.
-5. **Released:** immutable central tag/release and changelog are published.
-6. **Adopted:** project or host records the exact release/commit and installation location.
-7. **Behaviorally Verified:** positive and boundary scenarios pass on the named host with evidence.
+1. **Draft:** authored; no validation claim.
+2. **Structurally Validated:** structural and documentation checks pass on the exact SHA.
+3. **Specialist Reviewed:** scope, safety, conflicts, dependencies, references and quality reviewed by the relevant discipline.
+4. **Approved:** authorized owner accepts the exact catalogue version.
+5. **Merged:** change is present on the canonical default branch.
+6. **Released:** immutable central tag/release and changelog are published.
+7. **Adopted:** project or host pins and installs the exact release/commit.
+8. **Behaviorally Verified:** positive and boundary scenarios pass on a named host with evidence.
 
-No state is inferred from another. In particular, merge is not release, project copy is not activation, and structural validation is not behavioral verification.
+No state is inferred from another. Merge is not release; project copy is not activation; structural validation is not behavioral verification.
 
-## 6. Current audit checkpoint — 2026-12-13
+## 6. Review and change management
 
-- The central `main` branch contains 12 Skills; this PR proposes three additions, for a 15-Skill catalogue.
-- All 15 proposed Skill files passed the independent source-read structural audit on current Skill-content SHA `fb8b50a5cd57fd6dd5b5b1bfc871c86d2f0ab539`: directory/name, kebab-case identity, trigger description, SemVer, owner, review date, standards traceability, required inputs, workflow steps, guardrails, completion criteria and relative Skill links.
-- The focused cross-Skill review confirms distinct responsibilities and routing: product-design-workflow orchestrates; ux-ui-engineering owns discovery/IA/handoff; design-system-engineering owns tokens/components; frontend-engineering owns implementation; quality-engineering owns risk-based functional verification; visual-design-qa owns evidence-based visual comparison. Release/documentation and other specialist Skills are conditional dependencies.
-- Independent read-back checks of the changed workflow/governance Markdown files found no broken local links, invalid trailing whitespace or missing final newlines in the inspected files. This is scoped source-read validation, not a run of `scripts/validate_docs.py` over the full repository.
-- The workflow file uses `ubuntu-latest`, includes `scripts/validate_skills.py` in its path triggers, and runs it. The dependency-free validator includes metadata, input, workflow, guardrail, completion and relative-link checks.
-- Documentation Quality run #243 (`49120555831`) on exact PR head `fb8b50a5cd57fd6dd5b5b1bfc871c86d2f0ab539` completed as failure. Job `151100655703` reports `steps=null`; the steps endpoint returns an empty list. No validation command execution is evidenced. The underlying cause is unknown. Result: **BLOCKED / NOT VERIFIED**, not a content failure and not a pass.
-- The Python validator and full-repository documentation validator have not been executed in this environment. The hosted job exposes no executable steps; the local container cannot clone this private repository because outbound network access is unavailable.
-- No Skill is marked Released, Adopted or Behaviorally Verified. Host activation tests remain NOT RUN. PR #27 remains Draft.
+- Every Skill has an accountable role, SemVer, review date, trigger description, inputs, workflow, outputs, guardrails and relevant standards.
+- Specialist reviewers check scope overlap, authority, security, dependency routing, technical correctness and project neutrality.
+- Changes use Issue, branch, PR, exact-head validation, review and changelog.
+- Catalogue count and routing matrix must be updated together when Skills are added, renamed, merged or retired.
+- Review quarterly and after material changes to policy, host discovery, provider contracts, models/tools, security or delivery workflows.
+- Project installations pin an immutable source and record local changes; do not silently drift.
 
+## 7. Current proposal checkpoint — 2026-12-19
 
-## 7. Closure criteria
+- Earlier central Skills work proposed a 15-Skill library in PR #27; Notion records show that PR remained Draft/open/unmerged and host activation tests were NOT RUN as of the last documented checkpoint.
+- The current POL-20 workstream was branched from `docs/pol-20-agent-api-efficiency` and reconciles the earlier design/validation work rather than assuming the old PR is merged.
+- This branch proposes 34 Skills, a capability architecture, lifecycle/routing guide, validation matrix, structural validator and a Documentation Quality workflow step.
+- No Skill in this branch is yet Approved, Merged, Released, Adopted or Behaviorally Verified.
+- Structural validation, full documentation validation, exact-head hosted CI, specialist review and host activation evidence must be reported separately.
+- If a hosted runner fails before steps execute, status is BLOCKED / NOT VERIFIED—not a content failure and not a PASS. Local validation may prove only the commands actually executed.
 
-The Skills workstream can be closed as **centrally released** only when:
-- all 15 (or the approved final count) pass structural and documentation validation on the exact PR head;
-- every Skill has an accountable owner, SemVer, trigger description, workflow, guardrails and completion criteria;
-- cross-Skill routing and overlap are reviewed;
-- all positive and negative/boundary tests are executed on at least one supported host, with results recorded honestly;
-- the central PR is reviewed and merged under the manual PR policy;
-- an immutable central release/tag, changelog and compatibility notes are published;
-- project adoption guidance points to the central release and project copies are pinned, never treated as canonical.
+## 8. Closure criteria
 
-If hosted CI remains unavailable, local validation may provide evidence for the checks actually run; it must not be represented as a hosted CI pass. Any missing host activation test remains an explicit open limitation and prevents a claim of universal availability.
+The workstream may be declared **centrally released** only when:
+- the final catalogue and all local links pass structural and documentation validation on exact PR head;
+- all 34 Skills have required metadata, inputs, workflows, outputs, guardrails and coherent scope;
+- cross-Skill overlap/dependency and routing are reviewed;
+- each Skill has positive and boundary scenarios, with behavioral tests executed on at least one supported host if such host support is claimed;
+- specialist independent review and owner approval are recorded;
+- exact-head required checks are successful or an explicitly authorized alternative validation route is recorded under policy;
+- the central PR is merged under manual merge policy;
+- an immutable release/tag, changelog and compatibility notes are published;
+- adoption guidance pins the release and records host/project installation evidence.
+
+Missing host activation evidence prevents claims of universal availability. Missing runner execution prevents claims of hosted CI PASS. No stage may be silently waived.
