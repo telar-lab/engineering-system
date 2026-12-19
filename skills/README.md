@@ -1,6 +1,6 @@
 # Company Engineering Skills Catalogue
 
-**Proposed catalogue:** 35 Skills  
+**Proposed catalogue:** 38 Skills  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
 **Governance:** [Company Skills Governance](../docs/17-skills-governance.md)  
 **Architecture:** [Company Skills Architecture](../docs/32-company-skills-architecture.md)  
@@ -20,6 +20,8 @@ This is the single canonical source for company-wide Skills. Project repositorie
 | [business-strategy-and-market-intelligence](business-strategy-and-market-intelligence/SKILL.md) | Strategy, market/competitor research, business models, pricing hypotheses and unit economics |
 | [product-management](product-management/SKILL.md) | Product discovery, requirements, prioritization, roadmap and acceptance |
 | [project-and-delivery-management](project-and-delivery-management/SKILL.md) | Project planning, milestones, dependencies, risk, status, change control and handoff |
+| [finance-and-commercial-operations](finance-and-commercial-operations/SKILL.md) | Budgets, cash flow, project margin, invoicing, receivables and commercial reporting |
+| [contract-and-legal-operations](contract-and-legal-operations/SKILL.md) | Contract lifecycle, obligation tracking, change orders and legal-review handoff |
 | [requirements-and-systems-analysis](requirements-and-systems-analysis/SKILL.md) | Process analysis, domain rules, system requirements and traceability |
 | [sales-and-crm](sales-and-crm/SKILL.md) | Lead lifecycle, CRM, pipeline, proposals and sales measurement |
 | [marketing-and-growth](marketing-and-growth/SKILL.md) | Positioning, acquisition, campaigns and growth experiments |
@@ -51,7 +53,8 @@ This is the single canonical source for company-wide Skills. Project repositorie
 | [quality-engineering](quality-engineering/SKILL.md) | Risk-based verification, regression, testing and QA evidence |
 | [accessibility-engineering](accessibility-engineering/SKILL.md) | Semantics, keyboard, assistive technology, contrast and inclusive interaction |
 | [performance-engineering](performance-engineering/SKILL.md) | Measured application, API, database and capacity performance |
-| [security-engineering](security-engineering/SKILL.md) | Threat modeling, privacy, authorization and supply-chain security |
+| [security-engineering](security-engineering/SKILL.md) | Threat modeling, authorization and supply-chain security |
+| [privacy-and-data-governance](privacy-and-data-governance/SKILL.md) | Personal data inventory, privacy-by-design, retention and processor governance |
 | [devops-sre](devops-sre/SKILL.md) | CI/CD, hosting, deployment, observability and operational readiness |
 | [git-and-github-operations](git-and-github-operations/SKILL.md) | Git, branches, PRs, review, merge and API/CLI operations |
 | [incident-management](incident-management/SKILL.md) | Incident response, stabilization, restoration and postmortems |
