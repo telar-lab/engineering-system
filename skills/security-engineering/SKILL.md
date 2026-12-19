@@ -1,9 +1,19 @@
 ---
 name: security-engineering
 version: 1.0.0
+description: "Use for threat modeling, security reviews, privacy/data-flow assessment, authorization, dependency/supply-chain risk, vulnerability remediation or secure design."
 owner: Technical Lead / Security Owner
+standards: "POL-07; POL-08"
+reviewed: 2026-12-13
 ---
 # Security Engineering
+## Required inputs
+- Authorized assessment scope
+- assets and data classifications
+- architecture/data-flow information
+- identities and trust boundaries
+- applicable contracts and security requirements.
+
 1. Identify assets, actors, trust boundaries, entry points and abuse cases.
 2. Classify data and map collection, processing, storage, sharing and deletion.
 3. Apply least privilege, secure defaults, server-side authorization and secret management.
@@ -12,3 +22,6 @@ owner: Technical Lead / Security Owner
 6. Define logging, alerting, incident response and vulnerability remediation.
 7. Verify fixes with tests/evidence; record residual risk and owner.
 **Guardrails:** Do not test systems outside authorized scope. Never disclose secrets. Agents cannot accept risk, approve exceptions or declare legal compliance.
+
+## Completion criteria
+Assets, trust boundaries, threat scenarios, applicable controls, findings, remediation evidence and residual risks are documented with an accountable human risk owner. No out-of-scope testing or autonomous risk acceptance occurs.
