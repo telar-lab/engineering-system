@@ -21,7 +21,7 @@ Related records:
 | WSL distro | Ubuntu 26.04.1 LTS, kernel `6.18.58.1-microsoft-standard-WSL2` |
 | WSL limits | `C:\Users\Ideal\.wslconfig`: `processors=6`, `swap=2GB`, `autoMemoryReclaim=gradual` |
 | WSL visible RAM | 3.8 GiB total (~2.3–3.1 GiB free idle), 2.0 GiB swap |
-| WSL root disk | `/dev/sdd` 1007 GB, ~8.5–9.2 GB used |
+| WSL root disk | `/dev/sdd` 1007 GB, ~11 GB used; `ext4.vhdx` on `C:` is 9.63 GB |
 | Docker | Engine `29.1.3`, containerd, active + enabled; Compose `2.40.3` |
 | Runner account | `telar-runner` (uid 1001), no sudo, member of `docker` group |
 | Runner version | GitHub Actions runner `2.339.1` |
@@ -58,7 +58,7 @@ Security boundary: repository-scoped, trusted private-repository code only. No p
 Each runner is installed as a systemd service by `svc.sh install telar-runner`. Each unit has a drop-in:
 
 ```ini
-# /etc/systemd/system/actions.runner.telar-lab-<repo>.msi-wsl-<repo>.service.d/10-docker-order.conf
+# /etc/systemd/system/actions.runner.telar-lab-<repo>.msi-wsl-<repo>.service.d/override.conf
 [Unit]
 After=docker.service
 Wants=docker.service
@@ -156,7 +156,8 @@ Recovery: if a task is `Ready` after boot, start it manually (`Start-ScheduledTa
 - Remote access uses OpenTunnel. The public host has the form `https://<route>.<second-label>.opentunnel.xyz`; both labels are required. The second label is shown only by the pairing command output. Treat the full URL, route, password and pairing link as secrets — never commit them, paste them in issues/PRs/docs or store them in this repository.
 - Access checks performed 2026-12-21: tunnel root returns HTTP 200 (login page), `/api/session` returns HTTP 401 without authentication, and the one-time pairing link returns JSON 200 and expires after 5 minutes.
 - Pairing: run `C:\Users\Ideal\Desktop\OpenCode-Mobile-Pair.cmd` on the MSI (it calls `opencode-cli.exe pair --remote`), then scan the QR or open the link on the phone within 5 minutes.
-- Real phone pairing and an authenticated mobile session have **not** been verified yet; this requires the owner to scan a fresh pairing code.
+- The owner confirmed on 2026-12-22 that mobile pairing and the authenticated mobile session work. During the second audit no new pairing link/QR was generated and the active session was not disturbed.
+- OpenCode S4U cold-boot autostart is still **not proven** (see §11): the running listener was started from interactive session 1, so do not equate the working mobile service with a proven Scheduled Task startup.
 - Certificate/route rotation is handled by OpenCode/OpenTunnel; if the tunnel fails, restart the OpenCode service task rather than editing local files.
 
 ## 7. MySQL service containers on the MSI runner
@@ -219,3 +220,59 @@ GitHub-side check:
 ```powershell
 gh api repos/telar-lab/otragh/actions/runners --jq '.runners[] | {name,status,busy,labels:[.labels[].name]}'
 ```
+
+## 11. Second audit and hardening — 2026-12-22 (afternoon)
+
+Scope: independent re-audit before final MSI acceptance. No workflow, test, code, container-prune, pairing or reboot action was performed; the only host configuration change was disabling an unused failing Ubuntu service.
+
+### 11.1 systemd degraded state fixed
+
+`systemctl is-system-running` returned `degraded` before the audit because `landscape-client.service` was failing: its `ExecCondition=/usr/bin/landscape-config --is-registered` timed out (~90 s) on the HDD. Landscape is not used on this CI host.
+
+```bash
+# applied 2026-12-22
+systemctl disable --now landscape-client.service
+systemctl reset-failed landscape-client.service
+systemctl is-system-running        # -> running
+# rollback if ever needed
+systemctl enable --now landscape-client.service
+```
+
+### 11.2 Docker functional and recovery tests (all disposable names `msi-audit-20261222-*`)
+
+| Test | Result |
+| --- | --- |
+| Pull from ECR mirror (`public.ecr.aws/docker/library/alpine:3.20`) | success, 21 s |
+| Run with `--tmpfs /work:rw` and healthcheck | `running` / `healthy`; logs `booted`; tmpfs listed; stop exit 137; `rm` rc 0 |
+| Network + DNS alias between two containers | alias resolved (`172.18.0.2`) and HTTP fetch succeeded |
+| Named volume persistence | written in one container, read back in a second; volume removed rc 0 |
+| Docker Compose | `config -q` rc 0; `up -d` healthy; logs `compose-ok`; `down` removed network; 0 audit containers left |
+| Recovery | `systemctl restart docker` took 3 s; docker/containerd active; all four runner units still active; 4 listeners; post-restart container ran; no journal error entries |
+
+### 11.3 Storage snapshot and safe cleanup policy
+
+- Docker: images 3 (2.35 GB; 1.1 GB dangling old MySQL image `2eefa3710282`), containers 1 stopped (`msi-mysql-diagnostic`), volumes 14 (2.97 GB total, 2.75 GB reclaimable, 1 active), build cache 0.
+- Logs/state: systemd journal 152.1 MB; runner `_diag` 0.38–4.2 MB each (~6.1 MB total); WSL root 11 GB / 1007 GB; `ext4.vhdx` 9.63 GB; Windows `C:` 23.4 GB free of 131.2 GB.
+- **No prune/delete was run.** `docker system prune -a --volumes` remains prohibited without explicit owner approval. Safe cleanup sequence: inspect (`docker ps -a`, `docker image ls -f dangling=true`, `docker volume ls`, `docker system df`), then remove only named disposable artifacts; only the owner may approve volume deletion.
+- Suggested thresholds on this host: Windows `C:` free < 15 GB = warning, < 8 GB = critical; WSL root > 90 % = warning; journal > 500 MB = `journalctl --vacuum-size=300M`; a runner `_diag` > 1 GB = inspect before cleanup.
+
+### 11.4 Sanitized configuration backup
+
+Created `C:\Users\Ideal\Backups\telar-msi-infra\2026-12-22\` containing only non-secret configuration:
+
+- `wslconfig.txt` (copy of `C:\Users\Ideal\.wslconfig`);
+- `wsl-configs.tar.gz` — `/etc/wsl.conf`, `/etc/fstab`, four runner unit files, four `override.conf` drop-ins, four runner `.path` files (tar listing verified);
+- `Telar-WSL-Ubuntu-Developer-Autostart.xml`, `Telar-OpenCode-Service-Autostart.xml` (exported Scheduled Task XML);
+- `start-opencode-service.ps1` (wrapper, no secrets);
+- `README.txt` with scope/restore notes.
+
+Excluded on purpose: runner `.credentials`, OpenCode `service.json`/pairing data, `gh` auth, browser data, tokens/passwords. This bundle does **not** restore runner registration, OpenCode authentication or the full WSL VHDX; a restore test was not run on the active host. A full VHDX copy/restore drill should be scheduled by the owner if desired.
+
+### 11.5 PR #43 `Validate documentation` failure root cause
+
+GitHub check-run annotations for runs `51025157359` and `51025256468` (both 2026-12-22) state: *"The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings."* The hosted `ubuntu-latest` jobs never started (0 steps, no runner assigned, 6–7 s) and job logs return 404 `BlobNotFound`. This is a GitHub-hosted-runner billing/spending-limit block, not a documentation failure and not a self-hosted runner issue. The PR #43 branch still carries the old `runs-on: ubuntu-latest` workflow; PR #44 changes it to `[self-hosted, linux-ci, engineering-system]`. Do not add empty commits to retrigger it and do not weaken the validator; resolve via owner billing action or by merging/rebase onto the self-hosted routing change.
+
+### 11.6 OpenCode and mobile status
+
+- Service `opencode v2.6.6`, PID `5724`, `serve --service`, listening only `127.0.0.1:28894`; `GET /` = 200, `GET /api/session` unauthenticated = 401. No new pairing/QR was created; owner confirmed mobile access works.
+- S4U startup remains unproven: task `Telar-OpenCode-Service-Autostart` shows `LastRun=12:22:52`, result 0, but `autostart-service.log` has no `starting` entry from that run and later shows `service already listening on 28894; exiting` (12:42:50); the listener started 12:32:55 in interactive session 1 from the Roaming CLI path, while the wrapper prefers the Local Programs CLI path. Verify in an owner-approved reboot without launching the app interactively.

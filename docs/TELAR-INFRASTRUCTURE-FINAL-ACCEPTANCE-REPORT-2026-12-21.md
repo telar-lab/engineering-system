@@ -503,3 +503,154 @@ gh run view 51021473944 --repo telar-lab/otragh --log
 - Run جدید Documentation Quality: [51025157359](https://github.com/telar-lab/engineering-system/actions/runs/51025157359) — FAILURE؛ Job `157534797785` با `steps=null` و بدون خروجی اجرایی قابل مشاهده.
 - دریافت لاگ Job از GitHub با پاسخ 404 (`BlobNotFound`) ناموفق بود. بنابراین این نتیجه، شکست اعتبارسنجی محتوای Markdown را اثبات نمی‌کند؛ اما Check همچنان قرمز است و PR #43 همچنان Draft/open/unmerged می‌ماند.
 - برای پذیرش PR، باید علت Runner/hosted-check یا مسیر اجرای Check روشن و یک اجرای exact-head قابل مشاهده و موفق ثبت شود. هیچ Gate یا Validator نباید حذف یا تضعیف شود.
+
+---
+
+## ممیزی جامع، سخت‌سازی و پذیرش نهایی — فاز دوم (2026-12-22 بعدازظهر، UTC+03:30)
+
+این بخش نتیجهٔ ممیزی مستقل مجدد در بازهٔ 13:29–13:40 محلی 2026-12-22 است و وضعیت‌های قدیمی‌تر را در موارد مشخص‌شده اصلاح می‌کند. در این فاز هیچ Workflow، تست، کد یا Merge تغییر نکرد؛ هیچ Docker prune، Pairing جدید یا Reboot انجام نشد. تنها تغییر پیکربندی میزبان، غیرفعال‌سازی سرویس بی‌استفادهٔ `landscape-client` بود.
+
+### ۱. بازبینی واقعی Windows و WSL
+
+| مورد | مقدار مشاهده‌شده در 2026-12-22 |
+| --- | --- |
+| Windows | Windows 10 Enterprise 22H2، build `19045.6456`، `LastBootUpTime=2026-12-22 12:21:44` |
+| سخت‌افزار | MSI CX61 2PC، Core i7-4710MQ (4 هسته/8 رشته، 2.50 GHz)، RAM کل 7.92 GB (آزاد 0.89–1.44 GB) |
+| دیسک | TOSHIBA MQ01ABD100، HDD 932 GB، Healthy/OK؛ `C:` از 131.2 GB حدود 23.4 GB آزاد |
+| Power | High performance؛ `STANDBYIDLE=0` و `HIBERNATEIDLE=0` روی AC/DC؛ باتری 0% (میزبان mains-only) |
+| مجازی‌سازی | `HypervisorPresent=True`؛ `Microsoft-Windows-Subsystem-Linux=Enabled`، `VirtualMachinePlatform=Enabled`، `Microsoft-Hyper-V-All=Disabled` |
+| فایروال | هر سه Profile (Domain/Private/Public) فعال؛ Inbound پیش‌فرض `NotConfigured` |
+| WSL | WSL `3.0.5.0`، Kernel `6.18.58.1-microsoft-standard-WSL2`، Distribution پیش‌فرض `Ubuntu` نسخهٔ 2 |
+| Ubuntu | Ubuntu 26.04.1 LTS؛ systemd پس از رفع `landscape-client` در وضعیت `running` |
+| Isolation | `/etc/wsl.conf` بدون تغییر؛ `findmnt -t 9p,drvfs` فقط `drivers` روی `/usr/lib/wsl/drivers` با `ro` |
+| منابع WSL | 6 vCPU، RAM کل 3.8 GiB (مصرف ~830 MiB، available ~3.0 GiB)، Swap 2.0 GiB، Load ~1.06 |
+| دیسک WSL | `/dev/sdd` 1007 GB با ~11 GB مصرفی؛ `ext4.vhdx` برابر 9.63 GB |
+| شبکه/DNS | DNS نام `github.com` را resolve می‌کند؛ `https://github.com` و `https://api.github.com` = HTTP 200؛ `public.ecr.aws/v2/` و `ghcr.io/v2/` = HTTP 401 (احراز هویت مورد انتظار Registry) |
+| زمان | `System clock synchronized: yes`، NTP active |
+| رویدادهای بوت | System event `1074` خاموشی `2026-12-21 15:38:14`؛ Kernel-General `12` شروع سیستم `2026-12-22 12:21:45`؛ EventLog `6005` در `12:22:20` |
+
+- رویدادهای خطای غیرمرتبط ویندوز در 36 ساعت اخیر: خطای Windows Update (`0x80073D02`)، هشدار TPM دربارهٔ Secure Boot CA/keys، Timeout سرویس Intel Rapid Storage Technology و Timeout سرویس Windows Presentation Foundation Font Cache. این موارد به CI/WSL مربوط نیستند و تغییری روی آن‌ها انجام نشد.
+- بسته‌های قابل ارتقای Ubuntu: 55 بسته، از آن‌ها 0 بستهٔ Security. ارتقا انجام نشد (نیازمند تأیید مالک و زمان‌بندی؛ ریسک HDD/قطعی سرویس).
+- `landscape-client.service` در بوت با `condition operation timed out` شکست می‌خورد و systemd را `degraded` می‌کرد. با `systemctl disable --now landscape-client.service` غیرفعال شد؛ اکنون `is-system-running=running` است. Rollback: `systemctl enable --now landscape-client.service`.
+
+### ۲. تست‌های واقعی Docker و بازیابی
+
+همهٔ منابع آزمایشی با پیشوند `msi-audit-20261222-` ساخته و پس از تست پاک شدند؛ در پایان 0 Container آزمایشی باقی ماند.
+
+| آزمون | نتیجه | شاهد |
+| --- | --- | --- |
+| Docker CLI ↔ Daemon | PASS | Engine `29.1.3`، Driver `overlayfs`، Cgroup `systemd`، API متصل |
+| Containerd | PASS | `active`/`enabled`؛ `docker.service` با `Restart=always` |
+| دریافت Image از ECR | PASS | `public.ecr.aws/docker/library/alpine:3.20`؛ 21 ثانیه |
+| اجرای Container با Healthcheck/tmpfs/Logs | PASS | `status=running health=healthy`، logs=`booted`، tmpfs=`rw` |
+| توقف/حذف/اجرای مجدد | PASS | توقف با Exit 137، `rm_rc=0`، اجرای مجدد Container پس از Restart Docker موفق |
+| Policy/Network/Volume آزمایشی | PASS | restart test اجرا شد؛ DNS alias (`172.18.0.2`) و HTTP بین Containerها برقرار؛ نوشتن/خواندن Volume با دو Container و حذف موفق |
+| Docker Compose | PASS | `compose config -q` = 0؛ `up -d` = healthy؛ logs=`compose-ok`؛ `down` شبکه را حذف کرد |
+| بازیابی Docker | PASS | `systemctl restart docker` در 3 ثانیه؛ docker/containerd فعال؛ هر چهار Runner فعال؛ 4 Listener؛ لاگ خطای Journal = 0 |
+| دسترسی کاربر Runner | PASS | `telar-runner` عضو `docker` است و `docker ps` کار می‌کند؛ `sudo -n true` رد می‌شود (بدون sudo) |
+
+### ۳. Docker storage و سیاست پاک‌سازی
+
+| منبع | وضعیت |
+| --- | --- |
+| Images | 3 Image، 2.35 GB؛ یک Image dangling قدیمی MySQL (`2eefa3710282`، 1.1 GB) |
+| Containers | فقط `msi-mysql-diagnostic` با وضعیت Exited (255)؛ کانتینر فعال = 0 |
+| Volumes | 14 Volume، 2.97 GB (2.75 GB قابل بازپس‌گیری، 1 فعال) |
+| Build Cache | 0 |
+| Journal / Logs | systemd journal = 152.1 MB؛ `_diag` رانرها 0.38–4.2 MB هرکدام (~6.1 MB کل) |
+
+هیچ پاک‌سازی‌ای اجرا نشد. `docker system prune -a --volumes` بدون تأیید صریح مالک ممنوع است. سیاست امن: ابتدا `docker ps -a`، `docker image ls -f dangling=true`، `docker volume ls` و `docker system df`؛ سپس حذف فقط منابع نام‌دار و بی‌خطر؛ حذف Volume فقط با تأیید مالک. آستانهٔ هشدار پیشنهادی: آزاد `C:` کمتر از 15 GB هشدار و کمتر از 8 GB بحرانی؛ مصرف ریشهٔ WSL بیش از 90% هشدار؛ Journal بیش از 500 MB → `journalctl --vacuum-size=300M`؛ `_diag` بیش از 1 GB → بررسی.
+
+### ۴. بازبینی MySQL (بدون اجرای مجدد تست‌های سنگین)
+
+- شاخهٔ `security/remediate-composer-advisories` در GitHub هنوز روی `cf9f575646c58e37804aef85919e2ff812e142cd` است و Workflow در همان SHA بازبینی شد: `runs-on: [self-hosted, Linux, X64, otragh, telar-msi]`، `timeout-minutes: 60`، `concurrency: composer-security-remediation` با `cancel-in-progress: true`، سرویس `public.ecr.aws/docker/library/mysql:8.4` با `--tmpfs /var/lib/mysql:rw,size=1500m` و `--health-start-period=5m`، هر سه Gate و `--exclude-group=mysql` بدون تغییر.
+- چون کد و Workflow از ران موفق `51021473944` تغییر نکرده‌اند، طبق اصل «پرهیز از اجرای غیرضروری تست‌های سنگین» آن شواهد معتبر می‌مانند: 397 تست غیرMySQL (2386 Assertion)، Gate 1: 4 تست/22 Assertion، Gate 2: 1 تست/9 Assertion، Gate 3: 2 تست/14 Assertion.
+- بازبینی مستقل Container موقت: `msi-audit-20261222-mysql` از همان Image ECR (`8.4.13`)، با `--tmpfs /var/lib/mysql:rw,size=1500m`، `--memory=1g`، `--cpus=2` و Healthcheck؛ پس از 30 ثانیه `healthy` شد. دیتابیس‌های مشاهده‌شده: `otragh_test` و دیتابیس‌های سیستمی؛ هیچ دادهٔ Production در دسترس نبود.
+- اجرای `php artisan migrate:fresh --force` در Workspace Otragh با کاربر `telar-runner` و env تست (`DB_DATABASE=otragh_test`) در 15 ثانیه موفق شد. Container حذف شد (`removed_rc=0`) و اکنون هیچ Listener روی Port 3306 وجود ندارد.
+
+### ۵. بازبینی چهار Runner و Workflowها
+
+- هر چهار Runner آنلاین و Idle هستند؛ نسخهٔ Runner `2.339.1`؛ هر چهار سرویس `active/running` و `enabled` (MainPID `881–884`، Listener PIDهای `920–923`، uptime ~1h11m)؛ User=`telar-runner`؛ WorkingDirectory اختصاصی `/home/telar-runner/actions-runners/<repo>`؛ `.credentials` با mode `600`؛ `.env` هر رانر فقط `LANG=C.UTF-8` (بدون Secret)؛ `.path`ها فقط Linux PATH.
+- Drop-in واقعی هر چهار Unit فایل `override.conf` است (شامل `After=docker.service`، `Wants=docker.service`، `Restart=always`، `RestartSec=10`).
+- شواهد Job واقعی هر مخزن مجدداً از GitHub تأیید شد: `50778109653` (engineering-system، `msi-wsl-engineering-system`)، `50778117306` و `50778828916` (hossein، `msi-wsl-hossein-mahdavi-services`)، `50778375169`/`50778930361`/`50778930801` (sania، `msi-wsl-sania-elevator-platform`)، `50779829521` و `51021473944` (otragh، `msi-wsl-otragh`) — همگی SUCCESS.
+- بررسی Workflowها:
+
+| مخزن | شاخهٔ پیش‌فرض (main) | شاخهٔ PR / تغییر مسیر |
+| --- | --- | --- |
+| engineering-system | `docs-quality.yml`: `runs-on: ubuntu-latest`، timeout 5، concurrency بر اساس ref با cancel، permissions `contents: read` | PR #44: `runs-on: [self-hosted, linux-ci, engineering-system]` |
+| hossein-mahdavi-services | `docs-quality.yml`: `runs-on: ubuntu-24.04`، timeout 5، concurrency بر اساس workflow+ref | PR #61: `runs-on: [self-hosted, linux-ci, hossein-mahdavi-services]` |
+| sania-elevator-platform | Workflow ندارد | PR #6: افزودن `runner-smoke.yml` با `runs-on: [self-hosted, linux-ci, sania-elevator-platform]`، permissions `contents: read`، بدون Secret، timeout 5 |
+| otragh | Workflowهای main روی `ubuntu-latest` (از جمله `backend-quality.yml`، `backend-cpanel.yml`، `frontend-cpanel.yml`) | PR #296: Smoke روی `[self-hosted, Linux, X64, otragh, linux-ci]`؛ شاخهٔ امنیتی: `[self-hosted, Linux, X64, otragh, telar-msi]`، timeout 60، concurrency اختصاصی |
+
+- سیاست «در هر لحظه فقط یک Job سنگین» در Workflowها به‌صورت فنی اعمال نشده است؛ Concurrency Groupهای GitHub در محدودهٔ هر مخزن‌اند و قفل Cross-Repo ندارند. این سیاست باید عملیاتی/زمان‌بندی‌شده رعایت شود (یا با هماهنگی مالک، مکانیزم صف خارجی اضافه شود). Workflowهای Smoke هیچ Secret ندارند و permissions آن‌ها فقط خواندن است.
+
+### ۶. علت اثبات‌شدهٔ شکست Checkهای PR #43 (اصلاح گزارش قبلی)
+
+- Runهای `51025157359` (head `8db7d40a`) و `51025256468` (head `e4947e52`) هر دو در Job `Validate documentation` شکست خوردند؛ Job در 6–7 ثانیه با 0 Step و بدون Runner به پایان رسید و Log با 404 `BlobNotFound` در دسترس نیست.
+- Annotation رسمی Check-run روی هر دو Commit دقیقاً می‌گوید: «The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings».
+- بنابراین علت اثبات‌شده **محدودیت Billing/Spending Limit حساب GitHub برای Runnerهای Hosted** است؛ نه تخصیص Runner، نه خطای شروع Job سلف‌هاستد، نه خطای YAML (Job هرگز شروع نشده)، نه ذخیره‌سازی Log و نه شکست محتوای Markdown/Validator. اعتبارسنجی محلی در WSL (86 فایل Markdown) قبلاً موفق بوده است.
+- شاخهٔ PR #43 هنوز Workflow قدیمی `runs-on: ubuntu-latest` را دارد. PR #44 همان Workflow را به `[self-hosted, linux-ci, engineering-system]` منتقل می‌کند. راه‌حل: رفع Billing توسط مالک یا ادغام/به‌روزرسانی PR #43 روی مسیر Self-Hosted. هیچ Validator/Gate حذف یا تضعیف نشد و نباید Commit خالی برای اجرای مجدد ایجاد شود.
+
+### ۷. امنیت، Secretها، شبکه و OpenCode
+
+- کاربران: `ciadmin` (uid 1000) عضو `sudo`، `adm`، `cdrom`، `dip`، `plugdev`، `users` و کاربر پیش‌فرض WSL است؛ `telar-runner` (uid 1001) فقط عضو `telar-runner` و `docker` است و `sudo` ندارد. Homeها mode `750`؛ دایرکتوری والد رانرها متعلق به root با mode `755` و هر دایرکتوری رانر متعلق به `telar-runner` با `755`؛ `.credentials` هر رانر mode `600`؛ `.env`ها فقط `LANG=C.UTF-8`؛ History کاربر رانر وجود ندارد و برای root نیز History ثبت نشده است.
+- Socket داکر `srw-rw---- root:docker` است؛ عضویت در گروه `docker` عملاً برابر Root داخل VM است. این ریسک ثبت شد؛ طبق دستور کار، دسترسی فعلی بدون جایگزین آزمایش‌شده حذف نشد.
+- Secret scan (بدون چاپ مقدار): الگوهای `ghp_`، `github_pat_`، `gho_`، `BEGIN ... PRIVATE KEY`، لینک `opentunnel.xyz` و `password=...` در فایل‌های مستندات مخزن engineering-system = 0 مورد؛ History پاورشل (745 خط) = 0 مورد؛ History بش `ciadmin` (556 خط) فقط 4 خط با الگوی `PASSWORD=` (مربوط به متغیرهای تست/MySQL؛ هیچ GitHub Token یا Private Key یافت نشد). متغیر محیطی `GOOGLE_API_KEY` در ویندوز وجود دارد (مقدار خوانده/ثبت نشد). در Backup ساخته‌شده نیز 0 مورد Secret یافت شد.
+- شبکه: فایروال ویندوز در هر سه Profile فعال است. OpenCode فقط روی `127.0.0.1:28894` Listen می‌کند؛ Portهای `22`، `3306`، `3389` و `5985` باز نیستند؛ سرویس‌های Listen غیرCI موجود: `445/139/135` (System/svchost)، `7516` (3ds Max 2012 license/server)، `5040` و چند سرویس ویندوزی. در WSL فقط `systemd-resolved` روی `127.0.0.53/54` و `containerd` روی `127.0.0.1:36811` Listen می‌کنند. هیچ سرویس CI روی اینترفیس عمومی Listen نمی‌کند.
+- OpenCode: نسخهٔ CLI `v2.6.6`، PID `5724`، Session 1، شروع `12:32:55`، دستور `serve --service`؛ `GET http://127.0.0.1:28894/` = 200 و `GET /api/session` بدون احراز هویت = 401. کلیدهای `service.json` فقط `password` و اطلاعات Remote هستند (مقادیر ثبت نشد).
+- اتصال موبایل: مالک در مأموریت جاری تأیید کرده که Pairing و اتصال موبایل کار می‌کند؛ در این فاز هیچ لینک/QR جدید ساخته نشد و نشست فعال مختل نشد. این مورد اکنون **تأییدشده توسط مالک (PASS با تأیید مالک)** است؛ تست فنی مستقل جدید عمداً انجام نشد.
+- راه‌اندازی خودکار OpenCode توسط Task S4U همچنان **NOT VERIFIED** است: Task `Telar-OpenCode-Service-Autostart` در `12:22:52` اجرا شده و `LastTaskResult=0` دارد، اما در Log نه‌Entry‌ای «starting» از آن زمان نیست و در `12:42:50` ثبت شده `service already listening on 28894; exiting`؛ Listener فعلی از Session تعاملی 1 و مسیر `AppData\Roaming\rune-opencode.stable\...` در `12:32:55` شروع شده، در حالی که Wrapper مسیر `AppData\Local\Programs\ai.opencode.desktop\opencode-cli.exe` را ترجیح می‌دهد. اثبات نهایی نیازمند Boot بعدی با تأیید مالک و بدون اجرای دستی/تعاملی برنامه است.
+- Notion: در این نشست هیچ ابزار/Token/دسترسی Notion موجود نیست؛ بنابراین نه به‌روزرسانی انجام شد و نه می‌توانم ادعای ثبت Addendum در یادداشت `8db7d40a` را مستقلاً تأیید کنم. متن آمادهٔ ثبت همچنان در پیوست همین گزارش موجود است. (صفحه‌های ذکرشده در آن یادداشت: DevOps & SRE Standard، Engineering System Rollout & Acceptance Plan، Otragh Execution Control & Continuity Log.)
+
+### ۸. Toolchain و نیاز مخازن
+
+| ابزار | نسخه/وضعیت | نیاز فعلی CI |
+| --- | --- | --- |
+| git | `2.53.0` | همهٔ مخازن |
+| gh | `2.108.0` | مدیریت GitHub |
+| PHP | `8.5.4` | Otragh |
+| Composer | موجود (در حالت غیرتعاملی Pluginها غیرفعال) | Otragh |
+| Python | `3.14.4` | Validator مستندات engineering-system و hossein |
+| Docker / Compose | `29.1.3` / `2.40.3` | Otragh (MySQL) و Smoke |
+| jq / make / gcc / openssl / curl | `1.8.1` / `4.4.1` / `15.2.0` / `3.5.5` / `8.18.0` | ابزارهای عمومی Build/بررسی |
+| Node.js / npm / pnpm / yarn | نصب نیست | در Workflowهای فعلی استفاده نمی‌شود؛ برای پروژه‌های JS آینده لازم خواهد شد |
+| pip3 / MySQL Client | نصب نیست | CI فعلی Python فقط `python3` نیاز دارد؛ MySQL از طریق Container تست می‌شود |
+
+نتیجه: Toolchain فعلی برای CI چهار مخزن کافی است؛ افزودن Node/Python Package Manager و MySQL Client برای پروژه‌های آینده توصیه می‌شود ولی بدون نیاز واقعی نصب نشد.
+
+### ۹. Backup، Logs و Recovery
+
+- Backup پیکربندی غیرمحرمانه ساخته شد: `C:\Users\Ideal\Backups\telar-msi-infra\2026-12-22\` شامل `wslconfig.txt`، `wsl-configs.tar.gz` (شامل `/etc/wsl.conf`، `/etc/fstab`، 4 Unit، 4 `override.conf` و 4 `.path`؛ لیست tar تأیید شد)، XML دو Scheduled Task، `start-opencode-service.ps1` و `README.txt`. این Backup شامل `.credentials`، `service.json`، Pairing، `gh` auth یا VHDX کامل نیست و Restore آن روی میزبان فعال آزمایش نشد؛ روش Restore در README و Runbook آمده است. پوشهٔ `OpenCode-Backups` دارای پوشه‌های `2026-12-20` و `2026-12-21` است که عمدتاً فایل‌های تشخیصی/پیکربندی OpenCode هستند، نه Backup کامل زیرساخت.
+- لاگ‌ها: journal با دسترسی root؛ لاگ هر Runner از `journalctl -u <unit>` و `_diag` (حداکثر 4.2 MB)؛ لاگ Docker با `docker logs`؛ نتیجهٔ Taskها با `Get-ScheduledTaskInfo`؛ لاگ Wrapper در `C:\Users\Ideal\.local\state\opencode\autostart-service.log`. ابزار Monitoring سنگین نصب نشد.
+- Runbook در `docs/msi-wsl-ci-runner-operations-2026-12-21.md` بخش 11 به‌روزرسانی شد و شامل رفع `landscape-client`، سیاست پاک‌سازی Docker، Backup، بررسی Billing و وضعیت OpenCode است؛ بخش 8 نیز Failure Modeها و Recovery را پوشش می‌دهد. برای خرابی WSL/Docker/Runner/Registration/OpenCode/Workspace/GitHub/Startup: ابتدا `Get-ScheduledTaskInfo` و `wsl -l -v`؛ سپس `systemctl status/is-active docker containerd`؛ سپس `systemctl restart docker` و ری‌استارت Unitهای Runner در صورت نبود Job فعال؛ در صورت از دست رفتن Registration، نصب مجدد Runner با Token جدید فقط توسط مالک (Token در گزارش ثبت نمی‌شود)؛ برای فضای Docker، حذف منابع نام‌دار با تأیید مالک؛ برای Workspace خراب، پاک‌سازی فقط پوشهٔ `_work` همان مخزن پس از Idle بودن Runner.
+
+### ۱۰. جمع‌بندی فاز دوم و تصمیم نهایی
+
+| معیار | وضعیت | شاهد |
+| --- | --- | --- |
+| Windows/WSL/Isolation | PASS | بازبینی 13:29–13:40؛ `findmnt`، `/etc/wsl.conf`، `systemctl running` پس از رفع landscape |
+| Docker Engine/Compose/Health/Network/Volume/tmpfs | PASS | جدول تست‌های فاز دوم |
+| Recovery کنترل‌شده Docker | PASS | Restart 3 ثانیه‌ای، 4 Runner فعال، Container پس از Restart موفق، بدون Journal Error |
+| MySQL Container/tmpfs/Health/Migration/پاک‌سازی | PASS | Container healthy در 30s، `migrate:fresh` در 15s، حذف کامل؛ شواهد سه Gate ران `51021473944` معتبر |
+| چهار Runner independent + Job واقعی | PASS | 4 Runner آنلاین/Idle، Jobهای واقعی هر مخزن + Job پس از Cold Boot |
+| Cold Boot CI stack | PASS | شواهد بوت 2026-12-22 و Run `51021473944`؛ رویدادهای 1074/12/6005 |
+| Cold Boot OpenCode S4U | NOT VERIFIED | Listener از Session تعاملی؛ لاگ Task بدون خط starting |
+| اتصال موبایل OpenCode | PASS (تأیید مالک) | تأیید مالک در مأموریت جاری؛ بدون ساخت QR جدید |
+| Secret/Network/Security | PASS با ریسک مستند | Secret scan 0 مورد بحرانی، فایروال فعال، Bind فقط Loopback، Docker Group = Root در VM ثبت شد |
+| Backend/WSL Backup | PARTIAL | Backup پیکربندی غیرمحرمانه ساخته شد؛ VHDX/Registration/OpenCode auth و Restore Drill نداریم |
+| Toolchain | PASS برای CI فعلی | PHP/Composer/Python/Docker/Git موجود؛ Node و pip3/mysql client نیستند (نیاز فعلی ندارند) |
+| GitHub PR #43 Check | FAIL (خارج از کنترل MSI) | Annotation Billing/Spending Limit؛ مسیر رفع: Billing مالک یا PR #44 |
+| Notion | BLOCKED در این نشست | ابزار/Token موجود نیست؛ ادعای ثبت قبلی مستقلاً قابل تأیید نیست |
+| PRها/Merge/Issue #295 | OPEN (مالک) | هیچ PR Merge نشد؛ Issue #295 و #286 باز؛ Lockfile Commit نشد |
+
+**تصمیم نهایی: ACCEPTED WITH DOCUMENTED LIMITATIONS** — زیرساخت CI/WSL/Docker/Runner/MySQL/Isolation/Cold Boot و تست‌های واقعی Docker/Compose/Recovery کامل و پایدار است و نقص بحرانی حل‌نشده‌ای در CI MSI وجود ندارد. محدودیت‌های مستند: اثبات‌نشده‌بودن S4U برای OpenCode، محدودیت Billing حساب GitHub برای Runnerهای Hosted (Checkهای PR #43)، ریسک Docker Group/Root، نبود Backup کامل VHDX و Restore Drill، نبود ابزارهای Node/pip3/MySQL Client برای پروژه‌های آینده، باقی‌ماندهٔ منابع قابل پاک‌سازی Docker (نیازمند تأیید مالک) و 55 بستهٔ غیرامنیتی Ubuntu؛ همچنین Mac/UTM خارج از این مأموریت است و PRها/Issue #295 نیازمند بازبینی و تأیید مالک‌اند.
+
+### ۱۱. تغییرات این فاز و Rollback
+
+| تغییر | دلیل | تست | Rollback |
+| --- | --- | --- | --- |
+| `systemctl disable --now landscape-client.service` | رفع `degraded` شدن systemd و Timeout بی‌استفاده در بوت | `systemctl is-system-running` = `running`؛ سرویس inactive/disabled | `systemctl enable --now landscape-client.service` |
+| ساخت `C:\Users\Ideal\Backups\telar-msi-infra\2026-12-22\` | Backup پیکربندی غیرمحرمانه | لیست tar و اسکن Secret = 0 | حذف پوشه |
+| به‌روزرسانی Runbook (بخش‌های 1، 3، 6 و 11) و همین Addendum | ثبت شواهد فاز دوم، رفع ابهام Drop-in، Backup، Billing و وضعیت موبایل | `python3 scripts/validate_docs.py` در WSL | برگشت Commit مستندات |
+
+هیچ تغییر دیگری روی Workflow، کد، تست، Docker Volume/Image، OpenCode/Pairing، Task Scheduler یا سیستم‌عامل انجام نشد.
