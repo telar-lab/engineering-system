@@ -496,3 +496,10 @@ gh run view 51021473944 --repo telar-lab/otragh --log
 - هرگونه Production action.
 
 این یادداشت هیچ‌گونه Merge، Approval، Deployment یا تغییر Production را مجاز یا اعلام نمی‌کند.
+
+### وضعیت آخرین اعتبارسنجی PR #43 پس از این ممیزی
+
+- Commit مربوط به یادداشت ممیزی مستقل: `8db7d40a451063cbb9ab8a088bc9ae4ec03fb5f0`.
+- Run جدید Documentation Quality: [51025157359](https://github.com/telar-lab/engineering-system/actions/runs/51025157359) — FAILURE؛ Job `157534797785` با `steps=null` و بدون خروجی اجرایی قابل مشاهده.
+- دریافت لاگ Job از GitHub با پاسخ 404 (`BlobNotFound`) ناموفق بود. بنابراین این نتیجه، شکست اعتبارسنجی محتوای Markdown را اثبات نمی‌کند؛ اما Check همچنان قرمز است و PR #43 همچنان Draft/open/unmerged می‌ماند.
+- برای پذیرش PR، باید علت Runner/hosted-check یا مسیر اجرای Check روشن و یک اجرای exact-head قابل مشاهده و موفق ثبت شود. هیچ Gate یا Validator نباید حذف یا تضعیف شود.
