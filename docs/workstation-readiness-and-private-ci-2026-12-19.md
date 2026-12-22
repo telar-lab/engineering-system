@@ -235,3 +235,57 @@ During verification, `/proc/<pid>/environ` for the `Runner.Listener` processes s
 3. **Otragh and Mac routing:** Mac runner `telar-private-ci-otragh` remains offline and lacks the `linux-ci` label. When access to the Mac is available: inventory macOS/UTM (`sw_vers`, `system_profiler SPHardwareDataType`, `utmctl list`), distinguish the main Ubuntu VM from the test clone, fix clone/resource conflicts, configure headless VM/runner auto-start without interactive login, add shared `linux-ci` plus repo-specific labels to the Mac runner(s), run exact-SHA smoke jobs on both machines, then propose a reviewed PR removing the `telar-msi`-only requirement from the two `otragh` workflows. Do not claim Mac runner parity or Otragh dual-machine execution until those runs exist.
 4. **Mobile verification:** From a phone, open the OpenCode app and pair using the one-time QR/link from `OpenCode-Mobile-Pair.cmd`; verify the paired session survives mobile network changes and (after the approved reboot) works without interactive Windows login. On the Mac, install OpenCode/Claude or provide SSH/Tailscale access and pair the same phone only after reviewing the access method.
 5. **Mac access needed by the next session:** either (a) this assistant installed and opened on the Mac with an active session/terminal, or (b) a secure remote shell (for example SSH over LAN or Tailscale — no router port forwarding). One-time admin authorization on the Mac will be needed for launchd autostart and `pmset`; credentials should be entered by the owner and never stored in the repository.
+
+## 2026-12-22 addendum — cold boot verified, all three MySQL gates passed on MSI, corrections
+
+This addendum supersedes the "Reboot-gated evidence" items in the 2026-12-21 sections above and closes the MySQL acceptance gap. All times are UTC unless marked local (UTC+03:30).
+
+### Cold boot and autostart — verified on 2026-12-22
+
+| Evidence | Observed value |
+| --- | --- |
+| Previous shutdown | Windows System event 1074 at 2026-12-21 15:38:14 local (full power-off after a restart at 15:28) |
+| Host boot | `Win32_OperatingSystem.LastBootUpTime` = 2026-12-22 12:21:44 local |
+| WSL VM start | `uptime -s` inside Ubuntu = 2026-12-22 12:27:16 local (no manual `wsl` start) |
+| Scheduled Tasks | both fired at 2026-12-22 12:22:52 local: `Telar-WSL-Ubuntu-Developer-Autostart` = `Running` / `LastTaskResult=267009`; `Telar-OpenCode-Service-Autostart` = `Ready` / `LastTaskResult=0`; both `LogonType=S4U`, hidden |
+| Docker / systemd | `docker.service` active + enabled, `containerd` active; all four `actions.runner.*` units `active` + `enabled` |
+| Isolation after boot | `/etc/wsl.conf` unchanged (automount off, interop off, `appendWindowsPath=false`); only Windows mount visible is the read-only 9p `drivers` mount; `/mnt/c` exists but has 0 entries; all four `Runner.Listener` PIDs have `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin` |
+| Resources after boot | `nproc=6`, 3.8 GiB RAM, 2.0 GiB swap, WSL root `/dev/sdd` 1007 GB |
+| GitHub | all four MSI runners `online`; `msi-wsl-otragh` executed a real post-boot job successfully (run `51021473944`, job `157522296083`, started 09:23:56Z, `SUCCESS` 09:32:20Z — details below) |
+
+No manual `wsl`, Docker, runner or task start was performed after this boot. This satisfies the "real restart → login → services come up automatically → runner online → real job after boot" acceptance item for the MSI CI stack.
+
+OpenCode autostart at cold boot is **not** proven by this boot: the S4U task returned `LastTaskResult=0` at 12:22:52, but the listening `opencode-cli.exe serve --service` process (PID 5724, `127.0.0.1:28894`) was started at 12:32:55 in interactive session 1 from the desktop CLI install, and the wrapper log at 12:42:50 records `service already listening on 28894; exiting`. The guard works; whether the S4U task brings up the service before login remains to be verified.
+
+### MySQL acceptance — all three gates passed on the MSI runner
+
+- Workflow run: `telar-lab/otragh` [51021473944](https://github.com/telar-lab/otragh/actions/runs/51021473944) on branch `security/remediate-composer-advisories`, head `cf9f575646c58e37804aef85919e2ff812e142cd`, event `push`, runner `msi-wsl-otragh` on `DESKTOP-GNMT8VB`, conclusion **SUCCESS**, 09:23:51Z–09:32:20Z.
+- Job: `Resolve patched Composer dependencies` (ID `157522296083`).
+
+| Step | Time (UTC) | Result |
+| --- | --- | --- |
+| Initialize containers (MySQL `8.4.13` from `public.ecr.aws/docker/library/mysql:8.4` with tmpfs datadir) | 09:24:09–09:27:27 | SUCCESS, `mysql service is healthy.` |
+| Resolve patched dependency graph (`composer update --with-all-dependencies`) | 09:27:39–09:30:09 | SUCCESS; `No security vulnerability advisories found.` |
+| Validate lockfile and dependency security | 09:30:09–09:30:16 | SUCCESS |
+| Non-MySQL PHPUnit suite (`--exclude-group=mysql`) | 09:30:25–09:30:56 | SUCCESS — 397 passed (2386 assertions), 31.43 s |
+| Gate 1 — MySQL/InnoDB idempotency key storage and replay | 09:30:56–09:31:39 | **SUCCESS** — 4 passed (22 assertions), 42.43 s |
+| Gate 2 — MySQL/InnoDB payment reservation concurrency | 09:31:39–09:31:55 | **SUCCESS** — 1 passed (9 assertions), 15.35 s |
+| Gate 3 — MySQL-backed Admin session cookie persistence | 09:31:55–09:32:01 | **SUCCESS** — 2 passed (14 assertions), 4.92 s |
+| Stop containers | 09:32:02–09:32:14 | SUCCESS |
+
+Root cause of the earlier failure and the fix:
+
+- Run `50761977645` (2026-12-21) was cancelled by the workflow's own `timeout-minutes: 45`, not by a WSL power-off (the earlier 08:54Z cancellation was the WSL power-off). The MySQL container was healthy and `composer update`/`composer audit` and the 397-test suite had passed; gate 1 produced no output from 11:19:27Z to 11:58:06Z and the job timed out with gates 2 and 3 skipped.
+- Reproduced on 2026-12-22: the MSI WSL disk is rotational (`ROTA=1`). With the MySQL datadir on the HDD, one InnoDB `CREATE TABLE` took 2.65–3.46 s, individual migrations took 6–42 s and a single `php artisan migrate:fresh` exceeded 266 s. Because each MySQL gate test class uses `DatabaseMigrations` (a fresh migration per test), the gates could not finish within the timeout.
+- With `--tmpfs /var/lib/mysql:rw,size=1500m` for the disposable test container: MySQL ready in 15 s (was 264 s), `CREATE TABLE` 87–92 ms, `migrate:fresh` 3 s. The workflow change in commit `cf9f575646c58e37804aef85919e2ff812e142cd` adds the tmpfs mount and raises `timeout-minutes` from 45 to 60. No test, group, filter or assertion was changed, and `composer.lock` was **not** committed.
+- Issue `telar-lab/otragh#295` stays open: the remediation lockfile still needs to be reviewed and committed in a PR; this run only proves the audit is clean and the three MySQL gates pass at `cf9f575`.
+
+### Corrections to earlier statements
+
+- **Tunnel host format:** the OpenTunnel public host has two labels before `opentunnel.xyz` (`https://<route>.<second-label>.opentunnel.xyz/<one-time-path>`). An earlier checkpoint that tested a single-label host was based on the wrong hostname. Re-tested 2026-12-21: tunnel root returns HTTP 200 (login page), `/api/session` without authentication returns **401**, and the one-time pairing link returns JSON 200 and expires after 5 minutes. The route, password, link and QR are secrets and are not recorded here.
+- **`/mnt/c` is not a mount:** empty leftover directories `/mnt/c`…`/mnt/g` exist inside WSL; `ls /mnt/c` succeeding is not evidence of a mount. Verify with `findmnt` / `/proc/mounts` (`drvfs`/`9p` entries); after isolation only the read-only WSL `drivers` 9p mount is present.
+
+### Documentation added
+
+- `docs/msi-wsl-ci-runner-operations-2026-12-21.md` — operating runbook for the four MSI WSL runners (architecture, labels, services, isolation, resources, Scheduled Tasks, MySQL service-container constraint, troubleshooting, recovery).
+- `docs/TELAR-INFRASTRUCTURE-FINAL-ACCEPTANCE-REPORT-2026-12-21.md` — final Persian acceptance report for independent audit.
