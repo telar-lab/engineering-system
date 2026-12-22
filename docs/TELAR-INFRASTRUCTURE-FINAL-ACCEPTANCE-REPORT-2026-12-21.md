@@ -391,7 +391,7 @@ gh run view 51021473944 --repo telar-lab/otragh --log
 | 2026-12-21 09:xx | `otragh` / `security/remediate-composer-advisories` | `18885e7a626b436b2df1e0989c62617d1e62a7ac` | ECR mirror + health-start-period 5m (قبلی) |
 | 2026-12-21 10:26:41 | `engineering-system` / `docs/...` (PR #43) | `374dc25254e0de7548ddc802334859325bf1b26d` | آدندوم 2026-12-21 |
 | 2026-12-22 09:23:51 | `otragh` / `security/remediate-composer-advisories` | `cf9f575646c58e37804aef85919e2ff812e142cd` | tmpfs MySQL + timeout 60؛ ران `51021473944` روی همین Commit |
-| 2026-12-22 (این Commit) | `engineering-system` / `docs/msi-workstation-readiness-2026-12-19` | HEAD جدید PR #43 (در GitHub) | آدندوم 2026-12-22، سند عملیاتی، همین گزارش، به‌روزرسانی متن PR |
+| 2026-12-22 | `engineering-system` / `docs/msi-workstation-readiness-2026-12-19` | `57454323223473f6377192e427fbefc5967c8b4d` | آدندوم 2026-12-22، سند عملیاتی، همین گزارش (HEAD نهایی PR #43 در GitHub) |
 
 اعتبارسنجی مستندات: `python3 scripts/validate_docs.py` در WSL پس از افزودن فایل‌ها (نتیجهٔ موفق، خروجی در کامنت PR #43/CHAT گزارش شده است).
 
