@@ -454,3 +454,45 @@ gh run view 51021473944 --repo telar-lab/otragh --log
 - Issue #295 (MySQL lockfile)، Issue #286 (Mac/UTM)
 - Run 51021473944 (MySQL gates)
 ```
+
+---
+
+## یادداشت ممیزی مستقل و اصلاح مستندات — 2026-12-22
+
+این یادداشت پس از بررسی مستقل گزارش و شواهد GitHub افزوده شد.
+
+### راستی‌آزمایی مستقل GitHub
+
+- Run [51021473944](https://github.com/telar-lab/otragh/actions/runs/51021473944) و Job `157522296083` مستقیماً از GitHub خوانده شدند؛ وضعیت Job برابر `completed / success` است.
+- مراحل شماره ۱۰، ۱۱ و ۱۲ همان Job، به‌ترتیب Idempotency، Payment Reservation Concurrency و Admin Session Cookie Persistence، همگی `completed / success` هستند.
+- بنابراین سه MySQL Gate و Job پس از Cold Boot از نظر شواهد GitHub تأیید مستقل شدند.
+- Issue #295 همچنان OPEN است. موفقیت Gateها به‌معنای Commit یا Merge شدن Lockfile نیست؛ Lockfile تولیدشده باید در PR جداگانه بازبینی و ادغام شود.
+
+### اصلاح ناسازگاری سند عملیاتی
+
+در نسخهٔ قبلی runbook، جمله‌ای باقی مانده بود که می‌گفت اجرای Job واقعی پس از Cold Boot هنوز لازم است. این جمله با شواهد Run `51021473944` ناسازگار و منسوخ بود.
+
+این جمله در فایل `docs/msi-wsl-ci-runner-operations-2026-12-21.md` اصلاح شد:
+- Commit اصلاح runbook: `e7cf6ccae2652f4785ce079a78402abd635ce795`.
+- معیار Cold Boot برای WSL/Docker/چهار Runner با Job واقعی پس از بوت تأیید شده است.
+- شروع خودکار OpenCode توسط Task S4U همچنان تأییدنشده است و نباید با پذیرش CI یکسان تلقی شود.
+
+### Notion
+
+در 2026-12-22، شواهد MSI و MySQL به‌صورت Addendum تاریخ‌دار در صفحات موجود زیر ثبت شد:
+- [DevOps & SRE Standard](https://app.notion.com/432b73a448ec81d7ab07f9bcf50a0add)
+- [Engineering System Rollout & Acceptance Plan](https://app.notion.com/432b73a448ec81f59036f8329f4e978a)
+- [Otragh — Execution Control & Continuity Log](https://app.notion.com/422b73a448ec81f2a8a6fbc8e5d9efd9)
+
+تاریخچهٔ قدیمی حذف یا بازنویسی نشد؛ وضعیت جدید در Addendumهای تاریخ‌دار ثبت شد.
+
+### مواردی که همچنان بسته نشده‌اند
+
+- Lockfile remediation و Issue #295؛
+- Mac/UTM و هم‌ارزی Runner مک؛
+- Pair واقعی گوشی؛
+- اثبات اجرای OpenCode توسط S4U در Cold Boot؛
+- Review و Merge PRها؛
+- هرگونه Production action.
+
+این یادداشت هیچ‌گونه Merge، Approval، Deployment یا تغییر Production را مجاز یا اعلام نمی‌کند.
