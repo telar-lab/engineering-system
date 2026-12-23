@@ -654,3 +654,175 @@ gh run view 51021473944 --repo telar-lab/otragh --log
 | به‌روزرسانی Runbook (بخش‌های 1، 3، 6 و 11) و همین Addendum | ثبت شواهد فاز دوم، رفع ابهام Drop-in، Backup، Billing و وضعیت موبایل | `python3 scripts/validate_docs.py` در WSL | برگشت Commit مستندات |
 
 هیچ تغییر دیگری روی Workflow، کد، تست، Docker Volume/Image، OpenCode/Pairing، Task Scheduler یا سیستم‌عامل انجام نشد.
+
+---
+
+# گزارش نهایی آمادگی و تحویل — مأموریت 2026-12-22 (فاز سوم؛ به‌روزرسانی شواهد بوت سرد 2026-12-23)
+
+این بخش گزارش نهایی مأموریت «آمادگی نهایی Telar Otagh Lab» است. یافته‌های جدید این فاز، برخی ادعاهای فاز دوم را اصلاح می‌کند؛ به‌ویژه نتیجهٔ تازهٔ Task راه‌اندازی WSL و ارتقای بسته‌های امنیتی Ubuntu. هیچ Merge، Approval، Deployment، Docker Prune/Volume Delete، Secret Rotation یا Pairing جدیدی انجام نشد؛ Reboot نیز توسط این مأموریت انجام نشد و شواهد بوت سرد 2026-12-23 از Boot واقعی میزبان (10:51:35) گرفته شده است.
+
+## A. خلاصه اجرایی (Executive Summary)
+
+- **وضعیت عملیاتی فعلی:** MSI با WSL/Ubuntu 26.04.1، systemd در وضعیت `running` (بدون Unit شکست‌خورده)، Docker/Compose فعال، چهار Runner مستقل آنلاین/Idle و MySQL با tmpfs عملیاتی است. Run واقعی `51021473944` هر سه MySQL Gate را روی Runner `msi-wsl-otragh` با موفقیت گذرانده است.
+- **سخت‌سازی انجام‌شده:** چهار خط حاوی `MYSQL_ROOT_PASSWORD=` از History کاربر `ciadmin` حذف شد (556→552، اکنون 0)؛ Node.js `24.24.0` LTS با تأیید SHA-256 نصب و برای `telar-runner` تأیید شد؛ 73 بستهٔ Ubuntu (از جمله به‌روزرسانی‌های امنیتی PHP/Kerberos/systemd) ارتقا یافت و 6 بستهٔ Mesa باقی ماند؛ Backup کامل WSL با Script قابل تکرار، SHA-256 و ACL محدود ساخته شد و بازیابی غیرمخرب بخش‌های کلیدی تأیید شد؛ سیاست Cross-Repo Concurrency و قفل `flock` مستند/آزمایش شد.
+- **اعتبارسنجی پروژه‌ها:** Otagh در Snapshot شاخهٔ امنیتی `cf9f575` با Node 24.24.0: `npm ci`، `tsc`، 181 تست (0 خطا) و Vite build همگی PASS؛ Dama PR #45 در Snapshot `863a42e7`: `npm ci`، 25 تست، ESLint، TypeScript و Next.js build (11 Route) همگی PASS و `npm audit` صفر آسیب‌پذیری. این شواهد محلی، جایگزین CI دقیقِ Head یا مجوز Merge/Deploy نیست.
+- **مستندات و Engineering System:** پروفایل‌های Otagh/Dama/Sania و README به‌روزرسانی شد؛ شاخه‌های PR #42 و PR #41 با رفع Newlineهای ناقص در WSL اعتبارسنجی شدند (PR #42: 115 فایل Markdown و 38 Skill ساختاری؛ PR #41: 85 فایل Markdown) اما Checkهای Hosted آن‌ها همچنان به‌علت Billing مسدود است. تغییرات مستندات/Backup Script در شاخهٔ PR #43 ثبت شد (Commit والد `740a47ed0f`؛ SHA نهایی در کامنت PR #43/گزارش تحویل اعلام شده است). اعتبارسنجی محلی: Validated 86 Markdown files: local links and whitespace checks passed..
+- **محدودیت‌های کلیدی:** بوت سرد WSL در آزمون واقعی 2026-12-23 (Boot ویندوز 10:51:35) با Task S4U تأیید شد: Task در 10:52:22 اجرا شد، WSL در 10:55:55 بالا آمد، Keepalive `/bin/sleep infinity` در 10:56:11 و چهار Runner تا 10:56:53 متصل شدند؛ مقدار `LastTaskResult=267009` یعنی Task هنوز Running است، نه خطا. با این حال S4U مربوط به OpenCode هنوز اثبات نشده است (Listener فعلی از Session تعاملی/مسیر Roaming آغاز شده و Log Task فقط «service already listening» دارد). Checkهای Hosted به‌علت Billing حساب GitHub شکست می‌خورند. Issue #295 (Lockfile remediation) باز است و Production/Release معلق/ممنوع است. Notion در دسترس نیست.
+- **تصمیم نهایی:** `READY WITH DOCUMENTED LIMITATIONS` — سیستم اکنون قابل استفاده است و بوت سرد WSL/CI تأیید شده، اما برای «بوت خودکار OpenCode بدون دخالت» و «انتشار Production» آماده اعلام نمی‌شود؛ جزئیات در بخش L.
+
+## B. پذیرش زیرساخت (Infrastructure Acceptance)
+
+| مورد | شاهد 2026-12-22 | وضعیت |
+| --- | --- | --- |
+| میزبان | Windows 10 Enterprise 22H2 build `19045.6456`، Core i7-4710MQ 4C/8T، RAM کل 7.92 GB، HDD 932 GB سالم؛ `C:` حدود 25.3 GB آزاد | PASS |
+| WSL | WSL `3.0.5.0`، Kernel `6.18.58.1`، Ubuntu `26.04.1` LTS؛ `systemd` = `running`، `failed=0`؛ Isolation با `automount=false`/`interop=false` و فقط `drivers` روی 9p | PASS |
+| منابع | 6 vCPU، 3.8 GiB RAM (حدود 2.96 GB آزاد پس از ارتقا)، Swap 2 GiB؛ WSL root 11 GB مصرفی از 1007 GB | PASS |
+| Docker | Engine `29.1.3`، Compose `2.40.3`، `docker`/`containerd` active؛ تست‌های ECR/Healthcheck/tmpfs/Network/Volume/Compose/Recovery در فاز دوم PASS؛ Containerهای موقت تست پاک شدند؛ Container تشخیصی متوقف و Volumeهای موقت باقی‌مانده برای حذف نیازمند تأیید مالک هستند | PASS |
+| MySQL Gate | Run `51021473944`، Job `157522296083`، Head `cf9f575646c5`، SUCCESS؛ 397 تست غیرMySQL + سه Gate (4/22، 1/9، 2/14)؛ tmpfs `/var/lib/mysql:rw,size=1500m` و Timeout 60 دقیقه | PASS |
+| Runnerها | هر چهار Runner نسخهٔ `2.339.1`، آنلاین/Idle؛ سرویس‌ها `active/enabled`؛ کاربر `telar-runner` بدون sudo و عضو `docker`؛ هر چهار Unit پس از ارتقای Ubuntu فعال | PASS |
+| برچسب‌ها | `msi-wsl-engineering-system` = `self-hosted,Linux,X64,linux-ci,msi,engineering-system`؛ `msi-wsl-otragh` افزون بر آن `otragh,telar-msi`؛ Hossein و Sania هرکدام Label مخزن خود؛ Runner مک `telar-private-ci-otragh` آفلاین (خارج از دامنه) | PASS با محدودیت Mac |
+| به‌روزرسانی Ubuntu | `apt-get upgrade` با `rc=0`؛ 79→6 بستهٔ قابل ارتقا؛ PHP `8.5.4-0ubuntu1.9`، Kerberos `4.4`، systemd `259.9` و سایر بسته‌ها؛ بدون Kernel/WSL/Docker upgrade؛ بدون Reboot | PASS با یادداشت Reboot |
+| OpenCode | `v2.6.6`، PID `5724`، فقط `127.0.0.1:28894`؛ `GET /` = 200، `/api/session` بدون احراز هویت = 401؛ اتصال موبایل به تأیید مالک PASS؛ بدون Pairing/QR جدید | PASS (اپراتوری) |
+| بوت خودکار WSL S4U | بوت سرد 2026-12-23: Task `Telar-WSL-Ubuntu-Developer-Autostart` در 10:52:22 با Boot Trigger اجرا شد؛ `State=Running` و `LastTaskResult=267009` (یعنی Task هنوز در حال اجراست، نه خطا)؛ `wsl.exe` pid `6564` در 10:52:38، `/sbin/init` در 10:55:55، Keepalive `/bin/sleep infinity` (pid `315`) در 10:56:11 و اتصال چهار Runner در 10:56:49–10:56:53، همه بدون اجرای دستی | **PASS (آزمون بوت 2026-12-23)** |
+| بوت خودکار OpenCode S4U | Task `Telar-OpenCode-Service-Autostart`: State=`Ready`، LastRun=`2026-12-23 10:52:22`، Result=`0`؛ اما Log (`C:\Users\Ideal\.local\state\opencode\autostart-service.log`) فاقد Entry «starting» از این بوت است و فقط در 11:17:21 «service already listening on 28894; exiting» ثبت کرده؛ Listener فعلی pid `9628` از 11:02:31 و مسیر Roaming شروع شده و Desktop در 10:59:53 ایجاد شده است | **NOT VERIFIED** |
+
+- **اصلاح مهم (2026-12-23):** یافتهٔ 2026-12-22 دربارهٔ `LastTaskResult=1` Task راه‌اندازی WSL با آزمون بوت سرد تازه در 2026-12-23 اصلاح می‌شود: Task موردنظر در بوت واقعی اجرا شد و WSL، Keepalive و هر چهار Runner را به‌صورت خودکار و بدون اجرای دستی بالا آورد؛ مقدار `267009` (`0x41301`) در زمان بررسی یعنی Task همچنان Running است. نتیجه‌گیری «Cold Boot خودکار WSL» اکنون **PASS** است، اما «بوت خودکار OpenCode از طریق S4U» همچنان **NOT VERIFIED** است. WSL در زمان بررسی روشن و سرویس‌ها فعال بودند و همهٔ شواهد از بوت سرد 2026-12-23 گرفته شده است.
+- **ارتقای Ubuntu:** بسته‌های قبلی «0 بستهٔ Security» در فاز دوم با `apt-get update` تازه اصلاح شد؛ 79 بسته شامل به‌روزرسانی‌های `resolute-security` برای PHP و Kerberos بودند. پس از ارتقا، سرویس‌ها، شبکه و هر چهار Runner سالم ماندند. 6 بستهٔ Mesa باقی‌مانده Forced نشدند. در جریان ارتقای 2026-12-22 Reboot انجام نشد؛ در بوت 2026-12-23 سرویس‌ها، Docker و هر چهار Runner پس از بوت سالم و آنلاین بودند.
+
+## C. بازبینی امنیت (Security Review)
+
+- **پاک‌سازی History:** دقیقاً چهار خط `MYSQL_ROOT_PASSWORD=` (خطوط قبلی 157، 220، 280، 468؛ دستورات تستی Docker) از `/home/ciadmin/.bash_history` حذف شد. تعداد خطوط 556→552؛ مالکیت `ciadmin:ciadmin` و Mode `600`. بررسی مجدد: `grep -c 'MYSQL_ROOT_PASSWORD='` = 0؛ الگوهای GitHub Token/Private Key = 0. خطوط باقی‌ماندهٔ حاوی کلمات کلیدی فقط ارجاع به متغیرهای Shell (`REG_TOKEN`/`RUNNER_REG_TOKEN`) دارند و هیچ مقدار واقعی ندارند. History برای root و `telar-runner` وجود ندارد.
+- **اسکن Secret (فقط شمارش، بدون چاپ مقدار):** PowerShell History ویندوز 745 خط = 0؛ Sanitized Backup Bundle 6 فایل = 0؛ فایل‌های مستندات/اسکریپت مخزن = 0 Token/Private Key/Route واقعی؛ الگوی `opentunnel.xyz` فقط به‌صورت Placeholder مستند در سه فایل آمده است. متغیر ویندوزی `GOOGLE_API_KEY` وجود دارد ولی خوانده/ثبت نشد؛ هیچ Secret Rotation انجام نشد.
+- **ریسک باقی‌ماندهٔ Log:** `/var/log/auth.log` خطوط 410، 420 و 422 (2026-12-21) شامل خطوط دستور `sudo` با متغیرهای محیطی MySQL تستی هستند (همان Setup موقت؛ بدون GitHub Token/Private Key/داده Production). Log ممیزی تغییر داده نشد؛ پیشنهاد: پاک‌سازی/چرخش با تأیید مالک یا پذیرش ریسک با توجه به موقت‌بودن Credentialها. این فایل برای گروه `adm` (شامل `ciadmin`) خواندنی و برای `telar-runner` ناخواندنی است.
+- **Backup/ACL:** پوشهٔ جدید `D:\WSL-Backups\2026-12-22` با ACL محدود `Ideal`/`SYSTEM`/`Administrators` ساخته شد. والد قدیمی `D:\WSL-Backups` دارای `Everyone:(F)` است و فایل قدیمی `Ubuntu-ext4-backup.vhdx` (1,465,909,248 بایت، 2026-12-19) با ACL قدیم باقی مانده و به‌عنوان Restore Point تأیید نشده است؛ پیشنهاد مالک: محدودسازی ACL یا حذف کپی قدیمی.
+- **Backup کامل حاوی Credential است:** Archive کامل WSL شامل `.credentials` Runnerها و داده‌های میزبان است؛ فقط روی فضای محلی محدود نگهداری شود و هرگز Commit/Upload/Attach نشود.
+- **شبکه و OpenCode:** فایروال Windows در سه Profile فعال؛ OpenCode فقط روی Loopback؛ Portهای 22/3306/3389/5985 باز نیستند؛ WSL فقط `systemd-resolved` و `containerd` روی Loopback Listen می‌کنند. Probe ساخت Task موقت S4U با `Access is denied` رد شد؛ Session فعال، PID 5724، Log دو‌خطی و Pairing دست‌نخورده ماند.
+- **ریسک شناخته‌شدهٔ Docker Group:** عضو `docker` بودن `telar-runner` در داخل VM عملاً معادل Root در VM است؛ بدون جایگزین آزمایش‌شده حذف نشد و به‌عنوان ریسک مستند باقی است.
+
+## D. Backup و Recovery
+
+- **Script تکرارپذیر:** `scripts/backup-msi-wsl.ps1` با Parser PowerShell 5.1 (0 خطا). این Script قبل از Export وضعیت Busy بودن Runnerهای `msi-wsl-*` را از GitHub بررسی می‌کند، حداقل فضای آزاد را الزام می‌کند، ACL پوشهٔ تاریخ‌دار را محدود می‌کند، `wsl --export --format` را اجرا می‌کند، SHA-256 و فایل `.sha256` می‌سازد و حالت `-VerifyOnly` دارد.
+- **Backup کامل تازه:** `D:\WSL-Backups\2026-12-22\Ubuntu-2026-12-22.tar.gz`؛ اندازه `3,034,368,000` بایت؛ SHA-256 `dd14d8b6bc726d20e7dc2ff2bf2919313b32960526e7b7170c78822678b3b37c`؛ شروع `15:21:10`، ایجاد Archive در `15:52:28` و پایان `15:54:36` (Export حدود 31.7 دقیقه / 1899.5 ثانیه)؛ فایل‌های `README.txt` و `.sha256` ساخته شدند. ACL پوشهٔ تاریخ‌دار فقط `Ideal`/`SYSTEM`/`Administrators` است (بدون `Everyone`). لیست `tar.exe -tzf` با `rc=0` در 98.7 ثانیه انجام شد: 180,092 عضو؛ وجود `.credentials` و فایل‌های حیاتی تأیید شد. این Archive حاوی Credential است و فقط باید محلی و محدود نگه داشته شود. تلاش‌های قطع‌شدهٔ قبلی (Partialهای 644,689,920 و 1,254,420,480 بایت) حذف شدند و Archive نهایی سالم است.
+- **اعتبارسنجی Checksum:** `backup-msi-wsl.ps1 -Format tar.gz -VerifyOnly` با `VERIFY OK` و Exit `0`؛ اندازه و SHA-256 دقیقاً مطابق فایل `.sha256` بود.
+- **آزمون بازیابی غیرمخرب:** هشت فایل پیکربندی از Archive در پوشهٔ موقت محدود استخراج و SHA-256 آن‌ها با WSL زنده مقایسه شد و همه دقیقاً برابر بودند: `/etc/wsl.conf`، `/etc/passwd`، `/etc/group`، Unit سرویس Runner اوتراق، `override.conf`، `.runner` اوتراق، `/home/ciadmin/.bash_history` و هدف Symlink `/usr/lib/os-release` (410 بایت، SHA-256 `cf72627ff81aef345d0a9f3807eb80f1035e0f80fe2932d12d94efc02fd68104`). `/etc/os-release` یک Symlink است و هدف آن بررسی شد. `.credentials` در Archive وجود داشت اما عمداً استخراج/خوانده نشد. پوشهٔ موقت پس از بررسی حذف شد.
+- **محدودیت آزمون Boot کامل:** بازیابی و Boot یک کپی از Distro روی همین میزبان اجرا نشد، چون سرویس‌های Docker و چهار Runner با نام‌های تکراری شروع می‌شوند و Risk تداخل/Eviction Runnerهای فعال وجود دارد. روش امن مالک: Import روی میزبان/شبکهٔ ایزوله، یا غیرفعال/حذف کردن Runner Unitها پیش از اولین Boot کپی بازیابی‌شده، سپس بررسی systemd/Docker/Node/PHP/MySQL و در نهایت ثبت/شروع یک Runner. Backup قدیمی VHDX (1.46 GB) تأیید‌شده نیست.
+- **Rollback/Retention:** Script فایل‌های قبلی را حذف نمی‌کند؛ Backupهای تاریخ‌دار نگه داشته می‌شوند. پس از تأیید Backup جدید، مالک می‌تواند کپی قدیمی VHDX را پس از بررسی و محدودسازی ACL حذف یا آرشیو کند.
+
+## E. زنجیرهٔ ابزار توسعه (Development Toolchain)
+
+| ابزار | نسخه/وضعیت | یادداشت |
+| --- | --- | --- |
+| Node.js / npm | `24.24.0` LTS / `11.21.3` | نصب رسمی با SHA-256 OK در `/usr/local/lib/nodejs/...`؛ Symlink در `/usr/local/bin`؛ قابل استفاده برای `telar-runner`؛ Node ویندوز `24.7.0` بدون تغییر |
+| PHP / Composer | `8.5.4` / موجود | Extensionهای لازم (`pdo_mysql`, `mbstring`, `xml`, `gd`, `intl`, `zip`, `bcmath`, `pdo_sqlite`, ...) تأییدشده |
+| Python | `3.14.4` | برای Validator مستندات؛ `pip3` نصب نشد چون CI فعلی Package نصب نمی‌کند |
+| Docker / Compose | `29.1.3` / `2.40.3` | MySQL تستی از طریق Container ECR و `docker exec`/PDO؛ MySQL Client بومی لازم نبود |
+| Git / gh | `2.53.0` / `2.108.0` | موجود و تأییدشده |
+| jq / make / gcc / openssl / curl | `1.8.1` / `4.4.1` / `15.2.0` / `3.5.5` / `8.18.0` | موجود و تأییدشده (2026-12-22) |
+| pip3 / MySQL Client | نصب‌نشده | نیاز واقعی فعلی وجود ندارد؛ برای آینده در صورت نیاز بررسی شود |
+
+| Snapshot پروژه | دستور | نتیجه |
+| --- | --- | --- |
+| Otagh (`cf9f575646c5`) | `npm ci --no-audit --no-fund` | PASS، 29 ثانیه |
+| Otagh | `npm run lint` (`tsc --noEmit`) | PASS، 9 ثانیه (Lint اولیه به‌دلیل کپی‌نشدن پوشهٔ `server/` خطا داد؛ پس از کپی کامل PASS شد) |
+| Otagh | `npm test` | PASS — 181 تست، 42 Suite، 0 خطا، 5.37 ثانیه |
+| Otagh | `npm run build` | PASS، 13.35 ثانیه؛ `dist` = 4,318,238 بایت؛ فقط هشدار Chunk بزرگ‌تر از 500 kB |
+| Otagh | `npm audit` | 3 Moderate، 0 High، 0 Critical |
+| Dama PR #45 (`863a42e79a`) | `npm ci` + `npm audit` | PASS، 75 ثانیه؛ 0 آسیب‌پذیری |
+| Dama PR #45 | `npm test` | PASS — 25 تست، 0 خطا، 162 میلی‌ثانیه؛ هشدار `MODULE_TYPELESS_PACKAGE_JSON` |
+| Dama PR #45 | `npm run lint` / `npm run typecheck` | PASS / PASS (5s / 2s)؛ هشدار Deprecated بودن ESLint 9.39.5 |
+| Dama PR #45 | `npm run build` | PASS، 30 ثانیه؛ 11 Route (Next.js 16) |
+
+- تمام کپی‌های آزمایشی `/root` و Cache مربوط به npm پس از ثبت شواهد حذف شدند. این تست‌ها محلی‌اند؛ PR #45 همچنان Draft/DIRTY است و CI دقیق Head را جایگزین نمی‌کنند.
+
+## F. Engineering System
+
+- **PR #42 (Skills Architecture):** شاخهٔ `feat/company-skills-architecture-v2` با Commit جدید `bc492c010ddd7d5587d40689016964b8c2715d08` (رفع Newlineهای ناقص در 20 فایل) به‌روزرسانی شد. اعتبارسنجی محلی در WSL: `validate_docs.py` → «Validated 115 Markdown files» PASS؛ `validate_skills.py` → 38 Skill یکتا، 0 خطای ساختاری، PASS (فقط بررسی ساختاری؛ رفتار/Trigger آزمون نشده). Run `51041988239` به‌علت Billing حساب GitHub پیش از شروع Job شکست خورد (Annotation رسمی Billing/Spending Limit).
+- **PR #41 (POL-20):** شاخهٔ `docs/pol-20-agent-api-efficiency` با Commit `6bb970a55f6b31ff63ba4ab4c93a13c21aee2a35` (سه Newline ناقص) به‌روزرسانی شد. اعتبارسنجی محلی: 85 فایل Markdown PASS. Run `51042522998` نیز با همان Annotation Billing پیش از اجرا شکست خورد.
+- **رابطهٔ POL-20 و Skills:** PR #42 بر پایهٔ شاخهٔ PR #41 (`docs/pol-20-agent-api-efficiency`) است، نه `main`؛ هر دو باز و تأییدنشده‌اند. بنابراین نباید POL-20 را «پذیرفته/لازم‌الاجرا» یا Skills را «فعال در همهٔ پروژه‌ها» اعلام کرد. ترتیب بازبینی/ادغام و ارزیابی رفتار Skillها (Trigger/Inputs/Outputs در عمل) نیازمند تصمیم مالک است.
+- **به‌روزرسانی مستندات این فاز روی شاخهٔ PR #43:** پروفایل‌های `docs/projects/otragh.md` (نسخه 0.3.0)، `dama-gostar.md` (نسخه 1.1.0)، `sania-elevator.md` (نسخه 0.2.0)، `docs/projects/README.md`، بخش 12 Runbook، Addendum نهایی همین گزارش و Script پشتیبان اضافه/به‌روزرسانی شد. Commit این به‌روزرسانی در شاخهٔ PR #43 ثبت شد (Commit والد `740a47ed0f`؛ SHA نهایی در کامنت PR #43/گزارش تحویل). اعتبارسنجی محلی: Validated 86 Markdown files: local links and whitespace checks passed..
+- **بازبینی ساختاری Skills:** Validator فعلی فقط ساختار (Frontmatter، ورودی/Workflow/Guardrail/Output و لینک‌ها) را بررسی می‌کند؛ پوشش واقعی Triggerها و کیفیت خروجی‌ها با تست رفتاری/بازبینی انسانی سنجیده شود. این محدودیت در خروجی Validator نیز صریح ذکر شده است.
+
+## G. GitHub و CI/CD
+
+| مخزن | وضعیت شاخه/PR | نتیجه و علت |
+| --- | --- | --- |
+| engineering-system | `main` = `67de0bb7092f`؛ PR #44 OPEN/CLEAN Head `263de2620c`؛ PR #43 OPEN/Draft/UNSTABLE با Head جدید پس از Commit مستندات (Commit والد `740a47ed0f`؛ SHA نهایی در کامنت PR #43)؛ PR #42 Head `bc492c01`؛ PR #41 Head `6bb970a5` | PR #44 روی `[self-hosted, linux-ci, engineering-system]` موفق؛ PR #43/42/41 و PRهای #40/#39/#34/#25 تحت تأثیر Billing Hosted Runner (Annotation رسمی)؛ هیچ Merge/Close انجام نشد |
+| otragh | `main` = `f5dc318fea84`؛ `develop` = `32b75892b033`؛ `security/remediate-composer-advisories` = `cf9f575646c5`؛ PR #296 OPEN/CLEAN `0e886ebd79`؛ PR #294 OPEN/CLEAN `1c0f96bd9e`؛ PR #293 OPEN/UNSTABLE `23783a0bc0` | Run `51021473944` SUCCESS (هر سه Gate)؛ PR #296/294 روی Runner سلف‌هاستد موفق؛ PR #293 به‌علت Billing Hosted؛ Issue #295 باز |
+| hossein-mahdavi-services | `main` = `6e49e40ab1df`؛ PR #61 OPEN/UNSTABLE `4d2edbd5fe`؛ PR #45 OPEN/Draft/DIRTY `863a42e79a` | PR #61: `Documentation integrity` روی Runner سلف‌هاستد SUCCESS، اما External Status وابسته به Vercel «Deployment was blocked»؛ PR #45: تست/بیلد محلی PASS، Checkهای Hosted به‌علت Billing FAILURE؛ PR #45 نیازمند رفع Conflict است |
+| sania-elevator-platform | `main` = `6c6c5dee6c61`؛ PR #5 OPEN/CLEAN `ee65037913`؛ PR #6 OPEN/CLEAN `d4dada282c` | PR #6 روی `[self-hosted, linux-ci, sania-elevator-platform]` با Runهای `50778930361`/`50778930801` SUCCESS؛ مخزن فقط مستندات Discovery دارد |
+
+- **علت شکست Checkهای Hosted:** Annotation رسمی GitHub روی Runهای PR #43 (`51031145268`)، PR #42 (`51041988239`) و PR #41 (`51042522998`) عبارت «The job was not started because recent account payments have failed or your spending limit needs to be increased» است. این شکست زیرساخت Billing است، نه شکست Validator/Markdown/کد؛ هیچ Commit خالی برای Retrigger ایجاد نشد و هیچ Gate حذف/تضعیف نشد.
+- **وضعیت Runnerها:** هر چهار Runner MSI آنلاین/Idle تأیید شدند؛ Runner مک آفلاین و خارج از دامنه است. برچسب‌های `telar-msi` تا اثبات Parity مک حفظ شد.
+- **Cross-Repo Concurrency:** همهٔ 9 Workflow اوتراق و Workflowهای مستندات/اسموک سه مخزن دیگر `concurrency` دارند. چون هر مخزن Runner مستقل دارد، Jobهای یک مخزن سریال می‌شوند اما GitHub بین مخازن صف مشترک ندارد. سیاست: حداکثر یک Job سنگین در کل میزبان؛ قبل از Dispatch، Idle بودن چهار Runner بررسی شود. قفل اختیاری `flock` روی `/home/telar-runner/ci-heavy.lock` با کاربر `telar-runner` آزمایش شد: در حالی که Holder فعال بود، تلاش غیرمسدودکننده با `rc=1` رد شد و Waiter با `-w 15` پس از 5 ثانیه با `rc=0` قفل را گرفت؛ مالکیت/مجوز فایل `telar-runner:telar-runner` و `644` بود. این قفل Advisory است و در هیچ Workflow فعال نشده؛ هیچ Workflow در این فاز تغییر نکرد.
+
+## H. آمادگی پروژه‌ها (Project Readiness)
+
+| پروژه | آمادگی فعلی | شواهد/شکاف‌ها |
+| --- | --- | --- |
+| **Otagh (اولویت)** | **آماده برای ادامهٔ توسعهٔ کنترل‌شده؛ NOT آماده برای Release/Production** | Backend: 397 تست + سه MySQL Gate در Run `51021473944` PASS؛ Frontend Snapshot `cf9f575`: 181 تست/tsc/build PASS، Audit 3 Moderate/0 High-Critical؛ PR #293 (محدودسازی Workflowهای حساس) باز؛ Issue #295 (Lockfile/Advisories Composer) باز و Lockfile عمداً Commit نشد؛ Production/Release یخ‌زده |
+| Dama Gostar | PARTIAL؛ PR #45 آمادهٔ رفع Conflict/بازبینی | Snapshot `863a42e7` تست/بیلد/Audit محلی PASS؛ PR #45 Draft/DIRTY، فاقد QA مرورگر/دسترس‌پذیری؛ Backend/API/DB/Auth هنوز شروع نشده؛ PR #61 سلف‌هاستد سبز ولی Vercel Blocked؛ Hosting/Staging نامشخص |
+| Sania Elevator | Discovery / Intake؛ بدون مجوز پیاده‌سازی | مخزن خصوصی فقط مستندات؛ PR #5 و #6 باز و Clean؛ Runner Smoke سبز؛ Stack/Scope/قرارداد نامشخص |
+| Banoye Shomal / ResearchOS / Sheypoor Shomal / Hossein Mahdavi | BLOCKED یا خارج از تغییر این فاز | هویت مخزن/اختیار نامشخص؛ تغییری انجام نشد |
+
+## I. Notion و مستندات
+
+- در این نشست هیچ Tool/Token/دسترسی Notion موجود نیست؛ بنابراین هیچ به‌روزرسانی‌ای در Notion انجام نشد و ادعای Commit قبلی `8db7d40a` دربارهٔ ثبت Addendum در سه صفحهٔ Notion به‌صورت مستقل قابل تأیید نیست.
+- مستندات مخزن Engineering System به‌روزرسانی و اعتبارسنجی محلی شدند؛ PR #43 باز/Draft است و Merge نشد. Run آن همچنان به‌علت Billing قرمز است.
+- **متن آمادهٔ Paste برای Notion (پس از دسترسی مالک):** «2026-12-22/23 — MSI final readiness: CI/WSL/Docker/4 runners/MySQL gates operational (run 51021473944 SUCCESS). Node 24.24.0 LTS installed and verified; Otagh snapshot tests 181/181 + build PASS; Dama PR45 snapshot tests 25/25 + build PASS; apt upgrade completed; restricted WSL backup created (3,034,368,000 bytes, SHA-256 dd14d8b6…b3b37c) and non-destructive restore verified (8/8 config hashes matched; full boot restore not performed). Cold-boot 2026-12-23 confirmed WSL S4U autostart, keepalive and all 4 runners online; OpenCode S4U autostart remains unverified. Limitations: hosted CI billing block; Issue #295 open; Production/Release frozen; Notion update pending access. Decision: READY WITH DOCUMENTED LIMITATIONS.»
+
+## J. شواهد و شاخص‌های کلیدی (Evidence)
+
+- **MySQL:** Run `51021473944` / Job `157522296083` / Head `cf9f575646c58e37804aef85919e2ff812e142cd`؛ 397 تست غیرMySQL + Gateها؛ Container موقت `msi-audit-20261222-mysql` healthy در 30s، `migrate:fresh` 15s، حذف کامل.
+- **Runners:** چهار Runner نسخهٔ `2.339.1`؛ Online/Idle در 2026-12-22؛ Unitها active/enabled؛ `systemd running failed=0`.
+- **Toolchain:** Node `v24.24.0` / npm `11.21.3` با SHA-256 OK؛ PHP `8.5.4`؛ Python `3.14.4`؛ Docker `29.1.3`/Compose `2.40.3`.
+- **Security:** History 556→552، `MYSQL_ROOT_PASSWORD=` count=0، PowerShell History 745 خط/0، Sanitized Bundle 6 فایل/0؛ Auth.log 3 خط تاریخی تستی (بدون مقدار چاپ‌شده).
+- **PR/Commitها:** PR #42 `bc492c010ddd7d5587d40689016964b8c2715d08`؛ PR #41 `6bb970a55f6b31ff63ba4ab4c93a13c21aee2a35`؛ PR #43: Commit جدید شاخه پس از `740a47ed0f` (SHA نهایی در کامنت PR #43/گزارش تحویل)؛ PR #44 `263de2620cdad16b6428b677a9ea6d9f11d61419`.
+- **Backup:** `D:\WSL-Backups\2026-12-22\Ubuntu-2026-12-22.tar.gz`؛ `3,034,368,000` بایت؛ SHA-256 `dd14d8b6bc726d20e7dc2ff2bf2919313b32960526e7b7170c78822678b3b37c`؛ 180,092 عضو؛ `VerifyOnly` = `VERIFY OK` / Exit `0`؛ بازیابی غیرمخرب 8/8 هش پیکربندی برابر؛ Boot کامل Import انجام نشد؛ ACL تاریخ‌دار محدود (`Ideal`/`SYSTEM`/`Administrators`).
+- **Taskها:** `Telar-OpenCode-Service-Autostart` LastRun `2026-12-23 10:52:22` Result `0` (Listener فعلی PID `9628`، شروع `11:02:31` از مسیر Roaming؛ شروع توسط S4U اثبات نشده)؛ `Telar-WSL-Ubuntu-Developer-Autostart` LastRun `2026-12-23 10:52:22`، State `Running`، LastTaskResult `267009` (`0x41301` = Task در حال اجرا)؛ WSL `/sbin/init` در `10:55:55`، Keepalive در `10:56:11`، اتصال Runners در `10:56:49–10:56:53`؛ `systemctl is-system-running` = `running`، failed=`0`، Docker/containerd و چهار Runner Unit فعال؛ OpenCode Listener فقط `127.0.0.1:28894` و API Session بدون احراز هویت `401`.
+- **Notion:** در دسترس نبود؛ صفر تغییر.
+
+## K. ریسک‌های باقی‌مانده و اقدامات مالک (Remaining Risks)
+
+| شدت | ریسک | وضعیت/اقدام مالک |
+| --- | --- | --- |
+| **Critical** | مورد بحرانیِ فعالِ تأییدشده‌ای یافت نشد | هیچ Production Action انجام نشد؛ Release/Production یخ‌زده باقی است |
+| **High** | بوت خودکار OpenCode در S4U اثبات‌نشده است (Task Result=`0`، اما Log فاقد «starting» و Listener از Session/مسیر Roaming شروع شده)؛ بوت سرد WSL S4U در 2026-12-23 PASS شد | پس از تأیید مالک، Reboot آزمایشی و بررسی Log/Listener بدون اجرای دستی؛ یا اصلاح/ثبت مجدد Task با دسترسی Elevated و Logging |
+| **High** | بدهی/محدودیت Billing حساب GitHub برای Hosted Runners: Checkهای PR #43/#42/#41/#293/#45 و ... | اصلاح Billing توسط مالک یا انتقال Workflowها به مسیر Self-Hosted با PR و تست؛ Gateها حذف/تضعیف نشوند |
+| **High** | Issue #295 و آسیب‌پذیری‌های Composer در Otagh؛ Lockfile عمداً Commit نشده؛ PR #293 محدودسازی Workflowهای حساس باز است | PR جداگانه برای Lockfile پس از Audit/Diff و اجرای مجدد Gateها؛ بازبینی/تصویب PR #293؛ Production ممنوع |
+| **Medium** | آزمون Boot کامل Restore انجام نشد؛ Backup کامل شامل Credential است؛ VHDX قدیمی 1.46 GB تأیید/محدود نشده؛ ACL والد Backup `Everyone:(F)` | محدودسازی ACL/حذف کپی قدیمی؛ Drill بازیابی روی Host/Network ایزوله با تأیید مالک؛ نگهداری Backup فقط روی فضای محدود |
+| **Medium** | `auth.log` شامل 3 خط دستور تاریخی با Credential تستی MySQL است | پاک‌سازی/چرخش با تأیید مالک یا پذیرش مستند؛ Credentialهای تستی موقت بودند |
+| **Medium** | Docker Group ≈ Root در VM؛ 2 Volume جدید و 12 منبع قدیمی/Image Dangling/Container متوقف قابل پاک‌سازی‌اند | حذف فقط با تأیید صریح مالک؛ `docker system prune -a --volumes` ممنوع |
+| **Medium** | PR #45 (Dama) DIRTY و فاقد QA مرورگر/دسترس‌پذیری؛ PR #61 با Vercel Blocked | رفع Conflict/Rebase و افزودن QA واقعی؛ تصمیم مالک برای Vercel؛ Backend/API همچنان مسدود |
+| **Medium** | 6 بستهٔ Mesa ارتقا نیافت؛ Runtime به‌روزرسانی‌شدهٔ systemd تا Boot بعدی فعال کامل نمی‌شود | در پنجرهٔ تأییدشدهٔ نگهداری بررسی شود؛ فعلاً سرویس‌ها سالم‌اند و Reboot نشد |
+| **Medium** | Notion در دسترس نیست؛ POL-20 و Skills Architecture هر دو باز/تأییدنشده‌اند و رفتار Skillها آزمون نشده | دسترسی Notion و بازبینی/تعیین ترتیب ادغام PR #41/#42؛ ارزیابی رفتاری Skillها |
+| **Low** | 3 آسیب‌پذیری Moderate در npm Audit اوتراق؛ هشدار Chunk بزرگ Vite؛ هشدارهای TypeScript/ESLint در Dama | Triage جداگانه در پروژه‌ها؛ مانع Gateهای فعلی High/Critical نیست |
+| **Low** | Runner مک آفلاین و خارج از دامنه؛ PRها منتظر بازبینی/ادغام مالک | پس از تأیید مالک، Parity برچسب‌ها و Smoke مک بررسی شود؛ هیچ Merge خودکاری انجام نشود |
+
+## L. تصمیم نهایی (Final Decision)
+
+**تصمیم: `READY WITH DOCUMENTED LIMITATIONS`**
+
+| معیار | نتیجه |
+| --- | --- |
+| زیرساخت CI فعلی MSI (WSL/Docker/Runner/MySQL/Isolation) | **PASS** (عملیاتی و با Job واقعی تأییدشده) |
+| امنیت پایه (History پاک‌سازی‌شده، Secret Scan، Firewall، Loopback) | **PASS با محدودیت‌های مستند** (Docker Group/Root، Auth.log تاریخی، ACL والد Backup) |
+| Backup و Recovery | **PASS برای Backup/Verify و Restore غیرمخرب؛ PARTIAL برای Boot کامل**؛ نیازمند Drill ایزوله با تأیید مالک |
+| Toolchain توسعه | **PASS** (Node/PHP/Python/Docker و تست‌های Build/Test Otagh و Dama) |
+| Engineering System و مستندات | **PASS محلی؛ CI Hosted مسدود** (PRها باز) |
+| آمادگی پروژه‌ها | Otagh: ادامهٔ توسعه با شرایط؛ Dama: PARTIAL؛ Sania: Discovery |
+| بوت خودکار Cold Boot | **WSL/CI: PASS (آزمون بوت 2026-12-23)**؛ **OpenCode S4U: NOT VERIFIED** |
+| Production/Release | **NOT AUTHORIZED / FROZEN** |
+| Notion | **BLOCKED** (عدم دسترسی؛ متن آماده ارائه شد) |
+
+این تصمیم به‌معنای «آماده برای استفادهٔ عملیاتی فعلی با محدودیت‌های ثبت‌شده» است؛ **به‌معنای آمادگی برای بوت خودکار OpenCode بدون دخالت، ادغام PRها، انتشار Production یا تأیید ادعاهای Notion نیست.** بوت سرد WSL/CI در 2026-12-23 با شواهد S4U تأیید شد؛ تنها معیار باقی‌ماندهٔ بوت خودکار، راه‌اندازی OpenCode از طریق S4U است که تا آزمون/اصلاح آن **NOT READY** است.
+
+## M. تحویل توسعهٔ Otagh (Otagh Development Handoff)
+
+- **وضعیت فعلی:** `main` = `f5dc318fea84`، `develop` = `32b75892b033`؛ شاخهٔ امنیتی `security/remediate-composer-advisories` = `cf9f575646c5` با Run موفق `51021473944`. PR #294 و #296 باز/Clean؛ PR #293 باز/Unstable به‌علت Billing؛ Issue #295 باز؛ Production/Release یخ‌زده.
+- **گام‌های بعدی پیشنهادی:**
+  1. **Issue #295:** تغییرات Security Remediation را در PR جداگانه و با بازبینی Diff/Advisory بازبینی کنید؛ Lockfile را فقط پس از Audit کامل Commit کنید و هر سه MySQL Gate را بدون تغییر تست‌ها دوباره اجرا کنید.
+  2. **PRها:** PR #293 (محدودسازی Workflowهای حساس به Refs معتبر)، PR #294 (مستندات CI) و PR #296 (Runner Smoke) را بازبینی کنید؛ مسیر رفع Billing Hosted یا انتقال Workflowها به Self-Hosted را تعیین کنید.
+  3. **توسعهٔ روزمره:** از `develop` شاخهٔ موضوعی بسازید؛ در WSL از Node `24.24.0`/npm `11.21.3` و PHP `8.5.4` استفاده کنید. فرمان‌های Frontend: `npm ci`، `npm run lint`، `npm test`، `npm run build`؛ برای Backend از Scriptهای پروژه و MySQL تستی tmpfs استفاده کنید و تست‌ها را حذف/تضعیف نکنید.
+  4. **Runner و هم‌زمانی:** برای Jobهای Self-Hosted فعلی از Labelهای `[self-hosted, Linux, X64, otragh, telar-msi]` استفاده کنید؛ برای مهاجرت آینده به استاندارد `[self-hosted, linux-ci, otragh]` ابتدا Parity مک و تست Workflow لازم است. پیش از Job سنگین، Idle بودن چهار Runner را بررسی و فقط یک Job سنگین را هم‌زمان اجرا کنید (اختیاری: `flock`).
+  5. **مستندات:** پس از هر تغییر، پروفایل `docs/projects/otragh.md` و Issue/PR را به‌روزرسانی کنید؛ برای Staging/Production، پیش از هر اقدام، Approval دقیق مالک با SHA/Environment/Scope و Preflight/QC بگیرید. هیچ تغییر Production، Payment/SMS واقعی یا Cron/Env بدون تأیید مجاز نیست.
+- **Rollback/پایداری:** تغییرات مستندات در PR #43 با `git revert <commit>` برگشت‌پذیرند؛ نصب Node از طریق حذف Symlink/دایرکتوری نسخه قابل Rollback است؛ بسته‌های Ubuntu در `/var/log/apt/history.log` ثبت‌اند و Backup کامل مسیر بازیابی میزبان است؛ History پاک‌سازی‌شده قابل بازگردانی نیست (مقادیر تستی حذف‌شده عمداً نگه داشته نشدند).

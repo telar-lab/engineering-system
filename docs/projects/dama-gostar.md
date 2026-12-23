@@ -1,14 +1,15 @@
 # Project Engineering Profile — Dama Gostar Service Platform
 
 **Project ID:** HM-SERVICE-001  
-**Profile version:** 1.0.0  
+**Profile version:** 1.1.0  
+**Profile updated:** 2026-12-22  
 **Status:** PARTIAL — project-local adoption records merged; applicable controls and dependencies remain unverified  
 **Repository:** https://github.com/telar-lab/hossein-mahdavi-services  
 **Default branch:** main  
-**Main SHA at latest project verification:** 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe  
+**Main SHA at latest project verification:** 6e49e40ab1dfbee821df5b9577b42cce0fabeca3  
 **Central Engineering System:** v1.0.0 — Approved baseline, untagged  
 **Immutable central baseline:** 66d6cc02784a8145c165dcae26908dd74da2dedc  
-**Central main observed:** 0fa89419c6a5965b3920a72350006d34ce23c131
+**Central main observed:** 67de0bb7092fce824727f2dee9162d0d59aedb22
 
 ## 1. Identity and authority
 
@@ -62,10 +63,11 @@ ADR-0001 was merged through PR #37:
 
 The purchased hosting plan and exact Node/PHP runtime, extensions, process model, workers, storage, DB version and deployment topology are not verified. Hosting compatibility remains a deployment gate, not permission to silently replace the approved stack.
 
-At the latest assessment:
-- main contains documentation, ADR-0001, documentation-quality workflow and project-local adoption records; it does not yet contain the frontend application.
-- PR #45 (feat/44-phase1-application-foundation) is Draft/open/unmerged. Web Quality run #48950483920 passed on exact head 4676b33f0aabbeacb82118ca68beee6a45ae6b87.
-- PR #45 has no package-lock.json; its workflow uses npm install. Deterministic installation and npm ci remain outstanding.
+At the latest assessment (2026-12-22):
+- `main` at `6e49e40ab1dfbee821df5b9577b42cce0fabeca3` contains documentation, ADR-0001, documentation-quality workflow and project-local adoption records; it does not yet contain the frontend application.
+- PR #61 (`ci/docs-quality-self-hosted-2026-12-21`, head `4d2edbd5fe4f8b33be56bf5d8f00aee87e7f949f`) is OPEN/non-draft/UNSTABLE. Its self-hosted Documentation integrity check succeeded; the remaining UNSTABLE status comes from the external Vercel preview deployment reporting blocked, not from a documentation-validator failure.
+- PR #45 (`feat/44-phase1-application-foundation`, head `863a42e79ab88b879759bb9e8ba09314cf3de989`) is Draft/OPEN and mergeStateStatus `DIRTY` (conflicting; needs rebase/resolution). It contains the Next.js 16 / React 19 / TypeScript 5.9 foundation with `package-lock.json`; the earlier statement that no lockfile exists is obsolete. Hosted quality checks remain FAILURE because of the GitHub-hosted billing/spending-limit block recorded on 2026-12-12.
+- Local snapshot verification of PR #45 head `863a42e79a` with Node.js `24.24.0` / npm `11.21.3` (2026-12-22): `npm ci` PASS (75 s); `npm test` PASS — 25 tests / 0 failed (162 ms; `MODULE_TYPELESS_PACKAGE_JSON` warning); `npm run lint` (ESLint) PASS (5 s; deprecated ESLint 9.39.5 warning); `npm run typecheck` PASS (2 s); `npm run build` (Next.js) PASS (30 s; 11 routes); `npm audit` 0 vulnerabilities. This is local snapshot evidence on a conflicted Draft branch, not a merge/release approval.
 - Browser, responsive, keyboard, screen-reader and visual QA have not been evidenced.
 - No Laravel application, migrations, live API, admin authentication, Staging environment or Production deployment is evidenced on main.
 
@@ -98,7 +100,8 @@ The project pins central v1.0.0 immutable baseline SHA 66d6cc02784a8145c165dcae2
 - Issue #35 / PR #38: UX/design audit and final palette, typography, contrast and rendered QA remain open.
 - Issue #42 / PR #43: DB/API/privacy/security contract decisions remain open; backend, migrations and auth implementation must wait.
 - PR #32, #34 and stacked PR #41: approved brand/content changes remain in open PRs and are not yet canonical on main.
-- PR #45 / Issue #44: frontend foundation remains Draft; lockfile, npm ci and browser/accessibility QA remain.
+- PR #45 / Issue #44: frontend foundation remains Draft and DIRTY; the lockfile is present and local `npm ci`/lint/typecheck/test/build pass on the snapshot, but conflict resolution, exact-head CI, browser/accessibility/visual QA and review remain.
+- PR #61: self-hosted documentation integrity passes, while the external Vercel preview status is blocked; owner must decide whether to resolve or accept that external check before any merge review.
 - Purchased hosting plan, domain/DNS/SSL, Staging, monitoring, backups and support ownership remain unverified.
 
 Overall outcome remains **PARTIAL**. The project is not declared compliant or Production-ready. Next review after the above dependencies change and exact evidence is refreshed.

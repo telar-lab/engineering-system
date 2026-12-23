@@ -276,3 +276,77 @@ GitHub check-run annotations for runs `51025157359` and `51025256468` (both 2026
 
 - Service `opencode v2.6.6`, PID `5724`, `serve --service`, listening only `127.0.0.1:28894`; `GET /` = 200, `GET /api/session` unauthenticated = 401. No new pairing/QR was created; owner confirmed mobile access works.
 - S4U startup remains unproven: task `Telar-OpenCode-Service-Autostart` shows `LastRun=12:22:52`, result 0, but `autostart-service.log` has no `starting` entry from that run and later shows `service already listening on 28894; exiting` (12:42:50); the listener started 12:32:55 in interactive session 1 from the Roaming CLI path, while the wrapper prefers the Local Programs CLI path. Verify in an owner-approved reboot without launching the app interactively.
+
+## 12. Final readiness hardening, backup/restore and concurrency — 2026-12-22
+
+Scope: final low-risk hardening pass before MSI readiness acceptance. No workflow/test was weakened or skipped; no PR was merged, approved or closed; no reboot, secret rotation, new pairing/QR, Docker prune or volume deletion was performed. All command outputs below were filtered so secret values were not printed.
+
+### 12.1 Credential hygiene and secret scan
+
+- Exactly four lines containing `MYSQL_ROOT_PASSWORD=` (former lines 157, 220, 280 and 468, test-only disposable MySQL commands) were removed from `/home/ciadmin/.bash_history`; lines went from 556 to 552. File ownership/mode: `ciadmin:ciadmin`, `600`. Post-check: `grep -c 'MYSQL_ROOT_PASSWORD='` = 0; private-key and GitHub-token patterns = 0. Remaining keyword lines only reference shell variables (`REG_TOKEN`, `RUNNER_REG_TOKEN`), with no literal values. Root and `telar-runner` have no bash history files.
+- PowerShell history: 745 lines, 0 matches for token/private-key/test-password patterns. Sanitized backup bundle: 6 files, 0 matches. Engineering System worktree: 0 token/private-key/real-route matches; `opentunnel.xyz` appears only as a sanitized placeholder in three docs.
+- Residual finding (not modified): `/var/log/auth.log` lines 410, 420 and 422 from 2026-12-21 contain historical `sudo` command lines with test-only MySQL environment assignments (the same disposable test setup; no GitHub token or private key). Audit logs were not edited; recommend owner-approved log-rotation/retention cleanup or acceptance because the values were ephemeral test credentials with no production data. `auth.log` is readable by `adm` (includes `ciadmin`), not by `telar-runner`.
+- Backup ACL: the pre-existing parent `D:\WSL-Backups` inherits `Everyone:(F)`. The new dated directory `D:\WSL-Backups\2026-12-22` was restricted to `Ideal`, `SYSTEM` and `Administrators` (`icacls /inheritance:r`). The old `D:\WSL-Backups\Ubuntu-ext4-backup.vhdx` (1,465,909,248 bytes, 2026-12-19 12:19) still inherits the old broad ACL and has not been verified as a restore point; owner should restrict/remove it or copy it to restricted storage.
+- A full WSL backup necessarily contains runner `.credentials` and other host data. It is a restricted local backup only: never commit, upload, attach or share it.
+
+### 12.2 Development toolchain
+
+- Node.js `24.24.0` LTS / npm `11.21.3` was installed from the official `node-v24.24.0-linux-x64.tar.xz` archive after SHA-256 verification (`SHASUMS256.txt`: OK) into `/usr/local/lib/nodejs/node-v24.24.0-linux-x64`, with `/usr/local/bin/{node,npm,npx,corepack}` symlinks. Verified as both `root` and `telar-runner` (`node v24.24.0`, `npm 11.21.3`, `/usr/local/bin/node`). The temporary v24.7.0 install was removed. Windows Node `24.7.0` was not changed.
+- Existing verified tools: PHP `8.5.4` with required extensions, Composer, Python `3.14.4`, git `2.53.0`, gh `2.108.0`, Docker `29.1.3`, Compose `2.40.3`, jq, make, gcc, openssl, curl. `pip3` and a native MySQL client remain uninstalled because current CI does not use Python packages and accesses MySQL through the disposable Docker container (`docker exec`/PHP PDO); no unnecessary package was added.
+- Otagh frontend snapshot validation (branch `security/remediate-composer-advisories` at `cf9f575646c5`, copied to WSL; Node 24.24.0/npm 11.21.3):
+  - `npm ci --no-audit --no-fund`: PASS, 29 s.
+  - `npm run lint` (`tsc --noEmit`): PASS, 9 s (after including the complete `server/` source; the initial partial-copy lint failure was a copy omission, not a project failure).
+  - `npm test`: PASS — 181 tests, 42 suites, 181 pass, 0 fail, 5.37 s.
+  - `npm run build` (Vite 6.4.6): PASS, 13.35 s; `dist` 4,318,238 bytes; chunk-size warnings >500 kB only.
+  - `npm audit`: 3 moderate, 0 high, 0 critical (project high-severity workflow gate would not fail on these; triage remains recommended).
+- Dama Gostar PR #45 snapshot validation (`feat/44-phase1-application-foundation` at `863a42e79a`, Draft/DIRTY; Node 24.24.0/npm 11.21.3):
+  - `npm ci --no-audit --no-fund`: PASS, 75 s; `npm audit`: 0 vulnerabilities.
+  - `npm test`: PASS — 25 tests, 0 failed, 162 ms (`MODULE_TYPELESS_PACKAGE_JSON` warning).
+  - `npm run lint` (ESLint): PASS, 5 s (deprecated ESLint 9.39.5 warning); `npm run typecheck`: PASS, 2 s.
+  - `npm run build` (Next.js 16): PASS, 30 s; 11 routes generated.
+- Test copies and caches under `/root` (including `/root/.npm`) were removed after validation to keep the host and backup small. This local evidence does not approve any branch merge or deployment.
+
+### 12.3 Ubuntu package updates
+
+- `apt-get update` followed by non-interactive `apt-get -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" upgrade` completed with `upgrade_rc=0`.
+- Upgradable packages before: 79; after: 6. The 73 upgraded packages included the `resolute-security`/updates PHP 8.5 packages (`8.5.4-0ubuntu1.9`), `libgssapi-krb5-2` `1.22.1-2ubuntu4.4`, `systemd`/`libpam-systemd` `259.9-0ubuntu0.1`, `gnupg`, `netplan.io`, `ubuntu-wsl` and others. No kernel image, WSL package or Docker package was in the upgrade set. The 6 remaining upgrades are Mesa packages (`26.2.4-1ubuntu1~26.04.1`) held back/phased; they were not forced.
+- Post-upgrade verification: `systemctl is-system-running` = `running`; failed units = 0; `docker` and `containerd` active; all four runner units active; PHP `8.5.4`, Node `v24.24.0`, npm `11.21.3`; GitHub API HTTP 200; WSL root `11G` used / `946G` avail; memory available ≈2.96 GB. No reboot was performed; pending systemd runtime activation will occur at the next owner-approved reboot.
+- Rollback: package rollback is not needed for the healthy state; `/var/log/apt/history.log` records the transaction, and the full WSL backup below is the recovery point. Do not reboot solely to activate these updates without owner approval.
+
+### 12.4 Docker storage and cleanup status
+
+| Resource | Current status |
+| --- | --- |
+| Images | 4 total / 2.363 GB; 1.104 GB reclaimable (dangling old MySQL image `2eefa3710282`) |
+| Containers | 1 stopped diagnostic container `msi-mysql-diagnostic` (`Exited (255)`, 24.58 kB) |
+| Volumes | 14 total / 2.966 GB; 2.749 GB reclaimable; 1 active; named `otragh-mysql-ci-data-20261221` untouched |
+| Build cache | 0 |
+
+- Two anonymous volumes created on 2026-12-22 by the phase-2 audit tests were identified: `d4a54c100c9852e59acf56f9ede04e919b5d585720c8e619d266168c058fd239` (12:40:38) and `b1403789af1e858f4caa8739568c84bd8b5e1eeff61917d3d64c15999e790d79` (12:43:00). **No deletion was performed** because volume deletion requires explicit owner approval. Owner-approved cleanup would remove only named disposable artifacts (`docker rm msi-mysql-diagnostic`, dangling image `2eefa3710282`, explicitly confirmed unused anonymous test volumes); `docker system prune -a --volumes` remains prohibited.
+
+### 12.5 Backup and non-destructive restore validation
+
+- Repeatable script added: `scripts/backup-msi-wsl.ps1` (PowerShell 5.1 parser: 0 errors). It refuses to export while any `msi-wsl-*` runner reports busy (unless explicitly overridden), enforces a minimum free-space threshold, restricts the dated directory ACL, exports with `wsl.exe --export --format`, computes SHA-256, writes a `.sha256` file, and supports `-VerifyOnly`.
+- Fresh full backup: `D:\WSL-Backups\2026-12-22\Ubuntu-2026-12-22.tar.gz`, `3,034,368,000` bytes, SHA-256 `dd14d8b6bc726d20e7dc2ff2bf2919313b32960526e7b7170c78822678b3b37c`. Started `15:21:10`, archive written `15:52:28`, finished `15:54:36` (export about 31.7 minutes / 1899.5 s). `README.txt` and `.sha256` were created; dated-directory ACL is restricted to `Ideal`/`SYSTEM`/`Administrators` with no `Everyone`. `tar.exe -tzf` listed `180,092` members with exit `0` in 98.7 s; required members including `.credentials` exist. This archive contains credentials and must stay on restricted local storage only. Earlier canceled partial archives (644,689,920 and 1,254,420,480 bytes) were removed.
+- Checksum verification: `backup-msi-wsl.ps1 -Format tar.gz -VerifyOnly` returned `VERIFY OK` with exit `0`; size and SHA-256 matched the `.sha256` file exactly.
+- Restore validation: non-destructive drill extracted eight config files to a restricted temp directory and compared SHA-256 with the live WSL; all matched: `/etc/wsl.conf`, `/etc/passwd`, `/etc/group`, Otagh runner service unit, its `override.conf`, Otagh `.runner`, `/home/ciadmin/.bash_history`, and symlink target `/usr/lib/os-release` (410 bytes, SHA-256 `cf72627ff81aef345d0a9f3807eb80f1035e0f80fe2932d12d94efc02fd68104`). `/etc/os-release` is a symlink and was verified via its target. `.credentials` existed in the archive but was intentionally not extracted or read. The temp directory was removed after checks.
+- Full boot restore was intentionally NOT executed on this host: booting a restored copy starts duplicate systemd Docker and four runner services with the same runner names, risking registration conflict/eviction of the active runners. Safe owner-approved restore drill: restore/import on an isolated host or network, or disable/remove all runner services (or keep the restored distro offline) before its first boot, then verify `systemctl`, Docker, Node/PHP, MySQL tmpfs and only then re-register/start one runner. The previous `Ubuntu-ext4-backup.vhdx` is not a verified restore point.
+
+### 12.6 Cross-repo concurrency
+
+- Workflow audit: all 9 Otagh workflows (including `backend-quality.yml`, `frontend-cpanel.yml`, `composer-security-remediation.yml` and `backend-quality-msi-validation.yml`) define a `concurrency` group; Engineering System `docs-quality.yml`, Hossein `docs-quality.yml` (PR #61 branch) and Sania `runner-smoke.yml` (PR #6 branch) also define `concurrency`. One repository-scoped runner per repository serializes jobs within a repository; GitHub `concurrency` groups do not coordinate across different repositories.
+- Operational policy: the MSI host has 6 vCPU, 3.8 GiB RAM and an HDD. Light documentation/validator jobs may overlap, but at most one heavy job (MySQL gates, build/install or full test suite) should run across all repositories at a time. Before dispatching a heavy job, verify all four `msi-wsl-*` runners are idle (`gh api repos/telar-lab/<repo>/actions/runners`).
+- Future multi-repo heavy workflows: because all four runners execute as `telar-runner`, a host-level advisory lock is available at `/home/telar-runner/ci-heavy.lock`. Wrap a heavy step as `flock -w 7200 /home/telar-runner/ci-heavy.lock bash -lc '<heavy command>'`. Verified on 2026-12-22 as `telar-runner`: while a holder ran, a second non-blocking acquire exited `1`; a waiter with `-w 15` acquired after `5 s` (`rc=0`); lock file ownership/mode `telar-runner:telar-runner`, `644`. The lock is advisory only and is not enabled in any workflow yet.
+- No workflow was changed in this pass. Any future conversion of a heavy workflow to self-hosted routing must add the lock wrapper in a reviewed/tested PR and keep all tests/gates intact.
+
+### 12.7 S4U and OpenCode status (cold-boot verification, updated 2026-12-23)
+
+- A temporary S4U probe task could not be registered from the non-admin session (`Access is denied`); no existing task, listener or pairing was touched. No new QR/pairing was created.
+- On 2026-12-22, read-only inspection found `Telar-OpenCode-Service-Autostart` at `LastRun=2026-12-22 12:22:52`, `LastTaskResult=0`, and `Telar-WSL-Ubuntu-Developer-Autostart` at `LastRun=2026-12-22 12:22:52`, `LastTaskResult=1`, with no keepalive process. That observation did not prove unattended WSL startup and was recorded as a suspected failure at that time.
+- **Fresh cold-boot verification on 2026-12-23:** Windows booted at `10:51:35`. The S4U boot-trigger task `Telar-WSL-Ubuntu-Developer-Autostart` (action `wsl.exe -d Ubuntu --exec /bin/sleep infinity`) started at `10:52:22`; `wsl.exe` PID `6564` was created at `10:52:38`, WSL `/sbin/init` started at `10:55:55`, keepalive `/bin/sleep infinity` PID `315` started at `10:56:11`, and all four runner listeners connected to GitHub at `10:56:49–10:56:53` with no manual keepalive or WSL start. While the keepalive runs, the task state is `Running` and `LastTaskResult=267009` (`0x41301` = task currently running), which is expected, not a failure. `systemctl is-system-running` = `running`, failed units = `0`, Docker/containerd and all four runner units active; all four `msi-wsl-*` runners were online/idle. Cold-boot WSL S4U startup is therefore **PASS**.
+- **OpenCode remains NOT VERIFIED for S4U cold boot.** `Telar-OpenCode-Service-Autostart` is S4U/Limited/Hidden with a boot trigger and last ran `2026-12-23 10:52:22` with result `0`. However `C:\Users\Ideal\.local\state\opencode\autostart-service.log` has no `starting` entry from this boot; at `11:17:21` it only recorded `service already listening on 28894; exiting`. The actual listener `127.0.0.1:28894` is PID `9628`, started at `11:02:31` from the Roaming CLI path, after the desktop process appeared at `10:59:53`; API session without auth returns `401`. Re-test in an owner-approved reboot without launching the desktop app, or fix/re-register the task with logging; do not claim OpenCode cold-boot autostart is proven.
+
+### 12.8 Documentation and Notion
+
+- This pass refreshes `docs/projects/otragh.md`, `docs/projects/dama-gostar.md`, `docs/projects/sania-elevator.md`, `docs/projects/README.md`, this runbook and the final report addendum. Local markdown validation is recorded in the final report.
+- Notion remains inaccessible in this session (no tool/token), so no Notion update was made and earlier claims about Notion pages cannot be independently verified. Ready-to-paste summary is included in the final report section I.
