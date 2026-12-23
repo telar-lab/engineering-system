@@ -42,6 +42,7 @@
 | Project Capability Profiles | [24-project-type-tailoring](docs/24-project-type-tailoring.md) |
 | Standards Versioning & Adoption | [25-standards-versioning-and-adoption](docs/25-standards-versioning-and-adoption.md) |
 | GitHub Usage & CI Budget Control | [30-github-usage-and-ci-cost-control](docs/30-github-usage-and-ci-cost-control.md) |
+| Dual Workstation Engineering Standard | [31-dual-workstation-engineering-standard](docs/31-dual-workstation-engineering-standard.md) (PROPOSED — owner review) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -153,3 +154,18 @@ The repository register is a dated snapshot, not a live dashboard. Refresh GitHu
 - [Policy Decision Record template](templates/policy-decision-record.md)
 
 These documents separate authored, validated, reviewed, approved, merged, released, adopted and verified states. They do not authorize merges or account/platform changes by themselves.
+
+## Dual Workstation Engineering Standard (2026-12-23, PROPOSED)
+
+- [Dual Workstation Engineering Standard](docs/31-dual-workstation-engineering-standard.md)
+- [ADR-0001 — Dual Workstation](docs/adr/ADR-0001-dual-workstation-engineering-standard.md)
+- [Task Lease Standard](docs/32-task-lease-standard.md) — implementation `scripts/task_lease.py`
+- [Shared Toolchain and Bootstrap](docs/33-shared-toolchain-and-bootstrap.md) — manifest `toolchain/manifest.json`, checker `scripts/toolchain_check.py`
+- [Capability-based Self-hosted CI](docs/34-capability-self-hosted-ci.md) — templates in `templates/workflows/`
+- [Project Handoff and Onboarding](docs/35-project-handoff-and-onboarding.md) — bundle in `project-onboarding/`
+- [Acceptance Test Plan](docs/36-dual-workstation-acceptance-test-plan.md)
+- [Baseline Audit 2026-12-23](docs/adoption/2026-12-23-dual-workstation-baseline-audit.md)
+- [Mac/UTM runner runbook (documentation-only)](docs/mac-utm-self-hosted-runner-runbook-2026-12-23.md)
+- [Final Report 2026-12-23](docs/38-dual-workstation-final-report-2026-12-23.md) and [Otragh Handoff](docs/handoffs/otragh-handoff-2026-12-23.md)
+
+All engineering compute stays on MSI WSL2 or Mac UTM; no GitHub-hosted runners or cloud fallback are permitted. Mac state and several owner/Mac/reboot/iPhone items remain NOT VERIFIED.

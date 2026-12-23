@@ -1,0 +1,46 @@
+name: Release from trusted ref (self-hosted template)
+
+# Owner approval is mandatory before activation. This workflow never runs on pull_request.
+# Store credentials only in GitHub environment/repository secrets; never echo them.
+# Replace <repository-name> and the environment/approval policy with reviewed values.
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Exact reviewed commit SHA on the trusted branch
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-trusted-ref
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release (requires approved environment)
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux-ci, <repository-name>]
+    timeout-minutes: 20
+    environment: production-approval-placeholder
+    steps:
+      - name: Validate requested SHA matches checked-out trusted ref
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          test -n "$RELEASE_SHA"
+          git cat-file -e "$RELEASE_SHA^{commit}"
+          git merge-base --is-ancestor "$RELEASE_SHA" origin/main
+      - name: Checkout trusted main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Deploy using approved project procedure
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN_PLACEHOLDER }}
+        run: |
+          test -n "$RELEASE_TOKEN"
+          echo "Replace with the project's exact approved release procedure. Do not persist secrets."

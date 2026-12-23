@@ -1,0 +1,35 @@
+name: Documentation quality (self-hosted template)
+
+# Replace <repository-name> with the project repository name.
+# Keep capability labels shared across MSI and Mac; never add msi/mac/device labels here.
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - "scripts/validate_docs.py"
+      - ".github/workflows/docs-quality.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.md"
+      - "scripts/validate_docs.py"
+      - ".github/workflows/docs-quality.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate documentation
+    runs-on: [self-hosted, linux-ci, <repository-name>]
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate Markdown links and formatting
+        run: python3 scripts/validate_docs.py

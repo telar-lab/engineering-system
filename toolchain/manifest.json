@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "standard": "dual-workstation-toolchain-v1",
+  "updated": "2026-12-23",
+  "source_of_truth": "docs/33-shared-toolchain-and-bootstrap.md",
+  "observations": {
+    "msi_wsl": {
+      "date": "2026-12-23",
+      "verified_from": "MSI WSL2 as ciadmin (read-only checks)",
+      "host": "DESKTOP-GNMT8VB",
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "arch": "x86_64",
+      "cpu_count": 6,
+      "memory_mb": 3878,
+      "root_storage_gb_total": 1007,
+      "root_storage_gb_available": 946,
+      "systemd": "running",
+      "runner_service_user": "ciadmin",
+      "gaps": [
+        "Docker CLI is installed but ciadmin receives permission denied on /var/run/docker.sock; Docker daemon/container/volume state is NOT VERIFIED for CI jobs.",
+        "mysql and mysqld binaries are absent; native MySQL is not installed on the MSI host.",
+        "Playwright browser cache (~/.cache/ms-playwright) and Chromium/Firefox/Chrome are absent from the ciadmin PATH.",
+        "pip3 is absent."
+      ]
+    },
+    "mac_utm": {
+      "status": "NOT VERIFIED",
+      "notes": "Documentation-only. The Mac was not connected to, installed on, executed on or modified in the 2026-12-23 mission. Hardware, CPU/AVX, RAM, storage, UTM stability and toolchain versions must be recorded by the owner/operator physically present at the Mac."
+    }
+  },
+  "profiles": {
+    "docs": ["git", "python3", "jq", "curl"],
+    "lease": ["git", "python3"],
+    "github-ops": ["git", "gh"],
+    "frontend": ["git", "node", "npm"],
+    "backend": ["git", "php", "composer", "node", "npm"],
+    "docker-cli": ["git", "docker", "docker-compose"],
+    "heavy-mysql": ["git", "flock", "docker", "docker_daemon"],
+    "heavy-mysql-native": ["git", "mysql"],
+    "browser": ["git", "node", "npm", "playwright-browsers"]
+  },
+  "tools": [
+    {
+      "name": "git",
+      "command": ["git", "--version"],
+      "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+      "min_version": "2.53.0",
+      "observed_msi": "2.53.0",
+      "notes": "Git with force-with-lease support is required for Task Lease."
+    },
+    {
+      "name": "gh",
+      "command": ["gh", "--version"],
+      "version_regex": "gh version (\\d+\\.\\d+\\.\\d+)",
+      "min_version": "2.108.0",
+      "observed_msi": "2.108.0",
+      "notes": "GitHub CLI for read-only inventory and owner-approved API queries; never print tokens."
+    },
+    {
+      "name": "python3",
+      "command": ["python3", "--version"],
+      "version_regex": "Python (\\d+\\.\\d+\\.\\d+)",
+      "min_version": "3.14.0",
+      "observed_msi": "3.14.4",
+      "notes": "Standard-library-only scripts in this repository target Python 3.11+; MSI is verified on 3.14.4."
+    },
+    {
+      "name": "node",
+      "command": ["node", "--version"],
+      "version_regex": "v?(\\d+\\.\\d+\\.\\d+)",
+      "min_version": "24.24.0",
+      "observed_msi": "24.24.0",
+      "notes": "Matches the verified Otragh frontend runtime line in prior MSI evidence."
+    },
+    {
+      "name": "npm",
+      "command": ["npm", "--version"],
+      "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+      "min_version": "11.21.3",
+      "observed_msi": "11.21.3",
+      "notes": "Confirmed deterministic installs still require a committed lockfile per project."
+    },
+    {
+      "name": "php",
+      "command": ["php", "--version"],
+      "version_regex": "PHP (\\d+\\.\\d+\\.\\d+)",
+      "min_version": "8.4.0",
+      "observed_msi": "8.5.4",
+      "notes": "Otragh composer.json requires PHP ^8.3; MSI has 8.5.4. Required PHP extensions must be checked per project before backend CI parity is claimed."
+    },
+    {
+      "name": "composer",
+      "command": ["composer", "--version"],
+      "version_regex": "Composer version (\\d+\\.\\d+\\.\\d+)",
+      "min_version": "2.9.5",
+      "observed_msi": "2.9.5",
+      "notes": "Composer must respect the project lockfile."
+    },
+    {
+      "name": "docker",
+      "command": ["docker", "--version"],
+      "version_regex": "Docker version (\\d+\\.\\d+\\.\\d+)",
+      "min_version": "29.1.3",
+      "observed_msi": "29.1.3",
+      "notes": "CLI presence only; daemon access is a separate check."
+    },
+    {
+      "name": "docker-compose",
+      "command": ["docker", "compose", "version"],
+      "version_regex": "v?(\\d+\\.\\d+\\.\\d+)",
+      "min_version": "2.40.3",
+      "observed_msi": "2.40.3",
+      "notes": "Compose v2 plugin."
+    },
+    {
+      "name": "docker_daemon",
+      "command": ["docker", "info", "--format", "{{.ServerVersion}}"],
+      "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+      "min_version": "29.1.3",
+      "observed_msi": null,
+      "notes": "NOT VERIFIED for ciadmin: Docker CLI returned permission denied on /var/run/docker.sock. Required only for Docker-backed heavy jobs. No Docker cleanup or permission change is authorized."
+    },
+    {
+      "name": "jq",
+      "command": ["jq", "--version"],
+      "version_regex": "jq-(\\d+\\.\\d+\\.\\d+)",
+      "min_version": "1.8.1",
+      "observed_msi": "1.8.1",
+      "notes": "Used for safe JSON inspection in scripts and runbooks."
+    },
+    {
+      "name": "curl",
+      "command": ["curl", "--version"],
+      "version_regex": "curl (\\d+\\.\\d+\\.\\d+)",
+      "min_version": "8.18.0",
+      "observed_msi": "8.18.0",
+      "notes": "Outbound HTTPS download tool; no inbound exposure is required."
+    },
+    {
+      "name": "flock",
+      "command": ["flock", "--version"],
+      "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+      "min_version": "2.41.0",
+      "observed_msi": "2.41.3",
+      "notes": "Advisory one-heavy-job lock on MSI; not a substitute for Task Lease."
+    },
+    {
+      "name": "mysql",
+      "command": ["mysql", "--version"],
+      "version_regex": "Ver (\\d+\\.\\d+\\.\\d+)",
+      "min_version": "8.4.0",
+      "observed_msi": null,
+      "notes": "NOT PRESENT on MSI as of 2026-12-23. Otragh MySQL tests must use an approved container/isolated path with verified daemon access; no native mysql claim."
+    },
+    {
+      "name": "playwright-browsers",
+      "kind": "path",
+      "path": "~/.cache/ms-playwright",
+      "observed_msi": null,
+      "notes": "NOT PRESENT for ciadmin on MSI. Browser/browser-quality jobs remain NOT VERIFIED until a review-approved toolchain installation on an approved host occurs."
+    }
+  ]
+}

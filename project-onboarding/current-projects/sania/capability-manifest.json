@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "project_id": "SANIA-ELEVATOR",
+  "repository": "telar-lab/sania-elevator-platform",
+  "default_branch": "main",
+  "central_reference": "67de0bb7092fce824727f2dee9162d0d59aedb22",
+  "adoption_owner": "Sania Elevator project owner (discovery-stage; not yet fully assigned)",
+  "requirements": {
+    "os": ["linux"],
+    "cpu_min": 2,
+    "memory_mb_min": 2048,
+    "storage_gb_min": 10,
+    "docker": false,
+    "network": true
+  },
+  "jobs": [
+    {
+      "name": "runner-smoke",
+      "quality_gate": true,
+      "runs_on_labels": ["self-hosted", "linux-ci", "sania-elevator-platform"],
+      "capabilities": ["linux", "git", "python3"],
+      "heavy": false,
+      "secrets": [],
+      "pull_request_enabled": true,
+      "trusted_ref_only": false
+    }
+  ]
+}

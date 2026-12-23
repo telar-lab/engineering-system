@@ -1,0 +1,62 @@
+name: Heavy integration (self-hosted template)
+
+# Secrets/capabilities note:
+# - Keep this workflow on trusted refs only; never trigger it from pull_request.
+# - Replace <repository-name> with the project repository name.
+# - The job requires a runner whose verified capabilities include docker + mysql.
+#   Until that capability is verified on a host, the job must stay disabled or
+#   pinned to a verified host; do not weaken the tests or use hosted runners.
+# - Heavy jobs run one at a time per host; a repository concurrency group prevents
+#   overlapping heavy runs inside the same repository. Cross-repository coordination
+#   is handled by runner capacity checks and Task Lease where shared state is edited.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/**"
+      - "database/**"
+      - ".github/workflows/heavy-integration.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: heavy-integration-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mysql-integration:
+    name: MySQL and backend integration (trusted ref only)
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux-ci, <repository-name>]
+    timeout-minutes: 30
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify runner capabilities
+        run: |
+          python3 scripts/toolchain_check.py --check --profile heavy-mysql
+          test -n "${CI_HEAVY_LOCK_HELD:-}" || echo "Check the host advisory heavy lock before starting."
+      - name: Run the unchanged project quality gate
+        run: |
+          echo "Replace with the project's exact existing test command; do not weaken or skip gates."
+
+  backend-release-artifact:
+    name: Build release artifact (no deployment)
+    if: github.ref == 'refs/heads/main'
+    needs: mysql-integration
+    runs-on: [self-hosted, linux-ci, <repository-name>]
+    timeout-minutes: 20
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Build
+        run: |
+          echo "Replace with the project's exact build command. Deployment requires separate exact owner approval."

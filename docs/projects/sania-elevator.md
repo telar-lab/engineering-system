@@ -1,5 +1,5 @@
 # Project Engineering Profile — Sania Elevator
-**ID:** SANIA-ELEVATOR | **Version:** 0.1.0 | **Prepared:** 2026-12-10  
+**ID:** SANIA-ELEVATOR | **Version:** 0.2.0 | **Prepared:** 2026-12-10 | **Updated:** 2026-12-23
 **Status:** Discovery / intake — no implementation authorization implied
 
 ## Known context
@@ -24,3 +24,10 @@ Repository, stack, architecture, data stores, payment provider, integrations, ho
 
 ## Next review
 Continue discovery in the dedicated project conversation; update this profile only from confirmed requirements and repository evidence.
+
+## Dual Workstation baseline — 2026-12-23
+
+- Repository snapshot: `main` = `6c6c5dee6c613baf473d503ff156b07abca48ab5`; PR #6 (`ci/self-hosted-runner-smoke-2026-12-21` @ `d4dada282cb55c2c16377ce3c9ce077282a3ab42`) CLEAN with self-hosted runner smoke labels `[self-hosted, linux-ci, sania-elevator-platform]`; PR #5 (`docs/adopt-pol-20-agent-protocol` @ `ee65037913e91a2884bfbce81f146d67e0337b70`) CLEAN. No changes or merges were performed in this mission.
+- Runner snapshot: `msi-wsl-sania-elevator-platform` online/idle with labels `self-hosted, Linux, X64, linux-ci, msi, sania-elevator-platform`.
+- Capability manifest (central fixture): `project-onboarding/current-projects/sania/capability-manifest.json`; smoke job routes to the MSI runner. Project remains discovery-stage; smoke routing is not implementation or Production authorization.
+- No legacy company/product spelling found in active repository files.

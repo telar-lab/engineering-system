@@ -1,10 +1,10 @@
 # Policy Register & Review Calendar
 
-**Register version:** 1.4.0  
-**Baseline:** Telar Otragh Lab Shared Engineering System v1.0.0  
-**Status:** APPROVED — EFFECTIVE 2026-12-12; POL-19 addendum APPROVED — EFFECTIVE 2026-12-16  
-**Decision date:** 2026-12-12  
-**Approving authority:** Mohammad Goli Talari, Company Owner / Business & Product Lead  
+**Register version:** 1.4.0
+**Baseline:** Telar Otragh Lab Shared Engineering System v1.0.0
+**Status:** APPROVED — EFFECTIVE 2026-12-12; POL-19 addendum APPROVED — EFFECTIVE 2026-12-16
+**Decision date:** 2026-12-12
+**Approving authority:** Mohammad Goli Talari, Company Owner / Business & Product Lead
 **Decision method:** The owner explicitly delegated the review and approval of the complete policy set to the engineering reviewer in the current conversation and expressly confirmed that the reviewer's approval constitutes the owner's approval. The reviewer completed a cross-functional review and recorded the decisions below. This records the delegation truthfully; it is not a cryptographic signature or legal opinion.
 
 ## Approval rules
@@ -39,6 +39,14 @@
 | POL-17 | Project Type Capability Profiles and Tailoring | Product + Technical Authority | ACCEPTED | 2026-12-12 | 2027-03-12 |
 | POL-18 | Standards Versioning, Adoption and Compatibility | Engineering System Owner + Project Owners | ACCEPTED | 2026-12-12 | 2027-03-12 |
 | POL-19 | GitHub Usage and CI Budget Control | Company Engineering System Owner + Technical Authority | ACCEPTED | 2026-12-16 | 2027-03-16 |
+
+## Proposed policy addenda (pending owner approval)
+
+The following addendum was registered on 2026-12-23 during the Dual Workstation Engineering Standard mission. It is implemented on a review branch for evidence but is **NOT approved or effective** until the accountable owner records an explicit decision here.
+
+| ID | Policy / document | Accountable owner role | Decision | Registered | Next review |
+|---|---|---|---|---|---|
+| POL-20 | Dual Workstation Engineering Standard — `docs/31-dual-workstation-engineering-standard.md` (with DWS-002…006 and ADR-0001) | Company Engineering System Owner + Technical Authority | PROPOSED — owner approval required | 2026-12-23 | Upon owner decision |
 
 ## Related implementation standards
 

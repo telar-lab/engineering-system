@@ -1,14 +1,14 @@
 # Project Engineering Profile — Dama Gostar Service Platform
 
-**Project ID:** HM-SERVICE-001  
-**Profile version:** 1.0.0  
-**Status:** PARTIAL — project-local adoption records merged; applicable controls and dependencies remain unverified  
-**Repository:** https://github.com/telar-lab/hossein-mahdavi-services  
-**Default branch:** main  
-**Main SHA at latest project verification:** 7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe  
-**Central Engineering System:** v1.0.0 — Approved baseline, untagged  
-**Immutable central baseline:** 66d6cc02784a8145c165dcae26908dd74da2dedc  
-**Central main observed:** 0fa89419c6a5965b3920a72350006d34ce23c131
+**Project ID:** HM-SERVICE-001
+**Profile version:** 1.1.0
+**Status:** PARTIAL — project-local adoption records merged; applicable controls and dependencies remain unverified
+**Repository:** https://github.com/telar-lab/hossein-mahdavi-services
+**Default branch:** main
+**Main SHA at latest project verification:** 6e49e40ab1dfbee821df5b9577b42cce0fabeca3 (2026-12-23 snapshot)
+**Central Engineering System:** v1.0.0 — Approved baseline, untagged
+**Immutable central baseline:** 66d6cc02784a8145c165dcae26908dd74da2dedc
+**Central main observed:** 67de0bb7092fce824727f2dee9162d0d59aedb22
 
 ## 1. Identity and authority
 
@@ -102,3 +102,10 @@ The project pins central v1.0.0 immutable baseline SHA 66d6cc02784a8145c165dcae2
 - Purchased hosting plan, domain/DNS/SSL, Staging, monitoring, backups and support ownership remain unverified.
 
 Overall outcome remains **PARTIAL**. The project is not declared compliant or Production-ready. Next review after the above dependencies change and exact evidence is refreshed.
+
+## 8. Dual Workstation baseline — 2026-12-23
+
+- Official naming correction: branch `chore/official-company-name-2026-12-23`, commit `a099574121821f699e5215d589f51648964b2dbd`, PR #62 (`docs: standardize official company name to Telar Otragh Lab`). Six active files changed semantically; repository identifiers/history unchanged. Local WSL validation on exact commit passed 4 docs-validator tests and `validate_docs.py`. GitHub check `Documentation integrity` failed because the workflow still targets hosted `ubuntu-24.04` under billing block; external Vercel check also failed/requires owner. No merge/approval performed.
+- Open docs/CI PRs: #61 (`ci/docs-quality-self-hosted-2026-12-21` @ `4d2edbd5fe4f8b33be56bf5d8f00aee87e7f949f`, Documentation integrity SUCCESS, Vercel Preview Comments SUCCESS, overall UNSTABLE); #45 (Draft/DIRTY `feat/44-phase1-application-foundation` @ `863a42e79ab88b879759bb9e8ba09314cf3de989`, adds hosted web/browser quality workflows and still lacks verified browser/backend capability).
+- Capability manifest (central fixture): `project-onboarding/current-projects/dama/capability-manifest.json`. Docs/web jobs can route to `msi-wsl-hossein-mahdavi-services` where Python/Node exist; browser-quality has zero eligible runners (Playwright missing on MSI) and backend-quality has zero eligible runners (Docker daemon/MySQL unverified for `ciadmin`).
+- Default branch `main` docs workflow still uses `ubuntu-24.04`; self-hosted migration and lockfile/deterministic install remain open per PR #61/#45. See [Capability-based Self-hosted CI](../34-capability-self-hosted-ci.md) and [Final Report 2026-12-23](../38-dual-workstation-final-report-2026-12-23.md).

@@ -1,0 +1,285 @@
+# Mac / UTM self-hosted runner runbook — 2026-12-23
+
+**Status:** **DOCUMENTATION-ONLY — NOT EXECUTED ON MAC.** This runbook is for the owner or an authorized operator physically present at the Mac. In the 2026-12-23 mission the Mac was not connected to, no command was run on it, nothing was installed on it, and no Mac hardware, OS, VM or runner configuration was read or changed. Every step below is a future procedure; nothing in this document claims any Mac/UTM item is already working.
+
+**Companion records:**
+
+- [Dual Workstation Engineering Standard](31-dual-workstation-engineering-standard.md)
+- [Task Lease Standard](32-task-lease-standard.md)
+- [Shared Toolchain and Bootstrap](33-shared-toolchain-and-bootstrap.md)
+- [Capability-based Self-hosted CI](34-capability-self-hosted-ci.md)
+- [Project Handoff and Onboarding](35-project-handoff-and-onboarding.md)
+- [Acceptance Test Plan](36-dual-workstation-acceptance-test-plan.md)
+- [Final Report 2026-12-23](38-dual-workstation-final-report-2026-12-23.md)
+- [GitHub usage and CI cost control](30-github-usage-and-ci-cost-control.md)
+
+## 1. Purpose, scope and documentation-only disclaimer
+
+The goal is to bring the Mac into service as the second private Linux CI host under UTM (free tier), so MSI and Mac can stand in for each other through common capability labels and queued jobs when the other host is offline. This is failover/parity for trusted private repositories only; it is not a cloud CI design and does not authorize a hosted runner.
+
+Nothing in this runbook was executed. Mac hardware/CPU/AVX/RAM/storage, macOS, UTM version, VM state, toolchain versions, runner state and boot behavior are all **NOT VERIFIED**. The Mac must remain untouched until the owner/operator performs and records each step.
+
+## 2. Non-negotiable security and authority controls
+
+- All CI execution stays on company hardware: MSI WSL2 and Mac UTM. No GitHub-hosted runners, cloud build agents, paid runners, paid services or automatic cloud fallback. Do not buy UTM Pro or any add-on.
+- UTM must be the free tier from the official source. Do not purchase, enable paid cloud tunnels or add third-party remote-access services without separate exact owner approval.
+- Never push directly to a default/protected branch. Runner registration, labels, workflow routing and standard changes go through a branch and PR with owner review. The agent does not merge, approve or close PRs.
+- Repository-scoped runners only: one runner registration per repository per host, never organization-level. Do not copy `.credentials`, `.credentials_rsaparams`, `.runner`, `_work` or any runner directory from MSI or another Mac/VM.
+- Never commit, paste in chat/Issues/PRs, put in shell startup files or store in this repository: runner tokens, registration tokens, passwords, private keys, pairing links, QR codes, tunnel URLs/routes, `gh` tokens or customer data.
+- No reboot/logoff, deletion of VMs/snapshots, firewall/security downgrade, credential rotation/deletion, Docker prune/volume/image deletion, backup deletion or account change is authorized by this runbook. Each needs explicit exact owner approval at execution time.
+- No new inbound ports, port forwarding, firewall exposure or tunnels are required or authorized. The runner initiates outbound HTTPS to GitHub.
+
+## 3. Target architecture and roles
+
+| Layer | Target |
+| --- | --- |
+| Host | Mac (model, CPU architecture, RAM, storage, macOS version: record from owner-local inspection) |
+| Hypervisor | UTM (free) |
+| Guest | Ubuntu 26.04 LTS or owner-approved LTS Linux VM, persistent, single-purpose CI VM |
+| Guest architecture | Matches the Mac virtualization architecture: Apple Silicon virtualizes arm64; Intel virtualizes x64. Never assume; verify `uname -m`. |
+| Runner account | Dedicated non-root guest account (for example `telar-runner`), no personal login, no sudo unless strictly required for install and then removed from daily use; add to `docker` group only if Docker-backed jobs are approved |
+| Runner scope | One repository-scoped runner per repository, e.g. `telar-mac-<repository>` |
+| Shared route | `runs-on: [self-hosted, linux-ci, <repository-name>]` |
+| Queue behavior | Jobs wait when no eligible runner is online; no hosted fallback |
+
+MSI remains the only verified host. Until Mac verification produces exact evidence, Mac parity and failover remain **NOT VERIFIED**.
+
+## 4. Label and capability contract
+
+Runner labels must truthfully describe the host. Required shared labels on a Mac runner are:
+
+- `self-hosted`
+- `linux-ci`
+- `<repository-name>` (exact repository name, for example `otragh`)
+
+Optional informational label: `mac` (or `mac-utm`). It is **forbidden** in shared workflows' `runs-on` lists.
+
+- Keep accurate architecture labels automatically reported by GitHub (`X64` on x64, `ARM64`/arm64 on Apple Silicon). Never manually label an arm64 guest `X64`.
+- Do not add MSI device labels (`msi`, `telar-msi`) to a Mac runner.
+- Do not use hosted labels (`ubuntu-*`, `windows-*`, `macos-*`) in any workflow.
+- Device-specific pins are allowed only for jobs deliberately restricted to one verified device, with capability manifest and reviewed rationale.
+- Apple Silicon architecture caveat: Docker images, Node native modules, PHP extensions, Playwright browsers and MySQL containers must be verified for arm64 (or explicitly approved x64 path) before claiming parity. If a job cannot be verified on that architecture, keep it pinned to MSI and record the limitation.
+
+## 5. Capacity, architecture and parity planning
+
+Before creating or changing a VM, record Mac facts locally without secrets:
+
+```bash
+sw_vers
+uname -m
+sysctl -n hw.memsize
+sysctl -a 2>/dev/null | grep -E 'machdep.cpu|hw.ncpu|hw.optional.avx' | head -40
+df -h /
+system_profiler SPHardwareDataType | sed -n '1,25p'
+```
+
+- Reserve at least 4 vCPU and 8 GB RAM for the VM if the Mac has enough RAM (on a 16 GB Mac, do not give the VM more than about half the physical RAM). Record exact values; do not guess from marketing names.
+- Keep at least 80 GB free for VM + Ubuntu + Docker images + caches, and keep at least 20% host free space.
+- If the Mac has 8 GB RAM or less, expect only one light job at a time; do not advertise heavy MySQL/browser failover.
+- AVX/CPU instruction compatibility cannot be assumed for x64 workloads or cross-architecture images; record actual CPU info and test the specific job before enabling.
+- Mac must be on mains power; if the Mac sleeps, is logged out or the VM is paused, the runner goes offline and jobs queue — expected behavior, not a reason to add hosted fallback.
+
+## 6. Prerequisites on the Mac (owner performs locally)
+
+1. Confirm Mac model, macOS version, CPU architecture, RAM, free disk, power/thermal state and whether a UTM Ubuntu VM or existing runner already exists. Record outputs (no secrets) in the evidence template §21.
+2. Confirm UTM is installed from the official source and record version. Use free tier. If a CI VM exists, inspect its name, state, snapshots and disk use before creating anything; do not overwrite or clone over it.
+3. Decide sleep policy explicitly (Energy settings or documented `caffeinate` policy while CI should serve). Do not enable macOS auto-login or weaken FileVault merely to make CI start; the owner decides explicitly and records the decision.
+4. Inspect the existing Otragh runner `telar-private-ci-otragh` state through GitHub API and Mac-local commands (owner only) before deciding reuse vs new runner. It was last observed offline (snapshot 2026-12-23); do not modify it blindly.
+5. Read Otragh Issue #286 (host-side UTM reliability) and any project-specific open items before relying on Mac for failover.
+
+## 7. Create the Ubuntu VM in UTM (GUI, owner)
+
+1. UTM → **Create a New Virtual Machine** → **Virtualize** (not Emulate).
+2. Select Linux and the official owner-approved Ubuntu LTS Server ISO (Ubuntu 26.04 LTS or approved LTS). Record ISO filename, source and SHA-256. Do not use pre-built unknown images.
+3. Set memory/CPU/disk per §5; virtual disk at least 80 GB in the UTM VM bundle. Leave shared directories disabled; do not mount the macOS home directory.
+4. Network: UTM default shared/NAT network so guest has outbound HTTPS to GitHub. No port forwarding, bridged inbound exposure, SSH from Internet or tunnels for the runner. The runner needs only outbound connectivity.
+5. Disable clipboard sharing and directory sharing unless the owner explicitly requires it for a documented reason.
+6. Install Ubuntu Server with a dedicated account (for example `ciadmin`) and a strong unique credential held by the owner. Do not expose SSH publicly; install OpenSSH only for private local administration if needed.
+7. Apply security updates inside the guest and record exact versions.
+
+## 8. Guest OS baseline, time sync and updates
+
+Inside the Ubuntu VM (owner/operator):
+
+```bash
+lsb_release -a
+uname -a
+uname -m
+timedatectl
+free -h
+df -h /
+systemctl is-system-running
+```
+
+Record Ubuntu release, kernel, architecture, time sync state, systemd state, RAM/disk and update state. Do not copy MSI kernel/version claims into Mac evidence; each host is recorded separately.
+
+## 9. Shared toolchain installation plan
+
+Install only what reviewed workflows require, from official repositories, after recording exact package/version/source. Prepare a separate approved change for any install; this runbook does not authorize silent package changes.
+
+- Base: `git`, `curl`, `ca-certificates`, `jq`, `make`, `gcc`, `openssl`, `python3` (and `python3-venv` only if needed), `util-linux` (`flock`).
+- Docker Engine and Compose from Docker's official apt repository; verify `docker --version`, `docker compose version`, `systemctl is-active docker`, `systemctl is-enabled docker`.
+- Match MSI manifest versions where required: Git, Python, Node.js 24.24.0 LTS/npm 11.21.3 (official archive with SHA-256 verification), PHP 8.5.x with required extensions and Composer 2.9.5 for Otragh backend gates, jq 1.8.x, curl 8.18.x.
+- Do not install native MySQL Server unless the owner approves a specific reviewed need; Otragh MySQL gates use disposable containers where capability is verified.
+- Playwright browsers are installed only for reviewed browser jobs; record cache path and version.
+- Meta-check: `python3 scripts/toolchain_check.py --check --profile all --json` must be run after the repo is available in the guest; record gaps honestly.
+
+## 10. Dedicated runner account and least privilege
+
+Create a dedicated non-root account for runners (example `telar-runner`), no personal files, no cloud sync, no browser profile, no customer data. Add to `docker` group only if Docker-backed jobs are approved:
+
+```bash
+sudo useradd --create-home --shell /bin/bash telar-runner
+sudo passwd -l telar-runner
+sudo usermod -aG docker telar-runner   # only if Docker-backed jobs are approved
+id telar-runner
+```
+
+Docker-group membership is privileged inside the VM (root-equivalent there). Therefore only trusted private-repository code may run on this runner, and the VM must contain no personal accounts, synced folders, cloud credentials or customer data. Keep the VM single-purpose. Use a host firewall inside the guest only if it preserves outbound GitHub/Docker traffic and opens no inbound ports.
+
+## 11. Repository-scoped runner registration (fresh tokens, Mac-independent)
+
+Register each repository runner **directly from the Mac guest using a fresh short-lived registration token** obtained by the owner from GitHub repository **Settings → Actions → Runners → New self-hosted runner** (or an owner-approved `gh` command). The registration is Mac-independent: do not export/import MSI `.credentials`, `.runner`, `_work` or runner binaries/config from another host.
+
+1. Download the runner package matching the guest architecture (`linux-arm64` or `linux-x64`) and pinned runner version (MSI verified `2.339.1`; use same version unless a reviewed reason requires an update). Verify published checksum/signature before extracting under `/home/telar-runner/actions-runners/<repository>`.
+2. Configure as `telar-runner` with a distinct name and shared labels:
+
+```bash
+mkdir -p /home/telar-runner/actions-runners/otragh
+# extract verified runner archive here as telar-runner
+cd /home/telar-runner/actions-runners/otragh
+./config.sh \
+  --url https://github.com/telar-lab/otragh \
+  --token "$RUNNER_TOKEN" \
+  --name telar-mac-otragh \
+  --work _work \
+  --labels self-hosted,linux-ci,otragh,mac \
+  --unattended
+sudo ./svc.sh install telar-runner
+sudo ./svc.sh start
+```
+
+- `RUNNER_TOKEN` is short-lived/single-use; unset it after configuration and never store it in shell history, repository, screenshots or chat.
+- Long-lived runner credentials created under the runner directory must stay mode `600`, owned by `telar-runner`, and never leave the Mac.
+- Do not use `--replace` on the existing `telar-private-ci-otragh` without explicit owner inspection/approval. Prefer a distinct new runner name, verify it, then decide the old runner's fate separately.
+- Repeat only for repositories whose workflows are reviewed for Mac execution. Installing a runner is not authorization to run untested projects.
+- If the existing `telar-private-ci-otragh` is inspected and found working and the owner decides to reuse it, add `linux-ci` only after confirming which jobs would become eligible; keep `telar-msi` off it.
+
+## 12. Existing runner `telar-private-ci-otragh` and Issue #286 status
+
+- Snapshot 2026-12-23: runner `telar-private-ci-otragh` (repository `telar-lab/otragh`, ID 21) was **offline**, labels `self-hosted`, `Linux`, `X64`, `otragh`. Its owner, actual host state, UTM VM stability and whether it should be reused or replaced are **NOT VERIFIED**.
+- Issue #286 remains open for host-side UTM reliability. Do not claim Mac readiness or UTM stability until the owner records resolution evidence.
+- Do not change its labels, replace it, delete it or copy its credentials as part of this runbook without an owner-reviewed action. Any such action requires exact approval.
+
+## 13. Service management, boot behavior and sleep/power policy
+
+After registration, inspect service state on the Mac guest:
+
+```bash
+sudo systemctl status "actions.runner.telar-lab-otragh.telar-mac-otragh.service" --no-pager
+sudo journalctl -u "actions.runner.telar-lab-otragh.telar-mac-otragh.service" -n 50 --no-pager
+ls -l /home/telar-runner/actions-runners/otragh/.credentials
+```
+
+Record service manager/state and whether it starts at boot without interactive login. **Mac boot/headless behavior is NOT VERIFIED**; the owner must explicitly approve any reboot and record post-boot evidence. If the Mac is asleep, logged out or the VM is off, runners go offline and jobs queue. That is expected; do not add hosted fallback. Verify macOS sleep prevention and UTM VM start policy separately; do not confuse "service active now" with "cold boot proven".
+
+## 14. Queue-only behavior and no hosted fallback
+
+- If no eligible self-hosted runner is online, jobs must wait in the GitHub Actions queue.
+- Forbidden workarounds: changing `runs-on` to `ubuntu-latest`/`ubuntu-24.04`, adding a hosted fallback workflow, using cloud agents, starting paid runners, weakening checks or skipping tests to clear a queue.
+- Evidence for queue behavior must come from a reviewed test that does not disrupt production CI; if not tested, report **NOT VERIFIED**.
+- A queued job is not a failed test and not a pass; report status accurately.
+
+## 15. Verification after registration
+
+Record exact runner data from an approved `gh` read-only API call (no secrets):
+
+```bash
+gh api repos/telar-lab/otragh/actions/runners \
+  --jq '.runners[] | {id,name,status,busy,labels:[.labels[].name]}'
+```
+
+Evidence required before any Mac failover/parity claim:
+
+1. Runner appears `online`, `busy=false`, with expected labels including `self-hosted`, `linux-ci`, `<repository-name>` and truthful architecture labels.
+2. A smoke/docs workflow using `runs-on: [self-hosted, linux-ci, <repository-name>]` completes **SUCCESS** on the Mac runner; record workflow run ID, job ID, exact head SHA, runner name, start/end UTC, every step conclusion.
+3. Toolchain check output (`--profile docs`, applicable profiles) recorded with exact versions; gaps stay explicit.
+4. If testing queue behavior, show the job waits while the runner is offline and does not run on hosted infrastructure — without leaving the runner unusable.
+5. Repeat at least one docs/validator job per target repository only after each runner/workflow is reviewed. Do not claim all-repository Mac readiness from one smoke test.
+
+## 16. Capability-based routing migration and failover sequence
+
+1. Finish Mac verification for a specific workflow (toolchain, architecture, secrets, timeout, test). Keep the workflow on its current verified route until evidence exists.
+2. In a reviewed branch/PR, change only that workflow's `runs-on` to `[self-hosted, linux-ci, <repository-name>]`. Do not add `msi`/`mac`; do not remove concurrency/timeouts; do not weaken steps.
+3. Secret-bearing, release, deployment, migration and staging smoke/E2E workflows must be restricted to trusted refs (`if`/triggers) before routing to self-hosted; never allow untrusted PR code on a runner with Docker privileges or secrets.
+4. Update the project's capability manifest and run `scripts/evaluate_runner_capabilities.py` against a fresh inventory. Any job with zero eligible runners is a blocker.
+5. After owner approval and exact-SHA Mac run success, the owner may decide whether to remove MSI device pins from proven-parity workflows. Never remove pins first and hope Mac works.
+6. Rollback: revert the routing commit through a new PR or restore the previous label pin; never force-push shared branches.
+
+## 17. Heavy jobs, MySQL containers and concurrency limits
+
+- One heavy job at a time per host remains mandatory. MSI (6 vCPU, ~3.8 GiB RAM, HDD) already has an advisory `/home/telar-runner/ci-heavy.lock` mechanism; it is not enabled in workflows. Use equivalent documented lock/serialization on Mac before heavy jobs.
+- Otragh MySQL gates require a real MySQL-compatible database; do not switch to SQLite or skip MySQL tests. If using disposable MySQL containers, verify Docker daemon access, tmpfs/memory limits, healthchecks, migration tests and timeouts on the Mac VM before enabling.
+- On a low-RAM Mac VM, size MySQL/Node containers carefully and measure; if capacity is inadequate, keep heavy jobs pinned to MSI and document the limitation instead of weakening gates.
+- Cross-repository runners do not share a GitHub concurrency queue; before dispatching heavy jobs confirm both hosts' runner state. Task Lease coordinates shared task edits, not CI job scheduling.
+- If both hosts are offline, queue jobs; do not use hosted compute.
+
+## 18. Architecture-specific jobs, browsers and Playwright
+
+- Verify `uname -m` and runner architecture labels before any parity claim. Architecture-specific dependencies (native npm modules, PHP extensions, Docker images, browser binaries, database images) must be verified on that architecture.
+- For browser/visual/accessibility gates, install Playwright browsers only through an approved reviewed step and verify `python3 scripts/toolchain_check.py --check --profile browser`; MSI currently has no Playwright cache for `ciadmin`, so browser gates are NOT VERIFIED on either host.
+- If an x64-only job cannot run on arm64 Mac, keep it on MSI or document an approved path; never silently mark it cross-architecture capable.
+- Record browser binary versions and cache paths in evidence; do not commit binary caches or personal browser profiles.
+
+## 19. Hardening, data handling and backups
+
+- Keep macOS, UTM and guest Ubuntu updated by the owner; use FileVault and strong unique credentials; never store the runner password in scripts.
+- Keep VM free of iCloud Drive, Photos, Messages, personal Git credentials and synced Desktop/Documents; keep clipboard/directory sharing disabled.
+- Back up only non-secret VM configuration to approved restricted storage. A full VM backup contains runner credentials and must be treated as restricted local backup like the MSI WSL archive; never upload backups or copy them into repositories.
+- Snapshots are for controlled upgrades only, not a way to clone a runner identity. Before cloning/restoring a VM, remove runner credentials/registration per §20; duplicate runner identities cause conflicts.
+- No Docker prune/volume/image deletion, backup deletion or credential rotation in this runbook.
+
+## 20. Rollback and decommission of a Mac runner
+
+1. Confirm no active job (`busy=false` and no runner log activity).
+2. Stop/uninstall the service as owner:
+
+   ```bash
+   cd /home/telar-runner/actions-runners/<repository>
+   sudo ./svc.sh stop
+   sudo ./svc.sh uninstall
+   ```
+
+3. Remove the runner registration in GitHub repository **Settings → Actions → Runners** only as the owner; verify it disappears from the API listing. Never remove another operator's runner by mistake.
+4. Remove runner directory/VM only with explicit owner approval because it is destructive and contains `.credentials`; never delete backups or shared data as part of decommission without separate approval.
+5. Routing rollback/changes only through reviewed PRs; do not leave workflows routed to a deleted runner unless intentionally queued.
+
+## 21. Evidence record template (fill after execution, never include secrets)
+
+| Field | Value to record |
+| --- | --- |
+| Date/time (local + UTC) | |
+| Operator/owner identity and approval reference | |
+| Mac model, macOS version, `uname -m`, CPU/AVX info | |
+| RAM, free disk, power/thermal state | |
+| UTM version, VM name/UUID, snapshots/state | |
+| Ubuntu release/kernel/arch, systemd, time sync | |
+| Runner name / repository / runner ID | |
+| Labels reported by GitHub (full list) | |
+| Runner version + checksum/signature verified | |
+| Service manager and state; boot behavior tested? | |
+| Toolchain check output summary (`--profile`) | |
+| Smoke run ID / job ID / head SHA / runner shown in job log | |
+| Step conclusions and queue observation | |
+| Screenshot/log locations (secret-free) | |
+| Issue #286 status and remaining blockers | |
+
+## 22. Open items, owner actions and unverified claims
+
+- **Mac was not accessed in this mission:** no SSH, no Screen Sharing, no terminal, no install, no config change, no reboot. All Mac items are **NOT VERIFIED**.
+- **Issue #286:** host-side UTM reliability remains open; existing `telar-private-ci-otragh` was offline at snapshot. Owner must inspect and record before reuse/replacement.
+- **Hardware/architecture:** Mac model, CPU/AVX, RAM, storage, macOS and UTM version are unrecorded; architecture parity (especially Apple Silicon arm64) is unproven.
+- **Toolchain and heavy/browser jobs:** Mac versions, Docker daemon/container capability, PHP extensions, MySQL containers and Playwright browsers are unproven; MSI has corresponding Docker/MySQL/Playwright gaps for `ciadmin`.
+- **Cold boot and sleep behavior:** not tested; requires owner-approved reboot and post-boot evidence. OpenCode cold-boot proof is a separate unverified item in the final report.
+- **Owner decisions:** approve/activate Dual Workstation policy in the Policy Register; resolve hosted billing/PR migration state; decide Mac/VMs/runner reuse; approve any credential/security/package actions.
+- **iPhone/OpenCode path:** separate from runner parity; four-state record is in the final report (only Server Running recorded; Network Reachable, Authentication Successful and iPhone Connection Verified remain NOT VERIFIED).

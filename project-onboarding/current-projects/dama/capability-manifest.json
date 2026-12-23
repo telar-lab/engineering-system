@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "project_id": "HM-SERVICE-001",
+  "repository": "telar-lab/hossein-mahdavi-services",
+  "default_branch": "main",
+  "central_reference": "67de0bb7092fce824727f2dee9162d0d59aedb22",
+  "adoption_owner": "Dama Gostar project owner (confirmed in project records)",
+  "requirements": {
+    "os": ["linux"],
+    "cpu_min": 4,
+    "memory_mb_min": 3072,
+    "storage_gb_min": 40,
+    "docker": true,
+    "network": true
+  },
+  "jobs": [
+    {
+      "name": "docs-quality",
+      "quality_gate": true,
+      "runs_on_labels": ["self-hosted", "linux-ci", "hossein-mahdavi-services"],
+      "capabilities": ["linux", "git", "python3"],
+      "heavy": false,
+      "secrets": [],
+      "pull_request_enabled": true,
+      "trusted_ref_only": false
+    },
+    {
+      "name": "web-quality",
+      "quality_gate": true,
+      "runs_on_labels": ["self-hosted", "linux-ci", "hossein-mahdavi-services"],
+      "capabilities": ["linux", "git", "node", "npm"],
+      "heavy": false,
+      "secrets": [],
+      "pull_request_enabled": true,
+      "trusted_ref_only": false
+    },
+    {
+      "name": "browser-quality",
+      "quality_gate": true,
+      "runs_on_labels": ["self-hosted", "linux-ci", "hossein-mahdavi-services"],
+      "capabilities": ["linux", "git", "node", "npm", "playwright-browsers"],
+      "heavy": true,
+      "secrets": [],
+      "pull_request_enabled": true,
+      "trusted_ref_only": false
+    },
+    {
+      "name": "backend-quality",
+      "quality_gate": true,
+      "runs_on_labels": ["self-hosted", "linux-ci", "hossein-mahdavi-services"],
+      "capabilities": ["linux", "git", "php", "composer", "docker", "mysql"],
+      "heavy": true,
+      "secrets": [],
+      "pull_request_enabled": true,
+      "trusted_ref_only": false
+    },
+    {
+      "name": "production-release",
+      "quality_gate": false,
+      "runs_on_labels": ["self-hosted", "linux-ci", "hossein-mahdavi-services"],
+      "capabilities": ["linux", "git", "node", "npm"],
+      "heavy": false,
+      "secrets": ["PRODUCTION_RELEASE_TOKEN_PLACEHOLDER"],
+      "pull_request_enabled": false,
+      "trusted_ref_only": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "project_id": "ENGINEERING-SYSTEM",
+  "repository": "telar-lab/engineering-system",
+  "default_branch": "main",
+  "central_reference": "67de0bb7092fce824727f2dee9162d0d59aedb22",
+  "adoption_owner": "Company Engineering System Owner",
+  "requirements": {
+    "os": ["linux"],
+    "cpu_min": 2,
+    "memory_mb_min": 2048,
+    "storage_gb_min": 10,
+    "docker": false,
+    "network": true
+  },
+  "jobs": [
+    {
+      "name": "docs",
+      "quality_gate": true,
+      "runs_on_labels": ["self-hosted", "linux-ci", "engineering-system"],
+      "capabilities": ["linux", "git", "python3"],
+      "heavy": false,
+      "secrets": [],
+      "pull_request_enabled": true,
+      "trusted_ref_only": false
+    },
+    {
+      "name": "standard-tests",
+      "quality_gate": true,
+      "runs_on_labels": ["self-hosted", "linux-ci", "engineering-system"],
+      "capabilities": ["linux", "git", "python3"],
+      "heavy": false,
+      "secrets": [],
+      "pull_request_enabled": true,
+      "trusted_ref_only": false
+    }
+  ]
+}

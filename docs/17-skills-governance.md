@@ -1,5 +1,5 @@
 # Company Engineering Skills
-**Version:** 1.0.0 | **Prepared:** 2026-12-10 | **Status:** Initial controlled library  
+**Version:** 1.1.0 | **Prepared:** 2026-12-10 | **Updated:** 2026-12-23 | **Status:** Controlled library
 **Location:** `skills/`
 
 Skills provide reusable instructions to agents and contributors. They do not grant permissions, approve risk or override project instructions, contracts, security controls or human owners.
@@ -17,6 +17,7 @@ Skills provide reusable instructions to agents and contributors. They do not gra
 - ai-engineering — model/agent design, tool permissions, evaluation and cost controls.
 - documentation-engineering — source-of-truth, technical writing and traceability.
 - release-management — readiness, approvals, rollout, rollback and handoff.
+- dual-workstation-coordination — MSI/Mac capability routing, Task Lease, trusted-ref boundaries and evidence handoff (added 2026-12-23).
 
 ## Mandatory rules
 1. Read repository `AGENTS.md`, project profile, relevant standards and current issue before acting.

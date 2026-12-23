@@ -1,0 +1,54 @@
+name: Dual Workstation Standard Acceptance
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - "scripts/**"
+      - "tests/**"
+      - "toolchain/**"
+      - "fixtures/**"
+      - "project-onboarding/**"
+      - "templates/**"
+      - ".github/workflows/dual-workstation-standard.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.md"
+      - "scripts/**"
+      - "tests/**"
+      - "toolchain/**"
+      - "fixtures/**"
+      - "project-onboarding/**"
+      - "templates/**"
+      - ".github/workflows/dual-workstation-standard.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dual-workstation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    name: Dual Workstation standard acceptance
+    runs-on: [self-hosted, linux-ci, engineering-system]
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate documentation
+        run: python3 scripts/validate_docs.py
+      - name: Run protocol, capability and onboarding tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check docs toolchain profile
+        run: python3 scripts/toolchain_check.py --check --profile docs
+      - name: Validate future-project onboarding fixture
+        run: python3 scripts/validate_project_onboarding.py --root project-onboarding/examples/future-project
+      - name: Evaluate Engineering System capability manifest
+        run: |
+          python3 scripts/evaluate_runner_capabilities.py \
+            --manifest project-onboarding/current-projects/engineering-system/capability-manifest.json \
+            --runners fixtures/runners/inventory-2026-12-23.json

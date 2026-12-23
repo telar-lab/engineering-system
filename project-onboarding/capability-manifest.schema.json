@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://telar-lab.local/schemas/capability-manifest.schema.json",
+  "title": "Dual Workstation Project Capability Manifest",
+  "type": "object",
+  "required": ["schema_version", "project_id", "repository", "default_branch", "requirements", "jobs"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "repository": {"type": "string", "pattern": "^[^/]+/[^/]+$"},
+    "default_branch": {"type": "string", "minLength": 1},
+    "central_reference": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "adoption_owner": {"type": "string"},
+    "requirements": {
+      "type": "object",
+      "required": ["os", "cpu_min", "memory_mb_min", "storage_gb_min", "docker", "network"],
+      "properties": {
+        "os": {"type": "array", "items": {"type": "string"}, "contains": {"const": "linux"}},
+        "cpu_min": {"type": "integer", "minimum": 1},
+        "memory_mb_min": {"type": "integer", "minimum": 256},
+        "storage_gb_min": {"type": "integer", "minimum": 1},
+        "docker": {"type": "boolean"},
+        "network": {"type": "boolean"}
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "quality_gate", "runs_on_labels", "capabilities", "heavy", "secrets"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "quality_gate": {"type": "boolean"},
+          "runs_on_labels": {
+            "type": "array",
+            "minItems": 3,
+            "items": {"type": "string"}
+          },
+          "capabilities": {"type": "array", "items": {"type": "string"}},
+          "heavy": {"type": "boolean"},
+          "secrets": {"type": "array", "items": {"type": "string"}},
+          "pull_request_enabled": {"type": "boolean"},
+          "trusted_ref_only": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

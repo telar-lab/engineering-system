@@ -1,5 +1,5 @@
 # Project Engineering Profile — Otragh
-**ID:** OTRAGH-CORE | **Version:** 0.2.0 | **Updated:** 2026-12-15
+**ID:** OTRAGH-CORE | **Version:** 0.3.0 | **Updated:** 2026-12-23
 **Status:** ACTIVE — OWNER-AUTHORIZED DEVELOPMENT; RELEASE / PRODUCTION FROZEN
 **Repository:** https://github.com/telar-lab/otragh
 **Engineering System baseline:** Approved v1.0.0, pinned SHA `66d6cc02784a8145c165dcae26908dd74da2dedc`
@@ -47,3 +47,16 @@ The owner explicitly authorized resuming Otragh product development on 2026-12-1
 **Not authorized:** merge, release packaging, Staging deployment/QC dispatch, Production promotion/deploy, Production DB/backup/restore changes, cPanel/Cron/env changes, real payment/SMS, external spending, public publication, access/permission changes or secret rotation.
 
 Any such action requires separate owner approval identifying the exact action, target environment, version/SHA and scope.
+
+## Dual Workstation baseline — 2026-12-23
+
+Snapshot from read-only GitHub/git inspection; refresh before decisions.
+
+- Remote state: `develop` = `32b75892b03302dca680eb81665aaecdd812bc77`; `main` = `f5dc318fea84b5a448dd99b1025d8f078aa25cff`.
+- Open PRs observed: #296 (MSI runner smoke, CLEAN), #294 (auth_socket progress, CLEAN), #293 (trusted-ref workflow boundaries, UNSTABLE), #290 (Draft private-runner native MySQL quality, gated by Issue #286), plus product PRs #288/#287/#283 (Draft/UNSTABLE).
+- Open Issues: #286 (UTM/QEMU clocksource instability and runner idle behavior; 28 comments); #295 (Composer advisories; patched lockfile artifact SHA-256 `81cc58e2613fd93fa4e0806feef8ca05c90fd503528beda6ab229aa7005802ae`; run `51021473944` SUCCESS; lockfile not committed; no PR).
+- Runner state: `msi-wsl-otragh` online/idle with labels `self-hosted, Linux, X64, otragh, telar-msi, linux-ci, msi`; Mac-associated `telar-private-ci-otragh` offline with labels `self-hosted, Linux, X64, otragh`.
+- Capability manifest (central fixture): `project-onboarding/current-projects/otragh/capability-manifest.json`. Frontend-quality routes to `msi-wsl-otragh`; backend-quality has zero eligible runners because Docker daemon/MySQL capability is not verified for the CI user. Develop workflows remain on hosted `ubuntu-latest` and are billing-blocked.
+- Toolchain note: repository `composer.json` requires PHP `^8.3` and Laravel `^13.8`; MSI has PHP 8.5.4 and Composer 2.9.5. Existing profile text listing PHP 8.4 is historical; treat lockfile/platform requirements as canonical.
+- Handoff: [Otragh Handoff 2026-12-23](../handoffs/otragh-handoff-2026-12-23.md).
+- No Otragh file, workflow, lockfile, environment, deployment or credential was changed in the 2026-12-23 dual-workstation mission.

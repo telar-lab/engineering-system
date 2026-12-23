@@ -26,3 +26,7 @@ This directory is a stack-neutral starter kit for a new Telar Otragh Lab project
 
 ## Important
 This is not a complete application scaffold and does not install dependencies, configure secrets, choose a stack, enable branch protection or deploy software. Do not copy example files unchanged into a live project. Never claim adoption or compliance before project-specific review and evidence.
+
+## Dual Workstation onboarding additions (2026-12-23)
+
+For the capability-based self-hosted CI contract, project handoff continuity and future-project compatibility fixture, see [Dual Workstation Project Onboarding](../project-onboarding/README.md) and the [Dual Workstation Engineering Standard](../docs/31-dual-workstation-engineering-standard.md). They add `docs/engineering/capability-manifest.json`, self-hosted workflow routing via `[self-hosted, linux-ci, <repository-name>]`, Task Lease coordination and `scripts/validate_project_onboarding.py`.

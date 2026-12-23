@@ -24,7 +24,11 @@ concurrency:
 jobs:
   validate:
     name: Validate documentation
-    runs-on: ubuntu-latest
+    # Private repository-scoped Linux CI runners (MSI WSL and Mac UTM) carry these shared labels.
+    runs-on:
+      - self-hosted
+      - linux-ci
+      - engineering-system
     timeout-minutes: 5
     steps:
       - name: Checkout

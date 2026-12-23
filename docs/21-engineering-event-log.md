@@ -1,6 +1,6 @@
 # Engineering Event Log
 
-**Status:** Approved append-only engineering event log under POL-11 and POL-12  
+**Status:** Approved append-only engineering event log under POL-11 and POL-12
 **Timezone:** Timestamps are UTC unless explicitly stated otherwise.
 
 | Date | Repository | Reference | Event | Evidence / outcome |
@@ -64,3 +64,5 @@
 
 | 2026-12-12 | engineering-system | PR #23 | Synchronized the central repository register and event log with PR #22 merge evidence. | Squash merge SHA / live main at verification: `0fa89419c6a5965b3920a72350006d34ce23c131`; exact-head Documentation Quality run #48964171867 passed on `bcc7f0e324f1b848b0a0195e49cce703a019e49a`; post-merge run #48964198988 passed. |
 | 2026-12-12 | engineering-system | Dama Gostar adoption progress | Project-local adoption records merged in HM-SERVICE-001 PR #46 and handoff/event-log synchronization merged in PR #47. | Project main SHA `7a9251fce64948454b7a66eb9c5fb9ce48b5b3fe`; PR #46 exact/post CI #48964921908 / #48965037651 passed; PR #47 exact/post CI #48965117288 / #48965166007 passed. Project outcome PARTIAL; R1/R2 pilot evidence remains outstanding. |
+| 2026-12-23 | engineering-system | Dual Workstation Engineering Standard (proposed) | Designed and implemented the dual-workstation baseline: DWS-001…006, ADR-0001, Task Lease, toolchain manifest/checker, capability manifest/evaluator, onboarding fixture/validator, workflow templates, Mac/UTM 22-section runbook, project profiles/handoff and A–N final report on a branch/PR. | Local WSL tests passed (Task Lease, capability, toolchain, onboarding). Mac was not accessed; Mac/UTM, Docker daemon, MySQL, Playwright, OpenCode cold boot and iPhone network/auth/device remain NOT VERIFIED; owner approval/Policy Register activation and merge are pending. No merge/deploy/Production/Staging/credentials/reboot/Docker cleanup/backup deletion/Mac change. |
+| 2026-12-23 | hossein-mahdavi-services | PR #62 / official naming | Standardized six active Dama files to **Telar Otragh Lab** in branch `chore/official-company-name-2026-12-23` commit `a099574121821f699e5215d589f51648964b2dbd`. | Local WSL docs tests/validator passed on exact commit; hosted GitHub Documentation integrity failed under billing block and Vercel check failed; PR open, no merge/approval. Repository identifiers/history unchanged. |
