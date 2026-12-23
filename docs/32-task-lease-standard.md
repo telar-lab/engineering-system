@@ -111,4 +111,12 @@ Exit codes:
 
 Local test result on 2026-12-23: `Ran 4 tests ... OK` in the MSI WSL environment.
 
-A live GitHub remote smoke test and its result are recorded in the [Final Report](38-dual-workstation-final-report-2026-12-23.md). If GitHub push permissions or network are unavailable, that test remains `NOT VERIFIED` while the local atomic proof stands on its own.
+**Live GitHub remote smoke test (2026-12-23 09:38 UTC, PASS):** against `https://github.com/telar-lab/engineering-system.git` for `task-key=engineering-system--mission-smoke-2026-12-23` from MSI WSL2:
+
+| Step | Result | Commit on `refs/heads/task-leases/engineering-system--mission-smoke-2026-12-23` | Revision |
+| --- | --- | --- | --- |
+| claim | exit 0, `new-claim`, active, TTL 600s | `8a38a526328ddf8270463aab49c814a3461439da` | 1 |
+| heartbeat | exit 0, expiry extended | `59a782e1517105f6e26f57d4b579c4f82b413a96` | 2 |
+| release | exit 0, `released` | `15e4dd8dea931f75e6237d87f754d964b643cf87` | 3 |
+
+`status` showed the public state without `token_hash`; `list` reported the lease ref; `git ls-remote` showed the remote ref at `15e4dd8d...`. The temporary token file was deleted after release. This proves GitHub remote write compatibility for claim/heartbeat/release; two-process claim race atomicity is proved by the local bare-remote test.

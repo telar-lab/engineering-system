@@ -2,7 +2,7 @@
 
 **نظام:** Telar Otragh Lab Engineering System — **استاندارد مهندسی دو ایستگاه کاری (Dual Workstation Engineering Standard)**
 **شاخه:** `feat/dual-workstation-engineering-standard-2026-12-23` (بر پایهٔ `main` در `67de0bb7092fce824727f2dee9162d0d59aedb22`)
-**Pull Request:** PR استاندارد در `telar-lab/engineering-system` (پس از ایجاد، شماره و SHA نهایی در به‌روزرسانی همین گزارش و کامنت شواهد ثبت می‌شود)
+**Pull Request:** [#45](https://github.com/telar-lab/engineering-system/pull/45) — شاخهٔ `feat/dual-workstation-engineering-standard-2026-12-23`؛ کامیت شواهد پیاده‌سازی `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` (این گزارش در کامیت مستنداتی بعدی تکمیل شد و Runهای همان Head نهایی در کامنت PR ثبت شده‌اند)
 **زمان تهیه:** 2026-12-23 (وقت محلی MSI، UTC+03:30) — اسنپ‌شات GitHub/رانرها: 12:53؛ بررسی زندهٔ OpenCode: 13:02
 **وضعیت کلی:** **PARTIAL — منتظر تأیید/فعال‌سازی مالک، ادغام PR، و شواهد Mac/اینترنت/دستگاه؛ هیچ مورد نامعلومی PASS گزارش نشده است.**
 
@@ -13,9 +13,9 @@
 استاندارد دو ایستگاه کاری طراحی، مستند و با کد و تست پیاده‌سازی شد تا MSI (WSL2) و Mac (UTM) به‌عنوان یک نظام مهندسی Telar Otragh Lab عمل کنند: مسیر مشترک Toolchain، مسیریابی CI خودمیزبان بر پایهٔ Capability، هماهنگی اتمیک Task Lease، تداوم Handoff و Onboarding پروژه‌های آینده.
 
 - **مبانی پذیرفته‌شده در این شاخه (Mode A):** 20 تست خودکار محلی (Task Lease race/fencing/expiry/audit، مسیریابی Capability و رد Labelهای ممنوع، Bootstrap/چک Toolchain، Onboarding و Fixture پروژهٔ آینده) در WSL2 موفق شدند؛ Validator مستندات و Onboarding نیز موفق بودند. جزئیات در بخش K.
-- **CI خودمیزبان GitHub روی MSI (Mode B):** در این شاخه `docs-quality.yml` از `ubuntu-latest` به `[self-hosted, linux-ci, engineering-system]` منتقل شد و Workflow پذیرش `dual-workstation-standard.yml` اضافه شد. نتیجهٔ Runهای دقیق SHA در به‌روزرسانی همین گزارش و کامنت PR ثبت می‌شود.
+- **CI خودمیزبان GitHub روی MSI (Mode B):** در این شاخه `docs-quality.yml` از `ubuntu-latest` به `[self-hosted, linux-ci, engineering-system]` منتقل شد و Workflow پذیرش `dual-workstation-standard.yml` اضافه شد. هر دو Workflow روی رانر `msi-wsl-engineering-system` و روی کامیت `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` با موفقیت اجرا شدند (Runهای `51299870860` و `51299871148`؛ جزئیات در K.2).
 - **Mac/UTM:** فقط Runbook 22 بخشی مستند شد؛ Mac متصل، نصب یا تغییر داده نشد. Hardware/CPU/AVX/RAM/Storage، UTM، Issue #286، Toolchain و Parity: **NOT VERIFIED**.
-- **Task Lease:** پیاده‌سازی `scripts/task_lease.py` با Refهای Git و Compare-and-Swap اتمیک؛ اثبات Race دو پروسه مستقل با «دقیقاً یک برنده» محلی موفق. نتیجهٔ آزمون زندهٔ GitHub (در صورت امکان) در بخش K ثبت می‌شود.
+- **Task Lease:** پیاده‌سازی `scripts/task_lease.py` با Refهای Git و Compare-and-Swap اتمیک؛ اثبات Race دو پروسه مستقل با «دقیقاً یک برنده» محلی موفق. آزمون زنده روی Remote واقعی GitHub نیز موفق بود: Claim ← Heartbeat ← Release روی سه Commit الحاقی (بخش E و K).
 - **نام‌گذاری رسمی:** `Telar Otragh Lab` و `Otragh` در اسناد فعال استاندارد شد؛ Dama در PR #62 (کامیت `a099574...`) و گزارش/Runbook قبلی Engineering System در کامیت `a1b679a...` اصلاح شد. هویت‌های مخزن مانند `telar-lab/otragh` و تاریخچهٔ Git تغییر نکردند.
 - **iPhone:** فقط «Server Running» با شاهد محلی PASS است؛ «Network Reachable»، «Authentication Successful» و «iPhone Connection Verified» همگی **NOT VERIFIED** هستند.
 - **بحرانی‌ترین شکاف‌ها:** تأیید/فعال‌سازی مالک، وضعیت Billing/CI میزبان‌شده، Mac/UTM/Issue #286، Docker daemon برای کاربر CI، MySQL، Playwright، مهاجرت Workflowهای Otragh/Dama و اثبات Cold Boot برای OpenCode.
@@ -74,7 +74,8 @@
 - پس از انقضا، Claim جدید با `lease_generation` بیشتر و ثبت `previous_holder` جایگزین می‌شود و توکن دارندهٔ قبلی Fence می‌شود.
 - هر Transition پذیرفته‌شده یک Commit در تاریخچهٔ Ref است؛ عملیات ردشده Commitی نمی‌سازد. Exit Codeها: `0` موفق، `2` ورودی نامعتبر، `3` خطای انتقال Git، `10` تعارض/Fencing.
 - سازگاری با Rate Limit: هر عملیات فقط تعداد محدودی عملیات پروتکل Git (`ls-remote`, `fetch`, `push`) انجام می‌دهد؛ نه REST Polling، نه سرویس ابری، نه محاسبات خارجی.
-- اثبات محلی: `tests/test_task_lease.py` با Remote Bare محلی و دو پروسهٔ مستقل از طریق Start Barrier: دقیقاً یک برنده، Heartbeat/Release، توکن اشتباه، Release پس از انقضا، Takeover و تاریخچهٔ 5 Commit؛ همه در WSL2 موفق (بخش K). نتیجهٔ آزمون زندهٔ GitHub در بخش K به‌روزرسانی می‌شود.
+- اثبات محلی: `tests/test_task_lease.py` با Remote Bare محلی و دو پروسهٔ مستقل از طریق Start Barrier: دقیقاً یک برنده، Heartbeat/Release، توکن اشتباه، Release پس از انقضا، Takeover و تاریخچهٔ 5 Commit؛ همه در WSL2 موفق (بخش K).
+- آزمون زنده روی GitHub در 2026-12-23 ساعت 09:38 UTC: برای `task-key=engineering-system--mission-smoke-2026-12-23` و Remote `https://github.com/telar-lab/engineering-system.git`، عملیات Claim (`8a38a526328ddf8270463aab49c814a3461439da`، Revision 1، وضعیت `active`)، Heartbeat (`59a782e1517105f6e26f57d4b579c4f82b413a96`، Revision 2) و Release (`15e4dd8dea931f75e6237d87f754d964b643cf87`، Revision 3، وضعیت `released`) همگی با Exit Code `0` پذیرفته شدند و Ref نهایی `refs/heads/task-leases/engineering-system--mission-smoke-2026-12-23` برابر `15e4dd8d...` است. توکن موقت پس از Release حذف شد.
 
 ## F. Toolchain مشترک و Bootstrap
 
@@ -122,31 +123,35 @@
 
 | شناسه | آزمون | نتیجه |
 | --- | --- | --- |
-| A1 | `python3 scripts/validate_docs.py` | PASS — پس از افزودن تمام اسناد؛ خروجی نهایی در کامنت PR/به‌روزرسانی ثبت می‌شود |
+| A1 | `python3 scripts/validate_docs.py` | PASS — `Validated 103 Markdown files: local links and whitespace checks passed.` (محلی WSL2 و همان مرحله در Run پذیرش MSI) |
 | A2 | `tests/test_task_lease.py` | PASS — 4 تست؛ Race دو پروسه، Fencing، Expiry Takeover، Audit |
 | A3 | `tests/test_evaluate_runner_capabilities.py` | PASS — 6 تست؛ مسیریابی MSI، شکاف‌های Docker/MySQL/Playwright، Failover شبیه‌سازی‌شدهٔ Mac، رد Label ممنوع |
 | A4 | `tests/test_toolchain_check.py` | PASS — 4 تست؛ ابزار معتبر/قدیمی/گم‌شده و Manifest واقعی |
 | A5 | `tests/test_project_onboarding.py` + Validator روی Fixture | PASS — 6 تست + Validator ساختاری موفق |
 | A6 | `toolchain_check.py --check --profile docs` و `lease` | PASS روی MSI |
 | A7 | `toolchain_check.py --check --profile all` | FAIL مورد انتظار برای Docker daemon، MySQL بومی و Playwright؛ نقص‌ها ثبت شدند و پنهان نشدند |
-| A8 | Scan نام‌گذاری | در انتهای همین کار انجام و نتیجه در کامنت نهایی ثبت می‌شود |
+| A8 | Scan نام‌گذاری | PASS — اسکن `grep -RIn -iE '\botagh\b'` روی Working Tree این شاخه بدون Hit؛ Dama PR #62 اصلاح شد؛ Otragh و Sania بدون Hit فعال |
 
 جمع تست‌های خودکار محلی اجراشده: **20 تست، همه OK** (در WSL2؛ `Ran 20 tests ... OK`).
 
-### K.2 Mode B — CI خودمیزبان MSI روی GitHub (PR این شاخه)
+### K.2 Mode B — CI خودمیزبان MSI روی GitHub (PR #45)
 
-| گردش‌کار | نتیجه (برای Commit کاندید اول) |
-| --- | --- |
-| `Validate documentation` (روی `[self-hosted, linux-ci, engineering-system]`) | در انتظار ثبت Run ID/Job ID/نتیجه پس از Push و تکمیل |
-| `Dual Workstation standard acceptance` | در انتظار ثبت Run ID/Job ID/نتیجه پس از Push و تکمیل |
+هر دو Workflow روی PR #45 با Trigger `pull_request`، Labelهای `[self-hosted, linux-ci, engineering-system]` و رانر `msi-wsl-engineering-system` اجرا شدند:
 
-پس از تکمیل Runها، SHA دقیق، Run ID، Job ID، نام رانر `msi-wsl-engineering-system` و نتیجه در به‌روزرسانی همین گزارش و کامنت شواهد PR ثبت می‌شود. تا آن زمان Mode B **NOT VERIFIED** است و PASS گزارش نمی‌شود.
+| گردش‌کار | Run ID / Job ID | SHA دقیق Head | نتیجه | جزئیات |
+| --- | --- | --- | --- | --- |
+| `Documentation Quality` / `Validate documentation` | Run `51299870860` / Job `158471906966` | `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` | **SUCCESS** (۱۷ثانیه؛ 09:38:03–09:38:20 UTC) | تمام Stepها موفق: Set up job, Checkout, Validate Markdown links and formatting, Post Checkout, Complete job |
+| `Dual Workstation Standard Acceptance` / `Dual Workstation standard acceptance` | Run `51299871148` / Job `158471908318` | `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` | **SUCCESS** (۱۹ثانیه؛ 09:38:23–09:38:42 UTC) | تمام Stepها موفق: Validate documentation, Run protocol/capability/onboarding tests (20 تست), Check docs toolchain profile, Validate future-project onboarding fixture, Evaluate Engineering System capability manifest |
+
+- API رانر برای هر دو Job: `runner_name=msi-wsl-engineering-system`، `runner_group_name=Default`، `labels=["self-hosted","linux-ci","engineering-system"]`.
+- پس از افزودن همین شواهد به گزارش (کامیت مستنداتی بعدی روی همین PR)، Runهای Head نهایی نیز اجرا و نتیجهٔ آن‌ها در کامنت شواهد PR #45 ثبت شد؛ افزودن گزارش، تست‌ها یا Gateها را تغییر نمی‌دهد و Workflowها روی هر Push همین شاخه دوباره اجرا می‌شوند.
+- B1/B2/B3: **PASS** برای کامیت `816f095...`؛ B4: هیچ Check میزبان‌شده‌ای در این PR فعال نیست؛ حساب GitHub همچنان برای Workflowهای میزبان‌شدهٔ سایر پروژه‌ها با محدودیت Billing مواجه است (NOT VERIFIED/OPEN برای آن پروژه‌ها).
 
 ### K.3 Mode C — چندپروژه‌ای و Parity دو میزبان
 
 | شناسه | وضعیت |
 | --- | --- |
-| C1 | engineering-system MSI docs/acceptance: در انتظار Mode B |
+| C1 | engineering-system MSI docs/acceptance: **PASS** روی کامیت `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` (Runهای `51299870860` و `51299871148`؛ رانر `msi-wsl-engineering-system`) |
 | C2 | Sania smoke: قبلاً روی شاخهٔ PR #6 تأیید شده بود؛ در این مأموریت دوباره اجرا/تغییر نشد؛ Merge state بررسی نشد |
 | C3 | Otragh: **NOT VERIFIED / BLOCKED** — Workflowهای `develop` هنوز میزبان‌شده؛ PR #290 گیت‌شده با Issue #286؛ Docker/MySQL روی MSI برای CI تأیید نشده |
 | C4 | Dama: **PARTIAL / BLOCKED** — PR #61 باز؛ PR #45 Draft/DIRTY؛ Browser/Backend Capability روی MSI تأیید نشده |
@@ -164,12 +169,12 @@
 | D4 | اثبات Cold Boot برای OpenCode S4U | **NOT VERIFIED** — نیازمند Reboot با تأیید مالک و بررسی Log پس از Boot |
 | D5 | iPhone Network/Auth/Device | **NOT VERIFIED** — فقط Server Running محلی PASS |
 | D6 | Docker daemon برای CI، MySQL، Playwright | **NOT VERIFIED** — هیچ تغییر Permission/نصب انجام نشد |
-| D7 | Billing میزبان‌شده و تصمیم دربارهٔ PR #44 | **OPEN — اقدام مالک** |
+| D7 | Billing میزبان‌شده و تصمیم دربارهٔ PR #44 در برابر PR #45 | **OPEN — اقدام مالک**؛ هر دو PR باز و بدون Merge هستند |
 | D8 | Staging/Production/Release/Payment/SMS/Credential/Backup | **NOT AUTHORIZED / NOT TOUCHED** |
 
 ## L. وضعیت GitHub، PRها و رانرها (اسنپ‌شات 12:53–13:02)
 
-- **engineering-system:** `main` = `67de0bb7...`؛ PR #44 (CLEAN، Docs SUCCESS)؛ PR #43 (Draft، SHA `a1b679a...` پس از اصلاح نام)؛ PR #42 Draft/DIRTY؛ PRهای #41/#40/#39/#34/#25 باز. شاخهٔ مأموریت `feat/dual-workstation-engineering-standard-2026-12-23` در `67de0bb7` ساخته شد.
+- **engineering-system:** `main` = `67de0bb7...`؛ PR #45 (`feat/dual-workstation-engineering-standard-2026-12-23` @ `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` و کامیت‌های مستنداتی بعدی) باز با Checkهای خودمیزبان موفق؛ PR #44 (CLEAN، Docs SUCCESS)؛ PR #43 (Draft، SHA `a1b679a...` پس از اصلاح نام)؛ PR #42 Draft/DIRTY؛ PRهای #41/#40/#39/#34/#25 باز. هیچ Merge/Approve/Close انجام نشد.
 - **otragh:** `develop` = `32b75892...`، `main` = `f5dc318f...`؛ PRهای #296/#294 CLEAN، #293 UNSTABLE، #290 Draft/UNSTABLE (گیت Issue #286)، #288/#287/#283 Draft/UNSTABLE؛ Issue #286 باز (28 کامنت)، Issue #295 باز (4 کامنت).
 - **hossein-mahdavi-services:** `main` = `6e49e40a...`؛ PR #62 (نام‌گذاری، `a099574...`، Checkهای میزبان‌شده/Vercel FAIL)؛ PR #61 (Docs میزبان‌شده SUCCESS)؛ PR #45 Draft/DIRTY.
 - **sania-elevator-platform:** `main` = `6c6c5dee...`؛ PR #6 CLEAN (Smoke خودمیزبان)، PR #5 CLEAN.
@@ -208,4 +213,4 @@
 6. تأیید Reboot برنامه‌ریزی‌شده برای اثبات OpenCode Cold Boot و بررسی Log پس از Boot؛ تست فیزیکی iPhone بدون Reset Pairing/QR/Tunnel.
 7. تصمیم دربارهٔ موارد تاریخی Backup/VHDX/Docker/Mesa که در این مأموریت دست‌نخورده ماندند.
 
-**تحویل نهایی:** استاندارد دو ایستگاه کاری در این شاخه با کد، تست، Manifest، قالب‌ها، مستندات، Onboarding، Task Lease، اصلاح نام‌گذاری و گزارش A–N تحویل شده است. وضعیت نهایی: **PARTIAL** تا زمان تأیید/ادغام مالک و تکمیل شواهد Mode B/C/D؛ هیچ مورد تأییدنشده‌ای PASS اعلام نشده است.
+**تحویل نهایی:** استاندارد دو ایستگاه کاری در PR #45 با کد، تست، Manifest، قالب‌ها، مستندات، Onboarding، Task Lease، اصلاح نام‌گذاری و گزارش A–N تحویل شده است. وضعیت نهایی: **PARTIAL** تا زمان تأیید/ادغام مالک؛ Mode A/B روی MSI PASS هستند، آزمون زندهٔ Task Lease روی GitHub PASS است، و موارد Mac/UTM/Issue #286، Docker/MySQL/Playwright، Billing میزبان‌شده، Cold Boot و iPhone عمداً PARTIAL/NOT VERIFIED باقی مانده‌اند.

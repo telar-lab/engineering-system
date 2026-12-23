@@ -33,7 +33,7 @@ This is a dated evidence snapshot, not a live dashboard. Refresh GitHub/runners 
 
 | Repository | Workflow reality (snapshot) | Gap / blocker |
 | --- | --- | --- |
-| engineering-system | `main` `docs-quality.yml` used `ubuntu-latest`; PR #44 changes to `[self-hosted, linux-ci, engineering-system]`; this mission branch applies the same routing and adds `dual-workstation-standard.yml` on shared labels | Owner reconciliation of PR #44 vs mission branch; exact-SHA self-hosted run evidence to be attached after PR open |
+| engineering-system | `main` `docs-quality.yml` used `ubuntu-latest`; PR #44 changes to `[self-hosted, linux-ci, engineering-system]`; mission branch (PR #45) applies the same routing and adds `dual-workstation-standard.yml` on shared labels | Owner reconciliation of PR #44 vs PR #45; exact-SHA self-hosted runs on PR #45 succeeded (`51299870860`, `51299871148`) |
 | otragh | `develop` workflows all `ubuntu-latest` (`backend-cpanel`, `backend-quality` MySQL 8.4 service, `frontend-cpanel`, `promote-production`, `staging-admin-auth-smoke`, `staging-admin-spa-auth-e2e`, `staging-live-origin-admin-auth-e2e`); PR #293 adds trusted-ref boundaries; PR #290 proposes self-hosted native MySQL/auth_socket + flock but Draft/gated | Not migrated; heavy/secret-bearing pseudo-parity unverified; Issue #286 open |
 | hossein-mahdavi-services | `main` docs workflow `ubuntu-24.04`; PR #61 self-hosted docs; PR #45 adds hosted `web-quality`/`browser-quality` and docs `ubuntu-24.04` | Hosted workflows remain; browser/Playwright unavailable on MSI; Docker/MySQL unavailable on MSI for `ciadmin` |
 | sania-elevator-platform | PR #6 self-hosted smoke `[self-hosted, linux-ci, sania-elevator-platform]`; PR #5 docs | Smoke was previously verified on the PR branch; no blind re-run; merge state not changed |
@@ -70,7 +70,7 @@ This is a dated evidence snapshot, not a live dashboard. Refresh GitHub/runners 
 
 - Implementation `scripts/task_lease.py` and tests `tests/test_task_lease.py` created in this mission branch.
 - Local bare-remote two-process race test passed: 4 tests OK in MSI WSL; exactly one claimant wins, wrong/stale token rejected, expiry takeover and fencing verified, append-only audit history verified.
-- Live GitHub remote lease smoke test result is reported in the final report (if not executed, it remains NOT VERIFIED).
+- **Live GitHub remote smoke test passed** (09:38 UTC): claim (`8a38a526...`, rev 1, active) → heartbeat (`59a782e1...`, rev 2) → release (`15e4dd8d...`, rev 3, released) for `task-key=engineering-system--mission-smoke-2026-12-23`; remote lease ref at `15e4dd8d...`; temporary token file deleted. Details in [Final Report](../38-dual-workstation-final-report-2026-12-23.md) §K and `docs/32-task-lease-standard.md` §6.
 
 ## 8. OpenCode and iPhone evidence
 

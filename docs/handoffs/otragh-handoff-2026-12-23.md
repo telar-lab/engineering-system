@@ -28,7 +28,7 @@
 
 ## Changes since previous handoff
 - Change: Central Dual Workstation standard and project manifest/handoff prepared; Otragh naming scan found no legacy active spelling; no Otragh repository file or workflow changed in this mission.
-- Commit / PR: central Engineering System branch `feat/dual-workstation-engineering-standard-2026-12-23` (see central final report and PR)
+- Commit / PR: central Engineering System PR #45, branch `feat/dual-workstation-engineering-standard-2026-12-23`, implementation commit `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` (evidence-report docs commit follows); local WSL 20 tests OK; MSI self-hosted runs `51299870860` and `51299871148` SUCCESS on `msi-wsl-engineering-system`
 - Evidence: `project-onboarding/current-projects/otragh/capability-manifest.json`; [Final Report](../38-dual-workstation-final-report-2026-12-23.md); [Capability CI](../34-capability-self-hosted-ci.md)
 
 ## Risks, blockers and dependencies

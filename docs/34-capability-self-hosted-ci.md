@@ -89,7 +89,7 @@ Every template uses `[self-hosted, linux-ci, <repository-name>]`, narrow path tr
 
 Current repo workspace status:
 
-- **engineering-system:** this mission's branch changes `docs-quality.yml` from `ubuntu-latest` to shared self-hosted labels and adds `dual-workstation-standard.yml`; the equivalent docs migration also exists in open PR #44 (not merged). Reconciliation is an owner decision; no merge/close was performed.
+- **engineering-system:** this mission's branch (PR #45) changes `docs-quality.yml` from `ubuntu-latest` to shared self-hosted labels and adds `dual-workstation-standard.yml`; both executed SUCCESS on `msi-wsl-engineering-system` at `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` (Run `51299870860` / Job `158471906966`; Run `51299871148` / Job `158471908318`). The equivalent docs migration also exists in open PR #44 (not merged). Reconciliation is an owner decision; no merge/close was performed.
 - **otragh:** `develop` workflows remain hosted (`ubuntu-latest`) as of the snapshot; PR #290 proposes self-hosted native MySQL quality but is Draft/unstable and gated by Issue #286; PR #293 addresses trusted-ref boundaries. Do not claim Otragh CI is self-hosted yet.
 - **hossein-mahdavi-services:** `main` docs workflow remains `ubuntu-24.04`; PR #61 proposes self-hosted docs, PR #45 adds web/browser workflows still on hosted labels. Browser/backend capability not verified on MSI.
 - **sania-elevator-platform:** PR #6 provides self-hosted runner smoke on shared labels; merge/verification state must be checked live.
