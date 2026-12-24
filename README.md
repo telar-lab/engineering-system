@@ -147,6 +147,12 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 
 The repository register is a dated snapshot, not a live dashboard. Refresh GitHub state before making decisions. Project-specific status must be reverified in the owning repository.
 
+## Operational Infrastructure Records
+
+- [Otragh development infrastructure — Runner 21, OpenCode and recovery chain](docs/operations/otragh-development-infrastructure-2026-12-24.md)
+
+This operational record documents dated, project-specific evidence for the Otragh development environment. It is not a shared stack standard, policy approval, or compliance claim.
+
 ## Owner Approval and Activation
 
 - [Owner Approval and Engineering System Activation](docs/26-owner-approval-and-activation.md)
