@@ -146,7 +146,18 @@ This label is intentionally conservative even though the narrow MySQL smoke pass
   - `81f8542d161d474a19654b9e1f5298cef00c889c`: restore MSI-only Quality runner label and shared concurrency group.
   - `5405f3f33301de3a50fc2cea078c2271668f087e`: restore MSI-only Staging packaging runner label and same concurrency group.
 - New PR head is `5405f3f33301de3a50fc2cea078c2271668f087e`; run #51603745031 is pending without a visible job assignment. No validation pass is claimed.
-- Old runs #51596755507 (Mac, in progress) and #51596872329 (queued) were not cancellable through the available GitHub connector. Owner must cancel both in GitHub Actions. No host service was restarted and no sudo/docker-group access was granted.
+- Owner subsequently confirmed cancellation. GitHub now reports #51596872329 as `cancelled`; #51596755507 is no longer active and ended `failure`. The corrected-head push run #51603745031 is `pending` with no jobs/runner assignment visible yet. No active Quality job is currently assigned to the Mac pilot. An older Composer security-remediation run #51546509483 remains queued but explicitly requires `telar-msi`, so it is not eligible for the Mac runner. No host service was restarted and no sudo/docker-group access was granted.
 
 ### Immediate owner action
 Cancel runs #51596755507 and #51596872329 from Otragh → Actions → each run → Cancel workflow. No other Mac/Ubuntu change is requested. Keep the Mac powered and the VM online; do not restart either host until active jobs are gone and an approved maintenance window exists.
+
+
+## 9. 2026-12-24 — Owner confirmed stale run cancellation
+
+After owner confirmation, Actions API showed:
+- #51596872329: completed / cancelled.
+- #51596755507: completed / failure (no longer active; the failure is recorded as an outcome of the unsafe old run, not as a validation result for the corrected head).
+- Corrected PR head #5405f3f33301de3a50fc2cea078c2271668f087e: push run #51603745031 remains pending, with zero jobs exposed by the Jobs API at inspection time; combined commit status has no reported statuses. No exact-head PASS is claimed.
+- Older Composer security remediation run #51546509483 remains queued with explicit `telar-msi` labels and therefore cannot be assigned to the Mac pilot.
+
+No Quality job was active on Mac at this follow-up snapshot. The Mac/UTM pilot is available but remains restricted to approved smoke/evidence work. The next missing evidence is a clean post-job idle Runner/clocksource baseline and inspection of the existing monitor's actual completion state; do not start a duplicate monitor until its process/logs have been inspected.
