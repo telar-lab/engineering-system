@@ -67,7 +67,7 @@ These workflow definitions currently contain GitHub-hosted ubuntu-latest routes.
 ## 4. Related PR / Issue state observed
 
 - Otragh Issue #286 remains OPEN. It records the successful narrow Rootless smoke and HPET calibration but still requires sustained post-HPET observation and a fresh post-job idle Listener baseline. The issue's pilot restrictions remain in force.
-- Otragh PR #298 is OPEN / Draft. Its latest observed head SHA is 7ef11c80074bda61a21282359a358295630c2647; exact-head Quality check run 51596872329 was QUEUED at audit time, not PASS. The PR proposes pinning Quality and Staging packaging to the verified MSI runner, not Mac. Do not merge or claim exact-SHA validation.
+- Otragh PR #298 is OPEN / Draft. On 2026-12-24, inspection found its workflow diff had accidentally removed the MSI-only label and shared concurrency group despite the PR description claiming MSI-only routing. Runs #51596755507 and #51596872329 were consequently assigned/queued with generic labels; #51596755507 was executing on Mac runner ID 21. Corrective commits 81f8542d161d474a19654b9e1f5298cef00c889c and 5405f3f33301de3a50fc2cea078c2271668f087e restored `telar-msi` and shared `otragh-msi-runner` concurrency in both Quality and Staging packaging. New head SHA: 5405f3f33301de3a50fc2cea078c2271668f087e. Run #51603745031 exists but has no visible job/runner assignment yet; no exact-head PASS is claimed. Stale runs #51596755507 (in progress on Mac) and #51596872329 (queued) require manual cancellation. Do not merge.
 - Otragh PR #290 is OPEN / Draft. Do not merge or execute while Issue #286 remains open. Issue #292's auth_socket/credential hardening remains a prerequisite.
 - Engineering System PR #45 is OPEN and proposed, head SHA 303a982e71730b31b1f3d144496292a5e7c1ea51. Exact-head Documentation Quality run 51595286150 and Dual Workstation Acceptance run 51595286161 were QUEUED at audit time. Do not report them passed.
 - Engineering System PR #44 is OPEN, non-draft, head SHA 263de2620cdad16b6428b677a9ea6d9f11d61419; it overlaps PR #45 on .github/workflows/docs-quality.yml. Reconcile the duplicate routing change before any merge.
@@ -125,3 +125,28 @@ This label is intentionally conservative even though the narrow MySQL smoke pass
 - Do not merge PR #44/#45/#46/#298/#290 as part of this audit.
 - Do not claim a queued check is a pass, a service-active snapshot is a reboot test, or MCP connectivity is proof of phone connectivity.
 - Keep project development running on currently verified infrastructure; this pilot must not block unrelated work.
+
+
+## 8. 2026-12-24 live diagnostic — runner routing regression found and corrected
+
+### Host snapshot (read-only)
+- Mac host: macOS 11.7.11; uptime 2h23m at 17:50 +0330; host load averages 11.02 / 7.87 / 5.72 during a full Quality job.
+- Canonical UTM bundle existed and its UUID matched `6C3BA266-006F-4B42-83DC-1971C73E2E60`; persisted `hpet=on`; live QEMU process used Q35/HPET, Haswell, 8 vCPU, 4096 MiB, HVF.
+- UTM autostart, MCP and tunnel LaunchAgents were present. MCP Node listener PID 463 was listening on 127.0.0.1:18765. SSH reverse-tunnel PID 1190 was running and Ubuntu had a listener on 127.0.0.1:18766. Tunnel LaunchAgent's historical last exit code was 255 despite a currently running process/listener; inspect logs only if the tunnel becomes unavailable.
+- Ubuntu runner service was active, running, NRestarts=0; Runner.Listener PID 1506. OpenCode user service active and listening on 127.0.0.1:49374.
+- The diagnostic's `sudo -n -u github-runner` checks could not authenticate, and socket stat returned permission denied from the SSH account. These are inspection-account limitations, not evidence that Rootless Docker is broken. The earlier real Actions Rootless smoke #51594451736 remains the valid proof.
+- Short samples in the existing monitor showed `tsc-early`; they do not complete the required sustained post-HPET observation or post-job idle baseline.
+
+### Critical workflow routing regression
+- Exact PR head `7ef11c80074bda61a21282359a358295630c2647` had `runs-on: [self-hosted, Linux, X64, otragh]` in `.github/workflows/backend-quality.yml`, not `telar-msi`. It also removed the shared MSI concurrency group.
+- Run #51596755507 was assigned to runner ID 21 / Mac UTM and executed the full Quality job. At the observed snapshot, MySQL startup, PHP/Composer setup, frontend dependency install, frontend lint and unit tests had passed; production frontend build was in progress; backend quality and three MySQL/InnoDB gates were pending.
+- Run #51596872329 for the then-current head was queued with the same generic labels.
+- This violated Issue #286's pilot boundary. The PR body was not accurate evidence of the workflow YAML.
+- Corrective commits on PR #298:
+  - `81f8542d161d474a19654b9e1f5298cef00c889c`: restore MSI-only Quality runner label and shared concurrency group.
+  - `5405f3f33301de3a50fc2cea078c2271668f087e`: restore MSI-only Staging packaging runner label and same concurrency group.
+- New PR head is `5405f3f33301de3a50fc2cea078c2271668f087e`; run #51603745031 is pending without a visible job assignment. No validation pass is claimed.
+- Old runs #51596755507 (Mac, in progress) and #51596872329 (queued) were not cancellable through the available GitHub connector. Owner must cancel both in GitHub Actions. No host service was restarted and no sudo/docker-group access was granted.
+
+### Immediate owner action
+Cancel runs #51596755507 and #51596872329 from Otragh → Actions → each run → Cancel workflow. No other Mac/Ubuntu change is requested. Keep the Mac powered and the VM online; do not restart either host until active jobs are gone and an approved maintenance window exists.
