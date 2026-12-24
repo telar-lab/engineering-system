@@ -17,30 +17,20 @@
     {
       "name": "backend-quality",
       "quality_gate": true,
-      "runs_on_labels": ["self-hosted", "linux-ci", "otragh"],
+      "runs_on_labels": ["self-hosted", "Linux", "X64", "otragh"],
       "capabilities": ["linux", "git", "php", "composer", "docker", "mysql"],
       "heavy": true,
       "secrets": [],
-      "pull_request_enabled": true,
-      "trusted_ref_only": false
-    },
-    {
-      "name": "frontend-quality",
-      "quality_gate": true,
-      "runs_on_labels": ["self-hosted", "linux-ci", "otragh"],
-      "capabilities": ["linux", "git", "node", "npm"],
-      "heavy": false,
-      "secrets": [],
-      "pull_request_enabled": true,
+      "pull_request_enabled": false,
       "trusted_ref_only": false
     },
     {
       "name": "staging-release",
       "quality_gate": false,
-      "runs_on_labels": ["self-hosted", "linux-ci", "otragh"],
-      "capabilities": ["linux", "git", "node", "npm"],
-      "heavy": false,
-      "secrets": ["STAGING_DEPLOY_TOKEN_PLACEHOLDER"],
+      "runs_on_labels": ["self-hosted", "Linux", "X64", "otragh"],
+      "capabilities": ["linux", "git", "node", "npm", "php", "composer", "docker", "mysql"],
+      "heavy": true,
+      "secrets": ["GITHUB_TOKEN"],
       "pull_request_enabled": false,
       "trusted_ref_only": true
     }

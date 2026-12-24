@@ -1,58 +1,56 @@
 {
   "schema_version": 1,
-  "snapshot_at_local": "2026-12-23T12:53:15+03:30",
-  "source": "gh api repos/<owner>/<repo>/actions/runners (read-only)",
-  "notes": "Repository-scoped GitHub Actions runner inventory for Telar Otragh Lab. No secrets are stored. MSI runners are online and idle; the Mac-associated Otragh runner was offline. Capabilities reflect verified MSI WSL tooling and deliberately omit Docker daemon access, native MySQL and Playwright browsers.",
+  "snapshot_at_local": "2026-12-24T14:52:00Z",
+  "source": "gh api repos/<owner>/<repo>/actions/runners (read-only) plus workflow run job evidence",
+  "notes": "Repository-scoped GitHub Actions runner inventory for Telar Otragh Lab. No secrets are stored. Architecture is Active-Active: MSI and Mac/UTM are equal hosts and neither is Primary or Backup. The Mac Otragh runner is online and verified with Rootless Docker; full Otragh quality gate parity is recorded only from actual run results. MSI Otragh runner was offline in the 2026-12-24 snapshot; its earlier full quality and packaging runs succeeded.",
   "runners": [
     {
       "name": "msi-wsl-engineering-system",
       "id": 21,
+      "host": "MSI WSL2",
       "status": "online",
-      "busy": false,
       "repositories": ["telar-lab/engineering-system"],
       "labels": ["self-hosted", "Linux", "X64", "linux-ci", "msi", "engineering-system"],
-      "capabilities": ["linux", "x64", "git", "python3", "jq", "curl"],
-      "resources": {"cpu": 6, "memory_mb": 3878, "storage_gb": 946}
+      "capabilities": ["linux", "x64", "git", "python3", "jq", "curl"]
     },
     {
       "name": "msi-wsl-otragh",
       "id": 22,
-      "status": "online",
-      "busy": false,
+      "host": "MSI WSL2",
+      "status": "offline",
       "repositories": ["telar-lab/otragh"],
       "labels": ["self-hosted", "Linux", "X64", "otragh", "telar-msi", "linux-ci", "msi"],
-      "capabilities": ["linux", "x64", "git", "python3", "node", "npm", "php", "composer", "jq", "curl"],
-      "resources": {"cpu": 6, "memory_mb": 3878, "storage_gb": 946}
+      "capabilities": ["linux", "x64", "git", "python3", "node", "npm", "php", "composer", "docker", "mysql"],
+      "evidence": ["Run 51311649840 full quality SUCCESS", "Run 51312528550 Staging packaging SUCCESS"]
     },
     {
       "name": "telar-private-ci-otragh",
       "id": 21,
-      "status": "offline",
-      "busy": false,
+      "host": "Mac UTM",
+      "hostname": "telar-private-ci",
+      "status": "online",
       "repositories": ["telar-lab/otragh"],
       "labels": ["self-hosted", "Linux", "X64", "otragh"],
-      "capabilities": [],
-      "resources": {"cpu": 0, "memory_mb": 0, "storage_gb": 0}
+      "capabilities": ["linux", "x64", "git", "rsync", "perl", "shasum", "node", "npm", "php", "composer", "docker-rootless", "mysql"],
+      "evidence": ["Run 51594451736 Rootless Docker smoke SUCCESS", "Run 51596691283 397 backend tests passed; failed only on missing rsync (now installed 3.5.2)", "Run 51596755507 attempt 2 in progress"]
     },
     {
       "name": "msi-wsl-hossein-mahdavi-services",
       "id": 21,
+      "host": "MSI WSL2",
       "status": "online",
-      "busy": false,
       "repositories": ["telar-lab/hossein-mahdavi-services"],
       "labels": ["self-hosted", "Linux", "X64", "linux-ci", "msi", "hossein-mahdavi-services"],
-      "capabilities": ["linux", "x64", "git", "python3", "node", "npm", "jq", "curl"],
-      "resources": {"cpu": 6, "memory_mb": 3878, "storage_gb": 946}
+      "capabilities": ["linux", "x64", "git", "python3", "node", "npm", "jq", "curl"]
     },
     {
       "name": "msi-wsl-sania-elevator-platform",
       "id": 2,
+      "host": "MSI WSL2",
       "status": "online",
-      "busy": false,
       "repositories": ["telar-lab/sania-elevator-platform"],
       "labels": ["self-hosted", "Linux", "X64", "linux-ci", "msi", "sania-elevator-platform"],
-      "capabilities": ["linux", "x64", "git", "python3"],
-      "resources": {"cpu": 6, "memory_mb": 3878, "storage_gb": 946}
+      "capabilities": ["linux", "x64", "git", "python3"]
     }
   ]
 }
