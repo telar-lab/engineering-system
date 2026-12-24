@@ -37,7 +37,7 @@ The 2026-12-23 mission was documentation-only. On 2026-12-24, owner/operator evi
 | Hypervisor | UTM (free) |
 | Guest | Ubuntu 26.04 LTS or owner-approved LTS Linux VM, persistent, single-purpose CI VM |
 | Guest architecture | Matches the Mac virtualization architecture: Apple Silicon virtualizes arm64; Intel virtualizes x64. Never assume; verify `uname -m`. |
-| Runner account | Dedicated non-root guest account (for example `telar-runner`), no personal login, no sudo unless strictly required for install and then removed from daily use; add to `docker` group only if Docker-backed jobs are approved |
+| Runner account | Dedicated non-root guest account; no personal login, no sudo, and no Rootful `docker`-group membership. Docker-backed jobs must use the approved Rootless Docker endpoint and least-privilege service environment. |
 | Runner scope | One repository-scoped runner per repository, e.g. `telar-mac-<repository>` |
 | Shared route | `runs-on: [self-hosted, linux-ci, <repository-name>]` |
 | Queue behavior | Jobs wait when no eligible runner is online; no hosted fallback |
@@ -126,16 +126,15 @@ Install only what reviewed workflows require, from official repositories, after 
 
 ## 10. Dedicated runner account and least privilege
 
-Create a dedicated non-root account for runners (example `telar-runner`), no personal files, no cloud sync, no browser profile, no customer data. Add to `docker` group only if Docker-backed jobs are approved:
+Create and maintain a dedicated non-root runner account with no personal files, cloud sync, browser profile or customer data. The Mac/UTM pilot uses Rootless Docker. Do not add the runner account to the Rootful `docker` group and do not grant it sudo. The Rootless daemon must run under the dedicated runner identity, with its own user service/socket and an explicitly configured `DOCKER_HOST` / `XDG_RUNTIME_DIR` on the Runner service.
 
 ```bash
-sudo useradd --create-home --shell /bin/bash telar-runner
-sudo passwd -l telar-runner
-sudo usermod -aG docker telar-runner   # only if Docker-backed jobs are approved
-id telar-runner
+sudo useradd --create-home --shell /bin/bash github-runner
+sudo passwd -l github-runner
+id github-runner
 ```
 
-Docker-group membership is privileged inside the VM (root-equivalent there). Therefore only trusted private-repository code may run on this runner, and the VM must contain no personal accounts, synced folders, cloud credentials or customer data. Keep the VM single-purpose. Use a host firewall inside the guest only if it preserves outbound GitHub/Docker traffic and opens no inbound ports.
+The account name and UID must match the actual registered service configuration; the commands above are illustrative only and must not be re-run against the existing VM. Keep the VM single-purpose. Use a host firewall inside the guest only if it preserves outbound GitHub/Docker traffic and opens no inbound ports.
 
 ## 11. Repository-scoped runner registration (fresh tokens, Mac-independent)
 
