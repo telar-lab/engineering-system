@@ -161,3 +161,25 @@ After owner confirmation, Actions API showed:
 - Older Composer security remediation run #51546509483 remains queued with explicit `telar-msi` labels and therefore cannot be assigned to the Mac pilot.
 
 No Quality job was active on Mac at this follow-up snapshot. The Mac/UTM pilot is available but remains restricted to approved smoke/evidence work. The next missing evidence is a clean post-job idle Runner/clocksource baseline and inspection of the existing monitor's actual completion state; do not start a duplicate monitor until its process/logs have been inspected.
+
+
+## 10. Clocksource observation and post-job snapshot — 2026-12-24
+
+Read-only inspection of the existing append-only `monitor.log` found 85 timestamped samples from 13:15:22Z through 14:40:34Z (85.2 minutes). Every inspected sample reported `tsc-early`; the warning scan found no matches for TSC instability or clocksource-switch warnings.
+
+- Sample intervals ranged from 60s to 84s; exactly one interval (between samples 63 and 64) was 84s. This is a sampling gap, not evidence of clocksource failure.
+- Assessment: **PARTIAL PASS — 85.2-minute sustained observation, one 84-second sampling gap, no instability warning found in the inspected log.** Do not describe it as a strict uninterrupted 60-second cadence test or long-term stability guarantee.
+- `initial.log` reports 13:17:21Z and `final.log` reports completion at 14:17:51Z, while append-only `monitor.log` contains samples beyond that point. Because initial/final files are overwritten on later invocations, they do not prove one canonical run boundary for all 85 samples.
+
+The supplied process check at 14:40:34Z found no Runner.Worker, npm, or tsc process; the only matching lines were the diagnostic SSH/Python command itself. This is a candidate post-job idle process snapshot, but not a complete idle Listener baseline because Runner.Listener state, systemd NRestarts, load, clocksource and GitHub online/idle inventory were not all captured simultaneously.
+
+A separate GitHub Actions log review of the two earlier full-quality attempts showed 397 PHPUnit tests passed (2,392 assertions), and MySQL 8.4.13/InnoDB started successfully; both attempts then failed at backend release package smoke because `rsync` was not installed. These were runs under the earlier generic-label routing regression, not validation of corrected PR #298 head and not an approved Mac Quality PASS.
+
+Current evidence classification:
+- Clocksource sustained observation: PARTIAL PASS.
+- Post-job process quiescence: PARTIAL PASS.
+- Complete idle Listener baseline: NOT VERIFIED.
+- Full Otragh Quality / Mac parity: NOT VERIFIED.
+- No host configuration, Docker permissions, Runner registration, secrets, firewall, VM, reboot, merge, staging or production state was changed.
+
+Next: capture one read-only, simultaneous idle baseline after confirming no queued/running job is assigned to the Mac runner.
