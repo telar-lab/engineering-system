@@ -4,65 +4,66 @@
 - Project ID / name: OTRAGH-CORE / Otragh
 - Repository URL: https://github.com/telar-lab/otragh
 - Default branch: `develop` (production release path frozen; `main` is separate)
-- Current working branch: not modified in this mission (remote `develop` used as canonical snapshot)
-- Exact HEAD SHA (snapshot 2026-12-23 12:53 local): `develop` = `32b75892b03302dca680eb81665aaecdd812bc77`; `main` = `f5dc318fea84b5a448dd99b1025d8f078aa25cff`
-- Project Profile version: OTRAGH-CORE profile in central `docs/projects/otragh.md` refreshed 2026-12-23; project-local adoption/handoff update is separate PR work in Otragh
-- Handoff timestamp / timezone: 2026-12-23 (MSI local, UTC+03:30)
-- Prepared by: Dual Workstation Engineering Standard mission (agent), with GitHub read-only evidence
+- Current working branch: `ci/dual-hosted-runners` (PR #298, draft)
+- Exact HEAD SHA: `develop` = `fe92312ad767c0ee106b2dba680cc10842327b23`; PR #298 head = `ec868422a1e8b121f2ec5309b2a751d218eab08e` (2026-12-24)
+- Handoff timestamp / timezone: 2026-12-24 (UTC) — updated from 2026-12-23 baseline
+- Prepared by: coding agent, with GitHub read/build/run evidence
 
 ## Current state
-- Lifecycle stage: active development authorized; Staging/Production frozen and not touched
-- Approved scope: bounded product development under project rules; this mission only prepared standards, manifests and handoff; no product code changed
-- Explicitly prohibited / unauthorized actions: merge, approve/close PRs, close issues, Staging/Production deployment or QC dispatch, DB/backup/restore changes, cPanel/Cron/env change, real payment/SMS, spending, access/permission change, credential rotation, reboot, Docker cleanup, New tunnels/ports/firewalls
-- Current Issue(s): #286 OPEN — `ops: investigate UTM/QEMU clocksource instability and runner idle behavior` (28 comments); #295 OPEN — `security: remediate Composer dependency advisories exposed by MSI CI` (4 comments; patched lockfile artifact SHA-256 `81cc58e2613fd93fa4e0806feef8ca05c90fd503528beda6ab229aa7005802ae`; run `51021473944` SUCCESS; lockfile not committed; no PR)
-- Current PR(s) and dependency order:
-  - #296 `ci/runner-smoke-msi-2026-12-21` @ `0e886ebd79b701f490778e65710e2b188bc93f57` — CLEAN (MSI runner smoke)
-  - #294 `docs/ci-auth-socket-progress-2026-12-20` @ `1c0f96bd9ec3ad419210dbbd1ca887acf3093d35` — CLEAN
-  - #293 `chore/ci-trusted-workflow-boundaries` @ `23783a0bc05f8db99ca79558dd3d85c3b5fce5a6` — UNSTABLE (trusted-ref workflow boundaries)
-  - #290 `ci/private-runner-native-mysql-quality` @ `3da85846c6d5c4875d4d3948aaa12d83636d6d13` — Draft/UNSTABLE; self-hosted native MySQL quality is gated by Issue #286 and security/runtime review
-  - #288/#287/#283 Draft/UNSTABLE product fixes, not part of this mission
-- Relevant ADR(s): Otragh ADR-0001 (modular monolith, Laravel/Next/MySQL); central [ADR-0001 Dual Workstation](../adr/ADR-0001-dual-workstation-engineering-standard.md)
-- Latest relevant CI/check run(s), exact SHA and result: develop workflows remain on `ubuntu-latest` and hosted Actions are billing-blocked/failing on the account; PR #293 last checks FAILURE/UNSTABLE; Issue #295 run `51021473944` SUCCESS (historical artifact evidence, not a committed fix)
-- Tests actually run in this mission: none in Otragh; only read-only GitHub/git inspection; no code change
-- Release/deployment state: not inferred from merge; Production/Staging frozen; no deployment
+- Lifecycle stage: active development; Staging/Production not changed by this handoff
+- Architecture decision: **Active-Active** self-hosted runners. MSI (`msi-wsl-otragh`, runner id 22) and Mac/UTM (`telar-private-ci-otragh`, runner id 21) are equal hosts using shared labels `[self-hosted, Linux, X64, otragh]`. Neither host is Primary or Backup; no job is pinned to a host.
+- Approved scope: CI/workflows/docs on branch `ci/dual-hosted-runners` for PR #298; quality, tests, build and release packaging must work on either host.
+- Explicitly prohibited / unauthorized actions: Production or `deploy/production` changes, direct edits on `deploy/staging` or `main`, secrets, sudo or Docker-group grants to runner users, weakening tests/audits/gates, hosted runners.
+- Current Issue(s): #286 OPEN (UTM/QEMU clocksource and runner reliability observation); #295 OPEN (Composer advisories; `develop` composer audit is clean in the latest run).
+- Current PR(s):
+  - #298 `ci/dual-hosted-runners` @ `ec868422a1e8b121f2ec5309b2a751d218eab08e` — Draft; Active-Active workflows, runner identity evidence, release task lease, updated policy doc.
+  - #296, #294, #293, #290, #287, #288 remain open as recorded before; not part of this change.
+- Latest relevant CI runs:
+  - MSI full quality: Run #51311649840 SUCCESS on `fe92312ad767c0ee106b2dba680cc10842327b23`.
+  - MSI Staging packaging: Run #51312528550 SUCCESS on the same develop SHA.
+  - Mac rootless Docker smoke: Run #51594451736 SUCCESS.
+  - Mac full quality attempt 1: Run #51596691283 (SHA `0fc33ff8c5e7175de71acf17893ed46bde0f604f`) failed only at package smoke because `rsync` was missing; 397 backend tests and all earlier steps passed.
+  - Mac full quality attempt 2: Run #51596755507 (SHA `4e26c4fd56f4aa516069be5718d59f0cf386921d`), runner id 21 `telar-private-ci-otragh`; result recorded in PR #298 comments.
+  - PR #298 head run: Run #51608691859 (SHA `ec868422a1e8b121f2ec5309b2a751d218eab08e`) queued/in progress; exact-head full quality must pass before merge.
+- Release/deployment state: not inferred from merge; Staging/Production not changed by this handoff.
 
 ## Changes since previous handoff
-- Change: Central Dual Workstation standard and project manifest/handoff prepared; Otragh naming scan found no legacy active spelling; no Otragh repository file or workflow changed in this mission.
-- Commit / PR: central Engineering System PR #45, branch `feat/dual-workstation-engineering-standard-2026-12-23`, implementation commit `816f095ad9ea0c9c56e7e752d5927cb8db6342bf` (evidence-report docs commit follows); local WSL 20 tests OK; MSI self-hosted runs `51299870860` and `51299871148` SUCCESS on `msi-wsl-engineering-system`
-- Evidence: `project-onboarding/current-projects/otragh/capability-manifest.json`; [Final Report](../38-dual-workstation-final-report-2026-12-23.md); [Capability CI](../34-capability-self-hosted-ci.md)
+- CI PR #298: shared runner labels on both workflows, removed global concurrency from quality, task-scoped release concurrency `backend-cpanel-release` with fast-forward-only publish fencing, dynamic MySQL loopback port, Docker endpoint auto-detection and verified MySQL image fallback, runner identity step in both workflows, updated `docs/operations/QUALITY_GATE_POLICY_FA.md` section 4.1.
+- Host remediation: `rsync` 3.5.2, `perl` 5.40.1 and `shasum` 6.04 verified on the Mac host; no sudo or Docker-group access granted to the runner.
 
 ## Risks, blockers and dependencies
 | ID | Description | Owner | Status | Impact | Unblock condition | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| OT-286 | UTM/QEMU clocksource instability and runner idle behavior; Mac-associated runner offline | Otragh/Technical owner + owner physically at Mac | OPEN | Blocks Mac/UTM reliability and Mac parity | Inspect/fix host-side UTM with owner-present evidence; no Mac access in this mission | Issue #286; runner snapshot `telar-private-ci-otragh` offline |
-| OT-290 | Self-hosted native MySQL quality migration Draft; Docker daemon/MySQL capability unverified on MSI for CI user | Technical owner | BLOCKED / NOT VERIFIED | Heavy backend gate not runnable self-hosted yet | Security/trusted-ref review + verified MySQL/Docker capability on approved host; owner merge decision | PR #290; MSI toolchain evidence |
-| OT-293 | Trusted workflow boundaries PR open/unstable | Technical owner | OPEN | Secret-bearing workflows still need trusted-ref controls | Reviewed fixes and owner decision | PR #293 |
-| OT-295 | Composer advisories; patched artifact not committed as lockfile PR | Security/Technical owner | OPEN | Dependency supply-chain risk | Owner decision to open/approve remediation PR; never weaken audit gates | Issue #295; run `51021473944` |
-| OT-CI | Develop workflows still `ubuntu-latest`; hosted billing blocked | Technical owner | PARTIAL | CI compute violates self-hosted target and hosted checks fail | Migrate per-workflow with capability manifest and exact-SHA MSI run; owner approval | `docs/34-capability-self-hosted-ci.md` |
+| OT-298 | Exact-head full quality run and Mac attempt 2 final gate results not yet complete | Technical owner | IN PROGRESS | PR #298 cannot merge yet | Successful run on current PR head SHA with recorded runner identity; all post-quality gates green | Run #51596755507, Run #51608691859 |
+| OT-286 | UTM/QEMU clocksource and long-term runner reliability observation | Technical owner + owner at Mac | OPEN | Long-term reliability risk for Mac host | Continued stable runs and owner-side observation | Issue #286 |
+| OT-290 | Draft native MySQL quality PR; not merged | Technical owner | OPEN | Alternative MySQL path not adopted | Review and owner decision | PR #290 |
+| OT-293 | Trusted workflow boundaries PR open | Technical owner | OPEN | Workflow hardening pending | Review and merge after gates | PR #293 |
+| OT-295 | Composer advisories; develop audit is clean | Security/Technical owner | OPEN | Supply-chain tracking | Focused PR if owner approves | Issue #295 |
 
 ## Decisions needed
 | Decision | Decision owner | Options / recommendation | Deadline | Blocking? |
 | --- | --- | --- | --- | --- |
-| Approve/reject central Dual Workstation standard and POL-20 | Company Engineering System Owner | Review PR, approve Policy Register activation if acceptable | Before adoption | Yes for standard effectiveness |
-| Resolve Issue #286 / Mac UTM reliability | Owner/Technical owner | Owner-present inspection and controlled fix on Mac | Before any Mac parity claim | Yes |
-| Decide #290 / #293 / #296 and #295 remediation PR | Technical owner / Security owner | Review separately, keep Draft until checks/evidence complete | Per project release planning | Yes for CI/security closure |
-| Provision Docker/MySQL capability or alternative approved host | Technical owner + Owner | Secure runner-user design with exact approval; no prune/delete | Before heavy self-hosted CI | Yes |
+| Review/merge Otragh PR #298 after exact-head gates pass | Otragh Technical Owner | Merge only when exact-head full quality and review are green | Before next Staging release | Yes for this CI change |
+| Approve/reject central Dual Workstation standard and POL-20 | Company Engineering System Owner | Review PR #45 | Before adoption | Yes for standard effectiveness |
+| Staging release dispatch after merge | Otragh Technical Owner | Dispatch `backend-cpanel.yml` on `develop` only after full quality is green on the exact develop SHA | After merge | Yes for Staging update |
 
 ## Known limitations and unverified facts
-- Otragh self-hosted CI parity is NOT VERIFIED; only runner smoke PR #296 and prior MSI MySQL evidence exist.
-- Backend quality requiring MySQL/Docker has zero eligible runners in the current capability manifest evaluation against MSI snapshot.
-- Mac/UTM state, hardware/architecture, and failover behavior are NOT VERIFIED; Issue #286 open.
-- No Otragh product code, lockfile, workflow, environment or data was changed by this handoff.
+- Mac full-gate parity is not claimed until attempt 2 (SHA `4e26c4fd...`) and/or the current PR head run on runner id 21 completes green; runner hostname is `telar-private-ci` and must be matched with runner id/hostname/machine fingerprint logged by the identity step.
+- MSI was offline in the latest runner snapshot; its earlier full-quality and packaging runs are valid historical evidence but not a live check.
+- `develop` and `main` histories remain divergent; do not merge them directly.
+- PHP runtime on Mac is 8.5.4; exact PHP 8.4.x runtime parity is not claimed.
 
 ## Next safe action
-1. Owner reviews central standard and this handoff; no merge/deploy assumed.
-2. For CI work: inspect PR #293/#290 with security review; do not enable secret-bearing or heavy self-hosted jobs until trusted-ref controls and Docker/MySQL capability are verified; keep Issue #286 open until evidence exists.
-3. For Issue #295: decide on a focused branch/PR containing the lockfile remediation, preserving all tests/audits; do not commit credentials or bypass security gates.
-4. Claim a Task Lease per [Task Lease Standard](../32-task-lease-standard.md) if two devices/agents may work the same Otragh task; keep token outside Git.
-5. Update this handoff and project repository handoff with exact SHA/run evidence after each reviewed change.
+1. Verify the exact-head run on PR #298 head (`ec868422...`) is green and that `Record runner identity` logs match the real host (runner name, agent id, hostname, machine fingerprint).
+2. Update PR #298 evidence and Issue #286 with actual run results.
+3. Merge PR #298 only after gates pass; then confirm post-merge full quality on the exact `develop` SHA.
+4. Dispatch `backend-cpanel.yml` on `develop` for Staging packaging only when its exact-SHA quality gate succeeds; verify release artifact manifest and SHA.
+5. Keep a Task Lease for the shared Staging publish task; quality jobs need no shared lock.
 
 ## Evidence links
-- Central standard: [Dual Workstation Engineering Standard](../31-dual-workstation-engineering-standard.md)
-- Baseline audit: [2026-12-23 audit](../adoption/2026-12-23-dual-workstation-baseline-audit.md)
-- Capability manifest fixture: `project-onboarding/current-projects/otragh/capability-manifest.json`
+- Otragh PR #298: https://github.com/telar-lab/otragh/pull/298
+- Otragh policy: https://github.com/telar-lab/otragh/blob/ci/dual-hosted-runners/docs/operations/QUALITY_GATE_POLICY_FA.md
+- Attempt 2 run: https://github.com/telar-lab/otragh/actions/runs/51596755507
+- Head run: https://github.com/telar-lab/otragh/actions/runs/51608691859
+- Standard: [Dual Workstation Engineering Standard](../31-dual-workstation-engineering-standard.md)
 - Final report: [2026-12-23 final report](../38-dual-workstation-final-report-2026-12-23.md)
