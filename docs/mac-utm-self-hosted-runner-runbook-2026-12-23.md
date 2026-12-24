@@ -1,6 +1,6 @@
 # Mac / UTM self-hosted runner runbook — 2026-12-23
 
-**Status:** **DOCUMENTATION-ONLY — NOT EXECUTED ON MAC.** This runbook is for the owner or an authorized operator physically present at the Mac. In the 2026-12-23 mission the Mac was not connected to, no command was run on it, nothing was installed on it, and no Mac hardware, OS, VM or runner configuration was read or changed. Every step below is a future procedure; nothing in this document claims any Mac/UTM item is already working.
+**Status:** **PARTIALLY EXECUTED — CANONICAL MAC/UTM EVIDENCE ADDED 2026-12-24; FULL PARITY NOT APPROVED.** The 2026-12-23 mission was documentation-only. On 2026-12-24, the existing Intel Mac/UTM host and canonical Ubuntu VM were inspected, HPET was enabled on that VM, and a narrow non-secret Rootless Docker/MySQL GitHub Actions smoke passed. See §23. This does not establish full project CI parity, failover, release suitability, or long-term TSC reliability.
 
 **Companion records:**
 
@@ -17,7 +17,7 @@
 
 The goal is to bring the Mac into service as the second private Linux CI host under UTM (free tier), so MSI and Mac can stand in for each other through common capability labels and queued jobs when the other host is offline. This is failover/parity for trusted private repositories only; it is not a cloud CI design and does not authorize a hosted runner.
 
-Nothing in this runbook was executed. Mac hardware/CPU/AVX/RAM/storage, macOS, UTM version, VM state, toolchain versions, runner state and boot behavior are all **NOT VERIFIED**. The Mac must remain untouched until the owner/operator performs and records each step.
+The 2026-12-23 mission was documentation-only. On 2026-12-24, owner/operator evidence was collected from the existing Intel Mac/UTM canonical VM; see §23. Current VM settings, guest clocksource calibration, runner connectivity, and one narrow Rootless Docker/MySQL Actions job are verified. Remaining setup and broader parity claims are still **NOT VERIFIED**.
 
 ## 2. Non-negotiable security and authority controls
 
@@ -42,7 +42,7 @@ Nothing in this runbook was executed. Mac hardware/CPU/AVX/RAM/storage, macOS, U
 | Shared route | `runs-on: [self-hosted, linux-ci, <repository-name>]` |
 | Queue behavior | Jobs wait when no eligible runner is online; no hosted fallback |
 
-MSI remains the only verified host. Until Mac verification produces exact evidence, Mac parity and failover remain **NOT VERIFIED**.
+MSI remains the only verified host for the full Otragh Quality workflow. The Mac/UTM host has one successful narrow Rootless Docker/MySQL Actions smoke (see §23), but full workflow parity and failover remain **NOT VERIFIED**.
 
 ## 4. Label and capability contract
 
@@ -167,8 +167,9 @@ sudo ./svc.sh start
 
 ## 12. Existing runner `telar-private-ci-otragh` and Issue #286 status
 
-- Snapshot 2026-12-23: runner `telar-private-ci-otragh` (repository `telar-lab/otragh`, ID 21) was **offline**, labels `self-hosted`, `Linux`, `X64`, `otragh`. Its owner, actual host state, UTM VM stability and whether it should be reused or replaced are **NOT VERIFIED**.
-- Issue #286 remains open for host-side UTM reliability. Do not claim Mac readiness or UTM stability until the owner records resolution evidence.
+- Snapshot 2026-12-23: runner `telar-private-ci-otragh` (repository `telar-lab/otragh`, ID 21) was **offline**, labels `self-hosted`, `Linux`, `X64`, `otragh`.
+- Current evidence 2026-12-24: the same repository-scoped runner is online, connected to GitHub, and completed narrow Rootless Docker/MySQL Actions Run #51594451736 successfully. Its labels/registration were not changed.
+- The canonical VM now has HPET enabled and boots with `tsc-early`; sustained post-HPET stability and a fresh post-job idle baseline remain open in Otragh Issue #286.
 - Do not change its labels, replace it, delete it or copy its credentials as part of this runbook without an owner-reviewed action. Any such action requires exact approval.
 
 ## 13. Service management, boot behavior and sleep/power policy
@@ -276,10 +277,58 @@ Evidence required before any Mac failover/parity claim:
 
 ## 22. Open items, owner actions and unverified claims
 
-- **Mac was not accessed in this mission:** no SSH, no Screen Sharing, no terminal, no install, no config change, no reboot. All Mac items are **NOT VERIFIED**.
-- **Issue #286:** host-side UTM reliability remains open; existing `telar-private-ci-otragh` was offline at snapshot. Owner must inspect and record before reuse/replacement.
-- **Hardware/architecture:** Mac model, CPU/AVX, RAM, storage, macOS and UTM version are unrecorded; architecture parity (especially Apple Silicon arm64) is unproven.
-- **Toolchain and heavy/browser jobs:** Mac versions, Docker daemon/container capability, PHP extensions, MySQL containers and Playwright browsers are unproven; MSI has corresponding Docker/MySQL/Playwright gaps for `ciadmin`.
+- **Historical note:** the 2026-12-23 mission did not access the Mac. On 2026-12-24, the existing Intel Mac/UTM host was inspected and the canonical VM's HPET setting was enabled; see §23.
+- **Issue #286:** remains open for sustained post-HPET clocksource observation and a fresh post-job idle baseline. The runner is now online and its narrow Rootless Actions smoke passed.
+- **Hardware/architecture:** this host is verified as Intel x86_64 MacBookPro11,2, macOS Big Sur 11.7.11, 16 GB RAM, UTM 4.7.5. This evidence does not imply Apple Silicon arm64 parity.
+- **Toolchain and full quality/browser jobs:** Rootless Docker Engine 29.1.3, Compose 2.40.3, and the experimental MySQL 8.4.13 container path are verified only for the narrow smoke in §23. PHP extensions, Node/Composer parity, Playwright, full Laravel quality gates and parallel-job isolation remain unverified.
 - **Cold boot and sleep behavior:** not tested; requires owner-approved reboot and post-boot evidence. OpenCode cold-boot proof is a separate unverified item in the final report.
 - **Owner decisions:** approve/activate Dual Workstation policy in the Policy Register; resolve hosted billing/PR migration state; decide Mac/VMs/runner reuse; approve any credential/security/package actions.
 - **iPhone/OpenCode path:** separate from runner parity; four-state record is in the final report (only Server Running recorded; Network Reachable, Authentication Successful and iPhone Connection Verified remain NOT VERIFIED).
+
+
+## 23. Verified canonical Mac/UTM state and Rootless Actions smoke — 2026-12-24
+
+This section supersedes earlier **NOT EXECUTED / NOT VERIFIED** statements only for the exact items listed below. The dual-workstation standard and this runbook remain proposed; this evidence does not approve full Mac failover or general workflow routing.
+
+### Host and canonical VM
+
+- Host: Intel MacBookPro11,2, x86_64, macOS Big Sur 11.7.11, 16 GB RAM.
+- UTM: 4.7.5.
+- Canonical VM: `Telar-Private_CI`, UUID `6C3BA266-006F-4B42-83DC-1971C73E2E60`, Ubuntu 26.04.1 LTS.
+- UTM config persists `QEMU.MachinePropertyOverride=hpet=on`; live QEMU process confirms `-machine q35,hpet=on,vmport=off,i8042=off`, `-cpu Haswell`, 8 vCPU, 4096 MiB, and HVF acceleration.
+- The canonical VM bundle path and UUID remained unchanged; the existing qcow2 disk was not replaced. The earlier isolated TSC clone was not substituted for the operational VM.
+
+### Guest clocksource evidence
+
+- Kernel: `7.0.0-48-generic`.
+- Boot log: `tsc: using HPET reference calibration`; `tsc: Detected 2194.986 MHz processor`.
+- HPET registered at `0xfed00000`, 64-bit 100 MHz counter, three comparators.
+- `current_clocksource=tsc-early`; available: `tsc-early hpet acpi_pm`.
+- The captured boot log contained no `Marking TSC unstable` event.
+- This resolves the prior TSC frequency-calibration failure for the current boot. Sustained post-HPET stability and a fresh post-job idle Listener baseline remain open; do not describe long-term clock reliability as proven.
+
+### Runner and Rootless Docker
+
+- Runner: `telar-private-ci-otragh`, ID `21`, version `2.339.1`, repository-scoped to `telar-lab/otragh`; connected to GitHub and listening for jobs.
+- Runner service: `actions.runner.telar-lab-otragh.telar-private-ci-otragh.service`.
+- Dedicated account: `github-runner`, not a member of the `docker` group, no sudo.
+- Rootless Docker Engine 29.1.3; Compose 2.40.3.
+- Rootless socket: `unix:///run/user/1001/docker.sock`; Docker data root: `/home/github-runner/.local/share/docker`; security options include `name=rootless`.
+- Rootful `/var/run/docker.sock` remains inaccessible to the runner by design. Do not grant group membership or alter the rootful daemon.
+
+### Exact GitHub Actions evidence
+
+- Otragh run [#51594451736](https://github.com/telar-lab/otragh/actions/runs/51594451736) — **SUCCESS**.
+- Exact commit: `1b4d6f71ec926df5314e4db6ba3f96c1dc70245b`; branch `ops/rootless-docker-smoke-2026-12-24`.
+- Job: `159467547613`; runner ID `21`; `telar-private-ci-otragh`; host `telar-private-ci`.
+- The job confirmed `XDG_RUNTIME_DIR=/run/user/1001` and `DOCKER_HOST=unix:///run/user/1001/docker.sock`, inspected the exact preloaded image ID `sha256:4bb61ff7682c9b6a86010bc2a724ddf13ae50dfa8a3d9ae54c9fa71301bf336c`, and used no sudo or Docker-group membership.
+- MySQL 8.4.13 became ready in approximately 80 seconds; SQL returned `8.4.13` and `2`; loopback TCP mapping was reachable; datadir used tmpfs `rw,size=1500m`; Docker reported `Mounts=[]`; cleanup passed.
+- The job had `contents: read` permissions only and performed no migration, deployment, secret-bearing operation, staging or production action. The temporary test password was generated inside the job and not logged.
+
+### Scope boundary and remaining gates
+
+- **PASS:** one trusted GitHub Actions job using Rootless Docker and the experimental MySQL image on the exact Mac/UTM runner.
+- **NOT VERIFIED:** full Otragh backend/frontend/Laravel quality workflow parity, parallel-job isolation, Playwright/browser jobs, release suitability, and long-term UTM/TSC stability.
+- Keep Otragh Quality pinned to the verified MSI runner; PR #298 remains draft. Keep native-MySQL quality PR #290 inactive while Issue #286 is open.
+- No workflow routing, runner labels, registration, production/staging, host MySQL, rootful Docker, AppArmor, firewall, or credential settings were changed.
+- This remaining Mac pilot observation must not block unrelated development on verified runners.
