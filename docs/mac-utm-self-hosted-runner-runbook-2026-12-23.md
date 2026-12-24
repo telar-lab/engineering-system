@@ -126,15 +126,7 @@ Install only what reviewed workflows require, from official repositories, after 
 
 ## 10. Dedicated runner account and least privilege
 
-Create and maintain a dedicated non-root runner account with no personal files, cloud sync, browser profile or customer data. The Mac/UTM pilot uses Rootless Docker. Do not add the runner account to the Rootful `docker` group and do not grant it sudo. The Rootless daemon must run under the dedicated runner identity, with its own user service/socket and an explicitly configured `DOCKER_HOST` / `XDG_RUNTIME_DIR` on the Runner service.
-
-```bash
-sudo useradd --create-home --shell /bin/bash github-runner
-sudo passwd -l github-runner
-id github-runner
-```
-
-The account name and UID must match the actual registered service configuration; the commands above are illustrative only and must not be re-run against the existing VM. Keep the VM single-purpose. Use a host firewall inside the guest only if it preserves outbound GitHub/Docker traffic and opens no inbound ports.
+Maintain the existing dedicated non-root account `github-runner` with no personal files, cloud sync, browser profile or customer data. The Mac/UTM pilot uses Rootless Docker. Do not add this account to the Rootful `docker` group and do not grant it sudo. The Rootless daemon must run under this dedicated identity, with its own user service/socket and an explicitly configured `DOCKER_HOST` / `XDG_RUNTIME_DIR` on the Runner service. Account creation, UID changes and runner identity replacement are out of scope for this existing VM and require a separately reviewed migration plan. Keep the VM single-purpose. Use a host firewall inside the guest only if it preserves outbound GitHub/Docker traffic and opens no inbound ports.
 
 ## 11. Repository-scoped runner registration (fresh tokens, Mac-independent)
 
