@@ -334,3 +334,19 @@ Current classification: **Runner Online / Docker Execution Parity Not Yet Valida
 The audit inspected all seven active Otragh workflow files on main and identified their current capability/security boundaries. In particular, PHP 8.4/Composer/Node 22/Laravel/PHPStan/Pint/npm build/audit and the separate MySQL/InnoDB and browser gates must not be conflated with the successful container smoke. Release/publish, Production promotion, Staging-secret and live-origin workflows remain excluded from the Mac pilot.
 
 Host-local systemd/LaunchAgent state, current runner inventory, the completed 60-minute monitor result, controlled service restart, full reboot, and physical iPhone reachability remain NOT VERIFIED until fresh evidence is captured on the actual hosts. No reboot, runner permission change, Rootful Docker change, merge, release, deploy, Staging or Production action is authorized by this audit.
+
+
+## 25. Live host snapshot and workflow-routing correction — 2026-12-24
+
+A read-only host diagnostic confirmed the canonical UTM VM, HPET configuration, MCP listener, reverse SSH tunnel listener, active Ubuntu Runner service, and active OpenCode service. At the snapshot, the Runner was processing a full Otragh Quality job on Mac runner ID 21 due to a regression in PR #298: the workflow used generic labels `[self-hosted, Linux, X64, otragh]` rather than the approved MSI-only label. The PR's stated MSI-only policy did not match its YAML.
+
+The routing regression was corrected on PR #298:
+- Quality workflow: commit `81f8542d161d474a19654b9e1f5298cef00c889c`.
+- Staging packaging workflow: commit `5405f3f33301de3a50fc2cea078c2271668f087e`.
+- Both now require `telar-msi` and share `otragh-msi-runner` concurrency with `cancel-in-progress: false`.
+
+**Owner action required:** cancel stale runs #51596755507 (active on Mac) and #51596872329 (queued) in GitHub Actions. Their jobs were created under the old generic-label YAML and are not retargeted by the corrective commits. Do not restart Mac, UTM, Ubuntu, Runner, Rootless Docker, or tunnel while those jobs are active.
+
+The diagnostic's sudo/socket inspection attempts were not authorized by the SSH account; this does not overturn the earlier successful Rootless Actions smoke #51594451736. Do not grant sudo or Rootful Docker access to `github-runner`. MCP/tunnel processes and listeners were present; the tunnel LaunchAgent's last historical exit code 255 should be treated as a historical warning, not a current outage, while its SSH process and remote listener remain alive.
+
+The short clocksource samples still showed `tsc-early`, but sustained post-HPET stability and a fresh post-job idle Listener baseline remain unverified. Full Otragh Quality parity on Mac is not approved.
