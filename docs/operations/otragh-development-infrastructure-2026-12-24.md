@@ -333,3 +333,77 @@ curl -sS -o /dev/null -w 'mcp_local=%{http_code}\n' --max-time 5 http://127.0.0.
 - [Branch Protection and Merge Policy](../18-branch-protection-and-merge-policy.md)
 - [GitHub Usage and CI Budget Control](../30-github-usage-and-ci-cost-control.md)
 - [Engineering Event Log](../21-engineering-event-log.md)
+
+---
+
+## ۱۵. پیوست ممیزی زنده و تطبیق وضعیت (2026-12-24، 20:00–20:08 UTC)
+
+**زمان ممیزی:** 2026-12-24 حدود `20:00:28 UTC` برای Mac (از طریق MCP) و `19:59:27–20:08 UTC` برای Ubuntu/GitHub.
+**وضعیت این پیوست:** Evidence snapshot افزودنی؛ بخش‌های قبلی سند حذف یا بازنویسی نشده‌اند و هرجا تعارض وجود دارد، شاهد زنده/جدیدتر این پیوست ملاک است. هیچ سرویس، Runner، تونل، VM یا OpenCode در این ممیزی restart/تغییر داده نشد و هیچ Secret ثبت نشد.
+
+### ۱۵.۱ وضعیت زنده Mac و Ubuntu
+
+| مورد | شاهد زنده | وضعیت |
+|---|---|---|
+| Mac | macOS `11.7.11` (Build `20G1443`)، `Darwin 20.6.0 x86_64`، `MacBookPro11,2`، ۸ هسته، `16 GiB` RAM، uptime `8:04`، load `7.57 10.01 11.20`، Data volume `64Gi` آزاد (مصرف `69%`) | PARTIAL — میزبان در دسترس و سالم؛ بار بالا و Auto-login غیرفعال |
+| Auto-login مک | `/etc/kcpassword` وجود ندارد و `autoLoginUser` ثبت نشده؛ فقط ۴ bundle در UTM | غیرفعال؛ Scenario D همچنان BLOCKED |
+| LaunchAgentهای مک | MCP PID `463` exit `0`؛ Tunnel PID `3156` (last exit قدیمی `255`)؛ `utm-autostart` و `log-maintenance` لودشده؛ MCP local health=`200` | سرویس‌ها در عمل فعال/سالم |
+| ابزارهای مک | Node `v22.23.3`، npm `10.9.9`، git `2.33.0`، Python `3.8.9`؛ PHP موجود؛ `composer`، `docker` و `mysql` یافت نشدند | ابزارهای اصلی Node/git/Python موجود؛ Composer/Docker/MySQL روی مک یافت نشد |
+| UTM مک | در لاگ `19:58:53–19:59:19 UTC`: launch مخفی → registry initialized → «Canonical VM already running»؛ یک fallback امن دیگر نیز در `19:55:51 UTC` ثبت شد؛ هیچ VM restart نشد | VM کانونیک بدون تغییر؛ Registry گاهی کند/fallback |
+| Ubuntu | `telar-private-ci`، Ubuntu `26.04.1 LTS`، Linux `7.0.0-48-generic x86_64`، load `5.93 6.32 5.82`، RAM کل `3392Mi` / available `1369Mi`، `/` `21G` آزاد (مصرف `42%`)، clocksource=`tsc-early` (موجود: `tsc-early hpet acpi_pm`) | سالم؛ فشار منابع/بار نیازمند پایش |
+| OpenCode | `opencode.service` و Runner systemd `active`؛ Supervisor PID `1477` (inode قدیمی deleted)؛ OpenCode PID `12468`؛ `/api/info=401`؛ `tunnel_mcp=200`؛ health log تا `20:07:14 UTC` شامل `overall=UP` | سالم؛ Supervisor زنده هنوز کد قدیمی را اجرا می‌کند |
+| Rootless Docker/MySQL | پردازه‌های `rootlesskit`، `dockerd`، `containerd`، `containerd-shim` و دو `mysqld` زیر UID `1001` (`github-runner`) فعال‌اند؛ `/run/user/1001` متعلق به `github-runner` با mode `0700`؛ `/etc/otragh-ci` همچنان `root:github-runner` با mode `0750` | Rootless Docker تأیید شد؛ دسترسی Rootful Docker/گروه Docker داده نشد و `/etc/otragh-ci` تغییری نکرد |
+
+**تطبیق با متن قبلی:**
+
+- ادعای قبلی «Docker برای Runner 21 در دسترس نیست» فقط نبود عضویت در گروه Rootful/Docker را نشان می‌داد؛ شاهد جدید `19:59–20:07 UTC` وجود Rootless Docker فعال روی UID `1001` را ثابت می‌کند. این یافته عضویت گروه Docker، sudo یا تغییر Rootless→Rootful را مجاز نمی‌کند و مرز `/etc/otragh-ci` دست‌نخورده است.
+- `PID`های OpenCode/Supervisor و بازه‌های `health.log` در بخش‌های قبلی متعلق به Snapshotهای قبل‌ترند (OpenCode قبلی PID `2880`؛ فعلی PID `12468`). اصلاح روی دیسک Supervisor همچنان از restart/بوت بعدی فعال می‌شود و سرویس زنده restart نشد.
+
+### ۱۵.۲ وضعیت Runnerها و مخازن (GitHub API، 20:00–20:08 UTC)
+
+| مخزن | Runner / ID | وضعیت زنده | Labels | یادداشت |
+|---|---|---|---|---|
+| `telar-lab/otragh` | `telar-private-ci-otragh` / `21` | `online`، `busy=true` | `self-hosted,Linux,X64,otragh` | در حال اجرای Run فعال `51654046064`؛ Workflow آزمایشی Smoke Run `51650333688` قبلاً `success` بود |
+| `telar-lab/otragh` | `msi-wsl-otragh` / `22` | `offline`، `busy=false` | `self-hosted,Linux,X64,otragh,telar-msi,linux-ci,msi` | شاهد زنده دسترسی MSI نیست؛ ظرفیت MSI `NOT VERIFIED` |
+| `telar-lab/engineering-system` | `msi-wsl-engineering-system` / `21` | `offline`، `busy=false` | `self-hosted,Linux,X64,linux-ci,msi,engineering-system` | تنها Runner این مخزن آفلاین است؛ مسیر PR `#44`/`#45` عملاً قابل اجرا نیست |
+| `telar-lab/hossein-mahdavi-services` | `msi-wsl-hossein-mahdavi-services` / `21`؛ `telar-private-ci-dama` / `22` | `offline`؛ `online/busy=false` | `...hossein-mahdavi-services...` | مخزن public است؛ Runnerها repository-scoped هستند |
+| `telar-lab/sania-elevator-platform` | `msi-wsl-sania-elevator-platform` / `2` | `offline` | `...sania-elevator-platform` | خارج از دامنه تغییر این مأموریت |
+
+- Runnerهای Otragh و engineering-system همچنان مستقل و repository-scoped هستند؛ هیچ Runner جدید ثبت، حذف، relabel یا به مخزن دیگری متصل نشد. Runner 21 تنها روی Otragh فعال است و MSI/سایر Runnerها آفلاین‌اند.
+- Run فعال `51654046064` مربوط به branch محصولی `fix/27-admin-order-customer-identity-20261224` (SHA `51f5757580fd51f4747293201d715e00d6fbb3fc`) در زمان ممیزی `in_progress` بود؛ این Run محصولی است و موفقیت Smoke یا آن، اثبات Active-Active کامل یا آمادگی Release نیست.
+- `otragh/main` همچنان `f5dc318fea84b5a448dd99b1025d8f078aa25cff` و `otragh/develop` همچنان `51f5757580fd51f4747293201d715e00d6fbb3fc` است. هیچ branch، PR یا Issue محصولی توسط این ممیزی تغییر نکرد.
+
+### ۱۵.۳ تطبیق تناقض‌های مستندات و PRها
+
+| مورد | وضعیت مشاهده‌شده | اقدام/نتیجه ممیزی |
+|---|---|---|
+| PR `#48` (همین سند) | `OPEN`، head `f3755d67ac13ae3b7bc92945d6cd4bdb1ebbbb09`، بدون Review/Comment؛ Runهای `51652807127` و `51653239294` پیش از شروع Job به‌دلیل Billing حساب GitHub با `runner_id=0` شکست خوردند؛ اعتبارسنجی محلی ۸۴ فایل Markdown را PASS کرد | محتوای سند خطای CI نبود؛ نیازمند رفع Billing یا اجرای Runner داخلی با تصویب است |
+| PR `#45` | `OPEN`، head `8617583256a263c4cc85651d7003f5a8689fed0b`؛ Runهای `51609451225` و `51609451207` در صف‌اند چون Runner `engineering-system` آفلاین است | تناقض داخلی اسناد PR `#45` (Mac `NOT VERIFIED` در بخش‌های DWS در برابر شواهد جزئی §23 runbook؛ Snapshot قدیمی Runnerها با تاریخ 2026-12-23 که MSI را online و Mac را offline نشان می‌دهد) باید در همان PR با Addendum تاریخ‌دار تطبیق شود؛ این سند آن را بازنویسی نمی‌کند و Draft/Proposed سیاست محسوب نمی‌شود |
+| PR `#44` | `OPEN`، فقط diff مسیر Job به `self-hosted/linux-ci/engineering-system`؛ `mergeStateStatus=CLEAN` ظاهری، اما هیچ Runner آنلاینی برای `engineering-system` وجود ندارد | مسیر فعلی قابل اجرا نیست؛ ادغام پیشنهاد نمی‌شود تا Runner یا تصمیم مالک روشن شود |
+| PRهای `#43`، `#42`، `#41`، `#39`، `#46` | به‌ترتیب Draft/`UNSTABLE`، Draft/`DIRTY`، `UNSTABLE`، Draft/`UNSTABLE`، Draft/`UNSTABLE` | سیاست تصویب‌شده نیستند؛ تغییر یا ادغام نشدند |
+| مستندات `otragh/main` | `SELF_HOSTED_CI_RUNNER_FA.md` هنوز `Last verified: 2026-12-19` و `clocksource=acpi_pm` را نشان می‌دهد؛ `PRIVATE_CI_MYSQL_SETUP_FA.md` مسیر فایل رمز قدیمی را توضیح می‌دهد | شاهد زنده `tsc-early` با `hpet/tsc-early` موجود است و Issue `#286` شواهد HPET/`tsc-early` را دارد؛ Issue `#292` شواهد `auth_socket`/socket/Laravel را ثبت کرده اما حذف فایل/حساب رمز قدیمی تصویب نشده و مرز `/etc/otragh-ci` تغییری نکرده است. مستندات `main` در این مأموریت ویرایش نشدند |
+| Workflowهای Otragh | `develop` شامل تغییرات PR `#298` (merge شده) با Runner Active-Active و `backend-quality.yml` فقط `push` روی branchهای trusted؛ `main` هنوز Workflowهای قدیمی‌تر دارد؛ PR `#301` (Draft) محدودسازی trusted-ref برای Secret-bearingها هنوز merge نشده است | روی `develop`، self-hosted quality فقط `push` است و PR event روی Runner پایدار اجرا نمی‌شود؛ `main` و PR محصولی دست‌نخورده‌اند. PR `#301` و بازبینی نهایی trusted-ref همچنان باز است |
+| مخزن public `hossein-mahdavi-services` | `main` در `docs-quality.yml` هنوز `pull_request` را به Runner self-hosted (`telar-private-ci-dama` ID `22`، آنلاین) مسیر می‌دهد؛ PR `#69` (Draft، head `f4bfca8910f80cd43cd239d29d78eba61601174a`) مسیر Fork را به `ubuntu-24.04` جدا می‌کند اما merge نشده؛ Run exact-head Docs Quality `51649693681` Success بوده است | **ریسک امنیتی باز:** تا ادغام/تصویب PR `#69` یا جداسازی رسمی، PRهای Fork عمومی نباید روی Runner پایدار اجرا شوند؛ هیچ Fork نامعتبر اجرا نشد و این مأموریت تغییری در آن مخزن نداد |
+| Task Lease | ابزار معتبر و تصویب‌شده‌ای روی `main` وجود ندارد؛ PR `#45` حاوی ابزار پیشنهادی و merge نشده است؛ ref تاریخی `task-leases/engineering-system--mission-smoke-2026-12-23` یک رکورد Smoke آزادشده است | Task Lease برای این مأموریت استفاده نشد و سیاست جدیدی تصویب نشد |
+| Notion | در این محیط هیچ ابزار/اتصال Notion پیکربندی نشده است | خواندن/نوشتن Notion انجام نشد؛ محتوای آماده Paste و نام صفحات هدف در `/home/ciadmin/notion-updates-2026-12-24.md` ثبت شده و در گزارش نهایی تحویل می‌شود؛ ادعای به‌روزرسانی Notion نمی‌شود |
+
+### ۱۵.۴ وضعیت Issues باز Otragh و شواهد وابسته
+
+- `#286` (`OPEN`): شواهد HPET/`tsc-early`، ClockSource و Rootless Run `51594451736` ثبت شده؛ معیارهای باز شامل مشاهده پایداری/Idle پس از HPET و Baseline پس از Job برای Listener است. تغییر clocksource/root انجام نشد.
+- `#292` (`OPEN`): شواهد `auth_socket` فعال، سوکت `github-runner` و اثبات Laravel ثبت شده؛ مهاجرت PHP 8.4/runtime و حذف فایل رمز/حساب قدیمی تصویب نشده است. `/etc/otragh-ci` دست‌نخورده و هیچ رمزی خوانده/چاپ نشد.
+- `#295` (`OPEN`): شواهد اجراهای Composer/Advisory و تست‌های MSI ثبت شده، اما رفع کامل lockfile/advisoryها و Runهای در صف باقی است.
+- `#277` (`OPEN`): تشخیص Billing/تخصیص Runner ثبت شده؛ هیچ تغییر Billing/Spending انجام نشد.
+- Issueها بسته، ادغام یا Labelگذاری نشدند و شواهد جدیدتر فقط از طریق Commentهای موجود/گزارش نهایی قابل پیگیری است.
+
+### ۱۵.۵ جمع‌بندی پذیرش این ممیزی
+
+| حوزه | نتیجه |
+|---|---|
+| زیرساخت زنده Mac/Ubuntu/OpenCode/Tunnel/Runner 21 | PASS برای سلامت پایه؛ PARTIAL برای پایداری/Registry/Scenario A |
+| Rootless Docker و مرز امنیتی | PASS برای مشاهده Rootless فعال؛ Rootful/گروه Docker/sudo ممنوع و دست‌نخورده |
+| Active-Active کامل Mac+MSI | PARTIAL / NOT VERIFIED — Runner 21 Mac فعال است، Runner MSI آفلاین و دسترسی زنده MSI وجود ندارد |
+| CI مستندات engineering-system | BLOCKED — Billing/`runner_id=0` و نبود Runner آنلاین `engineering-system` |
+| Scenario C ایزوله | PASS (پس از رفع باگ kill/race)؛ Supervisor زنده تا restart بعدی کد قدیمی دارد |
+| Scenario B و D و تست فیزیکی iPhone | BLOCKED / NOT TESTED — نیازمند تصویب و زمان‌بندی امن |
+| Notion | BLOCKED (عدم وجود اتصال)؛ محتوای آماده Paste تحویل شده است |
+| امنیت مخزن public | ریسک باز در `hossein-mahdavi-services` تا تعیین تکلیف PR `#69`؛ Otragh `develop` از PR event روی self-hosted جدا شده است |
