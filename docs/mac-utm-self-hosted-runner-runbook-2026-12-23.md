@@ -357,3 +357,16 @@ The short clocksource samples still showed `tsc-early`, but sustained post-HPET 
 Owner confirmed the two stale runs were cancelled. GitHub now reports #51596872329 as `cancelled`; #51596755507 is no longer active and ended `failure`. The latter is not a validation result for the corrected workflow. Corrected-head push run #51603745031 remains `pending` with no job/runner assignment visible; no PASS is claimed. Older Composer security-remediation run #51546509483 remains queued but has explicit `telar-msi` labels and cannot run on the Mac pilot.
 
 No Quality job was active on Mac at this follow-up snapshot. Keep the pilot available for the next approved evidence step; do not rerun full Quality or Staging packaging on Mac. Before starting any new clocksource monitor, inspect the existing monitor process, exact script, log timestamps, and final output to avoid duplicate monitoring.
+
+
+## 27. Clocksource observation and post-job snapshot — 2026-12-24
+
+The existing append-only `~/clocksource-monitor/monitor.log` was inspected without starting a duplicate monitor. It contains 85 timestamped samples from 13:15:22Z to 14:40:34Z (85.2 minutes). All inspected samples report `tsc-early`; the warning scan found no TSC instability or clocksource-switch warning.
+
+The intervals range from 60s to 84s, with exactly one 84-second gap (between samples 63 and 64). Record this as **PARTIAL PASS: 85.2-minute sustained observation with one sampling gap and no warning found**, not as a strict uninterrupted cadence test or long-term guarantee. `initial.log` and `final.log` are overwritten by each monitor invocation while `monitor.log` is append-only; their timestamps (13:17:21Z and 14:17:51Z respectively) do not establish one canonical run boundary for all 85 samples.
+
+At 14:40:34Z, the process check showed no Runner.Worker, npm or tsc process (only the diagnostic SSH/Python command matched). This is a candidate post-job idle process snapshot, not yet the complete idle Listener baseline: Runner.Listener, systemd NRestarts, load, clocksource and GitHub online/idle state were not captured together.
+
+The earlier full-quality job logs show 397 PHPUnit tests passed (2,392 assertions) and MySQL 8.4.13/InnoDB started, but the job failed at backend release package smoke because `rsync` was missing. These attempts used the earlier generic-label routing regression and are not validation of corrected PR #298 head or an approved Mac Quality PASS.
+
+No host configuration or permissions were changed. Do not install packages or alter Runner/Docker settings as part of this evidence capture. Next, obtain one read-only simultaneous idle baseline after confirming no queued/running job is assigned to the Mac runner.
