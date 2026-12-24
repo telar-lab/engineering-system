@@ -350,3 +350,10 @@ The routing regression was corrected on PR #298:
 The diagnostic's sudo/socket inspection attempts were not authorized by the SSH account; this does not overturn the earlier successful Rootless Actions smoke #51594451736. Do not grant sudo or Rootful Docker access to `github-runner`. MCP/tunnel processes and listeners were present; the tunnel LaunchAgent's last historical exit code 255 should be treated as a historical warning, not a current outage, while its SSH process and remote listener remain alive.
 
 The short clocksource samples still showed `tsc-early`, but sustained post-HPET stability and a fresh post-job idle Listener baseline remain unverified. Full Otragh Quality parity on Mac is not approved.
+
+
+## 26. Follow-up after owner cancelled stale runs — 2026-12-24
+
+Owner confirmed the two stale runs were cancelled. GitHub now reports #51596872329 as `cancelled`; #51596755507 is no longer active and ended `failure`. The latter is not a validation result for the corrected workflow. Corrected-head push run #51603745031 remains `pending` with no job/runner assignment visible; no PASS is claimed. Older Composer security-remediation run #51546509483 remains queued but has explicit `telar-msi` labels and cannot run on the Mac pilot.
+
+No Quality job was active on Mac at this follow-up snapshot. Keep the pilot available for the next approved evidence step; do not rerun full Quality or Staging packaging on Mac. Before starting any new clocksource monitor, inspect the existing monitor process, exact script, log timestamps, and final output to avoid duplicate monitoring.
