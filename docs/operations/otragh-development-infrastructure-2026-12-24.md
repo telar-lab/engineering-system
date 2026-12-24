@@ -407,3 +407,10 @@ curl -sS -o /dev/null -w 'mcp_local=%{http_code}\n' --max-time 5 http://127.0.0.
 | Scenario B و D و تست فیزیکی iPhone | BLOCKED / NOT TESTED — نیازمند تصویب و زمان‌بندی امن |
 | Notion | BLOCKED (عدم وجود اتصال)؛ محتوای آماده Paste تحویل شده است |
 | امنیت مخزن public | ریسک باز در `hossein-mahdavi-services` تا تعیین تکلیف PR `#69`؛ Otragh `develop` از PR event روی self-hosted جدا شده است |
+
+### ۱۵.۶ به‌روزرسانی نتیجه CI مستندات (2026-12-24، 20:12 UTC)
+
+- پس از Push commit `009a22d9942404df195ba11ab49a58b2d9bfcbda`، Run جدید `51659207127` در `20:11:35 UTC` ایجاد و در `20:11:47 UTC` با **`conclusion=success`** پایان یافت؛ URL: `https://github.com/telar-lab/engineering-system/actions/runs/51659207127`.
+- Job `159684009904` با نام `Validate documentation` روی `ubuntu-latest` (`runner_id=1000003139`) اجرا شد؛ مراحل Checkout، `python3 scripts/validate_docs.py` و Post Checkout موفق بودند. خروجی اعتبارسنجی در لاگ: `Validated 84 Markdown files: local links and whitespace checks passed.` (Commit Merge در Checkout: `456e8c55d9ea14b841293a7116918e47b262de91`).
+- در `20:12:54 UTC`، `mergeStateStatus` PR `#48` برابر `CLEAN` و `state=OPEN` بود؛ این سند همچنان بدون Review/Comment و بدون Merge است. Runهای قبلی `51652807127`/`51653239294` (headهای قبلی) به‌دلیل Billing/`runner_id=0` پیش از Job شکست خورده بودند؛ موفقیت Run جدید نشان می‌دهد آن خطای Billing در این لحظه مانع اجرای Checkout/اعتبارسنجی روی `ubuntu-latest` نیست.
+- هشدار غیرمخرب لاگ: `Node.js 20 is deprecated` برای `actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683`؛ بر نتیجه Job اثری نداشت.
