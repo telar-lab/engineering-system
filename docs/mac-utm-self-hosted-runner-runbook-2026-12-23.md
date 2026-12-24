@@ -332,3 +332,14 @@ This section supersedes earlier **NOT EXECUTED / NOT VERIFIED** statements only 
 - Keep Otragh Quality pinned to the verified MSI runner; PR #298 remains draft. Keep native-MySQL quality PR #290 inactive while Issue #286 is open.
 - No workflow routing, runner labels, registration, production/staging, host MySQL, rootful Docker, AppArmor, firewall, or credential settings were changed.
 - This remaining Mac pilot observation must not block unrelated development on verified runners.
+
+
+## 24. Completion audit — 2026-12-24
+
+The current cross-repository/workflow audit and ordered acceptance gates are recorded in [Mac / UTM completion audit — 2026-12-24](adoption/2026-12-24-mac-utm-completion-audit.md).
+
+Current classification: **Runner Online / Docker Execution Parity Not Yet Validated**. The narrow Rootless Docker/MySQL Actions job #51594451736 is PASS, but this does not prove service persistence after restart/reboot, full Otragh Quality parity, OpenCode cold-start, or the iPhone end-to-end route.
+
+The audit inspected all seven active Otragh workflow files on main and identified their current capability/security boundaries. In particular, PHP 8.4/Composer/Node 22/Laravel/PHPStan/Pint/npm build/audit and the separate MySQL/InnoDB and browser gates must not be conflated with the successful container smoke. Release/publish, Production promotion, Staging-secret and live-origin workflows remain excluded from the Mac pilot.
+
+Host-local systemd/LaunchAgent state, current runner inventory, the completed 60-minute monitor result, controlled service restart, full reboot, and physical iPhone reachability remain NOT VERIFIED until fresh evidence is captured on the actual hosts. No reboot, runner permission change, Rootful Docker change, merge, release, deploy, Staging or Production action is authorized by this audit.
