@@ -1,17 +1,17 @@
 # GitHub Usage and CI Budget Control Standard
 
-- **Version:** 1.0.0
+- **Version:** 1.1.0
 - **Status:** APPROVED — EFFECTIVE 2026-12-16
 - **Policy ID:** POL-19
 - **Prepared:** 2026-12-16
-- **Approved:** 2026-12-16
+- **Approved:** 2026-12-25
 - **Accountable owner:** Mohammad Goli Talari — Company Engineering System Owner
 - **Approval record:** Owner delegated review and approval to the engineering reviewer in the 2026-12-16 conversation and confirmed that the reviewer's approval constitutes the owner's approval; recorded in [Policy Register](15-policy-register.md) version 1.4.0.
 - **Applies to:** All repositories owned by the `telar-lab` GitHub account and any future company repository while it uses the GitHub Free plan.
 
 ## 1. Purpose
 
-This standard limits unnecessary GitHub Actions usage so that repositories stay inside the free monthly allowance and required checks are not blocked by account limits. It narrows when workflows run. It does not remove or weaken any test, audit, security scan, quality gate or approval requirement.
+This standard governs GitHub Actions usage, runner selection and CI budget. It narrows unnecessary workflow runs without removing or weakening any test, audit, security scan, quality gate or approval requirement. Version 1.1.0 makes GitHub Actions on GitHub-hosted standard runners the exclusive execution platform for all company engineering work.
 
 ## 2. Scope and non-goals
 
@@ -50,11 +50,13 @@ This is dated evidence, not a live dashboard. Re-read GitHub state before making
 
 **GHU-09 — No unapproved schedules or new workflows.** Do not add a `schedule:` trigger or a new workflow file without owner approval recorded in an Issue or PR. Do not keep temporary or experiment workflows on shared branches; delete the workflow and its branch after use.
 
-**GHU-10 — Local checks first.** Before pushing, run the available local checks (formatting, lint, unit tests, documentation validator, build) when the environment supports it. Group related edits and push once per coherent change instead of pushing after each small edit to rerun CI. Use `workflow_dispatch` when a single manual verification run is needed.
+**GHU-10 — GitHub Actions is the source of execution evidence.** Every required validation must be reproducible and executed in GitHub Actions on the exact candidate SHA. Optional developer-local checks may be used as convenience only; they are never a prerequisite, substitute for CI, or a remaining handoff task. Group related edits and push once per coherent change. Use `workflow_dispatch` for a single manual verification run when appropriate.
 
-**GHU-11 — Runner choice.** Do not add self-hosted or paid runners without owner approval and a security review. A self-hosted machine only needs to be on while jobs run, but queued jobs wait for it; do not install a runner on shared hosting such as cPanel.
+**GHU-11 — GitHub-hosted runners only.** Every job MUST use a standard GitHub-hosted runner (for example `ubuntu-24.04`, `windows-latest` or `macos-latest` only when the target platform genuinely requires it). `self-hosted` labels, custom runner labels, workstation runners, shared-hosting runners and external CI execution dependencies are prohibited across all company repositories. No exception path exists under this policy. The company owner may revise this rule only through a new versioned policy decision; repository visibility changes do not authorize a runner-type change.
 
 **GHU-12 — Preserve every gate.** Usage reduction MUST NOT remove, skip or weaken tests, audits, scans, quality gates or required evidence. Trigger narrowing is the allowed change unless the owner separately approves a change to the gate itself.
+
+**GHU-13 — No workstation or non-GitHub execution dependency.** Every engineering task previously assigned to Mac, MSI, UTM, WSL, a local database, a local runner, or another CI provider MUST be migrated to GitHub Actions/GitHub-native automation or explicitly retired as unnecessary. No project may retain a pending task that expects a workstation to finish CI, tests, builds, audits, packaging or release preparation. Use GitHub Actions service containers for disposable databases and services where supported; provision isolated per-run test state and never depend on a workstation service. External staging checks may be manual `workflow_dispatch` jobs with explicit target/ref and least-privilege secrets; production actions remain subject to separate approval.
 
 ## 5. Trigger patterns
 
@@ -135,13 +137,15 @@ The central repository owns the standard. Each project repository applies it loc
 
 Reviewers MUST check the checklist on every PR that adds or changes a workflow file. Project adoption and evidence remain separate from central policy approval.
 
-## 8. Current implementation record (2026-12-16)
+## 8. Current implementation record (2026-12-25)
 
-These changes narrow triggers only. They do not remove any step, test or audit. Their exact merged or open state must be read from GitHub before use. GitHub-hosted validation is not available while the account limit is active, so these changes are validated by YAML review only and are NOT CI-verified.
+This section is a dated adoption snapshot. Every project must inventory all active workflows, branches, scripts and operational docs; move every former workstation/third-party CI task to GitHub-hosted Actions or retire it; and verify exact-head CI. A workflow absent from `main` but present on an active branch is still in scope. Never infer PASS from a different SHA.
 
 - `engineering-system`: PR #31 removes the duplicate `docs/**` push trigger from `docs-quality.yml`.
 - `hossein-mahdavi-services`: PR #57 path-filters `docs-quality.yml` for `pull_request` and `push` to `main`.
-- `otragh`: PR #280 adds documentation `paths-ignore` to the `push` trigger on `develop` in `backend-quality.yml` (the required unfiltered `pull_request` gate is kept under GHU-02) and to `frontend-cpanel.yml` on `main`; PR #281 adds the same filter to `frontend-cpanel.yml` on `main` from the `main` base.
+- `hossein-mahdavi-services`: PR #71 routes main Documentation Quality to GitHub-hosted `ubuntu-24.04`; PR #63 routes Docs/Web/Browser quality workflows to GitHub-hosted `ubuntu-24.04` on its feature branch. Issue #68 records the company-wide GitHub-only decision.
+- `otragh`: current `main` uses GitHub-hosted `ubuntu-latest` for active quality and release workflows, but retains an obsolete `self-hosted-runner-smoke.yml` and historical private-runner/MySQL-on-VM runbooks. These are being retired/reconciled; no self-hosted work is authorized.
+- `sania-elevator-platform`: no GitHub Actions workflow exists on `main` as of this audit; a baseline GitHub-hosted CI workflow is required before application implementation.
 
 This section is a dated snapshot. Update it only through a new reviewed change or record later results in the event log.
 
@@ -150,4 +154,4 @@ This section is a dated snapshot. Update it only through a new reviewed change o
 - An exception requires approval from the Company Owner or an explicitly delegated owner, with control ID, reason, scope, risk, mitigation, approver and expiry. An exception never authorizes removing a required test or audit.
 - Review this standard quarterly with the policy review, after any plan or quota change, and after any CI block caused by usage.
 - Version changes follow the [Standards Versioning and Adoption standard](25-standards-versioning-and-adoption.md) and require a PR with impact analysis.
-- This standard is approved and effective from 2026-12-16; the approval is recorded in the [Policy Register](15-policy-register.md) version 1.4.0. Future changes require a new versioned approval. A merge, CI pass or agent recommendation is not approval by itself.
+- Version 1.1.0 is approved and effective from 2026-12-25 by the Company Owner's explicit instruction in this conversation; record the approval in the [Policy Register](15-policy-register.md). A merge or CI pass does not itself constitute approval.
