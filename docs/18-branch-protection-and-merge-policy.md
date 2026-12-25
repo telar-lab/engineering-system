@@ -3,25 +3,21 @@
 **Version:** 1.1.0  
 **Status:** Approved manual compensating-control policy  
 **Decision date:** 2026-12-12  
-**Applies to:** Private repositories owned by the `telar-lab` GitHub account while using GitHub Free.
+**Applies to:** All repositories owned by the `telar-lab` GitHub account, regardless of visibility or GitHub plan. Runner selection is governed by POL-19; only GitHub-hosted runners are permitted.
 
 ## 1. Verified platform capability and current decision
 
-The central `engineering-system` repository was freshly read through GitHub on 2026-12-12 and reports:
-- Visibility: `private`
-- Plan context: GitHub Free (as confirmed by the repository owner)
-- Default branch: `main`
-- Native branch protection: previously verified disabled; re-read before any future claim of enforcement.
+The central repository was observed as public on 2026-12-25. The owner has intentionally made company project repositories public during the current development period to use GitHub-hosted Actions. Repository visibility is an owner decision and must not be changed automatically by agents. Read actual rulesets/branch protection on each repository before claiming enforcement; visibility and plan capability alone do not prove a control is active.
 
 GitHub's current plan documentation states:
 - Protected branches are available on GitHub Free for public repositories; private repositories require a paid plan.
 - Repository rulesets are available on GitHub Free for public repositories, and on Pro/Team/Enterprise for private repositories.
 - Push rulesets for private/internal repositories require GitHub Team.
 
-Therefore, for this private repository on GitHub Free, neither branch protection nor branch rulesets provide an enforceable protection mechanism. Creating a ruleset is not a viable workaround. We will not change repository visibility, buy/upgrade a plan, or move repositories merely to enable this feature without a separate business decision.
+Branch protection and ruleset availability depend on current visibility and plan. Do not infer enforcement; verify live repository settings. Do not buy/upgrade a plan or change visibility merely to enable a feature without a separate business decision.
 
-**Control status:** platform-enforced branch protection = NOT AVAILABLE / NOT ENFORCED under the current plan.  
-**Control status:** manual PR/CI/review procedure = APPROVED COMPENSATING CONTROL; it does not technically prevent an owner/admin from bypassing it.
+**Control status:** must be read per repository; current enforcement is NOT VERIFIED by this policy document.  
+**Control status:** manual PR/CI/review procedure remains a governance control and does not prove platform enforcement.
 
 Do not describe a branch as protected, a review as required by GitHub, or a check as GitHub-required unless a fresh platform read proves that enforcement is active.
 
@@ -54,11 +50,11 @@ A green CI run, mergeable status or Draft-to-ready transition is not itself revi
 
 ## 4. Direct push, force-push and deletion
 
-Team members and agents must not push directly to canonical branches as the normal workflow. Force-push and deletion of canonical or deployment branches are prohibited except for a documented recovery procedure with exact owner authorization. These are team rules, not technically enforced restrictions under the current private-repository plan. Any owner/admin direct push or bypass must be recorded as a governance exception and downstream automation inspected.
+Team members and agents must not push directly to canonical branches as the normal workflow. Force-push and deletion of canonical or deployment branches are prohibited except for a documented recovery procedure with exact owner authorization. These are team rules; whether GitHub technically enforces them must be verified per repository. Any owner/admin direct push or bypass must be recorded as a governance exception and downstream automation inspected.
 
 ## 5. Compensating controls while native protection is unavailable
 
-- Keep repositories private; do not change visibility to obtain Free-plan protection.
+- Do not change repository visibility without explicit owner instruction. Current public visibility is intentional for GitHub-hosted CI during development.
 - Use Issues, dedicated branches and PRs for all material changes.
 - Require a written review checklist and exact-head CI evidence in every PR.
 - Use the existing Documentation Quality workflow for Markdown validation; it is not a required GitHub check and does not validate application behavior.
