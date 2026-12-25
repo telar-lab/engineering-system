@@ -141,11 +141,10 @@ Reviewers MUST check the checklist on every PR that adds or changes a workflow f
 
 This section is a dated adoption snapshot. Every project must inventory all active workflows, branches, scripts and operational docs; move every former workstation/third-party CI task to GitHub-hosted Actions or retire it; and verify exact-head CI. A workflow absent from `main` but present on an active branch is still in scope. Never infer PASS from a different SHA.
 
-- `engineering-system`: PR #31 removes the duplicate `docs/**` push trigger from `docs-quality.yml`.
-- `hossein-mahdavi-services`: PR #57 path-filters `docs-quality.yml` for `pull_request` and `push` to `main`.
-- `hossein-mahdavi-services`: PR #71 routes main Documentation Quality to GitHub-hosted `ubuntu-24.04`; PR #63 routes Docs/Web/Browser quality workflows to GitHub-hosted `ubuntu-24.04` on its feature branch. Issue #68 records the company-wide GitHub-only decision.
-- `otragh`: current `main` uses GitHub-hosted `ubuntu-latest` for active quality and release workflows, but retains an obsolete `self-hosted-runner-smoke.yml` and historical private-runner/MySQL-on-VM runbooks. These are being retired/reconciled; no self-hosted work is authorized.
-- `sania-elevator-platform`: no GitHub Actions workflow exists on `main` as of this audit; a baseline GitHub-hosted CI workflow is required before application implementation.
+- `engineering-system`: PR #49 merged as `c20af789a1795f641b84688797b72dac6921828d`; POL-19 v1.1.0 is effective. Exact Docs Quality run #51781040117 passed.
+- `hossein-mahdavi-services`: PR #71 routes main Documentation Quality to GitHub-hosted `ubuntu-24.04`; exact run #51704599574 passed, but PR remains Draft/unmerged pending independent review and deployment-impact assessment. PR #63 Docs/Web/Browser workflows passed on hosted runners at its recorded exact head and remains stacked on PR #48. Issue #68 has no Mac/MSI workstream.
+- `otragh`: PR #304 merged to main as `23722db6ae45f720868208d4a2b5fca3f537f1e8`; self-hosted smoke workflow and GitLab Pages CI definition were retired, historical local runner/MySQL runbooks were marked RETIRED, and runner-policy guard is active (run #51782495052 passed). PR #303 exact head `97d26675ce026f0ec12a8f12a7c22d34cb2903ef` passed Backend Quality #51782468144 and runner-policy #51782468152 on GitHub-hosted Ubuntu; PR remains open for independent review. Composer audit reported zero advisories; 3 moderate npm advisories are tracked in Issue #305.
+- `sania-elevator-platform`: PR #7 merged as `2fcfd47930459643f8fd0635ca49464d70dd03f0`; Docs Quality PR run #51782280885 and post-merge run #51783084366 passed. Repository remains Private due client-confidential discovery content; application CI awaits approved stack/MVP.
 
 This section is a dated snapshot. Update it only through a new reviewed change or record later results in the event log.
 
