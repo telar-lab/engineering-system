@@ -41,14 +41,38 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Validate documentation
         run: python3 scripts/validate_docs.py
-      - name: Run protocol, capability and onboarding tests
+      - name: Run protocol, capability, probe, Resource Lock, matrix and onboarding tests
         run: python3 -m unittest discover -s tests -v
       - name: Check docs toolchain profile
         run: python3 scripts/toolchain_check.py --check --profile docs
       - name: Validate future-project onboarding fixture
         run: python3 scripts/validate_project_onboarding.py --root project-onboarding/examples/future-project
+      - name: Validate dated runner capability matrix
+        run: >-
+          python3 scripts/validate_capability_matrix.py
+          --matrix fixtures/capabilities/capability-matrix-2026-12-25.json
+      - name: Validate dated workflow classification
+        run: >-
+          python3 scripts/validate_workflow_classification.py
+          --classification fixtures/workflows/classification-2026-12-25.json
       - name: Evaluate Engineering System capability manifest
         run: |
           python3 scripts/evaluate_runner_capabilities.py \
             --manifest project-onboarding/current-projects/engineering-system/capability-manifest.json \
-            --runners fixtures/runners/inventory-2026-12-23.json
+            --runners fixtures/runners/inventory-2026-12-25.json
+      - name: Smoke-test host-local Resource Lock wrapper
+        env:
+          TELAR_RESOURCE_LOCK_DIR: ${{ runner.temp }}/telar-resource-locks
+        run: |
+          python3 scripts/resource_lock.py run \
+            --lock acceptance-smoke \
+            --timeout 5 \
+            -- python3 -c "import os; assert os.environ['TELAR_RESOURCE_LOCK_HELD'] == '1'; print('resource lock smoke ok')"
+          python3 scripts/resource_lock.py status --lock acceptance-smoke
+      - name: Run read-only runner capability probe
+        env:
+          TELAR_PROBE_DOCKER_TIMEOUT: "10"
+        run: |
+          python3 scripts/runner_capability_probe.py \
+            --pretty \
+            --output "$RUNNER_TEMP/runner-capability-probe.json"

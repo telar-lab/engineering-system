@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "snapshot_at_utc": "2026-12-25T11:44:01Z",
+  "snapshot_at_local": "2026-12-25T15:14:01+03:30",
+  "source": "gh api repos/telar-lab/<repo>/actions/runners (read-only) at snapshot_at_utc",
+  "notes": "Repository-scoped GitHub Actions runner inventory for Telar Otragh Lab. No secrets are stored. MSI and Mac/UTM are equal Active-Active hosts; neither is Primary or Backup. Status/busy/labels are captured at snapshot_at_utc and are not live truth. capability_evidence points to a real runner-identity run for expensive or security-sensitive capabilities; a token without evidence does not route jobs in scripts/evaluate_runner_capabilities.py. MSI WSL memory was observed at 1905 MB total at 2026-12-25T11:40Z after the power-outage restart versus the 3878 MB baseline captured during verified runs on 2026-12-23; resources.memory_mb keeps the verified 3878 MB baseline and memory_observed_2026_12_25_mb records the current observation. Do not run concurrent heavy jobs on MSI until the owner reviews the WSL memory allocation.",
+  "runners": [
+    {
+      "name": "msi-wsl-engineering-system",
+      "id": 21,
+      "host": "msi",
+      "host_label": "MSI WSL2",
+      "hostname": "DESKTOP-GNMT8VB",
+      "status": "online",
+      "busy": false,
+      "repositories": ["telar-lab/engineering-system"],
+      "labels": ["self-hosted", "Linux", "X64", "linux-ci", "msi", "engineering-system"],
+      "capabilities": ["linux", "x64", "git", "python3", "jq", "curl"],
+      "capability_evidence": {
+        "git": "Run 51299870860 Job 158471906966 SUCCESS on 2026-12-23: checkout and documentation validation on msi-wsl-engineering-system id 21.",
+        "python3": "Run 51299871148 Job 158471908318 SUCCESS on 2026-12-23: python3 unittest discovery and validators passed on msi-wsl-engineering-system."
+      },
+      "architecture_evidence": "Runner auto labels Linux/X64; host read-only toolchain observation 2026-12-23 as ciadmin on DESKTOP-GNMT8VB: Ubuntu 26.04.1 LTS, kernel 6.18.58.1-microsoft-standard-WSL2, x86_64, 6 vCPU.",
+      "resources": {
+        "cpu": 6,
+        "memory_mb": 3878,
+        "memory_observed_2026_12_25_mb": 1905,
+        "storage_gb": 946
+      },
+      "evidence": [
+        "Run 51299870860 Job 158471906966 SUCCESS (Documentation Quality, 2026-12-23)",
+        "Run 51299871148 Job 158471908318 SUCCESS (Dual Workstation acceptance, 2026-12-23)"
+      ]
+    },
+    {
+      "name": "msi-wsl-otragh",
+      "id": 22,
+      "host": "msi",
+      "host_label": "MSI WSL2",
+      "hostname": "DESKTOP-GNMT8VB",
+      "status": "online",
+      "busy": true,
+      "repositories": ["telar-lab/otragh"],
+      "labels": ["self-hosted", "Linux", "X64", "otragh", "telar-msi", "linux-ci", "msi"],
+      "capabilities": ["linux", "x64", "git", "python3", "node", "npm", "php", "composer", "docker", "mysql"],
+      "capability_evidence": {
+        "docker": "Run 51311649840 Job 158512100290 SUCCESS on 2026-12-23 (develop fe92312a): Docker daemon accessible to runner service user; pinned MySQL 8.4.13 container started and removed; Run 51312528550 Job 158515134337 packaging SUCCESS on the same runner.",
+        "mysql": "Run 51311649840 Job 158512100290 SUCCESS: MySQL 8.4.13 container started and MySQL/InnoDB idempotency, payment concurrency and admin session gates passed.",
+        "php": "Run 51311649840 Job 158512100290 SUCCESS: PHP 8.5.4 with bcmath, gd, intl, mbstring, pdo_mysql, pdo_sqlite, zip; 397 Laravel tests / 2392 assertions passed.",
+        "composer": "Run 51311649840 Job 158512100290 SUCCESS: Composer 2.9.5 install and Composer audit passed.",
+        "node": "Run 51311649840 Job 158512100290 SUCCESS: Node 22.24.0 via actions/setup-node; frontend lint, 181 unit tests and production build passed.",
+        "npm": "Run 51311649840 Job 158512100290 SUCCESS: npm ci installed 289 packages; npm audit production high=0 critical=0."
+      },
+      "architecture_evidence": "Runner labels Linux/X64; Run 51311649840 Job 158512100290 (Machine name DESKTOP-GNMT8VB) and host read-only toolchain observation 2026-12-23: Ubuntu 26.04.1 LTS, kernel 6.18.58.1-microsoft-standard-WSL2, x86_64, 6 vCPU.",
+      "resources": {
+        "cpu": 6,
+        "memory_mb": 3878,
+        "memory_observed_2026_12_25_mb": 1905,
+        "storage_gb": 946
+      },
+      "evidence": [
+        "Run 51311649840 Job 158512100290 SUCCESS (full Otragh quality, 2026-12-23)",
+        "Run 51312528550 Job 158515134337 SUCCESS (Staging packaging, 2026-12-23)"
+      ]
+    },
+    {
+      "name": "telar-private-ci-otragh",
+      "id": 21,
+      "host": "mac",
+      "host_label": "Mac UTM",
+      "hostname": "telar-private-ci",
+      "status": "offline",
+      "busy": false,
+      "repositories": ["telar-lab/otragh"],
+      "labels": ["self-hosted", "Linux", "X64", "otragh"],
+      "capabilities": ["linux", "x64", "git", "rsync", "perl", "shasum", "node", "npm", "php", "composer", "docker-rootless", "mysql"],
+      "capability_evidence": {
+        "docker-rootless": "Run 51594451736 Job 159467547613 SUCCESS on 2026-12-24 (rootless Docker smoke, SHA 1b4d6f71): user github-runner, no sudo/Docker group, DOCKER_HOST unix:///run/user/1001/docker.sock, Compose 2.40.3; Run 51623141600 Job 159563693316 SUCCESS (full quality).",
+        "mysql": "Run 51623141600 Job 159563693316 SUCCESS on 2026-12-24 (develop 51f57575): MySQL 8.4.13 container ready and MySQL/InnoDB gates passed on rootless Docker; Run 51594451736 ephemeral MySQL smoke passed.",
+        "php": "Run 51623141600 Job 159563693316 SUCCESS: Verify preinstalled PHP runtime passed; PHP 8.5.4 extensions and 397 Laravel tests / 2392 assertions passed.",
+        "composer": "Run 51623141600 Job 159563693316 SUCCESS: Composer install and audit passed.",
+        "node": "Run 51623141600 Job 159563693316 SUCCESS: actions/setup-node v22.24.0 install; frontend lint, 181 tests and production build passed.",
+        "npm": "Run 51623141600 Job 159563693316 SUCCESS: npm ci 289 packages; npm audit production high=0 critical=0."
+      },
+      "architecture_evidence": "Run 51623141600 Job 159563693316 identity step: runner telar-private-ci-otragh id 21, hostname telar-private-ci, Ubuntu 26.04.1 LTS, kernel Linux 7.0.0-48-generic x86_64, machine_fingerprint 06b438e2cd96249a. AVX flag was not captured and is not claimed.",
+      "resources": {
+        "cpu": 8,
+        "memory_mb": 4096
+      },
+      "gaps": [
+        "Missing shared label linux-ci (labels are self-hosted, Linux, X64, otragh); Otragh workflows route by Linux+X64+otragh.",
+        "Runner status was offline at snapshot_at_utc 2026-12-25T11:44:01Z.",
+        "Playwright/browser capability not verified.",
+        "Long-term UTM/clocksource reliability and post-reboot persistence remain open in Otragh Issue #286."
+      ],
+      "evidence": [
+        "Run 51594451736 Job 159467547613 SUCCESS (rootless Docker smoke, 2026-12-24)",
+        "Run 51623141600 Job 159563693316 SUCCESS (full Otragh quality on Mac, 2026-12-24)"
+      ]
+    },
+    {
+      "name": "msi-wsl-hossein-mahdavi-services",
+      "id": 21,
+      "host": "msi",
+      "host_label": "MSI WSL2",
+      "hostname": "DESKTOP-GNMT8VB",
+      "status": "online",
+      "busy": false,
+      "repositories": ["telar-lab/hossein-mahdavi-services"],
+      "labels": ["self-hosted", "Linux", "X64", "linux-ci", "msi", "hossein-mahdavi-services"],
+      "capabilities": ["linux", "x64", "git", "python3", "node", "npm", "jq", "curl"],
+      "capability_evidence": {
+        "node": "",
+        "npm": ""
+      },
+      "architecture_evidence": "Runner auto labels Linux/X64; host read-only toolchain observation 2026-12-23 as ciadmin on DESKTOP-GNMT8VB: Ubuntu 26.04.1 LTS, x86_64, kernel 6.18.58.1-microsoft-standard-WSL2.",
+      "resources": {
+        "cpu": 6,
+        "memory_mb": 3878,
+        "memory_observed_2026_12_25_mb": 1905,
+        "storage_gb": 946
+      },
+      "gaps": [
+        "No passing self-hosted run evidence for this runner service identity; node/npm tokens are unverified.",
+        "Docker/MySQL/Playwright unverified for this runner.",
+        "Mac Dama runner telar-private-ci-dama is offline and has a typo label hossein-mahdi-services; no evidence."
+      ],
+      "evidence": []
+    },
+    {
+      "name": "telar-private-ci-dama",
+      "id": 22,
+      "host": "mac",
+      "host_label": "Mac UTM",
+      "hostname": "telar-private-ci",
+      "status": "offline",
+      "busy": false,
+      "repositories": ["telar-lab/hossein-mahdavi-services"],
+      "labels": ["self-hosted", "Linux", "X64", "linux-ci", "hossein-mahdavi-services", "hossein-mahdi-services"],
+      "capabilities": ["linux", "x64"],
+      "capability_evidence": {},
+      "architecture_evidence": "Runner labels only (Linux/X64); no runner-identity log captured for this registration.",
+      "resources": {
+        "cpu": 8,
+        "memory_mb": 4096
+      },
+      "gaps": [
+        "Offline at snapshot_at_utc 2026-12-25T11:44:01Z.",
+        "Run 51614680382 Job 159535316299 started on telar-private-ci-dama id 22 and was CANCELLED; not a passing verification.",
+        "Typo informational label hossein-mahdi-services present on the runner; not required by workflows.",
+        "No PHP/Composer/Node/npm/Docker/MySQL/Playwright evidence."
+      ],
+      "evidence": [
+        "Run 51614680382 Job 159535316299 CANCELLED on telar-private-ci-dama (2026-12-24)"
+      ]
+    },
+    {
+      "name": "msi-wsl-sania-elevator-platform",
+      "id": 2,
+      "host": "msi",
+      "host_label": "MSI WSL2",
+      "hostname": "DESKTOP-GNMT8VB",
+      "status": "offline",
+      "busy": false,
+      "repositories": ["telar-lab/sania-elevator-platform"],
+      "labels": ["self-hosted", "Linux", "X64", "linux-ci", "msi", "sania-elevator-platform"],
+      "capabilities": ["linux", "x64", "git", "python3"],
+      "capability_evidence": {
+        "python3": "Run 50778930361 Job 156700036153 SUCCESS on 2026-12-21 on msi-wsl-sania-elevator-platform id 2.",
+        "git": "Run 50778930361 Job 156700036153 SUCCESS on 2026-12-21: checkout and Python smoke passed."
+      },
+      "architecture_evidence": "Runner auto labels Linux/X64; host read-only toolchain observation 2026-12-23: Ubuntu 26.04.1 LTS, x86_64.",
+      "resources": {
+        "cpu": 6,
+        "memory_mb": 3878,
+        "memory_observed_2026_12_25_mb": 1905,
+        "storage_gb": 946
+      },
+      "gaps": [
+        "Runner status was offline at snapshot_at_utc 2026-12-25T11:44:01Z; prior smoke only (2026-12-21).",
+        "No Mac runner registration exists for sania-elevator-platform."
+      ],
+      "evidence": [
+        "Run 50778930361 Job 156700036153 SUCCESS (PR smoke, 2026-12-21)",
+        "Run 50778930801 Job 156700047686 SUCCESS (workflow_dispatch smoke, 2026-12-21)"
+      ]
+    }
+  ]
+}

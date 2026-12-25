@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://telar-lab.local/schemas/capability-matrix.schema.json",
+  "title": "Dual Workstation Runner Capability Matrix",
+  "description": "Dated, evidence-backed capability matrix for MSI and Mac workstations. Validator: scripts/validate_capability_matrix.py. Passing schema/validator checks does not prove a capability; the evidence fields point to real commands and runs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "matrix_id",
+    "standard",
+    "generated_at_utc",
+    "snapshot_inventory",
+    "statuses",
+    "workstations",
+    "catalog",
+    "capabilities",
+    "projects",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "matrix_id": {"type": "string", "minLength": 1},
+    "standard": {"type": "string", "minLength": 1},
+    "generated_at_utc": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "snapshot_inventory": {"type": "string", "minLength": 1},
+    "statuses": {
+      "type": "array",
+      "const": ["Verified", "Partial", "Missing", "Blocked", "Not Tested", "Not Applicable"]
+    },
+    "workstations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "host", "verification"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "host": {"type": "string", "minLength": 1},
+          "verification": {"type": "string", "minLength": 1},
+          "limits": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "catalog": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "name", "description", "hosts"],
+        "properties": {
+          "id": {"type": "string"},
+          "category": {
+            "enum": [
+              "source",
+              "toolchain",
+              "dependency",
+              "lint_static",
+              "unit_tests",
+              "build",
+              "database_integration",
+              "e2e_browser",
+              "security_audit",
+              "release",
+              "runner_platform",
+              "coordination"
+            ]
+          },
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "hosts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/statusCell"}}
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["project_id", "repository", "manifest", "hosts"],
+        "properties": {
+          "project_id": {"type": "string"},
+          "repository": {"type": "string"},
+          "manifest": {"type": "string"},
+          "workflow_classification": {"type": "string"},
+          "hosts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/projectHostCell"}}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["capabilities"],
+      "properties": {
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "statusCell": {
+      "type": "object",
+      "required": ["status", "evidence"],
+      "properties": {
+        "status": {"enum": ["Verified", "Partial", "Missing", "Blocked", "Not Tested", "Not Applicable"]},
+        "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "commands": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "versions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "result": {"type": "string"},
+        "remaining": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+        "reason": {"type": "string"}
+      }
+    },
+    "projectHostCell": {
+      "allOf": [
+        {"$ref": "#/$defs/statusCell"},
+        {
+          "type": "object",
+          "required": ["runner", "jobs"],
+          "properties": {
+            "runner": {"type": "string"},
+            "jobs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/statusCell"}}
+          }
+        }
+      ]
+    }
+  }
+}

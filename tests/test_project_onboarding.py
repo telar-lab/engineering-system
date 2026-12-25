@@ -50,6 +50,12 @@ class ProjectOnboardingTests(unittest.TestCase):
         manifest = json.loads(
             (self.root / "docs/engineering/capability-manifest.json").read_text(encoding="utf-8")
         )
+        evidence = {
+            "node": "Run 1 identity: node --version 24.x; Node job passed",
+            "npm": "Run 1 identity: npm ci and test passed",
+            "docker": "Run 1 identity: docker info succeeded; container lifecycle passed",
+            "mysql": "Run 1 identity: MySQL container ready and integration gate passed",
+        }
         inventory = {
             "runners": [
                 {
@@ -58,6 +64,7 @@ class ProjectOnboardingTests(unittest.TestCase):
                     "repositories": ["telar-lab/future-project"],
                     "labels": ["self-hosted", "linux-ci", "future-project", "msi"],
                     "capabilities": ["linux", "git", "python3", "node", "npm", "docker", "mysql"],
+                    "capability_evidence": dict(evidence),
                     "resources": {"cpu": 6, "memory_mb": 3878, "storage_gb": 946},
                 },
                 {
@@ -66,6 +73,7 @@ class ProjectOnboardingTests(unittest.TestCase):
                     "repositories": ["telar-lab/future-project"],
                     "labels": ["self-hosted", "linux-ci", "future-project", "mac"],
                     "capabilities": ["linux", "git", "python3", "node", "npm", "docker", "mysql"],
+                    "capability_evidence": dict(evidence),
                     "resources": {"cpu": 4, "memory_mb": 8192, "storage_gb": 100},
                 },
             ]

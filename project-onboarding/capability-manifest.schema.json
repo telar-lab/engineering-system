@@ -37,11 +37,18 @@
             "minItems": 3,
             "items": {"type": "string"}
           },
-          "capabilities": {"type": "array", "items": {"type": "string"}},
+          "capabilities": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "architecture_evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Required when architecture labels (X64/ARM64/...) are present in runs_on_labels; must cite real host/runner verification."
+          },
           "heavy": {"type": "boolean"},
           "secrets": {"type": "array", "items": {"type": "string"}},
           "pull_request_enabled": {"type": "boolean"},
-          "trusted_ref_only": {"type": "boolean"}
+          "trusted_ref_only": {"type": "boolean"},
+          "owner_approval_required": {"type": "boolean"},
+          "workflow_files": {"type": "array", "items": {"type": "string"}}
         }
       }
     }

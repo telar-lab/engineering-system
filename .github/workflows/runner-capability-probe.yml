@@ -1,0 +1,41 @@
+name: Runner Capability Probe
+
+# Read-only capability probe for the repository-scoped engineering runner.
+# Trusted refs only: pushing to main and manual dispatch. No pull_request trigger
+# and no secrets are used, because the probe records host/runner identity facts.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/runner_capability_probe.py"
+      - "fixtures/runners/**"
+      - "fixtures/capabilities/**"
+      - ".github/workflows/runner-capability-probe.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runner-capability-probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Read-only runner capability probe
+    runs-on: [self-hosted, linux-ci, engineering-system]
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Verify read-only probe tests
+        run: python3 -m unittest discover -s tests -p "test_runner_capability_probe.py" -v
+      - name: Run read-only runner capability probe
+        env:
+          TELAR_PROBE_DOCKER_TIMEOUT: "10"
+        run: |
+          python3 scripts/runner_capability_probe.py \
+            --pretty \
+            --output "$RUNNER_TEMP/runner-capability-probe.json"

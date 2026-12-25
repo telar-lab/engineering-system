@@ -18,21 +18,26 @@
       "name": "backend-quality",
       "quality_gate": true,
       "runs_on_labels": ["self-hosted", "Linux", "X64", "otragh"],
+      "architecture_evidence": "MSI: Run 51311649840 Job 158512100290 (Machine name DESKTOP-GNMT8VB, Ubuntu 26.04.1 LTS x86_64 kernel 6.18.58.1-microsoft-standard-WSL2); Mac: Run 51623141600 Job 159563693316 identity log (hostname telar-private-ci, kernel Linux 7.0.0-48-generic x86_64, agent 21).",
       "capabilities": ["linux", "git", "php", "composer", "docker", "mysql"],
       "heavy": true,
       "secrets": [],
       "pull_request_enabled": false,
-      "trusted_ref_only": false
+      "trusted_ref_only": false,
+      "workflow_files": ["backend-quality.yml"]
     },
     {
       "name": "staging-release",
       "quality_gate": false,
       "runs_on_labels": ["self-hosted", "Linux", "X64", "otragh"],
-      "capabilities": ["linux", "git", "node", "npm", "php", "composer", "docker", "mysql"],
+      "architecture_evidence": "Same verified x86_64 Otragh runners as backend-quality; run 51312528550 on msi-wsl-otragh performed Staging packaging. Staging publishing is not authorized on generic labels on the Mac pilot (Otragh PR #302 pins backend-cpanel.yml to telar-msi; Issue #286 open).",
+      "capabilities": ["linux", "git", "node", "npm", "php", "composer", "docker", "mysql", "staging-release-authorized"],
       "heavy": true,
       "secrets": ["GITHUB_TOKEN"],
       "pull_request_enabled": false,
-      "trusted_ref_only": true
+      "trusted_ref_only": true,
+      "owner_approval_required": true,
+      "workflow_files": ["backend-cpanel.yml", "frontend-cpanel.yml", "promote-production.yml"]
     }
   ]
 }

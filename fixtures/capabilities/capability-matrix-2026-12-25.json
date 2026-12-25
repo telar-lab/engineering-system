@@ -1,0 +1,779 @@
+{
+  "schema_version": 1,
+  "matrix_id": "telar-runner-capability-matrix-2026-12-25",
+  "standard": "DWS-007",
+  "generated_at_utc": "2026-12-25T12:00:00Z",
+  "snapshot_inventory": "fixtures/runners/inventory-2026-12-25.json",
+  "source_of_truth": "docs/37-runner-capability-matrix.md",
+  "notes": "Statuses are dated capability evidence, not a live dashboard. Verified/Partial cells must cite real commands, runs or read-only observations. Passing scripts/validate_capability_matrix.py proves completeness of this record, not that every capability is verified. The 2026-12-25 runner snapshot is in fixtures/runners/inventory-2026-12-25.json. Some engineering-system evidence is updated after the mission branch self-hosted run; see final report docs/39 for exact run/job IDs.",
+  "statuses": ["Verified", "Partial", "Missing", "Blocked", "Not Tested", "Not Applicable"],
+  "workstations": [
+    {
+      "id": "msi",
+      "name": "MSI WSL2",
+      "host": "DESKTOP-GNMT8VB (Windows 10 Enterprise 22H2 build 19045.6456; WSL2 Ubuntu 26.04.1 LTS, x86_64, 6 vCPU)",
+      "verification": "Read-only toolchain observation 2026-12-23 and read-only probe as ciadmin on 2026-12-25 (Ubuntu 26.04.1 LTS, kernel 6.18.58.1-microsoft-standard-WSL2, x86_64, 6 vCPU, root disk 1007 GB total / 946 GB available). Runner inventories and GitHub Actions run logs are cited per cell. Memory observed 2026-12-25: 1905 MB MemTotal after the power-outage WSL restart versus 3878 MB baseline on 2026-12-23.",
+      "limits": [
+        "One heavy job at a time; do not assume Docker/MySQL/Playwright/Node/npm capabilities for runner service identities other than msi-wsl-otragh without evidence.",
+        "ciadmin has no Docker socket permission; msi-wsl-otragh runs with a separate runner identity that demonstrated Docker/MySQL in Run 51311649840.",
+        "No native MySQL binaries, no Playwright cache/browsers, pip3 absent as of 2026-12-25 read-only probe.",
+        "msi-wsl-sania-elevator-platform was offline at the 2026-12-25T11:44:01Z snapshot."
+      ]
+    },
+    {
+      "id": "mac",
+      "name": "Mac UTM",
+      "host": "MacBookPro11,2 + UTM 4.7.5 (UUID 6C3BA266-006F-4B42-83DC-1971C73E2E60); Ubuntu 26.04.1 LTS guest, x86_64 Haswell, 8 vCPU, 4096 MiB, HVF",
+      "verification": "Recorded host/VM evidence 2026-12-24 in docs/adoption/2026-12-24-mac-utm-completion-audit.md and Otragh runner identity logs in Runs 51594451736 and 51623141600 (hostname telar-private-ci, kernel 7.0.0-48-generic x86_64, machine_fingerprint 06b438e2cd96249a). No interactive Mac session, installation or probe execution was performed by this mission; no Mac action without owner physically present and explicitly approving.",
+      "limits": [
+        "telar-private-ci-otragh and telar-private-ci-dama were both offline at the 2026-12-25T11:44:01Z snapshot.",
+        "No Mac runner registration exists for engineering-system or sania-elevator-platform.",
+        "telar-private-ci-otragh lacks the shared linux-ci label; telar-private-ci-dama has a typo informational label hossein-mahdi-services.",
+        "No Playwright/browser capability evidence; no native MySQL evidence; long-term UTM/clocksource reliability and post-reboot persistence open in Otragh Issue #286.",
+        "Staging/Production/secret-bearing workflows are prohibited on the Mac pilot until pilot sign-off and PR #302."
+      ]
+    }
+  ],
+  "catalog": [
+    "checkout",
+    "linux_ci_labels",
+    "runner_probe",
+    "toolchain_check",
+    "task_lease",
+    "resource_lock",
+    "dependency_npm",
+    "dependency_composer",
+    "lint_static",
+    "unit_tests",
+    "build_frontend",
+    "build_artifact_packaging",
+    "database_integration_docker_mysql",
+    "database_integration_native_mysql",
+    "e2e_browser",
+    "security_dependency_audit",
+    "staging_release_production"
+  ],
+  "capabilities": [
+    {
+      "id": "checkout",
+      "category": "source",
+      "name": "Exact-SHA checkout",
+      "description": "Checkout the exact triggering commit with a pinned actions/checkout commit SHA.",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "engineering-system Run 51299870860 Job 158471906966 SUCCESS on msi-wsl-engineering-system (2026-12-23)",
+            "engineering-system Run 51299871148 Job 158471908318 SUCCESS on msi-wsl-engineering-system (2026-12-23)",
+            "otragh Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh (2026-12-23)",
+            "sania-elevator-platform Run 50778930361 Job 156700036153 SUCCESS on msi-wsl-sania-elevator-platform (2026-12-21)"
+          ],
+          "commands": ["actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2"],
+          "versions": ["actions/checkout v4.2.2"],
+          "result": "Exact-SHA checkout passed on MSI runners for engineering-system, otragh and sania-elevator-platform. Dama MSI runner has no passing run evidence yet."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51594451736 Job 159467547613 SUCCESS on telar-private-ci-otragh (2026-12-24, SHA 1b4d6f71)",
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24, SHA 51f57575)"
+          ],
+          "commands": ["actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2"],
+          "versions": ["actions/checkout v4.2.2"],
+          "result": "Exact-SHA checkout passed on the Mac Otragh runner in both recorded runs. Dama Mac run 51614680382 was cancelled; no engineering-system or Sania Mac runner exists."
+        }
+      }
+    },
+    {
+      "id": "linux_ci_labels",
+      "category": "runner_platform",
+      "name": "Shared linux-ci capability labels and repository-scoped runner coverage",
+      "description": "Repository-scoped runner registration carrying self-hosted, linux-ci and the repository label; device labels never required in generic workflows.",
+      "hosts": {
+        "msi": {
+          "status": "Partial",
+          "evidence": [
+            "Runner inventory snapshot 2026-12-25T11:44:01Z: msi-wsl-engineering-system, msi-wsl-otragh and msi-wsl-hossein-mahdavi-services online with self-hosted, linux-ci and repository label; msi-wsl-sania-elevator-platform offline with labels present",
+            "engineering-system Run 51299871148 and sania Run 50778930361 matched shared [self-hosted, linux-ci, <repository>] labels",
+            "otragh workflows route with [self-hosted, Linux, X64, otragh] and cite architecture_evidence; both Otragh runners carry Linux and X64 labels"
+          ],
+          "result": "All four repositories have an MSI repository-scoped registration, but Sania was offline at snapshot and Dama has no passing run evidence. Otragh uses verified Linux+X64 labels instead of linux-ci.",
+          "remaining": [
+            "Re-verify msi-wsl-sania-elevator-platform online and rerun smoke before relying on it.",
+            "Add the shared linux-ci label to the Mac Otragh runner in an owner-approved change; do not require device labels in workflows.",
+            "Review public-repository fork-PR exposure for pull_request-triggered self-hosted workflows (owner decision)."
+          ]
+        },
+        "mac": {
+          "status": "Partial",
+          "evidence": [
+            "Runner inventory snapshot 2026-12-25T11:44:01Z: telar-private-ci-otragh (id 21, offline) labels self-hosted, Linux, X64, otragh; telar-private-ci-dama (id 22, offline) labels self-hosted, Linux, X64, linux-ci, hossein-mahdavi-services, hossein-mahdi-services",
+            "otragh Run 51623141600 Job 159563693316 SUCCESS matched self-hosted, Linux, X64, otragh on the Mac runner"
+          ],
+          "result": "Only Otragh has real Mac routing and execution evidence, and that runner was offline at snapshot. No Mac registration exists for engineering-system or sania; Dama's offline runner has no passing evidence and a typo informational label.",
+          "remaining": [
+            "Register or reconnect Mac runners for engineering-system, sania-elevator-platform and a verified Dama runner under owner supervision (no copying credentials/config between hosts).",
+            "Bring telar-private-ci-otragh and telar-private-ci-dama online; remove the typo hossein-mahdi-services runner label only with owner approval.",
+            "Owner-present Mac review of UTM reliability and runner labels."
+          ]
+        }
+      }
+    },
+    {
+      "id": "runner_probe",
+      "category": "runner_platform",
+      "name": "Read-only runner-identity capability probe",
+      "description": "scripts/runner_capability_probe.py run inside a self-hosted job records identity, host, tool versions, PHP/Node checks, Docker endpoint ownership, native MySQL and Playwright cache state without installs or secrets.",
+      "hosts": {
+        "msi": {
+          "status": "Partial",
+          "evidence": [
+            "Local read-only probe as ciadmin on 2026-12-25: Python 3.14.4, git 2.53.0, node 24.24.0, npm 11.21.3, php 8.5.4, composer 2.9.5, docker 29.1.3, compose 2.40.3, jq 1.8.1, curl 8.18.0, flock 2.41.3; docker daemon not accessible to ciadmin; mysql/mysqld missing; Playwright cache absent",
+            "Probe script compiled and local probe exited 0 in WSL on 2026-12-25"
+          ],
+          "commands": [
+            "python3 scripts/runner_capability_probe.py --pretty --output <tmp>/probe.json"
+          ],
+          "versions": ["probe schema_version 1", "Python 3.14.4"],
+          "result": "Probe works read-only on MSI as interactive ciadmin. Self-hosted runner-service identity probe run is recorded after the mission PR workflow runs.",
+          "remaining": [
+            "Capture probe JSON from workflow Run on msi-wsl-engineering-system and record exact run/job/sha.",
+            "Run the same probe under the msi-wsl-otragh, msi-wsl-hossein-mahdavi-services and msi-wsl-sania-elevator-platform runner identities only via reviewed workflows in each repository (not touched by this mission)."
+          ]
+        },
+        "mac": {
+          "status": "Blocked",
+          "evidence": [],
+          "reason": "Mac Otragh and Dama runners were offline at the 2026-12-25 snapshot and no Mac action is allowed without the owner physically present and explicitly authorizing; no probe has been executed on the Mac runner identity."
+        }
+      }
+    },
+    {
+      "id": "toolchain_check",
+      "category": "toolchain",
+      "name": "Shared toolchain check",
+      "description": "Read-only scripts/toolchain_check.py profiles against toolchain/manifest.json.",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "engineering-system Run 51299871148 Job 158471908318 step 'Check docs toolchain profile' SUCCESS on msi-wsl-engineering-system (2026-12-23)",
+            "toolchain manifest observation 2026-12-23 as ciadmin: docs/lease/github-ops/frontend/backend CLI checks pass; docker_daemon, heavy-mysql, heavy-mysql-native and browser profiles fail as expected"
+          ],
+          "commands": [
+            "python3 scripts/toolchain_check.py --check --profile docs",
+            "python3 scripts/toolchain_check.py --check --profile all --json"
+          ],
+          "versions": ["git 2.53.0", "python3 3.14.4", "node 24.24.0", "npm 11.21.3", "php 8.5.4", "composer 2.9.5", "docker 29.1.3", "jq 1.8.1", "curl 8.18.0", "flock 2.41.3"],
+          "result": "Docs profile passes in self-hosted acceptance; expected gaps for ciadmin are Docker daemon, native MySQL and Playwright browsers. Not all runner service identities share ciadmin's toolchain."
+        },
+        "mac": {
+          "status": "Not Tested",
+          "evidence": [],
+          "reason": "No toolchain_check execution on the Mac guest is recorded; the 2026-12-24 audit recorded partial host/VM facts but no checker run. Mac is offline and requires owner-present action."
+        }
+      }
+    },
+    {
+      "id": "task_lease",
+      "category": "coordination",
+      "name": "Task Lease protocol",
+      "description": "Append-only Git-ref Task Lease with race, fencing, expiry and audit coverage (scripts/task_lease.py).",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "engineering-system Run 51299871148 Job 158471908318 step 'Run protocol, capability and onboarding tests' SUCCESS (python3 -m unittest discover -s tests includes tests/test_task_lease.py) on msi-wsl-engineering-system (2026-12-23)",
+            "Mission branch acceptance run reruns the same suite on the exact PR SHA"
+          ],
+          "commands": ["python3 -m unittest discover -s tests -p 'test_task_lease.py' -v"],
+          "result": "Unit/protocol tests pass on MSI self-hosted runner. Live concurrent lease contention across two physical hosts was not exercised (not required for unit acceptance)."
+        },
+        "mac": {
+          "status": "Not Tested",
+          "evidence": [],
+          "reason": "No Mac runner registration exists for engineering-system, so the Task Lease suite has not executed on Mac hardware; the protocol itself uses Git refs and is host-independent."
+        }
+      }
+    },
+    {
+      "id": "resource_lock",
+      "category": "coordination",
+      "name": "Host-local Resource Lock",
+      "description": "Advisory fcntl.flock lock for shared heavy resources on one host, complementing Task Lease (scripts/resource_lock.py).",
+      "hosts": {
+        "msi": {
+          "status": "Partial",
+          "evidence": [
+            "Local WSL run as ciadmin 2026-12-25: python3 -m unittest tests/test_resource_lock.py -> 8 tests OK (exclusion timeout exit 75, metadata privacy, kernel release on kill, exit-code propagation)"
+          ],
+          "commands": [
+            "python3 scripts/resource_lock.py run --lock <name> --timeout <seconds> -- <command>",
+            "python3 scripts/resource_lock.py status --lock <name>"
+          ],
+          "versions": ["Python 3.14.4 stdlib fcntl.flock"],
+          "result": "Implementation and tests pass locally on WSL; self-hosted CI execution of the same tests is recorded after the mission PR acceptance workflow runs.",
+          "remaining": [
+            "Record the self-hosted acceptance Run/Job ID that executes tests/test_resource_lock.py on msi-wsl-engineering-system.",
+            "Adopt Resource Lock in heavy project workflows only through reviewed project PRs (none changed in this mission)."
+          ]
+        },
+        "mac": {
+          "status": "Not Tested",
+          "evidence": [],
+          "reason": "No Mac job ran the Resource Lock tests; Mac runners were offline and no Mac changes are authorized in this mission."
+        }
+      }
+    },
+    {
+      "id": "dependency_npm",
+      "category": "dependency",
+      "name": "Node/npm dependency install (npm ci)",
+      "description": "Deterministic frontend dependency install from committed package-lock.json.",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh (2026-12-23, develop fe92312a): actions/setup-node v22.24.0, npm ci 289 packages"
+          ],
+          "commands": ["actions/setup-node (node-version 22)", "npm ci"],
+          "versions": ["Node 22.24.0", "npm ci (lockfile)"],
+          "result": "npm ci and frontend gates passed on msi-wsl-otragh id 22. Other MSI runner identities are not independently probed for Node/npm."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24, develop 51f57575): Node 22.24.0 setup and npm ci succeeded"
+          ],
+          "commands": ["actions/setup-node (node-version 22)", "npm ci"],
+          "versions": ["Node 22.24.0 (setup-node v22.24.0)"],
+          "result": "npm ci and frontend gates passed on the Mac Otragh runner (rootless Docker unaffected)."
+        }
+      }
+    },
+    {
+      "id": "dependency_composer",
+      "category": "dependency",
+      "name": "PHP/Composer dependency install",
+      "description": "Composer install respecting composer.lock plus required PHP extensions.",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh (2026-12-23): PHP 8.5.4 with bcmath, gd, intl, mbstring, pdo_mysql, pdo_sqlite, zip; Composer 2.9.5 install and audit passed"
+          ],
+          "commands": ["php --version", "composer install --no-interaction --prefer-dist --no-progress --optimize-autoloader"],
+          "versions": ["PHP 8.5.4", "Composer 2.9.5"],
+          "result": "Composer install and PHP extension checks passed on msi-wsl-otragh. Native host ciadmin has CLI tools but runner-service parity was proven only for the Otragh runner."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24): preinstalled PHP runtime check, Composer install and composer audit passed"
+          ],
+          "commands": ["php --version", "composer install --no-interaction --prefer-dist --no-progress --optimize-autoloader"],
+          "versions": ["PHP 8.5.4", "Composer 2.9.5"],
+          "result": "PHP/Composer gates passed on the Mac Otragh runner with its preinstalled runtime."
+        }
+      }
+    },
+    {
+      "id": "lint_static",
+      "category": "lint_static",
+      "name": "Lint and static analysis",
+      "description": "Project lint/type-check/static analysis gates executed without weakening (for Otragh: frontend lint, Pint, PHPStan).",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh: frontend type-check/lint, Pint, PHPStan (512 MiB) and backend quality script passed"
+          ],
+          "commands": ["npm run lint", "bash ops/ci/test-backend-quality.sh"],
+          "result": "All lint/static gates passed on Otragh; other projects have no verified lint/static run on MSI runner identities."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24): full quality workflow including type-check, Pint/PHPStan passed"
+          ],
+          "commands": ["npm run lint", "bash ops/ci/test-backend-quality.sh"],
+          "result": "Lint/static gates passed in the full Otragh quality run on Mac."
+        }
+      }
+    },
+    {
+      "id": "unit_tests",
+      "category": "unit_tests",
+      "name": "Unit tests (frontend and backend)",
+      "description": "Project unit/feature test suites executed on the real runner identity.",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh (2026-12-23): frontend 181 tests passed; Laravel 397 tests / 2392 assertions passed"
+          ],
+          "commands": ["npm test", "bash ops/ci/test-backend-quality.sh"],
+          "result": "Frontend and backend unit/feature suites passed on MSI Otragh runner."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24): frontend 181 tests and Laravel 397 tests / 2392 assertions passed"
+          ],
+          "commands": ["npm test", "bash ops/ci/test-backend-quality.sh"],
+          "result": "Frontend and backend suites passed in the full Otragh quality run on Mac."
+        }
+      }
+    },
+    {
+      "id": "build_frontend",
+      "category": "build",
+      "name": "Frontend production build",
+      "description": "Production frontend build (Otragh Vite build) on the runner.",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh (2026-12-23): npm run build passed"
+          ],
+          "commands": ["npm run build"],
+          "result": "Production frontend build passed on MSI Otragh runner."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24): production frontend build passed"
+          ],
+          "commands": ["npm run build"],
+          "result": "Production frontend build passed on Mac Otragh runner."
+        }
+      }
+    },
+    {
+      "id": "build_artifact_packaging",
+      "category": "build",
+      "name": "Build artifact and release package verification (non-publishing)",
+      "description": "Release package/cache/QR asset smoke checks and cPanel packaging without publishing to Production.",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51312528550 Job 158515134337 SUCCESS on msi-wsl-otragh (2026-12-23, workflow_dispatch, develop fe92312a): 'Build and publish staging deploy branch' succeeded on msi-wsl-otragh",
+            "otragh Run 51311649840 Job 158512100290 SUCCESS: backend quality script release-package/cache/QR smoke checks passed"
+          ],
+          "commands": ["bash ops/ci/test-backend-quality.sh", "workflow_dispatch backend-cpanel.yml"],
+          "result": "Packaging/publish job succeeded historically on MSI Otragh runner. This mission executed no release or deploy; see staging_release_production for the gating limits."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24): backend quality script including release-package/cache/QR smoke checks passed"
+          ],
+          "commands": ["bash ops/ci/test-backend-quality.sh"],
+          "result": "Non-publishing package verification passed in the Mac full quality run. No Mac packaging/publish release run exists."
+        }
+      }
+    },
+    {
+      "id": "database_integration_docker_mysql",
+      "category": "database_integration",
+      "name": "Database/Integration with Docker-backed MySQL 8.4",
+      "description": "Ephemeral MySQL 8.4 container gates (InnoDB idempotency, payment concurrency, admin session persistence) via Docker/rootless Docker.",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh (2026-12-23): pinned MySQL 8.4.13 container started (ready ~11s), MySQL/InnoDB idempotency (4 tests), payment concurrency (1 test) and admin session (2 tests) gates passed; container cleanup succeeded"
+          ],
+          "commands": [
+            "docker run ... public.ecr.aws/docker/library/mysql:8.4@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac",
+            "php artisan test tests/Feature/Idempotency/MySqlIdempotencyKeyStorageTest.php",
+            "php artisan test tests/Feature/Payments/MySqlPaymentReservationConcurrencyTest.php"
+          ],
+          "versions": ["Docker 29.1.3 / Compose 2.40.3", "MySQL 8.4.13 container"],
+          "result": "Docker-backed MySQL integration gates passed on msi-wsl-otragh. Docker group membership is not required for the engineering runner's ciadmin account."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24): rootless Docker endpoint unix:///run/user/1001/docker.sock, MySQL image/container ready, MySQL/InnoDB gates passed, cleanup succeeded",
+            "otragh Run 51594451736 Job 159467547613 SUCCESS on telar-private-ci-otragh: rootless Docker smoke, ephemeral MySQL 8.4.13, tmpfs datadir, SQL and TCP checks"
+          ],
+          "commands": [
+            "docker info --format '{{.DockerRootDir}} {{json .SecurityOptions}}'",
+            "docker run -d ... --tmpfs /var/lib/mysql:rw,size=1500m ... mysql:8.4"
+          ],
+          "versions": ["Docker Engine 29.1.3 rootless", "Compose 2.40.3", "MySQL 8.4.13"],
+          "result": "Rootless Docker + MySQL integration gates passed on the Mac Otragh runner without sudo or Docker-group membership. Runner was offline at the 2026-12-25 snapshot and long-term UTM reliability remains open (Issue #286)."
+        }
+      }
+    },
+    {
+      "id": "database_integration_native_mysql",
+      "category": "database_integration",
+      "name": "Database/Integration with native MySQL service",
+      "description": "Host-installed MySQL service path (not Docker), tracked separately from containerized MySQL.",
+      "hosts": {
+        "msi": {
+          "status": "Missing",
+          "evidence": [
+            "Toolchain observation 2026-12-23 and read-only probe 2026-12-25: mysql and mysqld binaries absent; /var/run/mysqld/mysqld.sock absent"
+          ],
+          "reason": "Native MySQL is not installed on MSI. Otragh PR #290 (native MySQL workflow) is Draft and restricted by Issue #286/#292; no native MySQL install or service change is authorized."
+        },
+        "mac": {
+          "status": "Not Tested",
+          "evidence": [],
+          "reason": "No native MySQL service evidence on the Mac guest; all verified Mac MySQL work uses rootless Docker. Native MySQL would require owner approval and Mac operator presence."
+        }
+      }
+    },
+    {
+      "id": "e2e_browser",
+      "category": "e2e_browser",
+      "name": "E2E / Browser (Playwright) gates",
+      "description": "Browser-driven E2E, accessibility and visual gates with installed Playwright browsers.",
+      "hosts": {
+        "msi": {
+          "status": "Blocked",
+          "evidence": [
+            "Toolchain observation 2026-12-23 and read-only probe 2026-12-25 as ciadmin: ~/.cache/ms-playwright absent; no chromium/chrome/firefox commands on PATH"
+          ],
+          "reason": "No Playwright browser cache or browser binaries exist for the MSI runner identities. Installing browsers/system dependencies or changing permissions requires explicit owner approval; no E2E browser run is claimed on either host."
+        },
+        "mac": {
+          "status": "Blocked",
+          "evidence": [],
+          "reason": "No Playwright/browser capability evidence for the Mac runner; the Mac runner was offline at snapshot and the Mac pilot remains restricted (Issue #286). Browser install on Mac requires owner physically present and explicit approval."
+        }
+      }
+    },
+    {
+      "id": "security_dependency_audit",
+      "category": "security_audit",
+      "name": "Security / dependency audit",
+      "description": "Audits and secret scans in project quality gates (npm audit, composer audit, secret scan).",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh: rejected committed secrets scan, Composer audit (zero advisories), npm audit production high=0 critical=0"
+          ],
+          "commands": ["bash ops/ci/test-secret-scan.sh", "bash ops/ci/secret-scan.sh", "composer audit", "bash ops/ci/npm-audit-high.sh"],
+          "result": "Security/dependency audits passed on MSI Otragh runner. Composer audit occasionally times out on the Mac network (PR #299 proposes bounded retries that still fail on real advisories)."
+        },
+        "mac": {
+          "status": "Verified",
+          "evidence": [
+            "otragh Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh (2026-12-24): full quality workflow audits and secret scans passed"
+          ],
+          "commands": ["composer audit", "bash ops/ci/npm-audit-high.sh", "bash ops/ci/secret-scan.sh"],
+          "result": "Security/dependency audits passed on Mac Otragh runner. No hosted-runner fallback was added for transient network failures."
+        }
+      }
+    },
+    {
+      "id": "staging_release_production",
+      "category": "release",
+      "name": "Staging / Release / Production operations",
+      "description": "Publishing to Staging cPanel, promoting Production or any secret-bearing deploy path.",
+      "hosts": {
+        "msi": {
+          "status": "Partial",
+          "evidence": [
+            "otragh Run 51312528550 Job 158515134337 SUCCESS on msi-wsl-otragh (2026-12-23, workflow_dispatch, develop fe92312a) - historical Staging packaging/publish",
+            "otragh PR #302 (Draft, head b15364f6) pins backend-cpanel.yml Staging publish to runner label telar-msi with fail-closed repo/ref/runner/OS user checks while keeping Full Quality Active-Active; not merged",
+            "otragh PR #301 (Draft, head 070f2ca3) restricts secret-bearing/live-origin/Production-promotion workflows to trusted refs; not merged"
+          ],
+          "commands": ["workflow_dispatch backend-cpanel.yml (restricted, explicit owner approval only)"],
+          "result": "Staging packaging/publish ran successfully in the past on MSI. This mission executed no Staging/Production/release dispatch and no deployment claim is made.",
+          "remaining": [
+            "Owner review/merge decision for Otragh PR #302 (pin Staging publish to MSI until Mac pilot sign-off) and PR #301 (trusted-ref restrictions).",
+            "Explicit owner approval naming target/environment/SHA for any future release dispatch; verify release quality gate before publish.",
+            "Keep developer-machine MSI runner out of Production promotion paths unless owner approves."
+          ]
+        },
+        "mac": {
+          "status": "Blocked",
+          "evidence": [
+            "docs/adoption/2026-12-24-mac-utm-completion-audit.md and Otragh Issue #286 pilot boundary",
+            "otragh Run 51629492802 (2026-12-24) cancelled release run on telar-private-ci-otragh"
+          ],
+          "reason": "Staging/Production/secret-bearing workflows must not run on the Mac pilot until Issue #286 pilot sign-off and PR #302 are resolved. No Mac release evidence; Mac runner offline at snapshot."
+        }
+      }
+    }
+  ],
+  "projects": [
+    {
+      "project_id": "ENGINEERING-SYSTEM",
+      "repository": "telar-lab/engineering-system",
+      "manifest": "project-onboarding/current-projects/engineering-system/capability-manifest.json",
+      "workflow_classification": "fixtures/workflows/classification-2026-12-25.json",
+      "hosts": {
+        "msi": {
+          "status": "Verified",
+          "runner": "msi-wsl-engineering-system",
+          "evidence": [
+            "Run 51299870860 Job 158471906966 SUCCESS (Documentation Quality, 2026-12-23, SHA 816f095a)",
+            "Run 51299871148 Job 158471908318 SUCCESS (Dual Workstation acceptance, 2026-12-23, SHA 816f095a)"
+          ],
+          "commands": ["python3 scripts/validate_docs.py", "python3 -m unittest discover -s tests -v"],
+          "result": "Both self-hosted workflows succeeded on the MSI engineering runner at 816f095a. The mission branch fixes the stale tests that failed at PR #45 head 86175832 (Run 51609451207) and records a fresh exact-SHA run.",
+          "jobs": {
+            "docs": {
+              "status": "Verified",
+              "evidence": ["Run 51299870860 Job 158471906966 SUCCESS on msi-wsl-engineering-system"],
+              "result": "Markdown links/whitespace validation passed on the self-hosted MSI engineering runner."
+            },
+            "standard-tests": {
+              "status": "Verified",
+              "evidence": ["Run 51299871148 Job 158471908318 SUCCESS on msi-wsl-engineering-system"],
+              "result": "docs validation, unittest discovery, docs toolchain profile, future-project onboarding validator and capability evaluation passed on the self-hosted MSI engineering runner (prior SHA; mission branch reruns the expanded suite)."
+            }
+          }
+        },
+        "mac": {
+          "status": "Missing",
+          "runner": "",
+          "evidence": [],
+          "reason": "No Mac runner is registered for telar-lab/engineering-system (inventory snapshot 2026-12-25T11:44:01Z lists only msi-wsl-engineering-system id 21).",
+          "jobs": {
+            "docs": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No Mac runner registration exists for engineering-system."
+            },
+            "standard-tests": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No Mac runner registration exists for engineering-system."
+            }
+          }
+        }
+      }
+    },
+    {
+      "project_id": "OTRAGH-CORE",
+      "repository": "telar-lab/otragh",
+      "manifest": "project-onboarding/current-projects/otragh/capability-manifest.json",
+      "workflow_classification": "fixtures/workflows/classification-2026-12-25.json",
+      "hosts": {
+        "msi": {
+          "status": "Partial",
+          "runner": "msi-wsl-otragh",
+          "evidence": [
+            "Run 51311649840 Job 158512100290 SUCCESS (full Otragh quality, 2026-12-23, develop fe92312ad767c0ee106b2dba680cc10842327b23)",
+            "Run 51312528550 Job 158515134337 SUCCESS (Staging packaging, 2026-12-23, same SHA)"
+          ],
+          "commands": ["workflow push develop backend-quality.yml", "workflow_dispatch backend-cpanel.yml"],
+          "result": "Full quality and historical Staging packaging passed on msi-wsl-otragh. Staging publishing remains approval-gated (PR #302 draft). WSL memory was 1905 MB at 2026-12-25 probe vs 3878 MB baseline; avoid concurrent heavy jobs.",
+          "remaining": [
+            "Owner review/merge of PR #302 and PR #301; explicit approval for any Staging release dispatch.",
+            "Re-verify WSL memory allocation before running concurrent heavy jobs."
+          ],
+          "jobs": {
+            "backend-quality": {
+              "status": "Verified",
+              "evidence": [
+                "Run 51311649840 Job 158512100290 SUCCESS on msi-wsl-otragh (2026-12-23): PHP 8.5.4, Composer 2.9.5, Node 22.24.0, npm ci, frontend 181 tests, Laravel 397 tests/2392 assertions, Docker MySQL 8.4.13 gates, audits passed"
+              ],
+              "result": "Full Otragh quality passed on MSI Otragh runner id 22."
+            },
+            "staging-release": {
+              "status": "Blocked",
+              "evidence": [
+                "Run 51312528550 Job 158515134337 SUCCESS on msi-wsl-otragh (2026-12-23) is historical packaging evidence",
+                "PR #302 draft pins Staging publishing to MSI with fail-closed identity checks; PR #301 draft restricts secret-bearing workflows to trusted refs"
+              ],
+              "reason": "No runner is authorized for the staging-release capability token; secret-bearing release dispatch requires explicit owner approval, PR #302/#301 reconciliation and a verified release gate. This mission did not dispatch a release."
+            }
+          }
+        },
+        "mac": {
+          "status": "Partial",
+          "runner": "telar-private-ci-otragh",
+          "evidence": [
+            "Run 51594451736 Job 159467547613 SUCCESS (rootless Docker smoke, 2026-12-24, SHA 1b4d6f71ec926df5314e4db6ba3f96c1dc70245b)",
+            "Run 51623141600 Job 159563693316 SUCCESS (full quality, 2026-12-24, develop 51f5757580fd51f4747293201d715e00d6fbb3fc)"
+          ],
+          "commands": ["workflow push develop backend-quality.yml on self-hosted, Linux, X64, otragh"],
+          "versions": ["Ubuntu 26.04.1 LTS", "Linux 7.0.0-48-generic x86_64", "Docker Engine 29.1.3 rootless", "MySQL 8.4.13", "PHP 8.5.4", "Composer 2.9.5", "Node 22.24.0"],
+          "result": "Mac Otragh runner executed full quality SUCCESS once (2026-12-24) and rootless Docker/MySQL smoke SUCCESS. It was OFFLINE at the 2026-12-25T11:44:01Z snapshot, lacks the shared linux-ci label, has no Playwright evidence and long-term UTM reliability is open.",
+          "remaining": [
+            "Bring telar-private-ci-otragh online and capture a fresh post-restart run; Issue #286 tracks clocksource/UTM reliability and idle baseline.",
+            "Add shared linux-ci label only through owner-approved runner change; keep architecture_evidence for the current Linux+X64+otragh route.",
+            "Keep staging/release secret-bearing workflows off Mac until pilot sign-off and PR #302.",
+            "Verify duplicate quality parity isn't claimed from a single run; repeat on a subsequent trusted SHA when online."
+          ],
+          "jobs": {
+            "backend-quality": {
+              "status": "Verified",
+              "evidence": [
+                "Run 51623141600 Job 159563693316 SUCCESS on telar-private-ci-otragh id 21 (2026-12-24): PHP/Composer, Node/npm, frontend tests/build, Laravel 397 tests/2392 assertions, rootless Docker MySQL 8.4.13 gates and audits passed"
+              ],
+              "result": "Full Otragh quality passed on the Mac runner. Runner status offline at the 2026-12-25 snapshot is recorded in the parent host cell."
+            },
+            "staging-release": {
+              "status": "Blocked",
+              "evidence": [
+                "Run 51629492802 cancelled release run on telar-private-ci-otragh (2026-12-24)",
+                "docs/adoption/2026-12-24-mac-utm-completion-audit.md pilot restriction; Otragh Issue #286"
+              ],
+              "reason": "Mac pilot must not execute Staging/Production/secret-bearing release workflows until Issue #286 sign-off and PR #302 pin; no Mac release evidence exists."
+            }
+          }
+        }
+      }
+    },
+    {
+      "project_id": "HM-SERVICE-001",
+      "repository": "telar-lab/hossein-mahdavi-services",
+      "manifest": "project-onboarding/current-projects/dama/capability-manifest.json",
+      "workflow_classification": "fixtures/workflows/classification-2026-12-25.json",
+      "hosts": {
+        "msi": {
+          "status": "Partial",
+          "runner": "msi-wsl-hossein-mahdavi-services",
+          "evidence": [
+            "Runner inventory snapshot 2026-12-25T11:44:01Z: msi-wsl-hossein-mahdavi-services id 21 online, labels self-hosted, Linux, X64, linux-ci, msi, hossein-mahdavi-services",
+            "Dama main docs-quality.yml at 2026-12-25 uses runs-on [self-hosted, linux-ci, hossein-mahdavi-services]",
+            "Evaluator 2026-12-25: docs-quality routes to msi-wsl-hossein-mahdavi-services; web-quality reports missing node/npm evidence; browser/backend/release have zero eligible runners"
+          ],
+          "commands": ["python3 scripts/evaluate_runner_capabilities.py --manifest project-onboarding/current-projects/dama/capability-manifest.json --runners fixtures/runners/inventory-2026-12-25.json"],
+          "result": "Docs workflow is configured on shared self-hosted labels and the MSI Dama runner is online, but no passing exact-SHA self-hosted Dama run exists. Application QA, browser/backend Docker+MySQL and release paths are unverified on MSI.",
+          "remaining": [
+            "Run Dama docs-quality on a trusted branch and record an exact-SHA SUCCESS on msi-wsl-hossein-mahdavi-services.",
+            "Add a read-only probe workflow in Dama (project PR, not this mission) to verify node/npm/PHP/Docker/MySQL/Playwright for the Dama runner service identity.",
+            "Owner decision on Dama PR #63/#71 (GitHub-hosted runners during public development / Issue #68) versus company self-hosted-only policy; do not merge or close from this mission.",
+            "No web/browser/backend/production-release workflow is active on main; Dama PR #45 is Draft/DIRTY."
+          ],
+          "jobs": {
+            "docs-quality": {
+              "status": "Partial",
+              "evidence": [
+                "Dama main docs-quality.yml (2026-12-25 snapshot) targets [self-hosted, linux-ci, hossein-mahdavi-services]",
+                "Run 51614680382 Job 159535316299 on 2026-12-24 started on telar-private-ci-dama id 22 (Mac) and was CANCELLED - not an MSI pass"
+              ],
+              "commands": ["python3 scripts/validate_docs.py", "python -m unittest discover -s tests -v"],
+              "result": "Routing configuration and online MSI runner exist; no exact-SHA self-hosted Dama docs run is green yet.",
+              "remaining": [
+                "Capture a trusted-ref Documentation quality run SUCCESS on msi-wsl-hossein-mahdavi-services with run/job ID and SHA."
+              ]
+            },
+            "web-quality": {
+              "status": "Missing",
+              "evidence": ["No web-quality workflow on Dama main as of 2026-12-25 snapshot; PR #63/#71 propose GitHub-hosted ubuntu-24.04 routes"],
+              "reason": "No active MSI web-quality run exists; Dama PR #63/#71 switch to hosted runners (owner decision) and node/npm capability evidence is absent for the MSI Dama runner identity."
+            },
+            "browser-quality": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No browser-quality workflow on main; Playwright browsers are absent on MSI and unverified on Mac (e2e_browser is Blocked)."
+            },
+            "backend-quality": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No backend-quality workflow on main; PHP/Composer/Docker/MySQL not verified for the MSI Dama runner identity."
+            },
+            "production-release": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No production-release workflow or runner authorization exists; production release requires explicit owner approval and a reviewed project workflow."
+            }
+          }
+        },
+        "mac": {
+          "status": "Blocked",
+          "runner": "telar-private-ci-dama",
+          "evidence": [
+            "Runner inventory snapshot 2026-12-25T11:44:01Z: telar-private-ci-dama id 22 offline, labels self-hosted, Linux, X64, linux-ci, hossein-mahdavi-services, hossein-mahdi-services (typo informational label)",
+            "Run 51614680382 Job 159535316299 CANCELLED on telar-private-ci-dama (2026-12-24)"
+          ],
+          "reason": "Mac Dama runner was offline at snapshot, its only run was cancelled, it carries a typo informational label and has no capability_evidence. Mac actions require owner presence and approval.",
+          "jobs": {
+            "docs-quality": {
+              "status": "Blocked",
+              "evidence": ["Run 51614680382 Job 159535316299 CANCELLED on telar-private-ci-dama id 22"],
+              "reason": "Runner offline and no passing run evidence; only a cancelled run."
+            },
+            "web-quality": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No workflow or Mac runner verification."
+            },
+            "browser-quality": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No workflow or Mac browser capability."
+            },
+            "backend-quality": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No workflow or Mac capability evidence."
+            },
+            "production-release": {
+              "status": "Blocked",
+              "evidence": [],
+              "reason": "Mac pilot release paths prohibited; owner approval required."
+            }
+          }
+        }
+      }
+    },
+    {
+      "project_id": "SANIA-ELEVATOR",
+      "repository": "telar-lab/sania-elevator-platform",
+      "manifest": "project-onboarding/current-projects/sania/capability-manifest.json",
+      "workflow_classification": "fixtures/workflows/classification-2026-12-25.json",
+      "hosts": {
+        "msi": {
+          "status": "Partial",
+          "runner": "msi-wsl-sania-elevator-platform",
+          "evidence": [
+            "Run 50778930361 Job 156700036153 SUCCESS (pull_request smoke, 2026-12-21, SHA d4dada282cb55c2c16377ce3c9ce077282a3ab42)",
+            "Run 50778930801 Job 156700047686 SUCCESS (workflow_dispatch smoke, 2026-12-21, same SHA)",
+            "Runner inventory snapshot 2026-12-25T11:44:01Z: msi-wsl-sania-elevator-platform id 2 OFFLINE"
+          ],
+          "commands": ["workflow runner-smoke.yml on [self-hosted, linux-ci, sania-elevator-platform]"],
+          "result": "Private runner smoke passed on 2026-12-21 on the MSI Sania runner. The runner was offline at the 2026-12-25 snapshot, so current availability is not verified. No application gates exist yet (discovery-stage project).",
+          "remaining": [
+            "Reconnect/re-verify msi-wsl-sania-elevator-platform online and rerun smoke before relying on it.",
+            "Register a Mac runner for sania-elevator-platform only after owner approval.",
+            "No project application CI gates are defined yet."
+          ],
+          "jobs": {
+            "runner-smoke": {
+              "status": "Verified",
+              "evidence": ["Run 50778930361 Job 156700036153 SUCCESS on msi-wsl-sania-elevator-platform (2026-12-21); Run 50778930801 Job 156700047686 SUCCESS"],
+              "result": "Smoke passed on MSI Sania runner id 2; runner offline at the 2026-12-25 snapshot (see parent cell)."
+            }
+          }
+        },
+        "mac": {
+          "status": "Missing",
+          "runner": "",
+          "evidence": [],
+          "reason": "No Mac runner registration exists for telar-lab/sania-elevator-platform at the 2026-12-25 snapshot.",
+          "jobs": {
+            "runner-smoke": {
+              "status": "Missing",
+              "evidence": [],
+              "reason": "No Mac runner registration exists for sania-elevator-platform."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "capabilities": {
+      "Verified": 20,
+      "Partial": 5,
+      "Missing": 1,
+      "Blocked": 4,
+      "Not Tested": 4,
+      "Not Applicable": 0
+    }
+  }
+}
