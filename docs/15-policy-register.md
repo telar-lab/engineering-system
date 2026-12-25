@@ -52,7 +52,8 @@
 | Baseline | Decision | Approver / authority | Decision date | Effective date | Scope / exceptions | Next review |
 |---|---|---|---|---|---|---|
 | Shared Engineering System v1.0.0; POL-00–POL-18 | ACCEPTED | Mohammad Goli Talari, Company Owner; approval exercised through explicit delegation to the engineering reviewer in this conversation | 2026-12-12 | 2026-12-12 | Company-wide engineering baseline; project-specific adoption, client contracts and R3 approvals remain distinct | 2027-03-12 |
-| Shared Engineering System v1.0.0; POL-19 (GitHub Usage and CI Budget Control) | ACCEPTED | Mohammad Goli Talari, Company Owner; approval exercised through explicit delegation to the engineering reviewer in the 2026-12-16 conversation | 2026-12-16 | 2026-12-16 | Company-wide GitHub usage and CI budget control; project adoption, required PR gate exceptions and R3 approvals remain distinct | 2027-03-16 |
+| Shared Engineering System v1.0.0; POL-19 v1.0.0 (GitHub Usage and CI Budget Control) | ACCEPTED | Mohammad Goli Talari, Company Owner; approval exercised through explicit delegation to the engineering reviewer in the 2026-12-16 conversation | 2026-12-16 | 2026-12-16 | Company-wide GitHub usage and CI budget control; project adoption, required PR gate exceptions and R3 approvals remain distinct | 2027-03-16 |
+| Shared Engineering System v1.0.0; POL-19 v1.1.0 (GitHub-hosted-only execution) | ACCEPTED | Mohammad Goli Talari, Company Owner; explicit company-wide instruction on 2026-12-25 | 2026-12-25 | 2026-12-25 | All company engineering execution must use GitHub Actions on GitHub-hosted standard runners; former workstation/third-party CI tasks must be migrated or retired; no self-hosted exception | 2027-03-25 |
 
 POL-19 delegation note (2026-12-16): the owner explicitly instructed the engineering reviewer to review and approve whatever required owner approval, and confirmed that the reviewer's approval constitutes the owner's approval. The reviewer reviewed the standard, checklist and project record template and recorded ACCEPTED above. This is a truthful record of delegated approval; it is not a cryptographic signature or legal opinion.
 
@@ -89,3 +90,8 @@ Such actions require exact human approval for the specific action, target, envir
 - Immediate: critical incident, material legal/contract change, material architecture/security change or provider change.
 
 Project-specific SLAs/SLOs, RPO/RTO, legal requirements, provider allowlists and support commitments belong in the relevant Project Profile and contract, not guessed globally.
+
+
+## POL-19 v1.1.0 approval record — 2026-12-25
+
+The Company Owner explicitly directed that all project engineering execution, including tasks previously assigned to Mac, MSI, UTM, WSL, local databases/runners and other CI providers, be completed through GitHub Actions/GitHub-native automation. No local machine or self-hosted runner may remain an execution dependency. This decision is company-wide and applies regardless of repository visibility. Standard GitHub-hosted runners are mandatory; no self-hosted exception path is permitted. Every former workstation task must be migrated into reproducible GitHub Actions or retired with a documented reason. The owner explicitly confirmed that public repository visibility is intentional during the current development period to use GitHub-hosted Actions; agents must not change visibility automatically.
