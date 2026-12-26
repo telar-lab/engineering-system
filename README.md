@@ -45,6 +45,8 @@
 | Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |
 | Company Skills Architecture | [32-company-skills-architecture](docs/32-company-skills-architecture.md) |
 | Skills Lifecycle & Routing | [33-skills-lifecycle-and-routing](docs/33-skills-lifecycle-and-routing.md) |
+| Company Skills Capability & Depth Audit | [35-company-skills-capability-and-depth-audit](docs/35-company-skills-capability-and-depth-audit.md) |
+| Engineering Standards Reference Register | [36-engineering-standards-reference-register](docs/36-engineering-standards-reference-register.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
