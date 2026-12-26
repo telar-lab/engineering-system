@@ -1,6 +1,6 @@
 ---
 name: ai-engineering
-version: 1.0.1
+version: 1.0.2
 description: "Use when designing or evaluating AI models, retrieval, agents, prompts, tool permissions, model integrations, safety, observability, quality or cost controls."
 owner: Product + Technical Lead
 standards: "POL-09; docs/09-ai-engineering.md"
