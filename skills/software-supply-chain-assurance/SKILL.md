@@ -4,7 +4,7 @@ description: "Use when governing software dependencies, SBOMs, build provenance,
 version: 1.0.0
 owner: Security / Platform Engineering Lead
 reviewed: 2026-12-26
-standards: "POL-06; POL-07; POL-18; NIST SSDF SP 800-218; OpenSSF Scorecard"
+standards: "POL-06; POL-07; POL-18; NIST SSDF SP 800-218; SLSA v1.2; OpenSSF Scorecard"
 ---
 # Software Supply Chain Assurance
 
@@ -40,7 +40,7 @@ Dependency inventory; SBOM; provenance/attestation record where supported; signi
 Critical release artifacts have traceable source revision and digest. Dependency updates are reviewable. Known exploitable critical issues are resolved or formally dispositioned by an authorized risk owner. Build permissions are least-privilege.
 
 ## Tooling and automation
-Evaluate package scanners, SBOM generators, provenance/signing and OpenSSF tools. Record exact tool versions and coverage gaps. Confirm current status of supply-chain specifications before adopting them; do not treat retired drafts as normative.
+Evaluate package scanners, SBOM generators, provenance/signing and OpenSSF tools. Record exact tool versions and coverage gaps. Use SLSA v1.2 (Approved/current) as the current reference and treat v1.1 as retired historical material. Verify actual attestation and platform support before claiming any SLSA level.
 
 ## Metrics
 Dependency inventory coverage, critical vulnerability age, remediation time, signed/provenance-covered artifact percentage, stale dependency rate and exception age.
