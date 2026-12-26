@@ -53,3 +53,6 @@ Time to first value, onboarding completion, first response/resolution time by se
 
 ## References and maintenance
 Apply docs/10-project-client-delivery.md, POL-10, POL-11 and incident-management. Review after contract/SLA changes, major incidents or customer journey changes.
+
+## Tooling and verification
+Use approved CRM/ticketing/knowledge-base systems with role-based access, retention and audit history. Link tickets to product defects/incidents without copying unnecessary customer secrets or personal data into engineering systems.
