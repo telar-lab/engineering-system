@@ -74,3 +74,9 @@ Use Figma/prototypes, journey maps, research repositories, usability test record
 
 ## References and maintenance
 Apply POL-15, docs/16-product-design-ux.md, docs/28-product-design-workflow.md, WCAG 2.2 where applicable, and docs/35-company-skills-capability-and-depth-audit.md. Re-review when user roles, business rules, supported locales, device mix or critical journeys change.
+
+## Metrics
+Track critical-task success, completion time, user error/recovery, navigation success, comprehension, abandonment, accessibility defects and design handoff rework. Record method, participant profile and sample limitations for each result.
+
+## References and maintenance
+Apply POL-15, docs/16-product-design-ux.md, docs/28-product-design-workflow.md, WCAG 2.2 where applicable and docs/35-company-skills-capability-and-depth-audit.md. Re-review when user roles, product flows, locale or platform scope changes.
