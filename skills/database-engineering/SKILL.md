@@ -56,3 +56,6 @@ Query latency percentiles, slow-query rate, lock waits, connection saturation, s
 
 ## References and maintenance
 Apply docs/03-architecture.md, docs/04-development.md, docs/07-security-privacy.md and docs/12-controls-evidence.md. Re-review on schema, engine, tenancy, retention, workload or recovery changes.
+
+## Tooling and verification
+Use schema migration tooling, query planners, database observability and synthetic representative datasets. Test migrations on supported engine versions and realistic data volume; inspect locks, rollback feasibility and query plans before acceptance.
