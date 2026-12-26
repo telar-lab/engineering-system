@@ -240,3 +240,8 @@ GitHub-hosted run #51971102611 (run 474) passed on exact PR #42 head 28f73fb9dff
 ## 18. Latest current-candidate exact-head evidence — 2026-12-26
 
 GitHub-hosted run #51971210503 (run 476) passed on exact PR #42 head 2c7cbead143cd26d999fd3bee9051cd14abb2b23: 130 Markdown files; 50 Skills; 50 unique names; 0 structural errors. The current 50-Skill candidate is not owner-approved. The historical approval in docs/26 applies only to source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. Issue #53 now requires specialist review and native-host activation for all 50 current versions.
+
+
+## 19. Supply-chain reference status correction — 2026-12-26
+
+The standards register now identifies SLSA v1.2 as Approved/current and v1.1 as Retired historical material. The software-supply-chain-assurance Skill now points to v1.2 and requires verification of actual attestations/platform support before any level claim. GitHub-hosted run #51971489559 (run 479) passed on exact head 289a41774455cd91fcf68c6e90575138c123157c: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors.
