@@ -30,3 +30,26 @@ Do not invent stakeholder agreement, business rules or regulatory obligations. K
 
 ## Completion criteria
 Requirements are unambiguous enough to design and test, have named sources/owners, include negative and exception cases, and trace to acceptance evidence.
+
+
+## Analysis and traceability method
+- Discover actors, goals, current-state process, exceptions, constraints, data ownership and external dependencies.
+- Model domain concepts, lifecycle states, transitions, events, invariants and permission boundaries.
+- Separate functional requirements, quality attributes, business rules, interface contracts, migration needs and operational requirements.
+- Use uniquely identified requirements with source, owner, priority, rationale, acceptance and verification method.
+- Resolve ambiguity through explicit alternatives and owner decisions; preserve unknowns instead of silently choosing.
+
+## Required artifacts
+Context and process maps; stakeholder/use-case map; domain glossary; state diagrams; data dictionary; functional/NFR catalogue; traceability matrix; decision log; acceptance scenarios.
+
+## Quality gates
+Requirements are atomic, unambiguous, testable, traceable and implementation-neutral where possible. Edge cases, permissions, errors, retries, audit, retention, accessibility and performance are considered. Every unresolved business rule has an owner and due point.
+
+## Failure modes
+Avoid solution bias, conflicting terms, hidden assumptions, untestable adjectives, missing alternate flows, ambiguous status definitions and requirements that encode a UI rather than the underlying business capability.
+
+## Metrics
+Requirement volatility, clarification cycle time, escaped requirement defects, traceability coverage, acceptance rework and unresolved decision age.
+
+## References and maintenance
+Apply docs/02-lifecycle.md, docs/03-architecture.md, docs/05-quality.md, docs/10-project-client-delivery.md and docs/35. Revisit after stakeholder, scope, domain or regulatory changes.
