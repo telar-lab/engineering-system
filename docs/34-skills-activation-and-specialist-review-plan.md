@@ -117,3 +117,15 @@ The earlier 38-row matrix and any prior approval record are historical. The appr
 Native supported-host activation is required for **all 50 current Skill versions**, with at least one positive and one boundary/negative scenario per Skill, plus failure/recovery cases where risk warrants. Specialist review must cover all domains requiring qualified judgment, including Finance/Accounting, Contract/Legal, Privacy/Data Protection, People/Talent, Vendor/Procurement, GRC/Compliance, AI/ML and software supply-chain capabilities as appropriate. Record host/version, exact Skill version/SHA, installation/discovery, trigger evidence, task behavior, limitations and reviewer. If a host cannot be tested within authorized capabilities, record BLOCKED/NOT RUN.
 
 Fresh owner approval must reference the exact 50-Skill snapshot only after the applicable independent reviews and behavioral gates are satisfied. No approval is implied by structural CI or by this plan.
+
+
+## 10. OpenCode candidate-host protocol — 2026-12-26
+
+The first candidate-host test design is recorded in [docs/37-opencode-host-activation-test-protocol.md](37-opencode-host-activation-test-protocol.md). OpenCode is a documented compatibility candidate because its official documentation supports native `SKILL.md` discovery and configurable skill sources. This is documentation-level evidence only; no exact host build has been pinned and no runtime test has run.
+
+The protocol separates:
+- Level A: repository structural validation;
+- Level B: native host discovery and exact Skill-body loading, without model inference where a documented host test seam permits it;
+- Level C: real model selection and instruction-following tests, requiring an authorized inference route.
+
+A mocked provider may test host protocol mechanics only; it must never be reported as model behavior. Level B remains NOT RUN, Level C remains BLOCKED/NOT RUN, and specialist review remains NOT RUN. The current 50-Skill candidate remains unapproved.
