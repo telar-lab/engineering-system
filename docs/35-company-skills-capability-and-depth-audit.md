@@ -1,6 +1,6 @@
 # Company Skills Capability & Depth Audit
 
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** Initial comprehensive audit baseline; capability expansion and Skill deepening in progress  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
@@ -198,3 +198,8 @@ The following are default expectations, tailored by project risk and capability 
 Review the catalogue at least quarterly and immediately after a material policy/standard revision, security incident, recurring product defect, host/runtime change, new product type/jurisdiction/data category, provider contract change or evidence that a Skill is ambiguous, incomplete, duplicated or routinely bypassed.
 
 Record source version, reviewer, exact commit and next review date. Prefer small, traceable updates over unreviewed bulk rewrites.
+
+
+## 11. Structural expert-depth gate — 2026-12-26
+
+The central validator now requires every Skill to expose decision/method, quality gates, failure modes, tooling guidance, metrics and references/maintenance in addition to metadata, inputs, workflow, outputs and guardrails. Exact-head GitHub-hosted run #51970047002 passed on d24f82c6a67f0ccf2cbb83212e6333e2357273c3: 130 Markdown files, 50 Skills, 50 unique names, 0 structural errors. This is a minimum structural contract, not an expert review or proof that the content is complete, accurate or behaviorally effective. The 12 additions remain candidates pending approval and required specialist/host tests.
