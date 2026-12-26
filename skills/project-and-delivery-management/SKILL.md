@@ -55,3 +55,6 @@ Milestone predictability, lead time, blocked time, scope volatility, rework, def
 
 ## References and maintenance
 Apply docs/02-lifecycle.md, docs/10-project-client-delivery.md, docs/12-controls-evidence.md, POL-10 and docs/35. Rebaseline only through documented change control.
+
+## Tooling and verification
+Use approved issue tracking, planning boards, risk registers and project financial records as evidence sources. Automate reminders and status aggregation only when source state is verified; never let a board percentage replace milestone acceptance evidence.
