@@ -53,3 +53,6 @@ Requirement volatility, clarification cycle time, escaped requirement defects, t
 
 ## References and maintenance
 Apply docs/02-lifecycle.md, docs/03-architecture.md, docs/05-quality.md, docs/10-project-client-delivery.md and docs/35. Revisit after stakeholder, scope, domain or regulatory changes.
+
+## Tooling and verification
+Use process modeling, domain diagrams, requirements repositories, schema tools and traceability matrices that preserve stable IDs and review history. Validate models with domain owners and derive test cases from acceptance scenarios rather than treating diagrams as approved truth.
