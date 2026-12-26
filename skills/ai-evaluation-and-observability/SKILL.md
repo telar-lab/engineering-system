@@ -53,3 +53,6 @@ Quality by task class, critical failure rate, evaluator agreement, regression ra
 
 ## References and maintenance
 Apply docs/09-ai-engineering.md, NIST AI RMF/AI 600-1, ISO/IEC 42001 and docs/35. Rebuild datasets when product behavior, user tasks, risk or model capabilities materially change.
+
+## Tooling and verification
+Use a versioned evaluation harness, structured annotation workflow, trace store and dashboard with role-based access and redaction. Verify evaluator version, dataset checksum, model parameters and scoring implementation before comparing runs.
