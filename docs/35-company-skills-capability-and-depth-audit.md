@@ -203,3 +203,8 @@ Record source version, reviewer, exact commit and next review date. Prefer small
 ## 11. Structural expert-depth gate — 2026-12-26
 
 The central validator now requires every Skill to expose decision/method, quality gates, failure modes, tooling guidance, metrics and references/maintenance in addition to metadata, inputs, workflow, outputs and guardrails. Exact-head GitHub-hosted run #51970047002 passed on d24f82c6a67f0ccf2cbb83212e6333e2357273c3: 130 Markdown files, 50 Skills, 50 unique names, 0 structural errors. This is a minimum structural contract, not an expert review or proof that the content is complete, accurate or behaviorally effective. The 12 additions remain candidates pending approval and required specialist/host tests.
+
+
+## 12. Latest exact-head structural evidence — 2026-12-26
+
+GitHub-hosted Documentation Quality run #51970139211 (run 451) passed on exact PR #42 head 522a475f0cf8a823b5741b69f26d026b0ee62ddd: 130 Markdown files passed; 50 Skills discovered; 50 unique names; 0 structural errors. The validator checks required expert-depth section presence but does not judge substantive correctness or prove behavior. Specialist review, native-host activation and owner approval for the 12 additions remain open.
