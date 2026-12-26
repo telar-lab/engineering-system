@@ -61,3 +61,27 @@ Stop and report BLOCKED when repository/branch identity is uncertain, critical r
 
 ## Guardrails
 This Skill grants no permission to alter production, credentials, DNS, billing, access, customer data, payment/SMS providers or public content. Obtain exact human authorization for consequential external actions. Never claim a design, test, review or deployment exists without a verifiable artifact.
+
+
+## Stage-gate quality model
+- Discovery gate: verified user/business problem, roles, constraints, evidence and decision owner.
+- UX gate: journeys, information architecture, critical states, accessibility and research limitations documented.
+- Visual gate: approved product identity, design direction, semantic tokens, responsive/RTL rules and component system.
+- Handoff gate: source frames/prototype, assets, content, interaction states, acceptance criteria and known deviations complete.
+- Implementation gate: frontend implementation maps to approved source and preserves domain behavior.
+- Verification gate: visual, functional, accessibility, responsive and cross-browser evidence exists before handoff/release readiness.
+
+## Orchestration artifacts
+Stage decision log; user/problem brief; UX audit; sitemap/journeys; prototype; design-system specification; design handoff; implementation deviation log; visual QA report and closure record.
+
+## Quality gates
+A stage cannot be marked complete because its file exists; evidence must satisfy its exit criteria. Material unresolved brand, user-task, business-rule or interaction decisions block implementation. Exceptions identify owner, impact, mitigation and expiry.
+
+## Failure modes
+Avoid jumping from vague brief to high-fidelity screens, treating reference websites as permission to copy assets, skipping user validation, building components before interaction states are known and accepting screenshots without testing behavior.
+
+## Metrics
+Stage rework, decision latency, design-to-code deviation, task success, usability defect escape, accessibility issues and time from approved handoff to verified implementation.
+
+## References and maintenance
+Apply POL-15, docs/16-product-design-ux.md, docs/28-product-design-workflow.md, UX/UI, design-system, accessibility, frontend and visual-design-qa Skills. Re-review when the product's user groups, brand, supported locales or platform scope changes.
