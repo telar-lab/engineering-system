@@ -1,0 +1,5 @@
+# Dated Addendum — Tunnel/MCP Runbook (2026-12-26)
+
+**Source context:** prior tunnel/MCP operational evidence; live recheck 2026-12-26 13:40–13:44 UTC.
+
+**Addendum:** Mac LaunchAgent `com.telar.mac-agent-tunnel` keeps a single reverse SSH process (PID 465) with `ServerAliveInterval=30`, `ServerAliveCountMax=3`, `ExitOnForwardFailure=yes`, `ConnectTimeout=10`, `ConnectionAttempts=1`, forwarding Ubuntu `127.0.0.1:18766` to Mac MCP `127.0.0.1:18765`; script waits for SSH reachability and logs supervisor start. Ubuntu health monitor records `tunnel_mcp=UP(http=200)`; a direct plain GET `/` returned HTTP 405 (MCP expects POST). MCP server on Mac is PID 464 (`/usr/local/bin/node server.js`, LaunchAgent KeepAlive/Throttle 10). Readiness before console login is not guaranteed: SSH key is passphrase-protected and unlocked via login keychain; system LaunchDaemon staging requires admin install and a restricted headless key decision. Startup/backoff/duplicate prevention verified from live single-process state and configurations; live tunnel kill/recovery failover **NOT TESTED** (needs approval); iPhone OpenCode Mobile over Wi-Fi/Cellular **NOT TESTED**.

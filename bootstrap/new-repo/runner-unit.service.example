@@ -1,0 +1,25 @@
+# Install as e.g. /etc/systemd/system/actions.runner.telar-lab-<repo>.telar-mac-<repo>.service
+# Under GHU-11: enable/start ONLY after versioned owner-approved activation.
+[Unit]
+Description=GitHub Actions Runner telar-mac-<repo> (repository-scoped, disabled by policy)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ciadmin/actions-runners/telar-mac-<repo>
+ExecStart=/bin/bash /home/ciadmin/actions-runners/telar-mac-<repo>/runsvc.sh
+Environment=HOME=/home/ciadmin
+Environment=USER=ciadmin
+Environment=LOGNAME=ciadmin
+Environment=LANG=C.UTF-8
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+KillMode=process
+KillSignal=SIGTERM
+TimeoutStopSec=300
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
