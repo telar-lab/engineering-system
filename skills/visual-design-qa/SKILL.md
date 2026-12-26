@@ -1,9 +1,9 @@
 ---
 name: visual-design-qa
 description: "Use after frontend implementation when an approved visual source exists, to verify visual fidelity, responsive layouts, RTL, typography, spacing, assets, component states, accessibility and browser screenshots before handoff or release."
-version: 1.0.0
+version: 1.0.1
 owner: Frontend Lead + Quality Engineering
-reviewed: 2026-12-13
+reviewed: 2026-12-26
 standards: "POL-05; POL-15; Product Design Workflow v1.0"
 ---
 # Visual Design QA
