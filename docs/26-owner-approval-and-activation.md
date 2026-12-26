@@ -1,6 +1,6 @@
 # Owner Approval and Engineering System Activation
 
-**Version:** 1.1.0  
+**Version:** 1.1.4  
 **Status:** Policy baseline approved and merged; immutable baseline pinned; project adoption in progress  
 **Decision date:** 2026-12-12
 
@@ -36,7 +36,7 @@ Role assignment does not create equity, employment status, legal signing authori
 
 ## 4. Approval boundaries
 
-The standing delegation covers policy review and routine internal Engineering System documentation changes in the six identified central PRs, provided the exact-head documentation checks pass and the change remains within the documented scope.
+The original standing delegation covered policy review and routine internal Engineering System documentation changes in the six baseline PRs. On 2026-12-12 and in the current continuation, the Company Owner also delegated approval of routine internal Engineering System rules, Skills, validators, documentation and GitHub PR operations when they remain within the approved central scope and exact-head validation gates. The 38-Skill catalogue approval recorded in Section 10 is an exercise of this delegated authority. This extension does not include specialist professional sign-off, public release, project adoption, or any action excluded below.
 
 It does not authorize an agent to independently:
 - deploy to Production or change Production configuration;
@@ -50,7 +50,7 @@ These actions require exact human approval identifying action, target, environme
 
 ## 5. Platform enforcement strategy
 
-The central repository is private and the owner-confirmed plan is GitHub Free. GitHub's published plan matrix makes native branch protection and rulesets unavailable for private repositories on Free. No visibility change or plan upgrade is authorized.
+The Company Owner has explicitly made this repository public and confirmed that public visibility is intentional during the current development period. Do not change repository visibility automatically. Under POL-19 v1.1.0, all engineering execution must use GitHub Actions on GitHub-hosted standard runners; self-hosted and local-machine execution dependencies are prohibited. The central repository's `main` branch currently reports `protected=false`; PR, review and CI rules are manual compensating controls, not technically enforced required checks. No paid plan upgrade or external spend is authorized.
 
 The approved compensating procedure is:
 - Issue → branch → PR for material changes;
@@ -81,15 +81,15 @@ The reviewer is authorized to:
 - merge in dependency order using squash merge where available;
 - retarget the next stacked PR to `main` after its base has merged, re-read mergeability and rerun checks;
 - verify final `main` contents and checks;
-- prepare and publish the central v1.0.0 release/tag after the full chain is merged and validated.
+- prepare release notes and a proposed immutable tag after validation; publishing a public tag/Release still requires exact owner authorization for the target version and SHA under Section 4.
 
-If a PR head changes, its old check evidence is stale and must be rerun. Do not merge a dependent PR before its base. This authority applies only to the six central documentation PRs named above.
+If a PR head changes, its old check evidence is stale and must be rerun. Do not merge a dependent PR before its base. This authority includes the six baseline PRs above and subsequent routine internal Engineering System policy, Skills, validator, documentation and GitHub PR operations when they remain within the Company's approved scope and exact-head validation gates. It does not extend to project/client commitments, Production, payments, external messaging, spending, access/secrets, destructive data operations, legal/contractual commitments or R2/R3 risk acceptance.
 
 ## 7. Activation exit criteria
 
 - [x] POL-00 through POL-18 individually reviewed and accepted in the Policy Register.
 - [x] Company-level decision rights and R2/R3 approval boundaries recorded.
-- [x] GitHub Free private-repository enforcement limitation documented with manual compensating controls.
+- [x] Owner-confirmed public repository visibility and GitHub-hosted-only execution are recorded; current `main` branch protection status is explicitly documented as disabled, with manual compensating controls.
 - [x] PRs #1, #6, #9, #11, #13 and #15 merged in dependency order.
 - [x] Initial policy-baseline main SHA and post-merge documentation CI verified: `66d6cc02784a8145c165dcae26908dd74da2dedc`, run #48958172534 success.
 - [x] Portfolio audit PR #18 merge checkpoint verified: `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`, post-merge Documentation Quality run #48959711439 success.
@@ -115,3 +115,23 @@ The initial portfolio baseline audit is recorded in `docs/adoption/2026-12-12-po
 - **Compliant:** only when the defined audit criteria pass.
 
 These terms are not interchangeable.
+
+## 10. Delegated approval — Company Skills catalogue — 2026-12-26
+
+Under the Company Owner's explicit standing delegation to review and approve routine internal Engineering System rules and engineering decisions (recorded 2026-12-12 and reiterated in the 2026-12-12 continuation), the engineering reviewer exercises delegated approval for the exact central Company Skills catalogue snapshot at commit `a435d05597bfb77045522b9ba528b28422e00ff7`:
+
+- 38 canonical Skill files, each with unique lowercase kebab-case identity, SemVer, accountable owner, standards metadata, reviewed date, inputs, actionable workflow, guardrails and completion criteria.
+- Company Skills Governance v1.2.3; Architecture v1.0.2; Lifecycle & Routing v1.0.2; Validation & Distribution v1.1.11 at the approved source snapshot (v1.1.12 is the evidence/status-only follow-up); cross-document validator and routing matrix.
+- Exact-head GitHub-hosted Documentation Quality run #51961929965 passed on PR head `a435d05597bfb77045522b9ba528b28422e00ff7` (merge ref `ecadd69`): 115 Markdown files passed; 38 Skills discovered; 38 unique names; 0 structural errors.
+
+This approval authorizes the catalogue as a controlled central instruction standard. It does **not** represent independent legal, tax, accounting, privacy or other external specialist sign-off; it does not authorize regulated decisions, external/customer actions, Production operations, release, project adoption or a compliance claim. The Finance, Contract/Legal and Privacy Skills retain explicit referral to qualified specialists for decisions outside team competence. Independent specialist confirmation and supported-host positive/boundary behavior tests remain NOT RUN and are required before behavioral verification, release or host adoption. The operational protocol and evidence template are defined in `docs/34-skills-activation-and-specialist-review-plan.md`.
+
+## 11. PATCH refresh approval — Skills structure and testability — 2026-12-26
+
+Under the same delegated Company Owner authority described in Sections 1, 4 and 10, the engineering reviewer reviewed and approved the refreshed 38-Skill central catalogue snapshot at exact source commit `0dd83ba18dd30004a7c432c6340d87f4210bd6b3` for controlled central instruction use.
+
+The refresh makes no new permission grant and does not widen any Skill's action authority. It contains documentation/structure-only PATCH changes to eight Skills (AI Engineering, Backend Engineering, Database Engineering, DevOps & SRE, Documentation Engineering, Product Management, Release Management and Security Engineering) and Software Architecture. These changes normalize explicit workflow, required-output and guardrail sections; the updated Skills carry PATCH version `1.0.1` and review date `2026-12-26`. The test matrix now contains separate positive and boundary/negative prompts for all 38 Skills, and the structural validator enforces explicit workflow/sequence and guardrails headings plus four-column matrix rows.
+
+Exact-head GitHub-hosted Documentation Quality run #51965981738 passed on commit `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`: 116 Markdown files passed; 38 Skills discovered; 38 unique names; 0 structural errors. This is structural evidence only.
+
+This delegated approval remains limited to controlled central instruction use. It does not substitute for independent finance/accounting, legal or privacy specialist review; does not establish host activation; and does not authorize merge, public release, project adoption, Production actions or compliance claims. Those gates remain separate and open.

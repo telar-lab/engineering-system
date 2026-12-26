@@ -2,7 +2,7 @@
 
 نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
 
-> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 تصویب و در `main` ادغام شده‌اند. مرجع تغییرناپذیر نسخه فعلی: `66d6cc02784a8145c165dcae26908dd74da2dedc`. Tag/Release رسمی GitHub هنوز منتشر نشده؛ پروژه‌ها می‌توانند با Pin کردن همین SHA فرآیند Adoption را آغاز کنند. تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست. افزونه POL-19 (کنترل مصرف گیت‌هاب و بودجه CI) در 2026-12-16 تصویب و مؤثر شد؛ افزونه POL-20 (عملیات مستقل Agentها، مستندات‌محور بودن و بهره‌وری API/Token) در 2026-12-18 تصویب و مؤثر شد؛ جزئیات در Policy Register نسخه 1.5.0.
+> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 تصویب و در `main` ادغام شده‌اند. مرجع تغییرناپذیر نسخه فعلی: `66d6cc02784a8145c165dcae26908dd74da2dedc`. Tag/Release رسمی GitHub هنوز منتشر نشده؛ پروژه‌ها می‌توانند با Pin کردن همین SHA فرآیند Adoption را آغاز کنند. تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست. افزونه POL-19 (کنترل مصرف گیت‌هاب و بودجه CI) در 2026-12-16 تصویب و مؤثر شد؛ نسخه POL-19 v1.1.0 (اجرای صرفاً GitHub-hosted) در 2026-12-25 تصویب و مؤثر شد؛ افزونه POL-20 (عملیات مستقل Agentها، مستندات‌محور بودن و بهره‌وری API/Token) در 2026-12-18 تصویب و مؤثر شد؛ جزئیات در Policy Register نسخه 1.6.0.
 
 ## هدف
 یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
@@ -43,6 +43,10 @@
 | Standards Versioning & Adoption | [25-standards-versioning-and-adoption](docs/25-standards-versioning-and-adoption.md) |
 | GitHub Usage & CI Budget Control | [30-github-usage-and-ci-cost-control](docs/30-github-usage-and-ci-cost-control.md) |
 | Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |
+| Company Skills Architecture | [32-company-skills-architecture](docs/32-company-skills-architecture.md) |
+| Skills Lifecycle & Routing | [33-skills-lifecycle-and-routing](docs/33-skills-lifecycle-and-routing.md) |
+| Company Skills Capability & Depth Audit | [35-company-skills-capability-and-depth-audit](docs/35-company-skills-capability-and-depth-audit.md) |
+| Engineering Standards Reference Register | [36-engineering-standards-reference-register](docs/36-engineering-standards-reference-register.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -88,7 +92,7 @@
 
 
 ## Company Engineering Skills
-The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17-skills-governance.md) and stored under [`skills/`](skills/). Each skill has a `SKILL.md`, semantic version and explicit authority guardrails.
+The proposed 38-Skill company library is governed by [Skill Governance](docs/17-skills-governance.md), organized by [Company Skills Architecture](docs/32-company-skills-architecture.md), indexed in [skills/](skills/README.md), and routed by [Skills Lifecycle & Routing](docs/33-skills-lifecycle-and-routing.md). [Product Design Workflow](docs/28-product-design-workflow.md) defines the design-to-code lifecycle; [Skills Validation & Distribution](docs/29-skills-validation-and-distribution.md) defines structural, specialist, behavioral and host-adoption gates. The canonical library is not automatically activated in every host; consult the lifecycle and exact release evidence before claiming adoption.
 
 ## Project Engineering Profiles
 See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
