@@ -30,3 +30,26 @@ Never invent prices, quotas or savings; use current provider evidence. Do not di
 
 ## Completion criteria
 Optimization is supported by comparable evidence, preserves required quality and controls, and has a named budget owner and monitoring plan.
+
+
+## FinOps and optimization method
+- Establish the cost decision, accountable budget owner, period, currency and authoritative billing/usage sources.
+- Attribute spend by project, environment, service, provider, workload and outcome; distinguish committed, actual, forecast and avoidable cost.
+- Include engineering labor, support burden, licenses, CI, compute, storage, bandwidth, API, model tokens, observability and migration/exit cost.
+- Set quality guardrails before optimization: reliability, security, latency, accessibility, backup and support must not be silently degraded.
+- Prioritize verified waste by annualized value, risk, reversibility and implementation cost; measure before/after.
+
+## Required artifacts
+Cost baseline; unit-cost model; allocation/tagging policy; budget and forecast; optimization backlog; savings evidence; quality guardrail report; vendor/renewal exposure.
+
+## Quality gates
+Every savings claim has source, period, currency, baseline and comparable workload. No paid plan, vendor, account or infrastructure change without approval. Cost reductions cannot remove mandatory controls or transfer hidden toil to users/operators.
+
+## Failure modes
+Avoid comparing different workload periods, treating forecast as actual, ignoring egress/support/exit costs, optimizing only cloud bill, degrading reliability and removing backups/security to save money.
+
+## Metrics
+Cost per active customer/transaction/build/AI task, budget variance, idle-resource spend, utilization, cost-to-serve, unit margin and savings realized vs forecast.
+
+## References and maintenance
+Apply POL-19, POL-20, docs/30-github-usage-and-ci-cost-control.md, docs/31-agent-operating-and-api-efficiency.md and docs/35. Revisit on provider pricing, workload, traffic, model or business-model changes.
