@@ -30,3 +30,26 @@ Do not promise response times, uptime, refunds, remedies or features beyond an a
 
 ## Completion criteria
 Customers have a clear, owned path to first value and issue resolution; service expectations are traceable to approved commitments; escalations and learning are auditable.
+
+
+## Customer lifecycle and service design
+- Map onboarding, first value, recurring use, support, renewal and offboarding by customer segment.
+- Translate signed and approved promises into service processes; distinguish target, best effort and contractual SLA.
+- Define severity by impact, affected users, data/security risk and business criticality.
+- Design support intake to collect only the minimum diagnostic data; provide secure escalation paths for sensitive cases.
+- Feed recurring issues into product, UX, documentation and reliability backlogs with evidence.
+
+## Required artifacts
+Customer journey; onboarding checklist; support taxonomy/severity matrix; SLA/OLA reference; escalation tree; knowledge base; customer health definition; feedback and renewal record.
+
+## Quality gates
+Every support case has an owner, status, next action and appropriate severity. Customer communications contain verified facts and approved commitments. Sensitive data is minimized and access-controlled. Critical incidents route to incident management.
+
+## Failure modes
+Avoid promising uncontracted response times, hiding recurring defects in support tickets, measuring health from vanity usage, asking customers to send secrets and closing cases without confirming resolution.
+
+## Metrics
+Time to first value, onboarding completion, first response/resolution time by severity, reopen rate, customer effort, retention, support contact rate and recurring issue trend.
+
+## References and maintenance
+Apply docs/10-project-client-delivery.md, POL-10, POL-11 and incident-management. Review after contract/SLA changes, major incidents or customer journey changes.
