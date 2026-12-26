@@ -1,9 +1,9 @@
 ---
 name: design-system-engineering
 description: "Use when creating, auditing, documenting or evolving a product-specific design system: brand and semantic color tokens, typography, spacing, grids, breakpoints, component foundations, variants, interaction states, RTL rules or design-to-code token synchronization."
-version: 1.0.0
+version: 1.0.1
 owner: Product Design + Frontend Lead
-reviewed: 2026-12-13
+reviewed: 2026-12-26
 standards: "POL-15; Product Design Workflow v1.0"
 ---
 # Design System Engineering
