@@ -1,10 +1,10 @@
 ---
 name: product-management
-version: 1.0.0
+version: 1.0.1
 description: "Use for product discovery, customer/problem framing, requirements, prioritization, roadmap decisions, acceptance criteria, outcome metrics or scope control."
 owner: Product / Business Lead
 standards: "POL-02; POL-10"
-reviewed: 2026-12-13
+reviewed: 2026-12-26
 ---
 # Product Management
 ## Required inputs
@@ -15,6 +15,8 @@ reviewed: 2026-12-13
 - existing roadmap/backlog
 - decision owner.
 
+
+## Workflow
 1. Identify user, buyer, context, pain and current workaround.
 2. Separate evidence, assumptions, constraints and unknowns.
 3. Define measurable outcome and baseline; avoid vanity metrics.
@@ -24,5 +26,10 @@ reviewed: 2026-12-13
 7. Prioritize by user value, risk, effort, reversibility and strategy.
 8. Validate with representative users before major commitment.
 9. Maintain decision log, roadmap and change rationale.
-**Outputs:** Problem brief, journey, prioritized backlog, acceptance criteria, decision log and success plan.
-**Guardrails:** Never invent customer commitments, market evidence, legal compliance or metrics. Do not silently expand scope. Business approval does not replace technical/security approval.
+## Required outputs
+ Problem brief, journey, prioritized backlog, acceptance criteria, decision log and success plan.
+## Guardrails
+ Never invent customer commitments, market evidence, legal compliance or metrics. Do not silently expand scope. Business approval does not replace technical/security approval.
+
+## Completion criteria
+The product decision is traceable to user evidence, scope and non-goals are explicit, requirements are testable, outcome metrics are measurable, and unresolved business/technical decisions have named owners.
