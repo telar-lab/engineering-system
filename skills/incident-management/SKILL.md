@@ -30,3 +30,27 @@ Do not delete logs, conceal impact, speculate publicly or blame individuals. Do 
 
 ## Completion criteria
 Service status and impact are verified, evidence is preserved, communications are authorized, and corrective actions have owners and measurable closure criteria.
+
+
+## Incident command and response method
+- Classify severity using user impact, data/security risk, revenue/operations impact and service criticality.
+- Assign incident commander, technical lead, communications owner and recorder according to severity.
+- Maintain a timestamped timeline, hypothesis log, action owner and evidence source.
+- Prioritize safe containment and service restoration; preserve logs and forensic evidence.
+- Separate confirmed facts from estimates; use approved channels and authorized spokespersons for customer/public communication.
+- After stabilization, perform blameless causal analysis and track corrective actions to verified completion.
+
+## Required artifacts
+Incident record; severity/impact assessment; timeline; stakeholder/communication log; containment/recovery plan; evidence inventory; postmortem; corrective-action register.
+
+## Quality gates
+Acknowledge and assign ownership; preserve evidence; record customer/data impact with confidence; obtain approval for high-impact remediation; verify restoration; track recurrence prevention. Security incidents trigger security/privacy/legal escalation as applicable.
+
+## Failure modes
+Avoid premature root-cause claims, deleting logs, uncoordinated concurrent changes, risky fixes without rollback, blame-focused postmortems and closing an incident before customer impact and recovery are understood.
+
+## Metrics
+Time to detect, acknowledge, mitigate and recover; affected-user duration; recurrence rate; action completion; alert precision and customer communication accuracy.
+
+## References and maintenance
+Apply docs/08-incident-vulnerability.md, docs/06-release-operations.md, docs/12-controls-evidence.md and relevant security/privacy policies. Review after every material incident and recurring near miss.
