@@ -30,3 +30,26 @@ A prompt is not an authorization boundary. Never let an agent grant itself permi
 
 ## Completion criteria
 Every agent/tool has bounded responsibilities and permissions; runs are auditable and recoverable; safety and performance are evaluated against a simpler baseline.
+
+
+## Orchestration design method
+- Use deterministic code/workflows for predictable rules; use a single agent for bounded reasoning; use multiple agents only when independent work materially improves quality.
+- Define each role's purpose, input/output schema, allowed tools, data access, budget, deadline and stop condition.
+- Keep authorization outside model prompts in tool permissions and host controls; model instructions are not a security boundary.
+- Design checkpoints, durable state, idempotency, cancellation, retry policy and resumability before long-running execution.
+- Ensure reviewer agents receive evidence and can independently challenge the producer rather than repeat its conclusions.
+
+## Required artifacts
+Agent topology; role/tool matrix; input/output schemas; trust/data-flow map; state machine; approval points; timeout/retry/cancellation design; trace/audit schema; evaluation plan and cost budget.
+
+## Quality gates
+Every tool has least privilege and schema validation. External side effects require explicit authorization. State is recoverable and idempotent. Delegation depth and recursion are bounded. Untrusted tool outputs cannot directly trigger privileged actions. Sensitive traces are redacted.
+
+## Failure modes
+Avoid prompt-only permission controls, circular delegation, shared admin credentials, hidden tool side effects, infinite planning loops, duplicate execution and state loss after interruption.
+
+## Metrics
+Task success, handoff quality, tool error rate, unauthorized-call prevention, retry/duplicate rate, completion latency, token/tool cost and human intervention rate.
+
+## References and maintenance
+Apply POL-07, POL-09, POL-20, docs/31-agent-operating-and-api-efficiency.md and NIST AI RMF where relevant. Re-review on tool schema, host, agent role or data-boundary changes.
