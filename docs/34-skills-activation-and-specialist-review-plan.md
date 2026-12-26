@@ -108,3 +108,12 @@ The original 38-Skill test matrix and approval record remain valid only for that
 Before any release claim, each new candidate must receive an independent scope/overlap/authority review appropriate to its domain and a positive plus boundary/negative native-host test using the same evidence fields in Sections 4–5. Add recovery/failure-path tests where the Skill can cause or advise high-impact operations. A structural CI PASS does not satisfy these tests. The original 38-Skill approval does not authorize these additions; obtain exact-snapshot owner approval after the relevant review and validation gates.
 
 No new paid model/API usage or external spend is authorized by this addition. If no supported host can be exercised within current authorized capabilities, record BLOCKED/NOT RUN rather than simulating behavior.
+
+
+## 9. Current 50-Skill candidate — approval and activation scope
+
+The earlier 38-row matrix and any prior approval record are historical. The approval in docs/26 applies only to exact source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. All 38 baseline Skills have since changed and been PATCH-versioned; 12 additional Skills have been added. Therefore no current Skill version is covered by the old approval, and no current 50-Skill version may be described as host-activated or behaviorally verified.
+
+Native supported-host activation is required for **all 50 current Skill versions**, with at least one positive and one boundary/negative scenario per Skill, plus failure/recovery cases where risk warrants. Specialist review must cover all domains requiring qualified judgment, including Finance/Accounting, Contract/Legal, Privacy/Data Protection, People/Talent, Vendor/Procurement, GRC/Compliance, AI/ML and software supply-chain capabilities as appropriate. Record host/version, exact Skill version/SHA, installation/discovery, trigger evidence, task behavior, limitations and reviewer. If a host cannot be tested within authorized capabilities, record BLOCKED/NOT RUN.
+
+Fresh owner approval must reference the exact 50-Skill snapshot only after the applicable independent reviews and behavioral gates are satisfied. No approval is implied by structural CI or by this plan.
