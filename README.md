@@ -2,7 +2,7 @@
 
 نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
 
-> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 تصویب و در `main` ادغام شده‌اند. مرجع تغییرناپذیر نسخه فعلی: `66d6cc02784a8145c165dcae26908dd74da2dedc`. Tag/Release رسمی GitHub هنوز منتشر نشده؛ پروژه‌ها می‌توانند با Pin کردن همین SHA فرآیند Adoption را آغاز کنند. تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست. افزونه POL-19 (کنترل مصرف گیت‌هاب و بودجه CI) در 2026-12-16 تصویب و مؤثر شد؛ جزئیات در Policy Register نسخه 1.4.0.
+> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 تصویب و در `main` ادغام شده‌اند. مرجع تغییرناپذیر نسخه فعلی: `66d6cc02784a8145c165dcae26908dd74da2dedc`. Tag/Release رسمی GitHub هنوز منتشر نشده؛ پروژه‌ها می‌توانند با Pin کردن همین SHA فرآیند Adoption را آغاز کنند. تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست. افزونه POL-19 (کنترل مصرف گیت‌هاب و بودجه CI) در 2026-12-16 تصویب و مؤثر شد؛ افزونه POL-20 (عملیات مستقل Agentها، مستندات‌محور بودن و بهره‌وری API/Token) در 2026-12-18 تصویب و مؤثر شد؛ جزئیات در Policy Register نسخه 1.5.0.
 
 ## هدف
 یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
@@ -42,6 +42,7 @@
 | Project Capability Profiles | [24-project-type-tailoring](docs/24-project-type-tailoring.md) |
 | Standards Versioning & Adoption | [25-standards-versioning-and-adoption](docs/25-standards-versioning-and-adoption.md) |
 | GitHub Usage & CI Budget Control | [30-github-usage-and-ci-cost-control](docs/30-github-usage-and-ci-cost-control.md) |
+| Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -83,7 +84,7 @@
 - [راهنمای مشارکت](CONTRIBUTING.md)
 - Pull Request template: [.github/pull_request_template.md](.github/pull_request_template.md)
 - GitHub Issue templates: [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/engineering-task.md)
-هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های POL-00 تا POL-19 در Policy Register به وضعیت Approved و Effective رسیده‌اند؛ هر تغییر بعدی نیازمند نسخه‌بندی و PR است.
+هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های POL-00 تا POL-20 در Policy Register به وضعیت Approved و Effective رسیده‌اند؛ هر تغییر بعدی نیازمند نسخه‌بندی و PR است.
 
 
 ## Company Engineering Skills
@@ -138,6 +139,8 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 
 ## Engineering System Maintenance
 - [GitHub usage and CI budget control](docs/30-github-usage-and-ci-cost-control.md)
+- [Agent operating and API efficiency](docs/31-agent-operating-and-api-efficiency.md)
+- [Agent Operating Protocol Skill](skills/agent-operating-protocol/SKILL.md)
 
 - [Standards versioning and adoption](docs/25-standards-versioning-and-adoption.md)
 - [Project bootstrap kit](project-bootstrap/README.md)

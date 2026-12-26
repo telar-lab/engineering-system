@@ -116,7 +116,19 @@ The initial portfolio audit in Sections 1–6 remains a dated snapshot. The foll
 
 This update does not close central Issue #3: Dama still needs the authorized R1 end-to-end change, R2 tabletop/sandbox exercise and retrospective. It does not close Issue #16: Sania and the remaining portfolio mapping/adoption work are still outstanding.
 
-## 2026-12-26 dated register reconciliation
+## 10. POL-20 adoption status — 2026-12-18
+
+This live addendum tracks adoption of the central Agent Operating, Documentation-First and API Efficiency Standard. It does not replace the dated audit snapshots above.
+
+- Central Engineering System: POL-20 v1.0.0 recorded APPROVED/EFFECTIVE in Policy Register v1.5.0. Central implementation is in [PR #41](https://github.com/telar-lab/engineering-system/pull/41), open/unmerged at head `aea6ca0ea3a502cee93b321a5674d610f5619d7d`. Documentation Quality run #310 (`50380193630`) failed before runner allocation: job metadata reports `runner_id=0`, empty runner name and `steps=[]`; no validation steps ran. Root cause of runner allocation failure is not verified. No CI PASS is claimed.
+- Dama Gostar / HM-SERVICE-001: local AGENTS, docs index, handoff and event log updated in [PR #58](https://github.com/telar-lab/hossein-mahdavi-services/pull/58), open/unmerged at head `b41973eaafcab62ae3d4a017585eaf8f1f594bd9`. Documentation Quality run #527 (`50380623737`) likewise failed before runner allocation with `runner_id=0` and `steps=[]`; no validation steps ran. Project conformance remains PARTIAL.
+- Sania Elevator: local AGENTS, AI Agent Handoff, README, project status and event log updated in [PR #5](https://github.com/telar-lab/sania-elevator-platform/pull/5), open/unmerged at head `ee65037913e91a2884bfbce81f146d67e0337b70`. No PR workflow runs were returned for this head; no automated validation is claimed. Discovery-only scope and client approval gates remain unchanged.
+- Otragh / OTRAGH-CORE remains PAUSED under explicit owner direction; no repository changes were made as part of this adoption pass.
+- ResearchOS still has no verified canonical company repository mapping; no repository was selected by name similarity and no local repository change was attempted.
+
+Central policy approval is not project adoption. Each local PR requires its own review, valid checks or documented compliant alternative, merge and follow-up conformance evidence. No PR listed here is merged.
+
+## 11. 2026-12-26 dated register reconciliation
 
 Verified live on 2026-12-26 ~13:20–13:50 UTC after a fresh mirror fetch and GitHub API read; historical sections above are preserved unchanged.
 
@@ -128,3 +140,5 @@ Verified live on 2026-12-26 ~13:20–13:50 UTC after a fresh mirror fetch and Gi
 | Sania Elevator | `main` `095e877...` | `docs-quality.yml` hosted `ubuntu-24.04`. Disabled dedicated runners: Mac role ID 22 `telar-mac-sania-elevator-platform`; MSI role ID 2 `msi-wsl-sania-elevator-platform` (offline, `telar-msi`). |
 
 No repository merge, deployment, release, visibility change or workflow reroute occurred during this reconciliation. Full evidence: [2026-12-26 dual-workstation hardening report](operations/2026-12-26-dual-workstation-hardening-and-runner-readiness.md).
+
+Late update (~14:20 UTC): the legacy Hossein (ID 22) and Otragh (ID 21) runner registrations were deleted via the GitHub API; the late evidence addendum records the refreshed runner state.
