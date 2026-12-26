@@ -180,7 +180,7 @@ The conditional specializations commerce-systems-engineering, multi-tenant-saas-
 
 The full disposition of all 38 baseline Skills, proposed additions, depth contract and quality expectations are defined in docs/35-company-skills-capability-and-depth-audit.md. External source editions/status are recorded in docs/36-engineering-standards-reference-register.md.
 
-## 9. Governance status
+## 9. Historical 38-Skill governance status
 
 The original 38-Skill architecture is approved under delegated Company Owner authority for controlled central instruction use at exact source snapshot `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`. PR #42 remains open/Draft and unmerged; therefore the architecture is not yet part of `main`, released, installed or adopted by any project/host. Exact-head GitHub-hosted structural and cross-document validation passed on PR head `75378819ad091dd6e66ea109a0e8d11599a3bb19` (run #51962491431). Independent specialist review and supported-host behavioral tests remain pending. These states must not be conflated.
 
