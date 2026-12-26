@@ -1,9 +1,9 @@
 ---
 name: ai-evaluation-and-observability
 description: "Use when benchmarking or monitoring LLM/agent quality, groundedness, tool use, safety, regressions, latency, reliability or model/prompt changes."
-version: 1.0.0
+version: 1.0.1
 owner: AI Quality / Technical Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-09; POL-05; POL-12"
 ---
 # AI Evaluation & Observability
