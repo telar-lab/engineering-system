@@ -31,3 +31,28 @@ Do not claim tests ran when they did not. Do not hide flaky tests or weaken asse
 
 ## Completion criteria
 Acceptance criteria and risk-based checks are mapped to evidence on the exact commit. Each check is reported as PASS, FAIL, BLOCKED or NOT RUN; defects, limitations and retest outcomes are recorded. Missing CI logs never count as a pass.
+
+
+## Risk-based verification strategy
+- Derive test depth from user harm, financial/data impact, security exposure, change size, reversibility and failure detectability.
+- Map each requirement and critical journey to one or more verification methods and an evidence owner.
+- Select test layers to minimize cost while preserving confidence; avoid duplicating the same assertion at every layer.
+- Include negative, boundary, abuse, accessibility, performance, compatibility, migration and recovery tests when risk requires them.
+
+## Test design and release evidence
+Maintain a test strategy, requirement-to-test traceability, environment matrix, test-data policy, defect register, coverage gaps and exact-SHA result record. Use software-test-automation for automation architecture; use visual-design-qa for approved visual comparisons.
+
+## Quality gates
+Critical requirements have explicit acceptance criteria and evidence. High-risk changes include security and privacy verification, authorization-negative tests and rollback/recovery checks. Test results are tied to the exact source SHA and environment. Flaky or skipped tests are visible and dispositioned. Missing logs, unallocated runners and incomplete evidence are BLOCKED/NOT RUN, never PASS.
+
+## Defect management
+Classify defects by severity, likelihood, exposure, user impact, data integrity, exploitability and workaround. Record reproduction, affected versions, root cause, fix, regression test and retest evidence. Escalate recurring defect patterns into architecture or process improvements.
+
+## Failure modes
+Avoid equating line coverage with quality, relying only on happy paths, using production data in fixtures, asserting implementation details, suppressing flakes, treating mocks as provider verification or allowing a green build to override failed acceptance criteria.
+
+## Metrics
+Defect escape rate, critical journey coverage, flaky-test rate, test feedback time, release-blocking defect age, regression recurrence, escaped security/accessibility issues and verification cost by risk tier.
+
+## References and maintenance
+Apply docs/05-quality.md, docs/12-controls-evidence.md, docs/23-risk-classification-and-lifecycle-gates.md, ISO/IEC 25010:2023, OWASP ASVS 5.0.0 where relevant and the current Skill test-automation guide. Review after incidents, escaped defects, major test-stack changes or changes in risk.
