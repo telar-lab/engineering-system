@@ -1,9 +1,9 @@
 ---
 name: frontend-engineering
 description: "Use for implementing, refactoring or debugging frontend interfaces, responsive pages, forms, dashboards, components, client state, accessibility, performance and design-system integration. Material visual changes require an inspected codebase and approved UX/UI handoff."
-version: 1.1.0
+version: 1.1.1
 owner: Frontend Lead
-reviewed: 2026-12-13
+reviewed: 2026-12-26
 standards: "POL-04; POL-05; POL-15"
 ---
 # Frontend Engineering
