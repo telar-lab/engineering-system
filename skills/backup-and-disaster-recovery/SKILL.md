@@ -1,9 +1,9 @@
 ---
 name: backup-and-disaster-recovery
 description: "Use when defining or testing backup, restore, business continuity, disaster recovery, data-loss tolerance or recovery-time objectives."
-version: 1.0.0
+version: 1.0.1
 owner: Platform / Data Operations Owner
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-06; POL-07; POL-12"
 ---
 # Backup & Disaster Recovery
