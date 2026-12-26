@@ -269,3 +269,12 @@ The validator now checks, in addition to the prior metadata/workflow/output/guar
 - GitHub-hosted Documentation Quality run #51970245617 (run 452) passed on this exact head.
 - 130 Markdown files passed; 50 Skills discovered; 50 unique names; 0 structural errors.
 - This confirms the latest documentation, audit and event-log updates. The validator's scope is structural only; specialist reviews and supported-host behavior remain unverified.
+
+
+## 23. Baseline Skill version hygiene — 2026-12-26
+
+All 38 Skills in the original baseline were substantively deepened under the expert-depth contract. Each baseline Skill received a PATCH version increment and reviewed date 2026-12-26. The 12 newly introduced candidate Skills remain at initial version 1.0.0 in this Draft proposal. These version changes do not constitute release or approval.
+
+- Exact PR #42 head: 10f5754f55e441bf98494feb9dc5b755e5c79358.
+- GitHub-hosted Documentation Quality run #51970614544 (run 469) passed: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors.
+- Behavioral activation, specialist review and owner approval of the expanded catalogue remain separate gates.
