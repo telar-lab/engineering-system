@@ -235,3 +235,8 @@ Issue #53 now tracks these specialist and host gates for all 50 current versions
 ## 17. Exact-head validation after approval-scope correction — 2026-12-26
 
 GitHub-hosted run #51971102611 (run 474) passed on exact PR #42 head 28f73fb9dff50abc06a7e70f7b75d68c14692408: 130 Markdown files, 50 Skills, 50 unique names, 0 structural errors. The current 50-Skill candidate remains unapproved; the prior approval applies only to exact historical snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3.
+
+
+## 18. Latest current-candidate exact-head evidence — 2026-12-26
+
+GitHub-hosted run #51971210503 (run 476) passed on exact PR #42 head 2c7cbead143cd26d999fd3bee9051cd14abb2b23: 130 Markdown files; 50 Skills; 50 unique names; 0 structural errors. The current 50-Skill candidate is not owner-approved. The historical approval in docs/26 applies only to source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. Issue #53 now requires specialist review and native-host activation for all 50 current versions.
