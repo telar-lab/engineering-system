@@ -30,3 +30,25 @@ Automated zero-violation scans do not prove conformance. Do not claim legal comp
 
 ## Completion criteria
 Critical journeys have documented keyboard, semantic, contrast, reflow and assistive-technology checks; defects and untested combinations are explicit.
+
+
+## Conformance and evaluation method
+- Confirm applicable target (e.g. WCAG 2.2 A/AA/AAA) with the authorized product/customer owner; do not infer a legal target.
+- Build an accessibility test matrix for critical journeys, supported browsers/devices, input modalities and representative assistive technologies.
+- Combine automated scanning with manual keyboard, screen-reader, zoom/reflow, contrast, focus, forms, dynamic updates and cognitive-usability review.
+- Record exceptions with affected task, user impact, rationale, mitigation, owner, expiry and retest date.
+
+## Required artifacts
+Accessibility target; component/journey audit; assistive-technology matrix; automated/manual findings; defect severity; remediation evidence; exception register and accessibility statement inputs.
+
+## Quality gates
+Critical tasks work without a mouse. Focus is visible, logical and restored appropriately. Names/roles/values and announcements are meaningful. Text and non-text contrast meet the selected target. Zoom/reflow, touch targets, motion preferences, forms and error recovery are verified. No claim is based only on an automated scan.
+
+## Failure modes
+Avoid inaccessible custom widgets, color-only status, keyboard traps, focus loss, inaccessible validation, missing language metadata, motion without preference handling and RTL mirroring that breaks meaning.
+
+## Metrics
+Critical journey conformance, unresolved blocker count, keyboard task success, screen-reader defect rate, accessibility regression rate and time to remediate.
+
+## References and maintenance
+Use WCAG 2.2 and W3C Understanding/Techniques, POL-15 and docs/16-product-design-ux.md. Re-review on new components, design system, locale, browser or assistive-technology support changes.
