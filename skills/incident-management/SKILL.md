@@ -1,9 +1,9 @@
 ---
 name: incident-management
 description: "Use when responding to production/service incidents, outages, security events, data integrity issues, customer-impacting degradation or post-incident learning."
-version: 1.0.0
+version: 1.0.1
 owner: Incident Commander / Operations Owner
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-06; POL-07; POL-08; POL-12"
 ---
 # Incident Management
