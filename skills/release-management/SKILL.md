@@ -1,6 +1,6 @@
 ---
 name: release-management
-version: 1.0.1
+version: 1.0.2
 description: "Use when preparing, approving, executing or reviewing a release, rollout, rollback, deployment readiness, release notes or handoff."
 owner: Technical Lead + Authorized System Owner
 standards: "POL-06"
