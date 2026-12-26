@@ -278,3 +278,12 @@ All 38 Skills in the original baseline were substantively deepened under the exp
 - Exact PR #42 head: 10f5754f55e441bf98494feb9dc5b755e5c79358.
 - GitHub-hosted Documentation Quality run #51970614544 (run 469) passed: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors.
 - Behavioral activation, specialist review and owner approval of the expanded catalogue remain separate gates.
+
+
+## 24. Latest version-refresh exact-head validation — 2026-12-26
+
+- Exact PR #42 head: a28dca55c2d1573aedb26c61603897d2a0f9983f; base main: 584fd058583c9cb16449302694009cc468d05386.
+- GitHub-hosted Documentation Quality run #51970688040 (run 470) passed on this exact head.
+- 130 Markdown files passed; 50 Skills discovered; 50 unique names; 0 structural errors.
+- The 38 baseline Skills have patch-version increments and current reviewed dates. The 12 additions remain initial candidate Skills, not covered by the original approval.
+- This is structural validation only; host behavior, specialist approval, release and adoption remain open.
