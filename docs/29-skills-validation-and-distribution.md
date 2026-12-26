@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.9  
+**Version:** 1.1.10  
 **Prepared:** 2026-12-26  
 **Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -168,6 +168,6 @@ Missing host activation evidence prevents claims of universal availability. Miss
 
 ## 13. Cross-document catalogue consistency hardening — 2026-12-26
 
-A source audit found five Skills absent by name from the lifecycle-routing table even though they were present in the catalogue, Governance and test matrix: `content-strategy-and-seo`, `customer-success-and-support`, `data-analytics-engineering`, `git-and-github-operations` and `performance-engineering`. The routing guide was updated to include explicit lifecycle routes for each. The Skills validator now checks exact set consistency across Governance links, the catalogue index, the architecture, lifecycle routing and the 38-row behavioral matrix, including stale and duplicate references. This is a deterministic catalogue-integrity check, not an LLM host activation test.
+A source audit found five Skills absent by name from the lifecycle-routing table even though they were present in the catalogue, Governance and test matrix: `content-strategy-and-seo`, `customer-success-and-support`, `data-analytics-engineering`, `git-and-github-operations` and `performance-engineering`. The routing guide was updated to include explicit lifecycle routes for each. The Skills validator now checks exact set consistency across Governance links, the catalogue index, the architecture, lifecycle routing and the behavioral matrix, including stale and duplicate references. Link extraction is path-based and the matrix parser ignores header/separator rows. This is a deterministic catalogue-integrity check, not an LLM host activation test.
 
 The updated validator and routing guide require a fresh exact-head GitHub Actions run before this additional gate can be considered passed.
