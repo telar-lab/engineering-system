@@ -57,3 +57,6 @@ Model and data provenance are reproducible; independent evaluation supports the 
 
 ## References and maintenance
 Apply NIST AI RMF 1.0, NIST AI 600-1, ISO/IEC 42001, docs/09-ai-engineering.md, docs/07-security-privacy.md and the standards register. Re-review when model family, training data, deployment risk, jurisdiction or evaluation method changes.
+
+
+For LLM/generative-AI threat enumeration, also consult the current OWASP GenAI LLM Top 10 2026 release (https://github.com/GenAI-Security-Project/GenAI-LLM-Top10). Treat it as awareness guidance and translate applicable risks into product-specific controls and tests; it is not a certification.
