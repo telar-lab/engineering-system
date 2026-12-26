@@ -53,3 +53,6 @@ Backup success/failure, restore test pass rate, measured RPO/RTO, backup age, da
 
 ## References and maintenance
 Apply docs/06-release-operations.md, docs/07-security-privacy.md, docs/12-controls-evidence.md and the current provider's official backup/restore guidance. Re-test after schema, provider, key, retention or architecture changes.
+
+## Tooling and verification
+Use provider-native backup APIs, integrity checks, encryption/key-management controls and isolated restore environments. Verify backup timestamps, checksums, consistency and restore dependencies; do not rely only on a provider dashboard's green status.
