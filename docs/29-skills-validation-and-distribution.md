@@ -314,3 +314,13 @@ The delegated approval in docs/26 applies only to historical source snapshot 0dd
 - 130 Markdown files passed; 50 Skills discovered; 50 unique names; 0 structural errors.
 - The current 50-Skill candidate is not owner-approved. Historical approval in docs/26 applies only to exact snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. Issue #53 now tracks specialist and native-host activation for all 50 current versions.
 - Structural CI does not satisfy behavioral, specialist or owner-approval gates.
+
+
+## 28. Latest exact-head validation — current 50-Skill candidate — 2026-12-26
+
+- Exact PR #42 head: 2c7cbead143cd26d999fd3bee9051cd14abb2b23; base main: 584fd058583c9cb16449302694009cc468d05386.
+- GitHub-hosted Documentation Quality run #51971210503 (run 476) passed on this exact head.
+- Documentation validation: 130 Markdown files passed. Skills validation: 50 discovered, 50 unique, 0 structural errors.
+- The current 50-Skill candidate is not owner-approved. Historical approval in docs/26 applies only to exact snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3.
+- Issue #53 now tracks independent specialist review and native-host activation for all 50 current versions. Issue #54 tracks capability/depth modernization.
+- Structural CI does not satisfy host behavior, specialist review, fresh owner approval, merge, release or project adoption.
