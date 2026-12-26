@@ -53,3 +53,6 @@ Do not create accounts, incur spend, change organization access, provision produ
 
 ## Completion criteria
 A platform capability is documented, versioned, secure, supportable, measured and adopted through explicit project evidence; no platform-wide reliability claim is inferred from a successful template build.
+
+## References and maintenance
+Apply POL-19, POL-20, docs/06-release-operations.md, docs/18-branch-protection-and-merge-policy.md, docs/30-github-usage-and-ci-cost-control.md and docs/35-company-skills-capability-and-depth-audit.md. Re-review when execution policy, hosting provider, identity model or platform service catalogue changes.
