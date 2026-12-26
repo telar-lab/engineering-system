@@ -54,3 +54,6 @@ Do not use data without verified rights and approved purpose. High-impact or reg
 
 ## Completion criteria
 Model and data provenance are reproducible; independent evaluation supports the intended use; deployment is monitored and reversible; ownership, limits and retraining controls are documented.
+
+## References and maintenance
+Apply NIST AI RMF 1.0, NIST AI 600-1, ISO/IEC 42001, docs/09-ai-engineering.md, docs/07-security-privacy.md and the standards register. Re-review when model family, training data, deployment risk, jurisdiction or evaluation method changes.
