@@ -128,11 +128,11 @@ def main() -> int:
     routing = read_catalogue_doc(routing_path)
     validation = read_catalogue_doc(validation_path)
 
-    governance_links = re.findall(r"\\.\\./skills/([a-z0-9-]+)/SKILL\\.md", governance)
-    index_links = re.findall(r"\\]\\(([a-z0-9-]+)/SKILL\\.md\\)", index)
+    governance_links = re.findall(r"\.\./skills/([a-z0-9-]+)/SKILL\.md", governance)
+    index_links = re.findall(r"\]\(([a-z0-9-]+)/SKILL\.md\)", index)
     matrix_section = validation.split("## 3. Catalogue behavioral test matrix", 1)
     matrix_body = matrix_section[1].split("## 4.", 1)[0] if len(matrix_section) == 2 else ""
-    matrix_names = re.findall(r"^\\|\\s*([a-z0-9-]+)\\s*\\|", matrix_body, re.MULTILINE)
+    matrix_names = re.findall(r"^\|\s*([a-z0-9-]+)\s*\|", matrix_body, re.MULTILINE)
 
     for label, path, linked_names in (
         ("Governance", governance_path, governance_links),
