@@ -57,3 +57,6 @@ Obligations with assigned owners, overdue notices, unapproved scope changes, ren
 
 ## References and maintenance
 Apply docs/10-project-client-delivery.md, POL-02 and POL-10. Preserve confidentiality and privilege. Qualified counsel must review legal interpretation, enforceability, dispute, liability and jurisdiction-specific questions.
+
+## Tooling and verification
+Use a controlled contract repository, version comparison, obligation tracker and approval workflow with access logging. Verify the executed copy and amendment chain before relying on a clause; automated extraction is only a navigation aid, not legal interpretation.
