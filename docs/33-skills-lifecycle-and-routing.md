@@ -1,6 +1,6 @@
 # Skills Lifecycle, Selection & Routing
 
-**Version:** 1.0.2  
+**Version:** 1.1.0  
 **Status:** Approved routing guide v1.0.2 under delegated owner authority; supported-host behavioral verification remains pending  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
@@ -140,3 +140,23 @@ Review each Skill for:
 ## 9. Completion rule
 
 A task is complete only when its relevant Skills and project gates have been applied or justified as not applicable; evidence is recorded; limitations and approvals are explicit; and the project handoff is updated. The existence of this guide does not mean any project or host has adopted it.
+
+
+## 10. Expanded specialist routes
+
+| Capability / task | Primary route | Supporting routes |
+|---|---|---|
+| Data ingestion, transformation and pipelines | data-engineering | database-engineering, data-analytics-engineering, security-engineering, observability-engineering |
+| Developer platform, IaC and golden paths | platform-engineering | devops-sre, security-engineering, cost-and-resource-optimization, software-supply-chain-assurance |
+| Telemetry, SLOs, dashboards and alerts | observability-engineering | devops-sre, incident-management, performance-engineering, privacy-and-data-governance |
+| Automated test architecture and CI test systems | software-test-automation | quality-engineering, frontend-engineering, backend-engineering, visual-design-qa |
+| Multilingual, regional or RTL/LTR product work | localization-and-internationalization | ux-ui-engineering, ux-writing-and-content-design, frontend-engineering, accessibility-engineering, content-strategy-and-seo |
+| A/B tests, feature flags and conversion experiments | product-experimentation-and-optimization | product-management, data-analytics-engineering, marketing-and-growth, privacy-and-data-governance |
+| Interface copy, onboarding and error/empty states | ux-writing-and-content-design | ux-ui-engineering, product-management, localization-and-internationalization, accessibility-engineering |
+| Custom ML model lifecycle | ml-engineering-and-mlops | ai-engineering, ai-evaluation-and-observability, data-engineering, security-engineering, cost-and-resource-optimization |
+| Dependency, SBOM and artifact provenance assurance | software-supply-chain-assurance | security-engineering, platform-engineering, git-and-github-operations, release-management |
+| Hiring, role design and team capability | people-and-talent-operations | business-strategy-and-market-intelligence, project-and-delivery-management, contract-and-legal-operations |
+| Supplier evaluation and procurement lifecycle | vendor-and-procurement-management | finance-and-commercial-operations, contract-and-legal-operations, security-engineering, privacy-and-data-governance |
+| Control mapping, risk and audit evidence | governance-risk-and-compliance-operations | security-engineering, privacy-and-data-governance, documentation-engineering, contract-and-legal-operations |
+
+For every route, the agent must first load agent-operating-protocol, then the primary Skill and only the specialists needed for the actual scope. These 12 additions remain candidates until exact-snapshot approval and required verification gates are complete.
