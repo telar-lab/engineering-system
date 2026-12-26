@@ -1,9 +1,9 @@
 ---
 name: finance-and-commercial-operations
 description: "Use for company and project financial operations: budgets, cash-flow visibility, cost allocation, project margins, pricing support, invoicing, receivables, reconciliation and financial reporting."
-version: 1.0.0
+version: 1.0.1
 owner: Finance / Commercial Operations Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-02; POL-10; POL-19; docs/10-project-client-delivery.md"
 ---
 # Finance & Commercial Operations
