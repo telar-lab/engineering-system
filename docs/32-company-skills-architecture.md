@@ -116,14 +116,19 @@ The catalogue intentionally does not create separate Skills for every technology
 
 Every Skill must contain:
 - Valid YAML frontmatter: stable `name`, trigger-oriented `description`, SemVer `version`, accountable role `owner`, ISO `reviewed` date and relevant `standards`.
-- Purpose and scope, including what it does not own where overlap is likely.
-- Required inputs and prerequisites.
-- Ordered, actionable workflow.
-- Required outputs and observable completion criteria.
-- Guardrails, stop/escalation conditions and explicit authority boundaries.
-- Named dependencies and sequence where it orchestrates or depends on other Skills.
-- References/templates/scripts only when needed; links must resolve.
+- Purpose and scope, including explicit non-ownership boundaries.
+- Required inputs, prerequisites, source-of-truth and permission assumptions.
+- Decision framework, trade-offs and when to choose a simpler alternative.
+- Ordered, actionable workflow with expected results and stop conditions.
+- Named artifacts, outputs and observable completion criteria.
+- Measurable quality gates and failure/recovery handling.
+- Tool/automation selection guidance, safe usage and verification.
+- Security, privacy, data handling and human-authority boundaries.
+- Metrics, references with exact edition/status, maintenance triggers and test scenarios.
+- Named dependencies and routing sequence where it orchestrates or depends on other Skills.
 - Version/change history in the central catalogue release record.
+
+The full Skill Quality Contract and maturity model are maintained in docs/35-company-skills-capability-and-depth-audit.md.
 
 Skills must not embed secrets, customer-specific confidential data, unverified provider instructions or claims of universal host activation.
 
