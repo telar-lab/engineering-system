@@ -28,7 +28,7 @@ The dependency-free Skills validator checks:
 - main heading, required inputs/entry conditions, a clearly labelled workflow/sequence section and actionable steps;
 - a clearly labelled guardrails section and required outputs/completion criteria;
 - resolvable relative Markdown links;
-- cross-document consistency: each Skill is linked exactly once from Governance and the catalogue index, appears in the company architecture and lifecycle routing, and has exactly one behavioral test-matrix row.
+- cross-document consistency: each Skill is linked exactly once from Governance and the catalogue index, appears in the company architecture and lifecycle routing, and has exactly one behavioral test-matrix row with four non-empty columns (positive prompt, boundary/negative prompt and expected behavior).
 
 The documentation validator checks Markdown local links, final newlines and whitespace. These are structural checks, not a complete YAML parser, semantic review, security audit, design review or host behavior test. Do not weaken checks to make a workflow green.
 
