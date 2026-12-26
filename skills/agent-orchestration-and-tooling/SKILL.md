@@ -1,9 +1,9 @@
 ---
 name: agent-orchestration-and-tooling
 description: "Use when designing multi-agent systems, tool-calling workflows, MCP integrations, planning/execution loops, delegation, memory or human-in-the-loop controls."
-version: 1.0.0
+version: 1.0.1
 owner: AI Platform / Technical Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-09; POL-07; POL-20"
 ---
 # Agent Orchestration & Tooling
