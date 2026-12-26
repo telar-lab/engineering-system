@@ -55,3 +55,6 @@ Never run destructive or load-intensive tests against production without explici
 
 ## Completion criteria
 Test architecture and evidence map exist; critical suites run reliably on the exact candidate SHA in the permitted CI environment; failures are actionable and no critical tests are silently skipped.
+
+## References and maintenance
+Apply docs/05-quality.md, docs/12-controls-evidence.md, docs/23-risk-classification-and-lifecycle-gates.md, POL-19, NIST SSDF SP 800-218 v1.1 and WCAG 2.2 where relevant. Re-review after test framework, browser, CI policy or risk-profile changes.
