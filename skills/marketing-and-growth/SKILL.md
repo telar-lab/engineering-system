@@ -53,3 +53,6 @@ Qualified acquisition cost, conversion by funnel stage, lead quality, activation
 
 ## References and maintenance
 Apply POL-02, POL-10, POL-11, content-strategy-and-seo and product-experimentation-and-optimization. Review after market/offer changes, channel policy updates or material campaign performance shifts.
+
+## Tooling and verification
+Use approved analytics, campaign, CRM, content and advertising platforms with verified access and spend limits. Verify tracking, audience, destination and creative before launch; reconcile campaign costs to invoices and outcomes before ROI claims.
