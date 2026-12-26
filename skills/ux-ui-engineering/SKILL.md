@@ -1,9 +1,9 @@
 ---
 name: ux-ui-engineering
 description: "Use for user research synthesis, UX audits, user journeys, information architecture, navigation, wireframes, interaction design, responsive behavior, RTL, accessibility and design handoff. Do not use for implementation-only coding; route implementation to frontend-engineering."
-version: 1.1.0
+version: 1.1.1
 owner: Product + Design
-reviewed: 2026-12-13
+reviewed: 2026-12-26
 standards: "POL-15; Product Design Workflow v1.0"
 ---
 # UX/UI Engineering
