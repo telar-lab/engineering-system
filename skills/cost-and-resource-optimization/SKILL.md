@@ -1,9 +1,9 @@
 ---
 name: cost-and-resource-optimization
 description: "Use when measuring or reducing infrastructure, cloud, model, API, CI, storage, vendor or engineering resource costs without degrading required quality."
-version: 1.0.0
+version: 1.0.1
 owner: Technical Lead / Business Operations
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-19; POL-20; POL-06; POL-09"
 ---
 # Cost & Resource Optimization
