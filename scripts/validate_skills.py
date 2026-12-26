@@ -101,6 +101,20 @@ def main() -> int:
         if not re.search(r"(required outputs|completion criteria|definition of .*completion|acceptance|\*\*outputs\*\*)", body, re.IGNORECASE):
             fail(path, "outputs or completion/acceptance criteria are missing")
 
+        # Expert-depth contract: structural presence is still not specialist approval,
+        # but every Skill must expose the core operational decision and evidence layers.
+        depth_checks = (
+            ("decision framework/method", r"^## .*?(framework|method|strategy|protocol|governance|decision|design|architecture|control|lifecycle|pipeline|evidence|analysis|diagnosis|quality|risk|retrieval|comparison|research|verification)", re.IGNORECASE | re.MULTILINE),
+            ("quality gates", r"^## .*?(quality gates|stage gates|quality model)", re.IGNORECASE | re.MULTILINE),
+            ("failure modes", r"^## .*?failure modes", re.IGNORECASE | re.MULTILINE),
+            ("tooling guidance", r"^## .*?(tooling|tools|api, token and resource discipline)", re.IGNORECASE | re.MULTILINE),
+            ("metrics", r"^## .*?(metrics|tooling and metrics)", re.IGNORECASE | re.MULTILINE),
+            ("references and maintenance", r"^## .*?references", re.IGNORECASE | re.MULTILINE),
+        )
+        for label, pattern, flags in depth_checks:
+            if not re.search(pattern, body, flags):
+                fail(path, f"expert-depth section is missing: {label}")
+
         for target in LINK_RE.findall(body):
             target = target.strip().split("#", 1)[0]
             if not target or target.startswith(("http://", "https://", "mailto:", "#")):
