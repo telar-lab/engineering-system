@@ -53,3 +53,6 @@ Do not make or communicate hiring, termination, salary, contract or disciplinary
 
 ## Completion criteria
 Roles and responsibilities are clear, capability gaps and capacity risks are visible, onboarding and continuity are documented, and sensitive people decisions remain with authorized humans.
+
+## References and maintenance
+Apply company governance, POL-02, POL-10, POL-11 and docs/35-company-skills-capability-and-depth-audit.md. Jurisdiction-specific employment, compensation, privacy and contractor questions require qualified human review. Re-review when company structure, hiring model or applicable jurisdiction changes.
