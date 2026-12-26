@@ -1,9 +1,9 @@
 ---
 name: accessibility-engineering
 description: "Use when auditing or implementing accessibility for web/mobile interfaces, assistive technology, keyboard interaction, semantic structure, contrast, forms or inclusive interaction."
-version: 1.0.0
+version: 1.0.1
 owner: UX / Frontend / Quality Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-05; POL-15"
 ---
 # Accessibility Engineering
