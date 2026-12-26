@@ -30,3 +30,26 @@ Never assume a sandbox is production-equivalent. Never log tokens, payment data 
 
 ## Completion criteria
 The integration is contract-tested for success and failure paths, secrets are externalized, side effects are controlled and auditable, and provider limitations are documented.
+
+
+## Contract and resilience design
+- Prefer contract-first schemas with explicit compatibility and deprecation policy.
+- Define authentication, authorization, scopes, secret ownership, signature verification and replay defense per provider.
+- Specify timeout, retry, backoff, rate-limit, circuit-breaker and dead-letter behavior; retries must be idempotent.
+- Define event identity, ordering, deduplication, reconciliation and recovery for asynchronous webhooks.
+- Separate sandbox validation from production credentials and live side effects.
+
+## Required artifacts
+Provider capability/limit inventory; API contract and version; data-flow/security map; secret ownership; webhook state machine; idempotency/retry strategy; contract tests; reconciliation and provider-outage runbook.
+
+## Quality gates
+No integration is complete without verified current provider docs, least-privilege credentials, schema validation, signature checks where supported, duplicate/replay handling, timeout/error semantics, observability and sandbox tests. Real payment, SMS, email or account mutations require separate exact approval.
+
+## Failure modes
+Watch for webhook spoofing, replay, out-of-order events, duplicate charges/messages, hidden provider retries, API version drift, token leakage, rate-limit storms and unhandled provider outages.
+
+## Metrics
+Provider success/error rate, latency, retry and deduplication rate, webhook processing lag, reconciliation mismatch, quota consumption and incident frequency.
+
+## References and maintenance
+Use provider's current official API docs and changelog as the primary contract; apply docs/07-security-privacy.md, docs/05-quality.md and the standards register. Re-verify after provider version, authentication, pricing or webhook changes.
