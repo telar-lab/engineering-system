@@ -112,12 +112,12 @@ No state is inferred from another. Merge is not release; project copy is not act
 - Review quarterly and after material changes to policy, host discovery, provider contracts, models/tools, security or delivery workflows.
 - Project installations pin an immutable source and record local changes; do not silently drift.
 
-## 7. Current proposal checkpoint — 2026-12-19
+## 7. Historical proposal checkpoint — 2026-12-19
 
 - Earlier central Skills work proposed a 15-Skill library in PR #27; Notion records show that PR remained Draft/open/unmerged and host activation tests were NOT RUN as of the last documented checkpoint.
-- The current POL-20 workstream was branched from `docs/pol-20-agent-api-efficiency` and reconciles the earlier design/validation work rather than assuming the old PR is merged.
-- This branch proposes 38 Skills, a capability architecture, lifecycle/routing guide, validation matrix, structural validator and a Documentation Quality workflow step.
-- No Skill in this branch is yet Approved, Merged, Released, Adopted or Behaviorally Verified.
+- At that historical checkpoint, the POL-20 workstream was branched from `docs/pol-20-agent-api-efficiency` and reconciles the earlier design/validation work rather than assuming the old PR is merged.
+- That branch proposed 38 Skills, a capability architecture, lifecycle/routing guide, validation matrix, structural validator and a Documentation Quality workflow step.
+- At that historical checkpoint, no Skill in the branch was yet Approved, Merged, Released, Adopted or Behaviorally Verified.
 - Structural validation, full documentation validation, exact-head hosted CI, specialist review and host activation evidence must be reported separately.
 - If a hosted runner fails before steps execute, status is BLOCKED / NOT VERIFIED—not a content failure and not a PASS. Local validation may prove only the commands actually executed.
 
@@ -136,7 +136,7 @@ The workstream may be declared **centrally released** only when:
 
 Missing host activation evidence prevents claims of universal availability. Missing runner execution prevents claims of hosted CI PASS. No stage may be silently waived.
 
-## 9. Latest consolidated checkpoint — 2026-12-19
+## 9. Historical consolidated checkpoint — 2026-12-19
 
 - Current proposal: **38 Skills**; Governance v1.2.3, architecture v1.0.2, routing v1.0.1 and this validation standard v1.1.2.
 - Source-read structural audit: 35 existing Skills plus 3 new business/privacy Skills passed the required metadata, input, workflow, guardrail and output checks (38/38). This is a source-read audit, not a local execution of the Python script.
@@ -147,7 +147,7 @@ Missing host activation evidence prevents claims of universal availability. Miss
 - The central Otragh self-hosted runner is repository-scoped and not authorized for this repository. Do not route central Skill validation to it. The MSI workstation is not yet verified as an approved central CI runner.
 - Independent specialist review and host behavioral activation remain NOT RUN. No Skill is Approved, Released, Adopted or Behaviorally Verified by this proposal.
 
-## 10. Exact-head hosted validation checkpoint — 2026-12-26
+## 10. Historical exact-head hosted validation checkpoint — 2026-12-26
 
 - PR #42 head at the first successful hosted validation: `bc492c010ddd7d5587d40689016964b8c2715d08`; base snapshot: `cf68e4c2da9d1ecdea6eb973ac26ed7add93a66f`.
 - GitHub Actions Documentation Quality run #341, run ID `51041988239`, attempt 2, completed successfully on GitHub-hosted `ubuntu-latest`. The workflow checked out the PR merge ref `d0733df2ae882ba97f34bd11bed5041f77c9e2bf`.
@@ -157,7 +157,7 @@ Missing host activation evidence prevents claims of universal availability. Miss
 - PR #41 was merged into `main` as `584fd058583c9cb16449302694009cc468d05386` after run #51960703113 passed on its exact updated head (85 Markdown files validated). PR #42 was retargeted to `main` and reconciled with that base in merge commit `c3298984ed3706f72ba2f4fbe8394ad9527c8f7f`. The first post-reconciliation run #51961076591 exposed a missing final newline in the event log; it has been corrected, and a fresh exact-head run is required.
 - Independent specialist review, supported-host positive/boundary activation tests, owner approval of the exact 38-Skill catalogue version, merge, immutable release and adoption evidence remain separate pending gates. No Skill is thereby Approved, Released, Adopted or Behaviorally Verified.
 
-## 12. Exact-head post-reconciliation validation — 2026-12-26
+## 12. Historical exact-head post-reconciliation validation — 2026-12-26
 
 - PR #42 head: `44818a2e4eccaaeb9233e7f171f06ef8385d7bc4`; base: `main` at `584fd058583c9cb16449302694009cc468d05386`.
 - GitHub Actions Documentation Quality run #51961193587 completed successfully on GitHub-hosted `ubuntu-latest`; it checked out PR merge commit `7dc32ff1ddcbf709a083459b86a29a0f9ed82efe`.
@@ -172,16 +172,30 @@ A source audit found five Skills absent by name from the lifecycle-routing table
 
 The updated validator and routing guide passed exact-head GitHub Actions run #51961929965 on PR head `a435d05597bfb77045522b9ba528b28422e00ff7`.
 
-## 14. Delegated approval and exact-head validation — 2026-12-26
+## 14. Historical delegated approval and exact-head validation — 2026-12-26
 
 - Delegated owner approval was exercised for the exact 38-Skill catalogue snapshot at `a435d05597bfb77045522b9ba528b28422e00ff7`, limited to controlled central instruction use; the scope and exclusions are recorded in `docs/26-owner-approval-and-activation.md`.
 - GitHub Actions run #51961929965 passed on the exact PR head using GitHub-hosted `ubuntu-latest`; it checked out merge ref `ecadd69` against base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
 - Documentation validation: 115 Markdown files passed. Skills validation: 38 discovered, 38 unique names, 0 structural errors; Governance, index, architecture, lifecycle routing and behavioral matrix consistency checks all passed.
 - This confirms deterministic structure and catalogue integrity only. Independent specialist sign-off, supported-host activation/behavior tests, immutable release and project/host adoption remain distinct and incomplete.
 
-## 15. Final approval-record head validation — 2026-12-26
+## 15. Historical final approval-record head validation — 2026-12-26
 
 - Exact PR #42 head: `4ed07a230131dc29b37957b5d712c43f204828cb`; base `main`: `584fd058583c9cb16449302694009cc468d05386`.
 - GitHub Actions run #51962314103 passed on GitHub-hosted `ubuntu-latest`, checking PR merge ref `8f15212`.
 - `validate_docs.py`: 115 Markdown files passed. `validate_skills.py`: 38 Skills discovered, 38 unique names, 0 structural errors; cross-document Governance/index/architecture/routing/matrix checks passed.
 - The delegated approval record, public-visibility execution policy and manual branch-protection status are included in this validated head. This remains structural/catalogue-integrity evidence only; specialist sign-off, supported-host activation tests, release and adoption remain separate.
+
+## 16. Authoritative current status and remaining evidence gates — 2026-12-26
+
+This section supersedes earlier proposal/pending/NOT VERIFIED statements in Sections 7, 9, 10, 12, 14 and 15 where those statements describe the current state. Earlier sections remain as dated historical evidence and are not rewritten as if later evidence existed at that time.
+
+- **Catalogue:** 38 Skills; approved under delegated Company Owner authority for controlled central instruction use at source snapshot `a435d05597bfb77045522b9ba528b28422e00ff7`. This is not a public release or project adoption.
+- **Current PR:** [PR #42](https://github.com/telar-lab/engineering-system/pull/42) is Draft/open and targets `main`; exact head `75378819ad091dd6e66ea109a0e8d11599a3bb19`; base `584fd058583c9cb16449302694009cc468d05386`.
+- **Latest exact-head CI:** [run #51962491431](https://github.com/telar-lab/engineering-system/actions/runs/51962491431) passed on GitHub-hosted `ubuntu-latest`, checking PR head `75378819ad091dd6e66ea109a0e8d11599a3bb19` (merge ref `e736a22`). Documentation validator: 115 Markdown files passed. Skills validator: 38 discovered, 38 unique, 0 structural errors; Governance/index/architecture/routing/matrix consistency passed.
+- **Specialist review:** NOT RUN. The three newly added Finance/Commercial, Contract/Legal and Privacy/Data Governance Skills require independent qualified review. Internal engineering review is not a substitute.
+- **Host activation:** NOT RUN. No supported host/version, installation scope/path, positive prompt, boundary prompt, observed selection, output evidence or reviewer has yet been recorded. GitHub-hosted structural CI is not a host activation test.
+- **Release/adoption:** not performed. No immutable tag/Release, host installation or project adoption is claimed.
+- **Execution constraint:** POL-19 requires GitHub-hosted standard runners for engineering CI. No local/self-hosted runner is to be used. Do not introduce paid model/API calls or external spend for behavioral tests without an authorized no-cost route or exact owner approval.
+
+Use `docs/34-skills-activation-and-specialist-review-plan.md` for the controlled test and review protocol. The catalogue may not advance to Released, Adopted or Behaviorally Verified until the corresponding evidence exists.

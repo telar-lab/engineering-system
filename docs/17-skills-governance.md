@@ -10,7 +10,7 @@ Skills are reusable, versioned instructions that help humans and agents perform 
 
 ## 1. Canonical catalogue
 
-The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The current proposal contains 38 Skills:
+The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The controlled central catalogue defines 38 Skills; its exact snapshot is approved under delegated owner authority for central instruction use, while merge, release, adoption and behavioral verification remain separate states:
 
 ### Universal operating protocol
 - [agent-operating-protocol](../skills/agent-operating-protocol/SKILL.md) — mandatory documentation-first orientation, Skill selection, safe autonomous execution, approval boundaries and API/token efficiency.
@@ -157,6 +157,6 @@ The structural validator is not a complete YAML parser, semantic audit, security
 
 Review quarterly and after material policy, security, provider, model, host-discovery or workflow changes. Each Skill owner checks triggers, workflow, references, standards and evidence. Retire/merge obsolete or overlapping Skills through a PR with migration notes and updated routing/tests.
 
-## 9. Current proposal state
+## 9. Current catalogue state — 2026-12-26
 
-The 38-Skill architecture, routing, validator and documentation are being consolidated on a dedicated branch alongside POL-20. This is an authored proposal, not yet approved, merged, released, adopted or behaviorally verified. See the active central PR and its exact-head evidence for current state.
+The 38-Skill catalogue, architecture, lifecycle routing and structural validator have been reviewed and approved under delegated Company Owner authority for controlled central instruction use at exact source snapshot `a435d05597bfb77045522b9ba528b28422e00ff7`. The work remains in open Draft PR #42 and is not yet merged or released. Exact-head GitHub-hosted structural validation passed at PR head `75378819ad091dd6e66ea109a0e8d11599a3bb19` (run #51962491431). Independent specialist sign-off and supported-host positive/boundary activation remain pending; no project or host is claimed as adopted or behaviorally verified. See `docs/26-owner-approval-and-activation.md`, `docs/29-skills-validation-and-distribution.md` and `docs/34-skills-activation-and-specialist-review-plan.md`.

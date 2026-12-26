@@ -158,4 +158,4 @@ The catalogue deliberately does not create a standalone Skill for every corporat
 
 ## 9. Governance status
 
-This architecture and the 38-Skill catalogue are proposed in a controlled branch. They are not effective company-wide until the relevant PR is reviewed, approved, merged and released through the central governance process. Structural validation, specialist review, behavioral host tests and adoption are separate states.
+The 38-Skill architecture is approved under delegated Company Owner authority for controlled central instruction use at exact source snapshot `a435d05597bfb77045522b9ba528b28422e00ff7`. PR #42 remains open/Draft and unmerged; therefore the architecture is not yet part of `main`, released, installed or adopted by any project/host. Exact-head GitHub-hosted structural and cross-document validation passed on PR head `75378819ad091dd6e66ea109a0e8d11599a3bb19` (run #51962491431). Independent specialist review and supported-host behavioral tests remain pending. These states must not be conflated.

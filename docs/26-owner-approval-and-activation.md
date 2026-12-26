@@ -1,6 +1,6 @@
 # Owner Approval and Engineering System Activation
 
-**Version:** 1.1.2  
+**Version:** 1.1.3  
 **Status:** Policy baseline approved and merged; immutable baseline pinned; project adoption in progress  
 **Decision date:** 2026-12-12
 
@@ -36,7 +36,7 @@ Role assignment does not create equity, employment status, legal signing authori
 
 ## 4. Approval boundaries
 
-The standing delegation covers policy review and routine internal Engineering System documentation changes in the six identified central PRs, provided the exact-head documentation checks pass and the change remains within the documented scope.
+The original standing delegation covered policy review and routine internal Engineering System documentation changes in the six baseline PRs. On 2026-12-12 and in the current continuation, the Company Owner also delegated approval of routine internal Engineering System rules, Skills, validators, documentation and GitHub PR operations when they remain within the approved central scope and exact-head validation gates. The 38-Skill catalogue approval recorded in Section 10 is an exercise of this delegated authority. This extension does not include specialist professional sign-off, public release, project adoption, or any action excluded below.
 
 It does not authorize an agent to independently:
 - deploy to Production or change Production configuration;
@@ -124,4 +124,4 @@ Under the Company Owner's explicit standing delegation to review and approve rou
 - Company Skills Governance v1.2.3; Architecture v1.0.2; Lifecycle & Routing v1.0.2; Validation & Distribution v1.1.11 at the approved source snapshot (v1.1.12 is the evidence/status-only follow-up); cross-document validator and routing matrix.
 - Exact-head GitHub-hosted Documentation Quality run #51961929965 passed on PR head `a435d05597bfb77045522b9ba528b28422e00ff7` (merge ref `ecadd69`): 115 Markdown files passed; 38 Skills discovered; 38 unique names; 0 structural errors.
 
-This approval authorizes the catalogue as a controlled central instruction standard. It does **not** represent independent legal, tax, accounting, privacy or other external specialist sign-off; it does not authorize regulated decisions, external/customer actions, Production operations, release, project adoption or a compliance claim. The Finance, Contract/Legal and Privacy Skills retain explicit referral to qualified specialists for decisions outside team competence. Supported-host activation and positive/boundary behavior tests remain NOT RUN and are required before behavioral verification or broad host adoption.
+This approval authorizes the catalogue as a controlled central instruction standard. It does **not** represent independent legal, tax, accounting, privacy or other external specialist sign-off; it does not authorize regulated decisions, external/customer actions, Production operations, release, project adoption or a compliance claim. The Finance, Contract/Legal and Privacy Skills retain explicit referral to qualified specialists for decisions outside team competence. Independent specialist confirmation and supported-host positive/boundary behavior tests remain NOT RUN and are required before behavioral verification, release or host adoption. The operational protocol and evidence template are defined in `docs/34-skills-activation-and-specialist-review-plan.md`.
