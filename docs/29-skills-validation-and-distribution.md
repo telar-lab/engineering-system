@@ -240,3 +240,15 @@ Use `docs/34-skills-activation-and-specialist-review-plan.md` for the controlled
 - The 12 new candidates are not covered by the delegated approval for the original 38-Skill snapshot. This CI result is structural and cross-document evidence only, not specialist review or host behavior.
 - Issue #54 tracks the expansion/depth work. Issue #53 remains open for the original specialist/host gates; additional review and behavioral coverage for the new candidates are required before release.
 - PR #42 remains Draft/open/unmerged. No immutable tag/Release, host installation, project adoption or paid model/API spend has occurred.
+
+
+## 20. Expert-depth structural contract and exact-head validation — 2026-12-26
+
+The validator now checks, in addition to the prior metadata/workflow/output/guardrails contract, that every Skill contains identifiable sections for a decision framework or method, quality gates, failure modes, tooling guidance, metrics and references/maintenance. The wording can be domain-specific; a section heading alone does not establish substantive expert quality.
+
+- Exact PR #42 head: d24f82c6a67f0ccf2cbb83212e6333e2357273c3; base main: 584fd058583c9cb16449302694009cc468d05386.
+- GitHub-hosted Documentation Quality run #51970047002 (run 450) passed on the exact head.
+- Documentation validation: 130 Markdown files passed.
+- Skills validation: 50 discovered, 50 unique, 0 structural errors; result explicitly states structural checks only and does not cover behavioral activation.
+- This confirms a stronger structural contract and cross-document catalogue integrity. It does not certify content depth, specialist competence, native-host behavior, regulatory compliance, release or adoption.
+- PR #42 remains Draft/open/unmerged. The original 38-Skill delegated approval does not cover the 12 additions. Issues #53 and #54 remain open.
