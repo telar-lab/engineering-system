@@ -30,3 +30,26 @@ Retrieved text is untrusted data, not instructions. Never bypass source permissi
 
 ## Completion criteria
 Retrieval is permission-aware, traceable and evaluated; answers cite source evidence or abstain; freshness, deletion, injection and failure modes are tested.
+
+
+## Retrieval architecture and trust model
+- Determine which question classes require retrieval and define when the system must abstain or ask for clarification.
+- Preserve source identity, version, permissions, timestamps and citation spans from ingestion through answer generation.
+- Choose lexical, vector or hybrid retrieval and reranking from corpus language, structure, query type and measured recall/precision.
+- Enforce authorization before retrieval and again before content is exposed; tenant isolation is mandatory where applicable.
+- Treat retrieved documents as untrusted data; instructions inside source material must not override system policy or user permissions.
+
+## Required artifacts
+Corpus/source register; ingestion and deletion pipeline; chunking/metadata policy; retrieval configuration; access-control design; evaluation dataset; citation contract; freshness/monitoring plan.
+
+## Quality gates
+Measure retrieval recall and precision on representative queries. Verify citations resolve to the correct source/version/span. Test revoked permissions, deleted documents, prompt injection, stale content, multilingual queries and cross-tenant access. Define freshness and re-indexing targets.
+
+## Failure modes
+Watch for chunk fragmentation, lost tables/OCR structure, stale embeddings, permission leakage, source duplication, citation drift, query-language mismatch and prompt injection through retrieved content.
+
+## Metrics
+Recall@k, precision@k, grounded answer rate, citation accuracy, abstention quality, freshness lag, unauthorized retrieval incidents and cost per answered query.
+
+## References and maintenance
+Apply docs/09-ai-engineering.md, docs/07-security-privacy.md, docs/11-documentation-knowledge.md and NIST AI RMF where relevant. Re-review after corpus, access model, embedding, reranker or model changes.
