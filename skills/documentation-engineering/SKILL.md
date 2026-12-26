@@ -57,3 +57,6 @@ Stale-doc rate, broken-link rate, handoff completeness, time to find canonical g
 
 ## References and maintenance
 Apply POL-11, POL-12, docs/17, docs/21, docs/25, docs/35 and the source-of-truth hierarchy. Review after architecture, policy, workflow or ownership changes.
+
+## Tooling and verification
+Use docs-as-code, Markdown/link linters, schema validators, generated API docs and controlled knowledge repositories. Pin generators and validate links/build output; generated documentation must not replace human review of accuracy and authority.
