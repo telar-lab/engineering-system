@@ -1,8 +1,8 @@
 # Skills Lifecycle, Selection & Routing
 
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** Proposed controlled operating guide  
-**Prepared:** 2026-12-19  
+**Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
 **Related:** POL-20, POL-19, docs/17-skills-governance.md, docs/29-skills-validation-and-distribution.md, docs/32-company-skills-architecture.md
 
@@ -25,7 +25,11 @@ Do not load the whole library. Do not invoke an orchestrator for a one-step task
 |---|---|---|
 | Company direction / portfolio | business-strategy-and-market-intelligence | pricing, market evidence, unit economics or portfolio trade-offs are material |
 | Market / customer discovery | business-strategy-and-market-intelligence + product-management | research, interviews, competitive evidence or prioritization is required |
-| Sales / acquisition | sales-and-crm or marketing-and-growth | content, SEO, onboarding or support workflows are involved |
+| Sales / acquisition | sales-and-crm or marketing-and-growth | customer-success-and-support for onboarding, support and retention workflows |
+| Content / SEO / discoverability | content-strategy-and-seo | marketing-and-growth or product-management when positioning or product intent is involved |
+| Analytics / reporting / data products | data-analytics-engineering | database-engineering and product-management for data lineage, events and metric definitions |
+| Performance / capacity / optimization | performance-engineering | frontend/backend/database engineering, devops-sre and quality-engineering as relevant |
+| Git / branch / PR / repository operations | git-and-github-operations | agent-operating-protocol and quality-engineering for safe workflow/evidence gates |
 | Product definition | product-management | requirements, process maps, domain rules or technical feasibility need deeper analysis |
 | Project/client delivery | project-and-delivery-management | milestones, capacity, dependencies, risk, scope changes or handoff need active coordination |
 | Financial/commercial operations | finance-and-commercial-operations | project costs, budgets, receivables, invoice reconciliation or margin reporting are required |

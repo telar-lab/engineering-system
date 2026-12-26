@@ -108,6 +108,51 @@ def main() -> int:
     if len(files) != len(seen_names):
         fail(SKILLS_DIR, "one or more Skill files have invalid or duplicate names")
 
+    # Keep the canonical catalogue, architecture, routing and test matrix in sync.
+    expected_names = set(seen_names)
+    governance_path = ROOT / "docs/17-skills-governance.md"
+    index_path = SKILLS_DIR / "README.md"
+    architecture_path = ROOT / "docs/32-company-skills-architecture.md"
+    routing_path = ROOT / "docs/33-skills-lifecycle-and-routing.md"
+    validation_path = ROOT / "docs/29-skills-validation-and-distribution.md"
+
+    def read_catalogue_doc(path: Path) -> str:
+        if not path.is_file():
+            fail(path, "required company Skills catalogue document is missing")
+            return ""
+        return path.read_text(encoding="utf-8")
+
+    governance = read_catalogue_doc(governance_path)
+    index = read_catalogue_doc(index_path)
+    architecture = read_catalogue_doc(architecture_path)
+    routing = read_catalogue_doc(routing_path)
+    validation = read_catalogue_doc(validation_path)
+
+    governance_links = re.findall(r"\\.\\./skills/([a-z0-9-]+)/SKILL\\.md", governance)
+    index_links = re.findall(r"\\]\\(([a-z0-9-]+)/SKILL\\.md\\)", index)
+    matrix_section = validation.split("## 3. Catalogue behavioral test matrix", 1)
+    matrix_body = matrix_section[1].split("## 4.", 1)[0] if len(matrix_section) == 2 else ""
+    matrix_names = re.findall(r"^\\|\\s*([a-z0-9-]+)\\s*\\|", matrix_body, re.MULTILINE)
+
+    for label, path, linked_names in (
+        ("Governance", governance_path, governance_links),
+        ("catalogue index", index_path, index_links),
+        ("behavioral test matrix", validation_path, matrix_names),
+    ):
+        linked_set = set(linked_names)
+        for missing in sorted(expected_names - linked_set):
+            fail(path, f"Skill is missing from {label}: {missing}")
+        for stale in sorted(linked_set - expected_names):
+            fail(path, f"stale Skill reference in {label}: {stale}")
+        if len(linked_names) != len(linked_set):
+            fail(path, f"duplicate Skill references in {label}")
+
+    for name in sorted(expected_names):
+        if name not in architecture:
+            fail(architecture_path, f"Skill is missing from company architecture: {name}")
+        if name not in routing:
+            fail(routing_path, f"Skill is missing from lifecycle routing: {name}")
+
     print(f"Skills discovered: {len(files)}")
     print(f"Unique Skill names: {len(seen_names)}")
     print(f"Structural errors: {len(errors)}")
