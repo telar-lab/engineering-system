@@ -294,3 +294,14 @@ All 38 Skills in the original baseline were substantively deepened under the exp
 The delegated approval recorded in docs/26 is valid only for exact historical source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. Since then, the 38 baseline Skills have been substantively updated and PATCH-versioned, and 12 additional Skills have been created. Therefore **the current 50-Skill candidate has no owner approval**. The historical approval must not be carried forward to any modified Skill version.
 
 The behavioral test matrix now contains 50 rows, but those prompts are test designs, not executed tests. Native supported-host activation must be executed for all 50 current versions, with positive and boundary/negative scenarios and risk-appropriate failure/recovery cases. Specialist review and fresh owner approval must also address the current exact snapshot. Structural CI does not satisfy these gates.
+
+
+## 26. Current 50-Skill approval boundary and exact-head validation — 2026-12-26
+
+The delegated approval in docs/26 applies only to historical source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. The 38 baseline Skills have since been changed and PATCH-versioned, and 12 new Skills have been added. **No part of the current 50-Skill candidate is covered by that historical approval.** All current versions require fresh exact-snapshot owner approval after the applicable specialist and supported-host behavioral gates.
+
+- Issue #53 now tracks independent specialist review and supported-host activation for all 50 current versions.
+- Issue #54 tracks capability/depth modernization.
+- Exact PR #42 head: ea292283fe0e4881d06123ef764a27957ff1e9ee; base main: 584fd058583c9cb16449302694009cc468d05386.
+- GitHub-hosted Documentation Quality run #51970998681 (run 473) passed: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors.
+- This is structural validation only; it does not satisfy specialist review, native-host activation or owner approval.
