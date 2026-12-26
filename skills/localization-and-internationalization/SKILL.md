@@ -4,7 +4,7 @@ description: "Use when designing or implementing multilingual, multi-region or b
 version: 1.0.0
 owner: Product Design / Frontend Lead
 reviewed: 2026-12-26
-standards: "POL-04; POL-05; POL-15; WCAG 2.2; Unicode CLDR"
+standards: "POL-04; POL-05; POL-15; WCAG 2.2; Unicode CLDR 49 / UTS #35"
 ---
 # Localization & Internationalization
 
