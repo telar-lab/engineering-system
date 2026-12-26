@@ -1,9 +1,9 @@
 ---
 name: sales-and-crm
 description: "Use when designing or operating lead qualification, sales pipelines, proposals, CRM data, follow-up workflows, sales reporting or customer acquisition processes."
-version: 1.0.0
+version: 1.0.1
 owner: Sales / Business Development Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "Company Operating Model; POL-10; POL-11"
 ---
 # Sales & CRM Engineering
