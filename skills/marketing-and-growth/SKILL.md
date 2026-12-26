@@ -1,9 +1,9 @@
 ---
 name: marketing-and-growth
 description: "Use when planning positioning, acquisition channels, campaigns, growth experiments, conversion optimization, retention loops or marketing measurement."
-version: 1.0.0
+version: 1.0.1
 owner: Marketing / Growth Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "Company Operating Model; POL-02; POL-10"
 ---
 # Marketing & Growth
