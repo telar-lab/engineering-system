@@ -54,3 +54,6 @@ Do not change production sampling, retention, alert routing or paid telemetry pl
 
 ## Completion criteria
 Critical journeys and dependencies are observable; signals are validated; alerts are actionable; dashboards/runbooks have owners; telemetry cost and data handling are understood.
+
+## References and maintenance
+Apply docs/06-release-operations.md, docs/08-incident-vulnerability.md, docs/12-controls-evidence.md, OpenTelemetry Semantic Conventions and the standards register. Re-review after runtime, telemetry schema, privacy, retention or SLO changes.
