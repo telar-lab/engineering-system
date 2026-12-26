@@ -1,9 +1,9 @@
 ---
 name: contract-and-legal-operations
 description: "Use to organize client and vendor contract lifecycles: proposal and SOW alignment, obligation tracking, change orders, renewals, acceptance, clause issue-spotting and legal-review handoff."
-version: 1.0.0
+version: 1.0.1
 owner: Commercial Operations Lead; qualified legal counsel for legal review
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-02; POL-10; POL-12; docs/10-project-client-delivery.md"
 ---
 # Contract & Legal Operations
