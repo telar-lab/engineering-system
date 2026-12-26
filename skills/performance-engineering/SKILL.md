@@ -30,3 +30,25 @@ Do not run load tests against third-party or production systems without authoriz
 
 ## Completion criteria
 A measurable bottleneck is improved against a reproducible baseline without correctness, security or reliability regression; limitations and ongoing monitoring are recorded.
+
+
+## Performance budget and diagnosis
+- Define user-centric budgets by route, device/network profile and critical interaction; include server/API/database and third-party dependency time.
+- Establish reproducible baseline with exact SHA, environment, dataset, workload, cache state and measurement window.
+- Profile before optimizing. Trace the critical path across browser, network, application, database and provider calls.
+- Use representative load, stress, soak and spike tests in authorized non-production environments.
+
+## Required artifacts
+Performance requirements/budgets; baseline report; trace/profile evidence; workload model; bottleneck analysis; optimization change; before/after comparison; regression monitoring.
+
+## Quality gates
+Critical user journeys meet project-defined latency and responsiveness budgets under representative conditions. Improvements do not regress correctness, accessibility, security, privacy or reliability. Load tests have explicit scope, rate limits and authorization. Cache keys and tenant boundaries are reviewed.
+
+## Failure modes
+Avoid optimizing averages while tail latency degrades, synthetic benchmarks unlike real traffic, unbounded caching, caching private data globally, premature complexity and unapproved production load tests.
+
+## Metrics
+LCP/INP/CLS where applicable, API/database latency percentiles, throughput, error rate, saturation, memory/CPU, queue age, bundle size and cost per transaction.
+
+## References and maintenance
+Apply ISO/IEC 25010:2023, docs/05-quality.md, docs/06-release-operations.md, docs/13-metrics.md and the standards register. Re-test after runtime, dependency, data volume or infrastructure changes.
