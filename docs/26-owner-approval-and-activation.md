@@ -1,6 +1,6 @@
 # Owner Approval and Engineering System Activation
 
-**Version:** 1.1.1  
+**Version:** 1.1.2  
 **Status:** Policy baseline approved and merged; immutable baseline pinned; project adoption in progress  
 **Decision date:** 2026-12-12
 
@@ -81,7 +81,7 @@ The reviewer is authorized to:
 - merge in dependency order using squash merge where available;
 - retarget the next stacked PR to `main` after its base has merged, re-read mergeability and rerun checks;
 - verify final `main` contents and checks;
-- prepare and publish the central v1.0.0 release/tag after the full chain is merged and validated.
+- prepare release notes and a proposed immutable tag after validation; publishing a public tag/Release still requires exact owner authorization for the target version and SHA under Section 4.
 
 If a PR head changes, its old check evidence is stale and must be rerun. Do not merge a dependent PR before its base. This authority includes the six baseline PRs above and subsequent routine internal Engineering System policy, Skills, validator, documentation and GitHub PR operations when they remain within the Company's approved scope and exact-head validation gates. It does not extend to project/client commitments, Production, payments, external messaging, spending, access/secrets, destructive data operations, legal/contractual commitments or R2/R3 risk acceptance.
 
@@ -89,7 +89,7 @@ If a PR head changes, its old check evidence is stale and must be rerun. Do not 
 
 - [x] POL-00 through POL-18 individually reviewed and accepted in the Policy Register.
 - [x] Company-level decision rights and R2/R3 approval boundaries recorded.
-- [x] GitHub Free private-repository enforcement limitation documented with manual compensating controls.
+- [x] Owner-confirmed public repository visibility and GitHub-hosted-only execution are recorded; current `main` branch protection status is explicitly documented as disabled, with manual compensating controls.
 - [x] PRs #1, #6, #9, #11, #13 and #15 merged in dependency order.
 - [x] Initial policy-baseline main SHA and post-merge documentation CI verified: `66d6cc02784a8145c165dcae26908dd74da2dedc`, run #48958172534 success.
 - [x] Portfolio audit PR #18 merge checkpoint verified: `e4a6fb02bb5b4f7391a3dea3e95ecf2179d06a03`, post-merge Documentation Quality run #48959711439 success.
@@ -121,7 +121,7 @@ These terms are not interchangeable.
 Under the Company Owner's explicit standing delegation to review and approve routine internal Engineering System rules and engineering decisions (recorded 2026-12-12 and reiterated in the 2026-12-12 continuation), the engineering reviewer exercises delegated approval for the exact central Company Skills catalogue snapshot at commit `a435d05597bfb77045522b9ba528b28422e00ff7`:
 
 - 38 canonical Skill files, each with unique lowercase kebab-case identity, SemVer, accountable owner, standards metadata, reviewed date, inputs, actionable workflow, guardrails and completion criteria.
-- Company Skills Governance v1.2.3; Architecture v1.0.2; Lifecycle & Routing v1.0.2; Validation & Distribution v1.1.11; cross-document validator and routing matrix.
+- Company Skills Governance v1.2.3; Architecture v1.0.2; Lifecycle & Routing v1.0.2; Validation & Distribution v1.1.11 at the approved source snapshot (v1.1.12 is the evidence/status-only follow-up); cross-document validator and routing matrix.
 - Exact-head GitHub-hosted Documentation Quality run #51961929965 passed on PR head `a435d05597bfb77045522b9ba528b28422e00ff7` (merge ref `ecadd69`): 115 Markdown files passed; 38 Skills discovered; 38 unique names; 0 structural errors.
 
 This approval authorizes the catalogue as a controlled central instruction standard. It does **not** represent independent legal, tax, accounting, privacy or other external specialist sign-off; it does not authorize regulated decisions, external/customer actions, Production operations, release, project adoption or a compliance claim. The Finance, Contract/Legal and Privacy Skills retain explicit referral to qualified specialists for decisions outside team competence. Supported-host activation and positive/boundary behavior tests remain NOT RUN and are required before behavioral verification or broad host adoption.
