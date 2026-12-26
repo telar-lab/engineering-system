@@ -60,3 +60,6 @@ Critical/high vulnerability age, remediation SLA, repeat finding rate, security 
 
 ## References and maintenance
 Apply docs/07-security-privacy.md, docs/08-incident-vulnerability.md, NIST SSDF SP 800-218 v1.1, OWASP ASVS 5.0.0 and OWASP SAMM. Track drafts/retired references separately. Re-review after new threat intelligence, major architecture changes, incidents or security-standard updates.
+
+## Tooling and verification
+Use authorized SAST, DAST, SCA, secret scanning, container/IaC scanning, threat-modeling and penetration-testing tools according to scope. Verify scanner coverage and false negatives; only authorized security testers may probe systems, and tools do not replace expert review.
