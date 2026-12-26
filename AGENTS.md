@@ -1,4 +1,4 @@
-# Agent Instructions — Telar Otagh Lab Engineering System
+# Agent Instructions — Telar Otragh Lab Engineering System
 
 ## Mandatory read-first and execution protocol
 - Before every new task, topic, continuation or handoff, follow [POL-20](docs/31-agent-operating-and-api-efficiency.md) and load [agent-operating-protocol](skills/agent-operating-protocol/SKILL.md).
@@ -42,3 +42,7 @@ Never put passwords, tokens, OTPs, private keys, payment credentials, session co
 
 ## Definition of done
 Acceptance criteria, risk-appropriate tests, review, exact-SHA CI, documentation, known limitations and handoff evidence are complete. Merge is not deployment or customer acceptance.
+
+## Branch protection reality check
+
+As of 2026-12-26, GitHub reports this repository's `main` branch as unprotected (`protected=false`). PR, review and CI rules are manual compensating controls, not platform-enforced branch protection or required checks. Reverify live settings before relying on enforcement.
