@@ -160,3 +160,8 @@ A task is complete only when its relevant Skills and project gates have been app
 | Control mapping, risk and audit evidence | governance-risk-and-compliance-operations | security-engineering, privacy-and-data-governance, documentation-engineering, contract-and-legal-operations |
 
 For every route, the agent must first load agent-operating-protocol, then the primary Skill and only the specialists needed for the actual scope. These 12 additions remain candidates until exact-snapshot approval and required verification gates are complete.
+
+
+## 11. Historical approval boundary — 2026-12-26
+
+The prior delegated owner approval applies only to exact historical source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. The 38 baseline Skills have since been changed and PATCH-versioned, and 12 additional Skills have been added. Therefore no part of the current 50-Skill candidate is covered by that historical approval. All current versions remain candidates pending fresh exact-snapshot owner approval after the applicable reviews and tests.
