@@ -1,6 +1,6 @@
 ---
 name: security-engineering
-version: 1.0.1
+version: 1.0.2
 description: "Use for threat modeling, security reviews, privacy/data-flow assessment, authorization, dependency/supply-chain risk, vulnerability remediation or secure design."
 owner: Technical Lead / Security Owner
 standards: "POL-07; POL-08"
