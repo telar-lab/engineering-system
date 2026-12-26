@@ -53,3 +53,6 @@ PR cycle time, review latency, change size, CI feedback time, revert rate, stale
 
 ## References and maintenance
 Apply POL-18, POL-19, POL-20, docs/18-branch-protection-and-merge-policy.md, docs/19-change-and-evidence-policy.md and docs/30. Re-review on GitHub permission/API or branch-policy changes.
+
+## Tooling and verification
+Use the GitHub API/CLI and Git clients according to the least-privilege token and documented operation contract. Prefer batched reads and exact resource IDs. Verify mutations by reading the resulting branch/PR/check state; a successful API response is not a substitute for checking the intended final state.
