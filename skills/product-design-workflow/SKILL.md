@@ -85,3 +85,17 @@ Stage rework, decision latency, design-to-code deviation, task success, usabilit
 
 ## References and maintenance
 Apply POL-15, docs/16-product-design-ux.md, docs/28-product-design-workflow.md, UX/UI, design-system, accessibility, frontend and visual-design-qa Skills. Re-review when the product's user groups, brand, supported locales or platform scope changes.
+
+
+## Decision framework
+Use the smallest design workflow that resolves the actual uncertainty. A small implementation-only change may skip full discovery when user behavior, brand, domain rules and visual intent are unchanged; record why. A major redesign or new product requires discovery, UX architecture, visual direction, design-system alignment, implementation handoff and evidence-based verification.
+
+## Quality gates
+Each stage has explicit entry/exit evidence and a named decision owner. Unresolved user outcomes, business rules, permissions, brand assets or critical interaction states block the dependent stage. Handoff is complete only when source files, content, assets, responsive/RTL rules, component states and acceptance criteria are available. Final visual QA requires a comparable approved source and exact implementation SHA.
+
+## Failure modes
+Avoid ceremonial stage completion, copying competitor interfaces without user evidence, starting implementation before material decisions are resolved, treating a Figma file as proof of usability, and allowing visual QA to pass without testing interactions or accessibility.
+
+## Tooling and measurement
+Use research/prototyping/design tools, repository screenshots, browser automation and visual-diff tools only where they produce evidence. Record source version, viewport, state, implementation SHA and tool/browser version. Track stage rework, design-to-code deviation, task success, accessibility defects and handoff delay.
+
