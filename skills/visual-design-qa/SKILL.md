@@ -30,3 +30,25 @@ No Critical or High visual/interaction defect remains open; no material unapprov
 
 ## Guardrails
 A screenshot alone does not prove functionality, usability or accessibility. Do not approve from a single viewport. Do not update visual baselines merely to make a diff pass; review and approve the reason for each baseline change. Distinguish an unavailable browser/runner from a passing check.
+
+
+## Comparison protocol
+- Capture the approved source and implementation at matching viewport, zoom, content, locale, data state and interaction state.
+- Record source version, implementation SHA, browser/OS, viewport and capture method.
+- Compare hierarchy, geometry, spacing, typography, color, assets, crop, content density, responsive transitions and component states.
+- Use pixel/image diffs as diagnostics; judge visual defects by user impact and approved design intent rather than raw pixel score alone.
+
+## Required evidence
+Source and implementation captures; viewport/state matrix; annotated diffs; defect list with severity; retest captures; unresolved deviations and approval references.
+
+## Quality gates
+No PASS without a valid approved visual baseline and exact implementation SHA. Critical pages cover all agreed breakpoints and interaction states. No unintended overflow, clipped content, broken typography, asset substitution or severe visual inconsistency. RTL and mixed-script content are tested where relevant.
+
+## Failure modes
+Avoid comparing different content/viewport states, trusting screenshot similarity without interaction testing, ignoring focus/error/loading states, accepting placeholder assets and claiming pixel-perfect accuracy without controlled capture conditions.
+
+## Metrics
+High-severity visual defect count, responsive regression rate, design-to-code deviation, rework after handoff and time to resolve visual defects.
+
+## References and maintenance
+Apply POL-05, POL-15, docs/16-product-design-ux.md and the approved project design source. Rebaseline only with design-owner approval; preserve previous baseline and reason for change.
