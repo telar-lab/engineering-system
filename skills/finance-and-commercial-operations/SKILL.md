@@ -34,3 +34,26 @@ Never initiate or approve payments, refunds, transfers, credit, purchases, subsc
 
 ## Completion criteria
 All reported figures trace to sources or are explicitly marked estimates; formulas and currency are visible; variances and unknowns are disclosed; required human reviews and approvals are recorded.
+
+
+## Financial control framework
+- Define entity, project, currency, period, accounting basis and authoritative record before calculating.
+- Separate contracted value, invoiced revenue, recognized revenue, receivables, cash received, refunds, direct costs, operating costs and estimates.
+- Maintain traceability from each amount to invoice, receipt, bank/payment record, contract, approved budget or source transaction.
+- Reconcile totals and identify duplicates, missing records, timing differences, FX assumptions and tax uncertainty.
+- Produce scenarios and sensitivities; do not disguise forecast uncertainty as a committed result.
+
+## Required artifacts
+Project budget; cost ledger; cash-flow forecast; invoice/receivable tracker; margin analysis; reconciliation log; pricing assumptions; variance report and decision questions for qualified accountant.
+
+## Quality gates
+Every report identifies source, period, currency, calculation basis, assumptions and unresolved discrepancies. Cash receipts are not inferred from issued invoices. Taxes and accounting treatment are supplied or reviewed by qualified practitioners. Financial records are access-controlled.
+
+## Failure modes
+Avoid double-counting, mixing currencies without sourced FX rates, treating estimates as actuals, confusing cash and accrual, omitting overhead, allocating shared costs inconsistently and forecasting from incomplete collections.
+
+## Metrics
+Gross margin by project/product, contribution margin, utilization, cash runway, receivable aging, collection rate, forecast variance, cost overrun and revenue concentration.
+
+## References and maintenance
+Apply docs/10-project-client-delivery.md, POL-02, POL-10, POL-19 and docs/35. Review when pricing, contracts, currencies, tax context or cost allocation changes. Qualified finance/accounting review remains mandatory for formal statements and tax/accounting determinations.
