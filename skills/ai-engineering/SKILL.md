@@ -60,3 +60,6 @@ Apply docs/09-ai-engineering.md, NIST AI RMF 1.0, NIST AI 600-1, ISO/IEC 42001 a
 
 ## Tooling and verification
 Select model SDKs, prompt/version registries, eval harnesses, tracing and guardrail tools using current provider contracts, data residency, latency, portability and cost. Pin model/API versions where available and verify provider retention and logging settings before sending data.
+
+
+For LLM/generative-AI threat enumeration, also consult the current OWASP GenAI LLM Top 10 2026 release (https://github.com/GenAI-Security-Project/GenAI-LLM-Top10). Treat it as awareness guidance and translate applicable risks into product-specific controls and tests; it is not a certification.
