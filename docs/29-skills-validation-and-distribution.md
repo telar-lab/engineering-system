@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.2.0  
+**Version:** 1.2.1  
 **Prepared:** 2026-12-26  
 **Status:** Validation standard for the expanded 50-Skill candidate; prior delegated approval remains limited to the original 38-Skill snapshot  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -333,3 +333,15 @@ The standards register now identifies SLSA v1.2 as the current Approved specific
 - Exact PR #42 head: 289a41774455cd91fcf68c6e90575138c123157c; base main: 584fd058583c9cb16449302694009cc468d05386.
 - GitHub-hosted Documentation Quality run #51971489559 (run 479) passed: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors.
 - This confirms structure only; specialist review, supported-host activation and fresh owner approval for all 50 remain open.
+
+
+## 30. OpenCode candidate-host test protocol — 2026-12-26
+
+The first candidate-host test design is documented in [docs/37-opencode-host-activation-test-protocol.md](37-opencode-host-activation-test-protocol.md) and linked from the activation/review plan. OpenCode is a documented compatibility candidate only; exact runtime pinning and native-host execution remain pending.
+
+The protocol distinguishes repository structure (Level A), native discovery/exact body loading (Level B), and real model selection/instruction following (Level C). Mock-provider results cannot satisfy Level C. Level B remains NOT RUN; Level C remains BLOCKED/NOT RUN until an authorized no-cost inference route is established; independent specialist review and fresh owner approval remain open.
+
+Exact-head structural validation after adding the protocol:
+- PR #42 head: 7cd2ac2ef8b0442ebaa79122a8c708fedf6cb2e0; base main: 584fd058583c9cb16449302694009cc468d05386.
+- GitHub-hosted Documentation Quality run #51995830342 (run 482) passed.
+- Documentation and Skills validators completed successfully; 50 Skills remain structurally validated only.
