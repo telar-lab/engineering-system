@@ -59,3 +59,6 @@ Change failure rate, deployment frequency, change lead time, recovery time, roll
 
 ## References and maintenance
 Apply docs/06-release-operations.md, docs/18, docs/19, docs/23, POL-19, POL-20 and software-supply-chain-assurance. Review after release incidents, platform changes or new contractual release obligations.
+
+## Tooling and verification
+Use CI checks, artifact registries, provenance/signature verification, deployment controls, feature flags and release dashboards supported by the actual target platform. Pin artifact digests and capture post-release health; do not assume a deployment UI status proves user-facing success.
