@@ -1,6 +1,6 @@
 # Engineering Standards & Reference Register
 
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** Initial authoritative reference baseline; applicability and project tailoring required  
 **Prepared / last verified:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
@@ -24,6 +24,7 @@ A reference is not automatically a contractual requirement. A mapping to a stand
 | Generative AI secure development | NIST SP 800-218A | Final community profile (2024-07-26) | Supplement SSDF practices for generative AI and dual-use foundation model development. | Use only where the product/workflow is in scope; not a general AI product certification. |
 | AI risk management | NIST AI RMF | AI RMF 1.0 (2023) and Generative AI Profile NIST AI 600-1 (2024) | Identify, govern, map, measure and manage AI system risks. | NIST states AI RMF is being revised; a draft SI RMF 2.0 appeared in December 2026. Track drafts separately and do not treat them as final requirements. |
 | AI management system | ISO/IEC 42001 | 2023 edition, published International Standard | Organizational AI management-system governance for entities developing or using AI systems. | Management-system standard; no claim of certification or conformance without formal assessment. |
+| GenAI application security | OWASP GenAI LLM Top 10 | 2026 current release, published 2026-08-04 | Awareness and threat enumeration for LLM and generative-AI application risks, including agentic systems. | Awareness guidance, not a verification standard or certification; map relevant risks to concrete controls and tests. |
 | Software supply chain | SLSA | Official v1.1 reference page was found marked **Retired** at verification time. | Historical/technical reference for build provenance and supply-chain integrity concepts only pending status resolution. | Do not adopt v1.1 as a current normative requirement until official status and successor guidance are reconciled. |
 | Open-source dependency posture | OpenSSF Scorecard | Active OpenSSF project/reference | Assess selected open-source project and dependency security practices. | Scores are signals, not proof of dependency safety or an approval decision. |
 | Observability | OpenTelemetry | Semantic Conventions registry v1.46.0 surfaced at verification time | Common naming and attributes for traces, metrics, logs, profiles and resources. | Pin the applicable stable conventions and instrumentation versions; do not assume every convention is stable. |
@@ -43,6 +44,7 @@ A reference is not automatically a contractual requirement. A mapping to a stand
 - NIST AI RMF — https://www.nist.gov/itl/ai-risk-management-framework
 - NIST Generative AI Profile — https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
 - ISO/IEC 42001:2023 — https://www.iso.org/standard/42001
+- OWASP GenAI LLM Top 10 2026 — https://github.com/GenAI-Security-Project/GenAI-LLM-Top10
 - SLSA v1.1 — https://slsa.dev/spec/v1.1/
 - OpenSSF Scorecard — https://openssf.org/scorecard/
 - OpenTelemetry Semantic Conventions — https://opentelemetry.io/docs/specs/semconv/
