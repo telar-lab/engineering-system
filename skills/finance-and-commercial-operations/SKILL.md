@@ -57,3 +57,6 @@ Gross margin by project/product, contribution margin, utilization, cash runway, 
 
 ## References and maintenance
 Apply docs/10-project-client-delivery.md, POL-02, POL-10, POL-19 and docs/35. Review when pricing, contracts, currencies, tax context or cost allocation changes. Qualified finance/accounting review remains mandatory for formal statements and tax/accounting determinations.
+
+## Tooling and verification
+Use approved accounting/invoicing/banking exports and controlled spreadsheet models with formulas, source references and change history. Reconcile reports to authoritative statements; spreadsheet automation does not replace accountant review or approval controls.
