@@ -53,3 +53,6 @@ No purchase, paid subscription, trial conversion, contract signature, account cr
 
 ## Completion criteria
 Supplier choice and due diligence are evidenced; spend and contract authority are clear; access is controlled; service ownership, renewal and exit responsibilities are assigned.
+
+## References and maintenance
+Apply POL-02, POL-07, POL-10, POL-19, POL-20, finance-and-commercial-operations, contract-and-legal-operations and the current vendor's official security/privacy documentation. Re-review on renewal, pricing, subprocessor, data-location or access changes.
