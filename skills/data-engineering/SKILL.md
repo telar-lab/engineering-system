@@ -58,3 +58,6 @@ Never bypass source permissions, privacy controls or retention requirements. Do 
 
 ## Completion criteria
 The pipeline is reproducible, observable, permission-aware, quality-tested and recoverable; owners and operational targets are explicit; evidence is linked to the exact implementation SHA.
+
+## References and maintenance
+Apply docs/03-architecture.md, docs/04-development.md, docs/07-security-privacy.md, docs/12-controls-evidence.md, ISO/IEC 25010:2023 and the current source/platform documentation. Re-review on source schema, workload, retention, access or data-platform changes.
