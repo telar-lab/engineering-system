@@ -1,9 +1,9 @@
 ---
 name: privacy-and-data-governance
 description: "Use when a product or company process collects, stores, shares, analyzes, exports or deletes personal or sensitive data, or needs data inventory, retention, consent, privacy-by-design and processor governance."
-version: 1.0.0
+version: 1.0.1
 owner: Privacy / Data Governance Lead; qualified counsel for legal interpretation
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-07; POL-08; POL-12; docs/07-security-privacy.md"
 ---
 # Privacy & Data Governance
