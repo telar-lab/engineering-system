@@ -30,3 +30,25 @@ Do not assume browser behavior equals native behavior. Do not collect device dat
 
 ## Completion criteria
 Critical journeys pass on the declared platform/device matrix; permissions, offline behavior, security, accessibility and release mechanics are evidenced; unsupported devices and limitations are explicit.
+
+
+## Platform and lifecycle decision framework
+- Compare native, cross-platform, hybrid, responsive web and PWA against device capability, distribution, offline, performance, accessibility, team skills and lifecycle cost.
+- Define supported OS/device/browser matrix and minimum versions before implementation.
+- Model app lifecycle, permission requests, background execution, push/deep links, offline queueing and conflict resolution explicitly.
+- Keep secrets out of app bundles; use platform secure storage and server-side authorization.
+
+## Required artifacts
+Platform decision record; supported device/OS matrix; navigation/lifecycle model; permission inventory; offline/sync contract; accessibility plan; signing/release checklist; crash/telemetry and rollback plan.
+
+## Quality gates
+Critical journeys pass on representative supported devices and OS versions. Permission prompts are contextual and least-privilege. Offline behavior is explicit and recoverable. Local data and credentials are protected. App signing, update and rollback paths are tested. Accessibility and localization are verified on actual devices.
+
+## Failure modes
+Watch for lifecycle data loss, background task assumptions, stale offline writes, duplicate sync, insecure local storage, overbroad permissions, platform UI inconsistency and untested store review/update behavior.
+
+## Metrics
+Crash-free sessions, startup time, interaction latency, offline sync success, battery/network use, permission denial, app update adoption and task completion by device class.
+
+## References and maintenance
+Apply docs/03-architecture.md, docs/04-development.md, docs/05-quality.md, docs/07-security-privacy.md, WCAG 2.2 and the relevant platform vendor's current official guidance. Re-review on OS, SDK, signing or distribution changes.
