@@ -15,3 +15,4 @@ These addenda preserve history and record the 2026-12-26 dual-workstation harden
 - [Engineering event log](event-log.md)
 - [Repository register](repository-register.md)
 - [Handoff](handoff.md)
+- [Late evidence addendum 14:20–15:05 UTC](../2026-12-26-late-evidence-addendum.md)
