@@ -30,3 +30,26 @@ Do not invent customer statements, consent, deal status or forecast certainty. D
 
 ## Completion criteria
 A lead can be traced through a consistent, permissioned lifecycle with clear ownership, auditable updates and reproducible sales metrics.
+
+
+## Pipeline governance
+- Define stages with objective entry/exit criteria, accountable owner, required evidence and next action.
+- Separate qualified opportunity, proposal, verbal intent, signed contract, invoice and collected cash.
+- Keep CRM data minimal, accurate, deduplicated and purpose-limited; record source and lawful communication preferences as supplied by authorized owners.
+- Forecast from stage evidence and historical conversion, not optimism or arbitrary percentages.
+- Reconcile proposal scope and price with delivery capacity and approved commercial authority.
+
+## Required artifacts
+Lead source map; pipeline stage definitions; qualification rubric; discovery brief; proposal inputs; forecast assumptions; follow-up policy; CRM field dictionary and data-retention rules.
+
+## Quality gates
+No proposal contains unapproved price, scope, SLA or delivery commitment. Every active opportunity has owner, next step and evidence. Contact permissions and opt-outs are respected. Sales-to-delivery handoff includes scope, exclusions, dependencies and decision history.
+
+## Failure modes
+Avoid stale pipeline, duplicate contacts, fabricated probability, unapproved discounts, mass outreach without authorization, missing handoff context and overpromising product capabilities.
+
+## Metrics
+Lead-to-qualified rate, stage conversion, sales cycle, win/loss reason, forecast accuracy, proposal turnaround and delivery handoff defects.
+
+## References and maintenance
+Apply POL-02, POL-10, POL-11, finance-and-commercial-operations and contract-and-legal-operations. Review when pricing, offer, pipeline or communication rules change.
