@@ -1,9 +1,9 @@
 ---
 name: business-strategy-and-market-intelligence
 description: "Use when evaluating markets, competitors, positioning, business models, pricing hypotheses, portfolio strategy, unit economics or go-to-market choices."
-version: 1.0.0
+version: 1.0.1
 owner: Company Strategy / Business Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "Company Operating Model; POL-02; POL-10"
 ---
 # Business Strategy & Market Intelligence
