@@ -213,3 +213,8 @@ GitHub-hosted Documentation Quality run #51970139211 (run 451) passed on exact P
 ## 13. Latest exact-head confirmation — 2026-12-26
 
 GitHub-hosted Documentation Quality run #51970245617 (run 452) passed on exact PR #42 head 3b0e8b1ad9898df2cfa3e394cfafe8869043493b: 130 Markdown files; 50 Skills; 50 unique names; 0 structural errors. The evidence covers structure and local documentation integrity only.
+
+
+## 14. Baseline Skill version hygiene — 2026-12-26
+
+All 38 original Skills were deepened under the new operational contract and received a PATCH version increment plus reviewed date 2026-12-26. The 12 new candidate Skills remain initial version 1.0.0. Exact-head GitHub-hosted run #51970614544 passed on 10f5754f55e441bf98494feb9dc5b755e5c79358: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors. Version changes are not a release or approval.
