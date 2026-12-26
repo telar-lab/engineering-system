@@ -1,6 +1,6 @@
 ---
 name: software-architecture
-version: 1.0.1
+version: 1.0.2
 description: "Use when assessing or changing system structure, module boundaries, architecture decisions, API contracts, quality attributes, deployment topology or technical trade-offs."
 owner: Technical Lead
 standards: "POL-03"
