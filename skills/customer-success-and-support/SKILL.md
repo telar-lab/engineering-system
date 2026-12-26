@@ -1,9 +1,9 @@
 ---
 name: customer-success-and-support
 description: "Use when designing onboarding, support operations, service-level expectations, customer health, feedback loops, renewals, issue escalation or knowledge-base workflows."
-version: 1.0.0
+version: 1.0.1
 owner: Customer Success / Support Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-10; POL-11; POL-12"
 ---
 # Customer Success & Support
