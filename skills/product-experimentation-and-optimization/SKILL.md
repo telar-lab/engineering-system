@@ -55,3 +55,6 @@ Do not experiment on sensitive attributes or high-impact decisions without appro
 
 ## Completion criteria
 A reproducible experiment record supports the decision; metrics and limitations are explicit; safety guardrails held; flags are removed or governed; learnings are linked to product roadmap decisions.
+
+## References and maintenance
+Apply docs/05-quality.md, docs/13-metrics.md, POL-07, POL-10, privacy-and-data-governance and the current analytics/experimentation provider documentation. Re-review when metric definitions, consent, experiment tooling or product risk changes.
