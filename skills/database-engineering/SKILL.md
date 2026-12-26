@@ -34,3 +34,25 @@ Data model and constraint rationale; migration and rollback plan; access/retenti
 
 ## Completion criteria
 The data model and migration/recovery plan are reviewed; integrity, access and retention rules are explicit; representative non-production validation and query-plan evidence are recorded. Production changes remain separately approval-gated.
+
+
+## Data and transaction decision framework
+- Model ownership, lifecycle, invariants, cardinality, access patterns, tenancy and retention before choosing schema.
+- Use relational constraints and transactions for invariants that must hold atomically; use eventual consistency only when the product can tolerate and explain it.
+- Design migrations for expand/contract compatibility and mixed-version deployments; destructive changes require a separately approved plan.
+- Select indexes from measured query plans and workload, not speculative indexing.
+
+## Required artifacts
+ER/domain model; data dictionary; access/query profile; migration plan; index rationale; retention/deletion policy; backup/restore dependency; integrity tests and rollback evidence.
+
+## Quality gates
+Foreign keys/constraints and uniqueness rules preserve business invariants. Query plans are reviewed for critical paths. Migrations are tested against representative data and supported versions. Backups have integrity and restore evidence. Tenant isolation is tested at query and authorization boundaries.
+
+## Failure modes
+Avoid unbounded table scans, N+1 access, lock contention, unsafe schema changes, missing constraints, timezone ambiguity, silent truncation, duplicate writes and migrations that cannot be rolled forward/back safely.
+
+## Metrics
+Query latency percentiles, slow-query rate, lock waits, connection saturation, storage growth, migration duration, integrity violations and restore time.
+
+## References and maintenance
+Apply docs/03-architecture.md, docs/04-development.md, docs/07-security-privacy.md and docs/12-controls-evidence.md. Re-review on schema, engine, tenancy, retention, workload or recovery changes.
