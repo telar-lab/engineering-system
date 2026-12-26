@@ -35,3 +35,25 @@ AI solution brief; model/provider rationale; data/context boundaries; tool permi
 
 ## Completion criteria
 The AI approach is justified against a deterministic alternative; data boundaries, tool permissions, representative evaluations, fallback behavior, observability and cost controls are documented. Consequential actions remain behind the required human approval boundary.
+
+
+## AI product decision framework
+- Start with a defined user task and failure cost; compare deterministic code, search, workflow automation and third-party APIs before building an agent or training a model.
+- Select model/provider using task quality, latency, context limits, data handling, availability, portability, rate limits and total cost.
+- Define where AI may suggest, draft, decide or act; high-impact decisions require explicit human oversight.
+- Specify fallback, abstention, uncertainty and degraded-mode behavior before launch.
+
+## Required artifacts
+AI system card; task taxonomy; data and tool-flow map; model/provider decision record; prompt/schema version; evaluation dataset/rubric; safety and fallback design; cost/latency budget; operational owner.
+
+## Quality gates
+Every production AI feature has representative task-level evaluations, prompt/model version traceability, privacy and retention review, injection/untrusted-input defenses, least-privilege tool access, bounded retries/timeouts/cost and a tested fallback. Do not rely on generic benchmark scores as proof of product fitness.
+
+## Failure modes
+Watch for hallucination, prompt injection, retrieval leakage, unsafe tool invocation, model drift, context overflow, overconfident answers, hidden provider retention, nondeterministic regressions and runaway retry/token cost.
+
+## Metrics
+Task success, factuality/groundedness, refusal correctness, tool-call precision, escalation rate, latency percentiles, cost per successful task, safety incident rate and human correction rate.
+
+## References and maintenance
+Apply docs/09-ai-engineering.md, NIST AI RMF 1.0, NIST AI 600-1, ISO/IEC 42001 and the standards register. Track current framework/model/provider documentation; re-evaluate after model, prompt, tool, data or risk changes.
