@@ -52,3 +52,6 @@ Critical journey conformance, unresolved blocker count, keyboard task success, s
 
 ## References and maintenance
 Use WCAG 2.2 and W3C Understanding/Techniques, POL-15 and docs/16-product-design-ux.md. Re-review on new components, design system, locale, browser or assistive-technology support changes.
+
+## Tooling and verification
+Use automated accessibility scanners, browser accessibility trees, keyboard-only testing, screen readers and contrast/zoom tools as complementary instruments. Record browser/OS/assistive-technology versions and known limitations. Never interpret a clean scanner result as conformance proof.
