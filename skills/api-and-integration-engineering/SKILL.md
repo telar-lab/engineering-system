@@ -1,9 +1,9 @@
 ---
 name: api-and-integration-engineering
 description: "Use when designing, implementing or reviewing APIs, webhooks, third-party integrations, payment/SMS/email gateways, identity federation or service contracts."
-version: 1.0.0
+version: 1.0.1
 owner: Backend / Integration Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-03; POL-04; POL-07; POL-09"
 ---
 # API & Integration Engineering
