@@ -324,3 +324,12 @@ The delegated approval in docs/26 applies only to historical source snapshot 0dd
 - The current 50-Skill candidate is not owner-approved. Historical approval in docs/26 applies only to exact snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3.
 - Issue #53 now tracks independent specialist review and native-host activation for all 50 current versions. Issue #54 tracks capability/depth modernization.
 - Structural CI does not satisfy host behavior, specialist review, fresh owner approval, merge, release or project adoption.
+
+
+## 29. Standards-register correction and exact-head validation — 2026-12-26
+
+The standards register now identifies SLSA v1.2 as the current Approved specification and v1.1 as Retired historical material. The supply-chain Skill and standards register were updated accordingly.
+
+- Exact PR #42 head: 289a41774455cd91fcf68c6e90575138c123157c; base main: 584fd058583c9cb16449302694009cc468d05386.
+- GitHub-hosted Documentation Quality run #51971489559 (run 479) passed: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors.
+- This confirms structure only; specialist review, supported-host activation and fresh owner approval for all 50 remain open.
