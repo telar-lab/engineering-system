@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.6  
+**Version:** 1.1.7  
 **Prepared:** 2026-12-26  
 **Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -155,3 +155,12 @@ Missing host activation evidence prevents claims of universal availability. Miss
 - Attempt 1 of the same run failed before steps executed; attempt 2 is the first valid content-level evidence. Do not treat the first attempt as a content failure.
 - PR #41 was merged into `main` as `584fd058583c9cb16449302694009cc468d05386` after run #51960703113 passed on its exact updated head (85 Markdown files validated). PR #42 was retargeted to `main` and reconciled with that base in merge commit `c3298984ed3706f72ba2f4fbe8394ad9527c8f7f`. The first post-reconciliation run #51961076591 exposed a missing final newline in the event log; it has been corrected, and a fresh exact-head run is required.
 - Independent specialist review, supported-host positive/boundary activation tests, owner approval of the exact 38-Skill catalogue version, merge, immutable release and adoption evidence remain separate pending gates. No Skill is thereby Approved, Released, Adopted or Behaviorally Verified.
+
+## 12. Exact-head post-reconciliation validation — 2026-12-26
+
+- PR #42 head: `44818a2e4eccaaeb9233e7f171f06ef8385d7bc4`; base: `main` at `584fd058583c9cb16449302694009cc468d05386`.
+- GitHub Actions Documentation Quality run #51961193587 completed successfully on GitHub-hosted `ubuntu-latest`; it checked out PR merge commit `7dc32ff1ddcbf709a083459b86a29a0f9ed82efe`.
+- `python3 scripts/validate_docs.py`: **115 Markdown files** passed local-link and formatting validation.
+- `python3 scripts/validate_skills.py`: **38 Skills discovered, 38 unique names, 0 structural errors**; the script reports structural checks only.
+- The first post-reconciliation run #51961076591 correctly failed because the Event Log lacked a final newline. The defect was corrected in follow-up commits; this successful run is on the corrected exact PR head.
+- PR #42 remains Draft/open. Independent specialist review, supported-host positive/boundary activation tests, owner approval of the exact catalogue version, merge, immutable release and adoption evidence remain separate gates. No Skill is thereby Approved, Released, Adopted or Behaviorally Verified.
