@@ -52,3 +52,6 @@ Event completeness, schema validity, metric freshness, reconciliation variance, 
 
 ## References and maintenance
 Apply docs/13-metrics.md, docs/07-security-privacy.md, docs/12-controls-evidence.md and the standards register. Review when source systems, event schemas, business definitions or privacy requirements change.
+
+## Tooling and verification
+Use versioned event schemas, analytics SDKs, warehouse queries, metric catalogues and dashboard-as-code where supported. Validate events in staging and reconcile critical metrics to authoritative source records before operational or financial decisions.
