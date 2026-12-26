@@ -52,3 +52,6 @@ Crash-free sessions, startup time, interaction latency, offline sync success, ba
 
 ## References and maintenance
 Apply docs/03-architecture.md, docs/04-development.md, docs/05-quality.md, docs/07-security-privacy.md, WCAG 2.2 and the relevant platform vendor's current official guidance. Re-review on OS, SDK, signing or distribution changes.
+
+## Tooling and verification
+Use official platform SDKs, device simulators and a representative physical-device matrix, signing tools and crash diagnostics. Verify OS/SDK versions, permissions, background execution and store policy against current official vendor documentation.
