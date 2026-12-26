@@ -58,3 +58,6 @@ Inventory coverage, overdue retention actions, data access exceptions, request c
 
 ## References and maintenance
 Apply docs/07-security-privacy.md, POL-07/POL-08, NIST privacy engineering guidance where applicable and the standards register. Qualified privacy/legal counsel determines legal basis, jurisdictional obligations and cross-border transfer requirements.
+
+## Tooling and verification
+Use approved data catalogues, schema discovery, access logs, retention automation and processor inventories. Verify deletion and access-request propagation across primary stores, replicas, analytics, search indexes and derived data without exposing production records.
