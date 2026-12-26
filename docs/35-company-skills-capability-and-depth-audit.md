@@ -1,6 +1,6 @@
 # Company Skills Capability & Depth Audit
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Initial comprehensive audit baseline; capability expansion and Skill deepening in progress  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
