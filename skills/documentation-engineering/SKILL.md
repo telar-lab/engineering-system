@@ -1,6 +1,6 @@
 ---
 name: documentation-engineering
-version: 1.0.1
+version: 1.0.2
 description: "Use when creating or updating project documentation, architecture records, operational runbooks, evidence links, decision logs, handoffs or source-of-truth navigation."
 owner: Documentation Owner / Technical Lead
 standards: "POL-11; POL-12"
