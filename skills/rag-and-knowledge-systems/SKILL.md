@@ -56,3 +56,6 @@ Apply docs/09-ai-engineering.md, docs/07-security-privacy.md, docs/11-documentat
 
 ## Tooling and verification
 Use document parsers, OCR, embedding/retrieval/reranking frameworks, vector or hybrid indexes and evaluation harnesses selected by corpus language, access model and measured recall. Preserve source IDs and version metadata; test permission filters and deletion with synthetic tenants.
+
+
+For LLM/generative-AI threat enumeration, also consult the current OWASP GenAI LLM Top 10 2026 release (https://github.com/GenAI-Security-Project/GenAI-LLM-Top10). Treat it as awareness guidance and translate applicable risks into product-specific controls and tests; it is not a certification.
