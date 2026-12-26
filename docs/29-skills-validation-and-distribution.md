@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.5  
+**Version:** 1.1.6  
 **Prepared:** 2026-12-26  
 **Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -153,5 +153,5 @@ Missing host activation evidence prevents claims of universal availability. Miss
 - `python3 scripts/validate_docs.py`: **115 Markdown files** validated; local links and formatting passed.
 - `python3 scripts/validate_skills.py`: **38 Skills discovered, 38 unique names, 0 structural errors**; result explicitly states structural checks only.
 - Attempt 1 of the same run failed before steps executed; attempt 2 is the first valid content-level evidence. Do not treat the first attempt as a content failure.
-- PR #41 was merged into `main` as merge commit `584fd058583c9cb16449302694009cc468d05386` after updated-head GitHub-hosted Documentation Quality run #51960703113 passed on PR head `294f71415c7e83e333925ee7efaee0f790ece386` (85 Markdown files validated). PR #42 has been retargeted to `main` at that merge SHA; this branch is now being reconciled with the merged base, after which exact-head hosted CI must run again.
+- PR #41 was merged into `main` as `584fd058583c9cb16449302694009cc468d05386` after run #51960703113 passed on its exact updated head (85 Markdown files validated). PR #42 was retargeted to `main` and reconciled with that base in merge commit `c3298984ed3706f72ba2f4fbe8394ad9527c8f7f`. The first post-reconciliation run #51961076591 exposed a missing final newline in the event log; it has been corrected, and a fresh exact-head run is required.
 - Independent specialist review, supported-host positive/boundary activation tests, owner approval of the exact 38-Skill catalogue version, merge, immutable release and adoption evidence remain separate pending gates. No Skill is thereby Approved, Released, Adopted or Behaviorally Verified.
