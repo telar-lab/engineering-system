@@ -1,7 +1,7 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.3  
-**Prepared:** 2026-12-19  
+**Version:** 1.1.4  
+**Prepared:** 2026-12-26  
 **Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
 **Scope:** All current and future company Skills  
@@ -146,3 +146,12 @@ Missing host activation evidence prevents claims of universal availability. Miss
 - The central Otragh self-hosted runner is repository-scoped and not authorized for this repository. Do not route central Skill validation to it. The MSI workstation is not yet verified as an approved central CI runner.
 - Independent specialist review and host behavioral activation remain NOT RUN. No Skill is Approved, Released, Adopted or Behaviorally Verified by this proposal.
 
+## 10. Exact-head hosted validation checkpoint — 2026-12-26
+
+- PR #42 head at the first successful hosted validation: `bc492c010ddd7d5587d40689016964b8c2715d08`; base snapshot: `cf68e4c2da9d1ecdea6eb973ac26ed7add93a66f`.
+- GitHub Actions Documentation Quality run #341, run ID `51041988239`, attempt 2, completed successfully on GitHub-hosted `ubuntu-latest`. The workflow checked out the PR merge ref `d0733df2ae882ba97f34bd11bed5041f77c9e2bf`.
+- `python3 scripts/validate_docs.py`: **115 Markdown files** validated; local links and formatting passed.
+- `python3 scripts/validate_skills.py`: **38 Skills discovered, 38 unique names, 0 structural errors**; result explicitly states structural checks only.
+- Attempt 1 of the same run failed before steps executed; attempt 2 is the first valid content-level evidence. Do not treat the first attempt as a content failure.
+- PR #41 was reconciled with current `main` in merge commit `2ab1726a391e858d8cc807005136ed1bf0df0666`; a follow-up event-log commit is being recorded on that branch. PR #42 still needs its base refreshed to this reconciled branch tip and a new exact-head Documentation Quality run before its CI gate is considered current.
+- Independent specialist review, supported-host positive/boundary activation tests, owner approval of the exact 38-Skill catalogue version, merge, immutable release and adoption evidence remain separate pending gates. No Skill is thereby Approved, Released, Adopted or Behaviorally Verified.
