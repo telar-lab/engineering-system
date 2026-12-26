@@ -30,3 +30,26 @@ Never force-push, reset/clean shared work, rewrite protected history, disable ch
 
 ## Completion criteria
 Every operation is traceable to the intended repository and branch; no unapproved history rewrite or gate bypass occurred; PR/merge state and checks are verified on exact SHAs.
+
+
+## Repository safety framework
+- Verify repository identity, visibility, default branch, current refs, PR base/head, permissions and exact commit before mutations.
+- Prefer focused branches and small traceable commits; keep generated files, secrets and unrelated formatting out of changes.
+- Link Issue, branch, commits, PR, checks, review and release evidence.
+- Distinguish GitHub Actions workflow state, job/step execution, content test result and runner allocation failure.
+- Use API calls selectively; batch independent reads and avoid polling or fetching unchanged large payloads.
+
+## Required artifacts
+Branch/base record; linked Issue; commit history; PR summary; changed-file scope; exact-SHA test evidence; review disposition; merge/release record; rollback note.
+
+## Quality gates
+Never overwrite an unexpected branch state. Resolve merge conflicts explicitly. Never bypass required company gates. Merge decisions follow current policy and human authority. Exact-head CI is required; a successful parent SHA is not evidence for the current head.
+
+## Failure modes
+Avoid force-push to shared branches, destructive reset, direct default-branch writes, merging stale PRs, confusing mergeable with approved, and treating canceled/queued runs as pass.
+
+## Metrics
+PR cycle time, review latency, change size, CI feedback time, revert rate, stale branch age and API calls per task.
+
+## References and maintenance
+Apply POL-18, POL-19, POL-20, docs/18-branch-protection-and-merge-policy.md, docs/19-change-and-evidence-policy.md and docs/30. Re-review on GitHub permission/API or branch-policy changes.
