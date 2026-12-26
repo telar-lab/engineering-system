@@ -111,3 +111,6 @@ This is the single canonical source for company-wide Skills. Project repositorie
 Load `agent-operating-protocol` first for material work, then select only the primary Skill and specialists required by the task. Use the routing guide to avoid redundant instructions.
 
 A Skill's presence in this repository does not mean it is approved, released, installed, discovered or behaviorally verified in a particular host. Consult the governance lifecycle and record the exact release/commit and host evidence before claiming adoption or activation.
+
+
+- [OpenCode candidate-host activation test protocol](../docs/37-opencode-host-activation-test-protocol.md) — proposed native discovery/loading and model-behavior evidence levels; not yet executed.
