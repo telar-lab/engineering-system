@@ -223,3 +223,10 @@ All 38 original Skills were deepened under the new operational contract and rece
 ## 15. Exact-head confirmation after version refresh — 2026-12-26
 
 GitHub-hosted run #51970688040 (run 470) passed on exact PR #42 head a28dca55c2d1573aedb26c61603897d2a0f9983f: 130 Markdown files, 50 Skills, 50 unique names and 0 structural errors. All 38 baseline Skills have patch version increments and reviewed date 2026-12-26. The 12 new Skills remain candidates.
+
+
+## 16. Approval-scope correction — 2026-12-26
+
+The prior delegated owner approval is historical and applies only to exact source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. The 38 baseline Skills have since been substantively changed and PATCH-versioned, and 12 new Skills have been added. Therefore no current Skill version is covered by that approval. A fresh exact-snapshot owner approval is required after specialist and supported-host behavioral gates for all 50 current Skills.
+
+Issue #53 now tracks these specialist and host gates for all 50 current versions. Exact PR #42 head ea292283fe0e4881d06123ef764a27957ff1e9ee passed GitHub-hosted run #51970998681 (run 473): 130 Markdown files; 50 Skills; 50 unique; 0 structural errors. This is structural validation only.
