@@ -36,3 +36,26 @@ Release record; exact source/version and target; test/review/approval evidence; 
 
 ## Completion criteria
 A release record identifies exact source SHA/version, target, checks, review, approvals, operational readiness, rollback and post-release evidence. If authorization or evidence is missing, report BLOCKED / NOT READY and do not execute the external action.
+
+
+## Release strategy
+- Define release unit, versioning, compatibility, target environments, rollout strategy and release owner.
+- Verify the exact source SHA and immutable build artifact; prefer promotion of the same artifact rather than rebuilding differently per environment.
+- Review functional acceptance, security, accessibility, performance, data migration, backup/restore, monitoring, support and documentation gates.
+- Prepare release notes, customer impact, feature flags, staged rollout, rollback and post-release verification.
+- Treat readiness as a recommendation, not authorization to deploy or publish.
+
+## Required artifacts
+Release manifest; exact source/artifact digests; check and review evidence; change summary; migration/compatibility plan; rollout/rollback runbook; release notes; post-release verification.
+
+## Quality gates
+All mandatory checks pass on the exact candidate. Blocking defects are resolved or formally dispositioned by authorized owner. Artifact provenance is recorded. Rollback and operational ownership are credible. External/public/production release has exact approval.
+
+## Failure modes
+Avoid releasing from a moving branch, assuming a green build means acceptance, untested migrations, missing customer communication approval, mutable artifacts and rollback plans that cannot restore data.
+
+## Metrics
+Change failure rate, deployment frequency, change lead time, recovery time, rollback frequency, release defect escape and post-release verification completion.
+
+## References and maintenance
+Apply docs/06-release-operations.md, docs/18, docs/19, docs/23, POL-19, POL-20 and software-supply-chain-assurance. Review after release incidents, platform changes or new contractual release obligations.
