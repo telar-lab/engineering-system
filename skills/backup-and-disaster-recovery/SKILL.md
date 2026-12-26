@@ -30,3 +30,26 @@ A successful backup job is not proof of recoverability. Never overwrite producti
 
 ## Completion criteria
 Backup coverage and restore procedures are evidenced; at least one authorized representative restore drill is documented for systems claimed recoverable; untested components remain explicitly NOT VERIFIED.
+
+
+## Recovery engineering method
+- Classify systems and data by business criticality, dependencies, recovery order and owner.
+- Obtain approved RPO/RTO targets; do not invent them from provider defaults.
+- Define backup consistency, frequency, encryption, immutable/offline copies, geographic separation, retention and key custody.
+- Include configuration, infrastructure definitions, identity dependencies and restore prerequisites—not only database dumps.
+- Test restoration in isolated authorized environments and measure actual data loss, integrity and elapsed time.
+
+## Required artifacts
+Asset/data inventory; backup policy; retention schedule; restore runbook; dependency/recovery order; RPO/RTO approval; drill plan/results; evidence and remediation log.
+
+## Quality gates
+Backup success is monitored, but only restore drills prove recoverability. Verify integrity, completeness, access, encryption and recovery credentials. Document gaps and retest after remediation. Production restore or overwrite requires exact approval.
+
+## Failure modes
+Avoid untested backups, same-credential/same-domain compromise, incomplete key recovery, inconsistent snapshots, untracked SaaS data, missing restore dependencies and false RPO/RTO claims.
+
+## Metrics
+Backup success/failure, restore test pass rate, measured RPO/RTO, backup age, data integrity findings, storage growth and remediation age.
+
+## References and maintenance
+Apply docs/06-release-operations.md, docs/07-security-privacy.md, docs/12-controls-evidence.md and the current provider's official backup/restore guidance. Re-test after schema, provider, key, retention or architecture changes.
