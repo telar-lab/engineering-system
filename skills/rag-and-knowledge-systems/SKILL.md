@@ -53,3 +53,6 @@ Recall@k, precision@k, grounded answer rate, citation accuracy, abstention quali
 
 ## References and maintenance
 Apply docs/09-ai-engineering.md, docs/07-security-privacy.md, docs/11-documentation-knowledge.md and NIST AI RMF where relevant. Re-review after corpus, access model, embedding, reranker or model changes.
+
+## Tooling and verification
+Use document parsers, OCR, embedding/retrieval/reranking frameworks, vector or hybrid indexes and evaluation harnesses selected by corpus language, access model and measured recall. Preserve source IDs and version metadata; test permission filters and deletion with synthetic tenants.
