@@ -1,9 +1,9 @@
 ---
 name: rag-and-knowledge-systems
 description: "Use when building retrieval-augmented generation, enterprise knowledge search, document ingestion, embeddings, chunking, reranking, citations or grounded answer systems."
-version: 1.0.0
+version: 1.0.1
 owner: AI / Data Engineering Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-09; POL-07; POL-11"
 ---
 # RAG & Knowledge Systems
