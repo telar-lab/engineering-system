@@ -1,9 +1,9 @@
 ---
 name: product-design-workflow
 description: "Use to coordinate an end-to-end product UI/UX initiative: new product design, major redesign, UX modernization, design-system creation or design-to-code delivery. Orchestrates discovery, UX/UI engineering, design-system engineering, frontend engineering and visual design QA in the required order."
-version: 1.0.1
+version: 1.0.2
 owner: Product + Design + Technical Lead
-reviewed: 2026-12-13
+reviewed: 2026-12-26
 standards: "POL-15; Product Design Workflow v1.0"
 ---
 # Product Design Workflow
