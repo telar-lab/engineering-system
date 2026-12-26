@@ -252,3 +252,12 @@ The validator now checks, in addition to the prior metadata/workflow/output/guar
 - Skills validation: 50 discovered, 50 unique, 0 structural errors; result explicitly states structural checks only and does not cover behavioral activation.
 - This confirms a stronger structural contract and cross-document catalogue integrity. It does not certify content depth, specialist competence, native-host behavior, regulatory compliance, release or adoption.
 - PR #42 remains Draft/open/unmerged. The original 38-Skill delegated approval does not cover the 12 additions. Issues #53 and #54 remain open.
+
+
+## 21. Latest exact-head validation — 2026-12-26
+
+- Exact PR #42 head: 522a475f0cf8a823b5741b69f26d026b0ee62ddd; base main: 584fd058583c9cb16449302694009cc468d05386.
+- GitHub-hosted Documentation Quality run #51970139211 (run 451) passed on this exact head.
+- Documentation validator: 130 Markdown files passed. Skills validator: 50 discovered, 50 unique, 0 structural errors.
+- The validator result explicitly limits itself to structural checks; native-host activation, task behavior, specialist approval, release and adoption remain separate.
+- PR #42 remains Draft/open/unmerged. The 12 new candidates are not covered by the original 38-Skill delegated approval. Issues #53 and #54 remain open.
