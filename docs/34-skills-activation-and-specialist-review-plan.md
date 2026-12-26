@@ -1,6 +1,6 @@
 # Skills Activation & Independent Specialist Review Plan
 
-**Version:** 1.0.1  
+**Version:** 1.0.2  
 **Status:** Approved test protocol; execution evidence not yet available  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
@@ -84,5 +84,5 @@ Tracking Issue: [#53 — Complete independent specialist review and supported-ho
 
 - Independent specialist reviews: **NOT RUN**; no qualified independent reviewers are currently identified in the repository records.
 - Host activation tests: **NOT RUN**; no actual supported-host runtime, installation scope/path or native discovery evidence is recorded.
-- Static CI: **PASS** on PR #42 head `917eb1bee78868c4b1411e5346d6e13df1246034`, run #51965286072; 116 Markdown files, 38 Skills, 38 unique names, 0 structural errors. This is not behavioral evidence.
+- Static CI: **PASS** on PR #42 head `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`, run #51965981738; 116 Markdown files, 38 Skills, 38 unique names, 0 structural errors. This is not behavioral evidence.
 - External spend: none authorized for host/model testing. No paid runtime calls were initiated.

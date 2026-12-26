@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.15  
+**Version:** 1.1.16  
 **Prepared:** 2026-12-26  
 **Status:** Approved internal validation standard under delegated owner authority; supported-host behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -190,9 +190,9 @@ The updated validator and routing guide passed exact-head GitHub Actions run #51
 
 This section supersedes earlier proposal/pending/NOT VERIFIED statements in Sections 7, 9, 10, 12, 14 and 15 where those statements describe the current state. Earlier sections remain as dated historical evidence and are not rewritten as if later evidence existed at that time.
 
-- **Catalogue:** 38 Skills; approved under delegated Company Owner authority for controlled central instruction use at source snapshot `a435d05597bfb77045522b9ba528b28422e00ff7`. This is not a public release or project adoption.
+- **Catalogue:** 38 Skills; approved under delegated Company Owner authority for controlled central instruction use at refreshed source snapshot `0dd83ba18dd30004a7c432c6340d87f4210bd6b3` (Section 11 of the Owner Approval record). This is not a public release or project adoption.
 - **Current PR:** [PR #42](https://github.com/telar-lab/engineering-system/pull/42) is Draft/open and targets `main`; exact head `75378819ad091dd6e66ea109a0e8d11599a3bb19`; base `584fd058583c9cb16449302694009cc468d05386`.
-- **Latest exact-head CI:** [run #51965286072](https://github.com/telar-lab/engineering-system/actions/runs/51965286072) passed on GitHub-hosted `ubuntu-latest`, checking PR head `917eb1bee78868c4b1411e5346d6e13df1246034` (merge ref `7d4c498`). Documentation validator: 116 Markdown files passed. Skills validator: 38 discovered, 38 unique, 0 structural errors; Governance/index/architecture/routing/matrix consistency passed.
+- **Latest exact-head CI:** [run #51965981738](https://github.com/telar-lab/engineering-system/actions/runs/51965981738) passed on GitHub-hosted `ubuntu-latest`, checking PR head `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`. Documentation validator: 116 Markdown files passed. Skills validator: 38 discovered, 38 unique, 0 structural errors; Governance/index/architecture/routing/matrix consistency passed.
 - **Specialist review:** NOT RUN. The three newly added Finance/Commercial, Contract/Legal and Privacy/Data Governance Skills require independent qualified review. Internal engineering review is not a substitute.
 - **Host activation:** NOT RUN. No supported host/version, installation scope/path, positive prompt, boundary prompt, observed selection, output evidence or reviewer has yet been recorded. GitHub-hosted structural CI is not a host activation test.
 - **Release/adoption:** not performed. No immutable tag/Release, host installation or project adoption is claimed.

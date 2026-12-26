@@ -1,6 +1,6 @@
 # Owner Approval and Engineering System Activation
 
-**Version:** 1.1.3  
+**Version:** 1.1.4  
 **Status:** Policy baseline approved and merged; immutable baseline pinned; project adoption in progress  
 **Decision date:** 2026-12-12
 
@@ -125,3 +125,13 @@ Under the Company Owner's explicit standing delegation to review and approve rou
 - Exact-head GitHub-hosted Documentation Quality run #51961929965 passed on PR head `a435d05597bfb77045522b9ba528b28422e00ff7` (merge ref `ecadd69`): 115 Markdown files passed; 38 Skills discovered; 38 unique names; 0 structural errors.
 
 This approval authorizes the catalogue as a controlled central instruction standard. It does **not** represent independent legal, tax, accounting, privacy or other external specialist sign-off; it does not authorize regulated decisions, external/customer actions, Production operations, release, project adoption or a compliance claim. The Finance, Contract/Legal and Privacy Skills retain explicit referral to qualified specialists for decisions outside team competence. Independent specialist confirmation and supported-host positive/boundary behavior tests remain NOT RUN and are required before behavioral verification, release or host adoption. The operational protocol and evidence template are defined in `docs/34-skills-activation-and-specialist-review-plan.md`.
+
+## 11. PATCH refresh approval — Skills structure and testability — 2026-12-26
+
+Under the same delegated Company Owner authority described in Sections 1, 4 and 10, the engineering reviewer reviewed and approved the refreshed 38-Skill central catalogue snapshot at exact source commit `0dd83ba18dd30004a7c432c6340d87f4210bd6b3` for controlled central instruction use.
+
+The refresh makes no new permission grant and does not widen any Skill's action authority. It contains documentation/structure-only PATCH changes to eight Skills (AI Engineering, Backend Engineering, Database Engineering, DevOps & SRE, Documentation Engineering, Product Management, Release Management and Security Engineering) and Software Architecture. These changes normalize explicit workflow, required-output and guardrail sections; the updated Skills carry PATCH version `1.0.1` and review date `2026-12-26`. The test matrix now contains separate positive and boundary/negative prompts for all 38 Skills, and the structural validator enforces explicit workflow/sequence and guardrails headings plus four-column matrix rows.
+
+Exact-head GitHub-hosted Documentation Quality run #51965981738 passed on commit `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`: 116 Markdown files passed; 38 Skills discovered; 38 unique names; 0 structural errors. This is structural evidence only.
+
+This delegated approval remains limited to controlled central instruction use. It does not substitute for independent finance/accounting, legal or privacy specialist review; does not establish host activation; and does not authorize merge, public release, project adoption, Production actions or compliance claims. Those gates remain separate and open.
