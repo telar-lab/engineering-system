@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.8  
+**Version:** 1.1.9  
 **Prepared:** 2026-12-26  
 **Status:** Proposed validation standard; approval and behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -27,7 +27,8 @@ The dependency-free Skills validator checks:
 - SemVer, accountable owner, relevant standards/policies metadata and ISO review date;
 - main heading, required inputs/entry conditions and actionable workflow steps;
 - explicit guardrails and outputs/completion criteria;
-- resolvable relative Markdown links.
+- resolvable relative Markdown links;
+- cross-document consistency: each Skill is linked exactly once from Governance and the catalogue index, appears in the company architecture and lifecycle routing, and has exactly one behavioral test-matrix row.
 
 The documentation validator checks Markdown local links, final newlines and whitespace. These are structural checks, not a complete YAML parser, semantic review, security audit, design review or host behavior test. Do not weaken checks to make a workflow green.
 
@@ -164,3 +165,9 @@ Missing host activation evidence prevents claims of universal availability. Miss
 - `python3 scripts/validate_skills.py`: **38 Skills discovered, 38 unique names, 0 structural errors**; the script reports structural checks only.
 - The first post-reconciliation run #51961076591 correctly failed because the Event Log lacked a final newline. The defect was corrected in follow-up commits; this successful run is on the corrected exact PR head.
 - PR #42 remains Draft/open. Independent specialist review, supported-host positive/boundary activation tests, owner approval of the exact catalogue version, merge, immutable release and adoption evidence remain separate gates. No Skill is thereby Approved, Released, Adopted or Behaviorally Verified.
+
+## 13. Cross-document catalogue consistency hardening — 2026-12-26
+
+A source audit found five Skills absent by name from the lifecycle-routing table even though they were present in the catalogue, Governance and test matrix: `content-strategy-and-seo`, `customer-success-and-support`, `data-analytics-engineering`, `git-and-github-operations` and `performance-engineering`. The routing guide was updated to include explicit lifecycle routes for each. The Skills validator now checks exact set consistency across Governance links, the catalogue index, the architecture, lifecycle routing and the 38-row behavioral matrix, including stale and duplicate references. This is a deterministic catalogue-integrity check, not an LLM host activation test.
+
+The updated validator and routing guide require a fresh exact-head GitHub Actions run before this additional gate can be considered passed.
