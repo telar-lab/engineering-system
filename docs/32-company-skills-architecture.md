@@ -192,4 +192,4 @@ The original 38-Skill architecture is approved under delegated Company Owner aut
 
 ## 10. Expanded catalogue approval boundary
 
-The 12 additional Skills in the 50-Skill candidate are new proposal content and are not covered by the approval record for the original 38-Skill snapshot. They must pass the same structural, specialist, behavioral and governance gates, and receive exact-snapshot owner approval before release. Catalogue growth does not itself imply increased maturity.
+The prior delegated approval applies only to exact historical 38-Skill source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. The 38 baseline Skills have since been substantively changed and PATCH-versioned, and 12 new Skills have been added; therefore the current 50-Skill candidate has no owner approval yet. All current versions require applicable review, validation and fresh exact-snapshot owner approval before release. Catalogue growth does not itself imply increased maturity.
