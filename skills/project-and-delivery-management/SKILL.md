@@ -32,3 +32,26 @@ Do not invent commitments, estimates, progress, capacity or client approval. Do 
 
 ## Completion criteria
 Scope and acceptance are clear; deliverables and dependencies have owners; status is evidence-based; changes and approvals are traceable; handoff and residual risks are explicit.
+
+
+## Delivery control framework
+- Establish a baseline linking contract/proposal, scope, deliverables, milestones, acceptance, budget and capacity.
+- Decompose deliverables into work packages with owner, dependencies, estimate range, acceptance evidence and risk.
+- Maintain RAID (risks, assumptions, issues, dependencies) with trigger, impact, mitigation, owner and review date.
+- Use change control for scope, schedule, price, acceptance or dependency changes; preserve original baseline and approved delta.
+- Forecast using actual throughput, remaining work, uncertainty and blockers; distinguish forecast from contractual commitment.
+
+## Required artifacts
+Project charter/profile; WBS or outcome map; milestone plan; RACI/decision map; RAID register; change log; status report; acceptance/handover pack; retrospective.
+
+## Quality gates
+Every milestone has measurable acceptance and evidence. Critical dependencies have named owners. Client-facing dates/scope changes are approved by authorized humans. Delivery status reflects verified work, not task labels alone. Handover includes operational owner, support, known limitations and source links.
+
+## Failure modes
+Avoid optimistic estimates, hidden work-in-progress, unowned dependencies, status by percentage complete without evidence, silent scope expansion, late escalation and treating merged code as customer acceptance.
+
+## Metrics
+Milestone predictability, lead time, blocked time, scope volatility, rework, defect escape, gross margin variance, acceptance cycle time and handoff completeness.
+
+## References and maintenance
+Apply docs/02-lifecycle.md, docs/10-project-client-delivery.md, docs/12-controls-evidence.md, POL-10 and docs/35. Rebaseline only through documented change control.
