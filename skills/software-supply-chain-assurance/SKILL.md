@@ -53,3 +53,6 @@ Do not expose secrets to untrusted builds. Do not publish or sign release artifa
 
 ## Completion criteria
 The release dependency/build path is inventoried, material risks are triaged, artifact identity is traceable and the evidence is attached to the exact release candidate.
+
+## References and maintenance
+Apply NIST SSDF SP 800-218 v1.1, OWASP SAMM, OpenSSF Scorecard and docs/07-security-privacy.md. Verify the current status of supply-chain specifications before adoption; the SLSA v1.1 reference page was marked Retired during the 2026-12-26 register check. Re-review after dependency ecosystem, build platform, signing or release policy changes.
