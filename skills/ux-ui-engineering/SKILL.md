@@ -46,3 +46,31 @@ Navigation and labels use the user's language; primary tasks are clear; responsi
 
 ## Guardrails
 Never invent user research, analytics, testimonials, client approvals or product capabilities. Do not treat visual preference or competitor similarity as usability evidence. Do not silently remove working behavior, domain rules or access boundaries. Shared company patterns do not imply one universal product identity. Do not start implementation when the visual target or intended user outcome is unresolved.
+
+
+## Research and evidence method
+- Select methods by uncertainty: interviews for motivations/workarounds, contextual inquiry for real workflows, usability tests for task friction, surveys for structured breadth and analytics for observed behavior.
+- Record research question, participant criteria, sample limitations, method, date, findings and confidence. Distinguish direct observation from interpretation.
+- Do not claim statistical representativeness from small qualitative samples. Use representative task scenarios and recruit users matching the target roles where feasible.
+- Convert findings into problem statements and prioritized opportunities; preserve contradictory evidence rather than averaging it away.
+
+## Interaction and information architecture quality
+- Define navigation taxonomy, page purpose, content hierarchy, user orientation, search/filter behavior and permission-aware visibility.
+- Specify every critical interaction state, including validation, empty, loading, error, success, disabled, permission denied, retry and destructive confirmation.
+- Define responsive behavior by content and task constraints, not only named device widths.
+- Ensure forms minimize cognitive load, preserve entered data after recoverable errors and explain required formats and consequences.
+
+## Design review artifacts
+Produce research plan/findings, journey maps, task flows, information architecture, wireframes, interaction/state matrix, prototype, design rationale, responsive/RTL rules, content specification and implementation handoff. Link each major design decision to evidence or mark it as a hypothesis.
+
+## Quality gates
+Critical tasks must be testable end-to-end. Navigation labels are understandable to target users. The design has no unresolved critical/high usability blocker at handoff. Keyboard, screen-reader, zoom/reflow, contrast, focus, touch and RTL requirements are explicitly reviewed with accessibility-engineering. Visual design QA must compare the rendered implementation to the approved source at matching states and viewports.
+
+## Failure modes
+Avoid aesthetic-only redesigns, generic personas, invented research, inaccessible custom controls, inconsistent terminology, missing error recovery, overlong forms, deceptive patterns and unreviewed content that changes business meaning.
+
+## Tooling and metrics
+Use Figma/prototypes, journey maps, research repositories, usability test recordings and analytics only with approved access and privacy controls. Measure task success, completion time, error/recovery rate, navigation success, comprehension, abandonment and support contacts; document sample size and limitations.
+
+## References and maintenance
+Apply POL-15, docs/16-product-design-ux.md, docs/28-product-design-workflow.md, WCAG 2.2 where applicable, and docs/35-company-skills-capability-and-depth-audit.md. Re-review when user roles, business rules, supported locales, device mix or critical journeys change.
