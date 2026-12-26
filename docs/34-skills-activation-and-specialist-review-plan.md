@@ -1,7 +1,7 @@
 # Skills Activation & Independent Specialist Review Plan
 
 **Version:** 1.1.0  
-**Status:** Expanded activation/review protocol for the 50-Skill candidate; prior delegated approval covers only the original 38-Skill snapshot  
+**Status:** Expanded activation/review protocol for the 50-Skill candidate; historical approval applies only to exact snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3; current 50-Skill candidate is unapproved  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
 **Canonical catalogue:** `skills/*/SKILL.md` in this repository  
