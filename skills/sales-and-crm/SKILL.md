@@ -53,3 +53,6 @@ Lead-to-qualified rate, stage conversion, sales cycle, win/loss reason, forecast
 
 ## References and maintenance
 Apply POL-02, POL-10, POL-11, finance-and-commercial-operations and contract-and-legal-operations. Review when pricing, offer, pipeline or communication rules change.
+
+## Tooling and verification
+Use approved CRM, proposal, e-signature and communication systems with permission/consent controls and audit history. Reconcile stage movement to source evidence and signed commercial records; never bulk-export customer data to unapproved tools.
