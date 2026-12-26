@@ -54,3 +54,6 @@ Only authorized humans determine legal applicability, accept residual risk, appr
 
 ## Completion criteria
 Scope and framework version are explicit; claims are evidence-backed and qualified; gaps and owners are visible; independent certification/audit status is not overstated.
+
+## References and maintenance
+Apply docs/01-governance.md, docs/07-security-privacy.md, docs/12-controls-evidence.md, docs/15-policy-register.md, OWASP SAMM and the standards register. Re-review when customer commitments, framework editions, system scope or independent assessment requirements change.
