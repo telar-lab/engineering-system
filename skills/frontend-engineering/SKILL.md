@@ -33,3 +33,31 @@ Acceptance criteria pass on the exact current commit; no unexplained deviation f
 
 ## Guardrails
 Avoid giant components, duplicated business logic, unsafe HTML, hidden global state and unnecessary dependencies. Never expose secrets in client bundles. Preserve existing behavior and conventions. A successful build alone does not establish visual or UX acceptance.
+
+
+## Architecture and decision framework
+- Choose rendering and data-fetching strategy from SEO, personalization, freshness, latency, caching, privacy and hosting constraints; verify the framework's current supported behavior.
+- Define component boundaries by responsibility and reuse evidence. Prefer composition and explicit state over deeply coupled abstractions.
+- Keep server/client boundaries, cache scope, authorization and tenant context explicit. Client-side checks are never the security boundary.
+- Select state ownership deliberately: URL for shareable navigation state, server/cache for remote data, local component state for transient interaction and shared state only for genuinely shared workflows.
+
+## Required implementation artifacts
+Component/state inventory; route/rendering map; API/data contract references; responsive and interaction-state matrix; test-to-acceptance map; dependency and bundle impact; visual comparison evidence; known deviations.
+
+## Quality gates
+- No secret, privileged key or authorization decision is shipped to the browser.
+- All forms have labels, validation, accessible error association, pending state, duplicate-submit protection and recovery behavior.
+- Critical journeys work with keyboard, zoom/reflow, screen readers and supported RTL/locales.
+- Layouts are tested at project-defined viewports and content extremes; no unintended horizontal overflow.
+- Images/fonts/scripts are optimized and loading behavior is measured; avoid layout shifts and unnecessary client JavaScript.
+- No new high/critical console, hydration, runtime or network errors remain unexplained.
+- Typecheck, lint, relevant tests and production build are run on the exact candidate SHA when supported.
+
+## Failure modes
+Watch for hydration mismatch, stale cache leakage across users/tenants, race conditions, uncontrolled inputs, inaccessible custom widgets, unsafe HTML injection, over-fetching, unbounded client bundles, layout shift, keyboard traps and framework-specific security regressions.
+
+## Tooling and measurement
+Use browser devtools, profilers, accessibility inspection, bundle analyzers, network traces and automated tests. Pin browser/test versions where visual reproducibility matters. Measure Core Web Vitals where applicable, route-level JavaScript, error rate, interaction latency and user task completion; optimize only measured bottlenecks.
+
+## References and maintenance
+Apply docs/04-development.md, docs/05-quality.md, docs/16-product-design-ux.md, POL-07 and WCAG 2.2 where applicable. Re-review on framework/runtime upgrades, rendering/cache changes, new locale/device support or changes to auth/session handling.
