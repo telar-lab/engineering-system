@@ -61,3 +61,6 @@ Use browser devtools, profilers, accessibility inspection, bundle analyzers, net
 
 ## References and maintenance
 Apply docs/04-development.md, docs/05-quality.md, docs/16-product-design-ux.md, POL-07 and WCAG 2.2 where applicable. Re-review on framework/runtime upgrades, rendering/cache changes, new locale/device support or changes to auth/session handling.
+
+## Metrics
+Track critical task completion, route-level performance, client error rate, bundle/runtime size, accessibility regression, visual defect escape and frontend rework. Compare before/after on the same target environment and exact SHA.
