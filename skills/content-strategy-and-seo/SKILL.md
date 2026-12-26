@@ -30,3 +30,25 @@ Never invent services, credentials, guarantees, addresses, testimonials, prices 
 
 ## Completion criteria
 Content is accurate, useful, non-duplicative and mapped to a real user intent; technical findings are reproducible; publication state and remaining claims are explicit.
+
+
+## Search and editorial decision framework
+- Start from verified service/product facts, audience tasks, search intent and geographic scope; never create pages merely to target keyword variants.
+- Map each page to one primary intent and a distinct useful purpose; consolidate duplication and avoid doorway pages.
+- Distinguish technical indexability, content relevance, authority/trust signals and conversion experience.
+- Treat AI-search visibility as an extension of clear, crawlable, well-sourced content—not a promise of ranking or citation.
+
+## Required artifacts
+Content inventory; intent-to-page map; editorial brief; factual-claim source ledger; internal-link model; technical SEO audit; structured-data validation; measurement baseline and publication checklist.
+
+## Quality gates
+Only verified products, services, locations, credentials, reviews and claims are published. Canonicals, redirects, sitemap, robots, status codes, rendering and internal links are correct. Structured data matches visible content. Pages are useful, accessible, fast and free of thin/duplicated content.
+
+## Failure modes
+Avoid keyword stuffing, fabricated testimonials, invented service areas, misleading schema, mass-generated low-value pages, broken canonicals, accidental noindex and content that promises unavailable functionality.
+
+## Metrics
+Qualified organic traffic, index coverage, query/page intent fit, engaged task completion, lead quality, conversion, crawl errors and content freshness.
+
+## References and maintenance
+Use current Google Search Central documentation, POL-10, POL-11, POL-15, docs/16-product-design-ux.md and the standards register. Re-check search engine guidance and content facts before major publication or technical migrations.
