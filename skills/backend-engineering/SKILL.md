@@ -64,3 +64,6 @@ Use contract/schema validation, static analysis, dependency scanning, database q
 
 ## References and maintenance
 Apply docs/03-architecture.md, docs/04-development.md, docs/05-quality.md, docs/07-security-privacy.md, OWASP ASVS 5.0.0 where applicable and the current provider/API documentation. Re-review when auth, tenancy, external integrations, data classification or public API contracts change.
+
+## Metrics
+Track API latency percentiles, error and timeout rate, authorization denials, database contention, queue age, job retry/dead-letter rate, resource saturation and defect escape. Tie metrics to critical user outcomes and service ownership.
