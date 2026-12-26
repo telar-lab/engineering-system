@@ -84,7 +84,7 @@ The central `telar-lab/engineering-system` repository is the only canonical sour
 - [vendor-and-procurement-management](../skills/vendor-and-procurement-management/SKILL.md) — Supplier due diligence, procurement, renewal, access and vendor lifecycle.
 - [governance-risk-and-compliance-operations](../skills/governance-risk-and-compliance-operations/SKILL.md) — Control mapping, risk registers, evidence collection and audit-readiness operations.
 
-The [Skill Catalogue](../skills/README.md), [Company Skills Architecture](32-company-skills-architecture.md) and [Lifecycle & Routing Guide](33-skills-lifecycle-and-routing.md) define grouping, coverage and selection. The [Product Design Workflow](28-product-design-workflow.md) and [Skills Validation & Distribution](29-skills-validation-and-distribution.md) provide focused operational standards.
+The [Skill Catalogue](../skills/README.md), [Company Skills Architecture](32-company-skills-architecture.md), [Lifecycle & Routing Guide](33-skills-lifecycle-and-routing.md), [Capability & Depth Audit](35-company-skills-capability-and-depth-audit.md) and [Standards Reference Register](36-engineering-standards-reference-register.md) define grouping, quality depth, coverage, references and selection. The [Product Design Workflow](28-product-design-workflow.md) and [Skills Validation & Distribution](29-skills-validation-and-distribution.md) provide focused operational standards.
 
 ## 2. Mandatory governance and operating rules
 
@@ -114,7 +114,7 @@ Each Skill lives in `skills/<skill-name>/SKILL.md`. Required frontmatter:
 - `reviewed`: ISO date of latest content review.
 - `standards`: applicable company policy/standard references.
 
-Each Skill must define purpose/scope, required inputs/prerequisites, actionable workflow, required outputs or completion criteria, guardrails/stop conditions, and relevant dependencies/sequence. Supporting `references/`, `templates/`, `scripts/` or `assets/` are optional; add them only when they improve execution. Keep `SKILL.md` concise and use progressive disclosure.
+Each Skill must define purpose/scope, required inputs/prerequisites, decision framework, actionable workflow, required artifacts/outputs, measurable quality gates, failure modes, tool/automation guidance, metrics, references with exact edition/status, guardrails/stop conditions, maintenance triggers and validation scenarios. Supporting references/, templates/, scripts/ or assets/ are optional; add them when they improve execution. Keep SKILL.md focused and use progressive disclosure. The complete operational contract and maturity levels are defined in docs/35-company-skills-capability-and-depth-audit.md.
 
 ## 4. Scope, overlap and dependency rules
 
