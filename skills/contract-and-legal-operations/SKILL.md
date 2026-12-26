@@ -34,3 +34,26 @@ Do not sign, accept, send, negotiate, amend or terminate a contract; do not make
 
 ## Completion criteria
 The authoritative version and status are clear; obligations and dates are traceable; discrepancies are listed with clause references; legal/commercial questions are routed to the right human; no unapproved commitment was made.
+
+
+## Contract control method
+- Establish authoritative document hierarchy: signed agreement, amendments, SOW, approved proposal, change orders and operational correspondence.
+- Compare scope, exclusions, deliverables, milestones, fees, payment, acceptance, IP, confidentiality, data processing, warranty, support, liability and termination.
+- Translate obligations into owners, trigger events, due dates, required notices, evidence and dependencies.
+- Track version, signature state, governing law/jurisdiction and notice method exactly as written; unknowns remain unknown.
+- Escalate ambiguous, conflicting, high-risk or jurisdiction-dependent clauses to qualified counsel.
+
+## Required artifacts
+Contract register; obligation matrix; proposal/SOW reconciliation; change-order record; notice/renewal calendar; acceptance evidence; legal-review questions and version history.
+
+## Quality gates
+No work is described as contractually accepted without evidence matching the contract's acceptance mechanism. Scope changes are traceable to approved change orders. Notices and deadlines are based on verified executed documents and reviewed by an authorized human.
+
+## Failure modes
+Avoid relying on unsigned drafts, missing amendments, informal chat promises, assumed jurisdiction, paraphrasing that changes legal meaning, missing notice windows and treating a project status report as contractual acceptance.
+
+## Metrics
+Obligations with assigned owners, overdue notices, unapproved scope changes, renewal exposure, acceptance cycle time and contract-to-delivery variance.
+
+## References and maintenance
+Apply docs/10-project-client-delivery.md, POL-02 and POL-10. Preserve confidentiality and privilege. Qualified counsel must review legal interpretation, enforceability, dispute, liability and jurisdiction-specific questions.
