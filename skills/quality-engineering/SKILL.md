@@ -56,3 +56,6 @@ Defect escape rate, critical journey coverage, flaky-test rate, test feedback ti
 
 ## References and maintenance
 Apply docs/05-quality.md, docs/12-controls-evidence.md, docs/23-risk-classification-and-lifecycle-gates.md, ISO/IEC 25010:2023, OWASP ASVS 5.0.0 where relevant and the current Skill test-automation guide. Review after incidents, escaped defects, major test-stack changes or changes in risk.
+
+## Tooling and verification
+Select test frameworks, browser/device automation, security scanners, accessibility tools and test management based on risk, maintainability and CI compatibility. Pin versions where reproducibility matters and preserve logs/artifacts without sensitive data.
