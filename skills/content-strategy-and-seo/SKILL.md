@@ -52,3 +52,6 @@ Qualified organic traffic, index coverage, query/page intent fit, engaged task c
 
 ## References and maintenance
 Use current Google Search Central documentation, POL-10, POL-11, POL-15, docs/16-product-design-ux.md and the standards register. Re-check search engine guidance and content facts before major publication or technical migrations.
+
+## Tooling and verification
+Use search-console/crawl analytics, structured-data validators, browser rendering checks, sitemap/canonical audits and editorial source ledgers. Verify current search-engine documentation and inspect rendered/indexable pages; tool warnings do not replace human content review.
