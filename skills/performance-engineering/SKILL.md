@@ -52,3 +52,6 @@ LCP/INP/CLS where applicable, API/database latency percentiles, throughput, erro
 
 ## References and maintenance
 Apply ISO/IEC 25010:2023, docs/05-quality.md, docs/06-release-operations.md, docs/13-metrics.md and the standards register. Re-test after runtime, dependency, data volume or infrastructure changes.
+
+## Tooling and verification
+Use browser profilers, distributed traces, load generators, database query plans and production-safe synthetic monitoring. Record workload, environment, warm/cold cache, dataset, concurrency and measurement method so before/after results are comparable.
