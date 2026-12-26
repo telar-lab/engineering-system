@@ -35,3 +35,26 @@ Never collect/export/share/delete personal data beyond documented authority. Nev
 
 ## Completion criteria
 Data flows and unknowns are documented; collection and retention are minimized; controls and owners are identified; legal questions are escalated; changes are traceable; no unauthorized data processing occurred.
+
+
+## Privacy engineering method
+- Build a data inventory and end-to-end processing map covering collection, use, storage, access, sharing, transfer, retention and deletion.
+- Define purpose, data subject, data category, source, recipient, processor, location, retention owner and system of record.
+- Minimize fields and access; challenge whether each data element is necessary for the stated product outcome.
+- Design privacy controls into product flows: notice, preference/consent where applicable, access/correction/deletion workflows, export, retention and audit.
+- Assess third-party processors, SDKs, telemetry, AI providers and cross-border flows with qualified owners.
+
+## Required artifacts
+Processing inventory; data-flow map; classification; retention/deletion schedule; processor/subprocessor register; data-subject request workflow; privacy impact questions; control and evidence map.
+
+## Quality gates
+Every personal-data flow has purpose, owner, access, retention and deletion behavior. Data exports and telemetry are minimized. Revoked access and deleted records propagate to relevant stores and indexes where required. Sensitive processing receives qualified review.
+
+## Failure modes
+Avoid collecting data "just in case", indefinite retention, logging identifiers or payloads unnecessarily, hidden SDK sharing, tenant leakage, untracked replicas and deletion that leaves derived embeddings or backups unaddressed.
+
+## Metrics
+Inventory coverage, overdue retention actions, data access exceptions, request completion time, processor review coverage, unnecessary field count and privacy incidents.
+
+## References and maintenance
+Apply docs/07-security-privacy.md, POL-07/POL-08, NIST privacy engineering guidance where applicable and the standards register. Qualified privacy/legal counsel determines legal basis, jurisdictional obligations and cross-border transfer requirements.
