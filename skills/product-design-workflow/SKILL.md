@@ -99,3 +99,9 @@ Avoid ceremonial stage completion, copying competitor interfaces without user ev
 ## Tooling and measurement
 Use research/prototyping/design tools, repository screenshots, browser automation and visual-diff tools only where they produce evidence. Record source version, viewport, state, implementation SHA and tool/browser version. Track stage rework, design-to-code deviation, task success, accessibility defects and handoff delay.
 
+
+## Metrics
+Track stage rework, time from approved discovery to handoff, critical-task success, design-to-code deviation, accessibility/visual defect escape and post-release UX issue recurrence.
+
+## References and maintenance
+Apply POL-15, docs/16-product-design-ux.md, docs/28-product-design-workflow.md and the standards register. Re-review when user roles, brand, supported locales, platform scope or design tooling changes.
