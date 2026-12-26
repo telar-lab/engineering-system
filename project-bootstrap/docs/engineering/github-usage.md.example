@@ -25,9 +25,10 @@
 - [ ] GHU-07: Every job sets `timeout-minutes`.
 - [ ] GHU-08: Minimal `permissions` and actions pinned to commit SHA.
 - [ ] GHU-09: No unapproved schedules, new workflows or temporary workflows.
-- [ ] GHU-10: Local checks run first; changes are pushed in coherent batches.
-- [ ] GHU-11: No unapproved or shared-host runner.
+- [ ] GHU-10: Exact-head GitHub Actions is the required execution evidence; local checks are optional convenience only.
+- [ ] GHU-11: Every job uses a GitHub-hosted standard runner; no self-hosted/custom/workstation/external CI runner.
 - [ ] GHU-12: No test, audit, scan or gate is weakened.
+- [ ] GHU-13: Every former Mac/MSI/UTM/WSL/local-service/third-party CI task is migrated to GitHub Actions or explicitly retired; no local-machine dependency remains.
 
 ## Monthly budget check
 
