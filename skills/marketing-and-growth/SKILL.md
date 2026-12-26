@@ -30,3 +30,26 @@ No fabricated testimonials, endorsements, scarcity, performance claims or custom
 
 ## Completion criteria
 Each campaign has an evidence-based audience/offer, measurable funnel event, approved assets, bounded cost and documented result or explicit NOT RUN status.
+
+
+## Growth experiment framework
+- Establish target segment, job-to-be-done, offer, channel economics and funnel baseline before campaign design.
+- Define hypothesis, audience, creative/message, landing experience, conversion event, budget ceiling and stop-loss.
+- Separate organic, paid, referral, lifecycle and partner channels; assess attribution limitations and operational capacity.
+- Coordinate claims with verified product facts and customer evidence; route interface conversion experiments to product-experimentation-and-optimization.
+- Close the loop from acquisition quality through activation, retention, revenue and support burden.
+
+## Required artifacts
+Positioning and message map; channel plan; campaign brief; content/creative brief; budget and approval record; funnel/attribution definition; experiment readout and learning log.
+
+## Quality gates
+Claims, testimonials, logos, case studies and certifications are verified and approved. Spend and publication are authorized. Landing pages are accessible, fast and consistent with the offer. Measurement includes lead quality and downstream outcomes, not only clicks.
+
+## Failure modes
+Avoid vanity impressions, misleading scarcity, fabricated social proof, dark patterns, attribution overclaim, unapproved ad spend and campaigns that generate demand the delivery team cannot fulfill.
+
+## Metrics
+Qualified acquisition cost, conversion by funnel stage, lead quality, activation, retention, payback, campaign ROI with assumptions and support burden per acquired customer.
+
+## References and maintenance
+Apply POL-02, POL-10, POL-11, content-strategy-and-seo and product-experimentation-and-optimization. Review after market/offer changes, channel policy updates or material campaign performance shifts.
