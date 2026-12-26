@@ -53,3 +53,6 @@ Provider success/error rate, latency, retry and deduplication rate, webhook proc
 
 ## References and maintenance
 Use provider's current official API docs and changelog as the primary contract; apply docs/07-security-privacy.md, docs/05-quality.md and the standards register. Re-verify after provider version, authentication, pricing or webhook changes.
+
+## Tooling and verification
+Use official provider SDKs/specifications, OpenAPI/schema validation, webhook signature tooling, contract-test harnesses and sandbox simulators. Pin API versions and capture provider limits, sandbox gaps and rate-limit behavior in the integration record.
