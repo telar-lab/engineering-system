@@ -1,9 +1,9 @@
 ---
 name: performance-engineering
 description: "Use when diagnosing or improving application performance, Core Web Vitals, API latency, database query cost, throughput, memory or load capacity."
-version: 1.0.0
+version: 1.0.1
 owner: Frontend / Backend / Platform Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-03; POL-04; POL-05; POL-06"
 ---
 # Performance Engineering
