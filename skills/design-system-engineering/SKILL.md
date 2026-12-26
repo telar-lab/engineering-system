@@ -55,3 +55,6 @@ Component adoption, token compliance, duplicate component rate, design drift, ac
 
 ## References and maintenance
 Apply POL-15, docs/16-product-design-ux.md, docs/28-product-design-workflow.md, WCAG 2.2 and the capability/depth audit. Re-review on brand, typography, supported locale or framework changes.
+
+## Tooling and verification
+Use token pipelines, component documentation, visual regression, accessibility checks and design-to-code mapping. Keep design source and implementation versions linked; visual baselines require explicit design-owner approval.
