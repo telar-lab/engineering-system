@@ -1,6 +1,6 @@
 # Company Engineering Skills Catalogue
 
-**Proposed catalogue:** 38 Skills  
+**Proposed catalogue:** 50 Skills (38 approved baseline + 12 new candidates pending approval)  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
 **Governance:** [Company Skills Governance](../docs/17-skills-governance.md)  
 **Architecture:** [Company Skills Architecture](../docs/32-company-skills-architecture.md)  
@@ -74,6 +74,38 @@ This is the single canonical source for company-wide Skills. Project repositorie
 |---|---|
 | [documentation-engineering](documentation-engineering/SKILL.md) | Source of truth, technical documentation, decisions, evidence and handoff |
 | [release-management](release-management/SKILL.md) | Release readiness, approval, rollout, rollback and handoff |
+
+## Data, platform and engineering assurance
+| Skill | Scope |
+|---|---|
+| [data-engineering](data-engineering/SKILL.md) | Production ingestion, transformation, orchestration, lineage and data-platform reliability |
+| [platform-engineering](platform-engineering/SKILL.md) | Internal developer platforms, golden paths, infrastructure as code and self-service delivery |
+| [observability-engineering](observability-engineering/SKILL.md) | Telemetry architecture, SLO signals, dashboards, alerting and diagnostics |
+| [software-test-automation](software-test-automation/SKILL.md) | Automated test architecture, fixtures, contract/E2E/visual testing and CI feedback |
+| [software-supply-chain-assurance](software-supply-chain-assurance/SKILL.md) | Dependencies, SBOM, build provenance, artifact signing and release integrity |
+
+## Product experience and growth
+| Skill | Scope |
+|---|---|
+| [localization-and-internationalization](localization-and-internationalization/SKILL.md) | Multilingual and multi-region architecture, RTL/LTR, Unicode and locale-aware behavior |
+| [product-experimentation-and-optimization](product-experimentation-and-optimization/SKILL.md) | Product experiments, feature flags, A/B tests and conversion optimization |
+| [ux-writing-and-content-design](ux-writing-and-content-design/SKILL.md) | Product microcopy, labels, onboarding, errors, empty states and interface content |
+
+## AI/ML engineering
+| Skill | Scope |
+|---|---|
+| [ml-engineering-and-mlops](ml-engineering-and-mlops/SKILL.md) | Custom ML model training, evaluation, deployment, monitoring and lifecycle automation |
+
+## Company operations and governance
+| Skill | Scope |
+|---|---|
+| [people-and-talent-operations](people-and-talent-operations/SKILL.md) | Role design, hiring, onboarding, skills development and capacity continuity |
+| [vendor-and-procurement-management](vendor-and-procurement-management/SKILL.md) | Supplier due diligence, procurement, renewal, access and vendor lifecycle |
+| [governance-risk-and-compliance-operations](governance-risk-and-compliance-operations/SKILL.md) | Control mapping, risk registers, evidence collection and audit-readiness operations |
+
+## Governance and reference documents
+- [Capability and depth audit](../docs/35-company-skills-capability-and-depth-audit.md)
+- [Engineering standards reference register](../docs/36-engineering-standards-reference-register.md)
 
 ## Usage and status
 Load `agent-operating-protocol` first for material work, then select only the primary Skill and specialists required by the task. Use the routing guide to avoid redundant instructions.
