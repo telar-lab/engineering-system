@@ -54,3 +54,6 @@ Time to detect, acknowledge, mitigate and recover; affected-user duration; recur
 
 ## References and maintenance
 Apply docs/08-incident-vulnerability.md, docs/06-release-operations.md, docs/12-controls-evidence.md and relevant security/privacy policies. Review after every material incident and recurring near miss.
+
+## Tooling and verification
+Use approved incident channels, status pages, alerting, ticketing and forensic log stores. Preserve timestamps and immutable evidence where possible. Avoid copying secrets or full personal-data payloads into broad incident channels.
