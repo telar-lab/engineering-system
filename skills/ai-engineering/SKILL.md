@@ -57,3 +57,6 @@ Task success, factuality/groundedness, refusal correctness, tool-call precision,
 
 ## References and maintenance
 Apply docs/09-ai-engineering.md, NIST AI RMF 1.0, NIST AI 600-1, ISO/IEC 42001 and the standards register. Track current framework/model/provider documentation; re-evaluate after model, prompt, tool, data or risk changes.
+
+## Tooling and verification
+Select model SDKs, prompt/version registries, eval harnesses, tracing and guardrail tools using current provider contracts, data residency, latency, portability and cost. Pin model/API versions where available and verify provider retention and logging settings before sending data.
