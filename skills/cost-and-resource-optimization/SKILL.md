@@ -53,3 +53,6 @@ Cost per active customer/transaction/build/AI task, budget variance, idle-resour
 
 ## References and maintenance
 Apply POL-19, POL-20, docs/30-github-usage-and-ci-cost-control.md, docs/31-agent-operating-and-api-efficiency.md and docs/35. Revisit on provider pricing, workload, traffic, model or business-model changes.
+
+## Tooling and verification
+Use authoritative billing exports, usage APIs, tagging/allocation reports and reproducible cost models. Normalize currency, period and workload before comparisons; reconcile dashboards against invoices and identify missing allocation before publishing savings.
