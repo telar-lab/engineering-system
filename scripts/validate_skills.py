@@ -128,11 +128,11 @@ def main() -> int:
     routing = read_catalogue_doc(routing_path)
     validation = read_catalogue_doc(validation_path)
 
-    governance_links = [
-        part.split("/SKILL.md", 1)[0]
-        for part in governance.split("../skills/")[1:]
-        if "/SKILL.md" in part
-    ]
+    governance_links = []
+    for part in governance.split("../skills/")[1:]:
+        target = part.split(")", 1)[0].split("|", 1)[0].strip()
+        if target.endswith("/SKILL.md"):
+            governance_links.append(target.split("/", 1)[0])
     index_links = [
         part.split("/SKILL.md)", 1)[0]
         for part in index.split("](")[1:]
