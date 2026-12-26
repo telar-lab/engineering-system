@@ -63,3 +63,6 @@ Apply docs/07-security-privacy.md, docs/08-incident-vulnerability.md, NIST SSDF 
 
 ## Tooling and verification
 Use authorized SAST, DAST, SCA, secret scanning, container/IaC scanning, threat-modeling and penetration-testing tools according to scope. Verify scanner coverage and false negatives; only authorized security testers may probe systems, and tools do not replace expert review.
+
+
+For LLM/generative-AI threat enumeration, also consult the current OWASP GenAI LLM Top 10 2026 release (https://github.com/GenAI-Security-Project/GenAI-LLM-Top10). Treat it as awareness guidance and translate applicable risks into product-specific controls and tests; it is not a certification.
