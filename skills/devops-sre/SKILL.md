@@ -1,6 +1,6 @@
 ---
 name: devops-sre
-version: 1.0.1
+version: 1.0.2
 description: "Use when inspecting or changing environments, CI/CD, hosting, deployments, observability, reliability, backup/restore, capacity or operational readiness."
 owner: Technical Lead / Operations Owner
 standards: "POL-06; POL-12"
