@@ -86,3 +86,25 @@ Tracking Issue: [#53 — Complete independent specialist review and supported-ho
 - Host activation tests: **NOT RUN**; no actual supported-host runtime, installation scope/path or native discovery evidence is recorded.
 - Static CI: **PASS** on PR #42 head `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`, run #51965981738; 116 Markdown files, 38 Skills, 38 unique names, 0 structural errors. This is not behavioral evidence.
 - External spend: none authorized for host/model testing. No paid runtime calls were initiated.
+
+
+## 8. Expanded 50-Skill candidate — additional activation requirements
+
+The original 38-Skill test matrix and approval record remain valid only for that baseline snapshot. PR #42 now contains 12 additional candidate Skills, tracked by Issue #54:
+
+- data-engineering
+- platform-engineering
+- observability-engineering
+- software-test-automation
+- localization-and-internationalization
+- product-experimentation-and-optimization
+- ux-writing-and-content-design
+- ml-engineering-and-mlops
+- software-supply-chain-assurance
+- people-and-talent-operations
+- vendor-and-procurement-management
+- governance-risk-and-compliance-operations
+
+Before any release claim, each new candidate must receive an independent scope/overlap/authority review appropriate to its domain and a positive plus boundary/negative native-host test using the same evidence fields in Sections 4–5. Add recovery/failure-path tests where the Skill can cause or advise high-impact operations. A structural CI PASS does not satisfy these tests. The original 38-Skill approval does not authorize these additions; obtain exact-snapshot owner approval after the relevant review and validation gates.
+
+No new paid model/API usage or external spend is authorized by this addition. If no supported host can be exercised within current authorized capabilities, record BLOCKED/NOT RUN rather than simulating behavior.
