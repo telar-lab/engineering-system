@@ -148,7 +148,11 @@ def main() -> int:
     for line in matrix_body.splitlines():
         if not line.startswith("|"):
             continue
-        candidate = line.strip().strip("|").split("|", 1)[0].strip()
+        cells = line.strip().strip("|").split("|")
+        if len(cells) != 4:
+            fail(validation_path, f"behavioral test matrix row must have four columns: {line[:120]}")
+            continue
+        candidate = cells[0].strip()
         if candidate and candidate != "Skill" and candidate.strip("-"):
             matrix_names.append(candidate)
 
