@@ -1,7 +1,7 @@
 # Company Skills Architecture
 
 **Version:** 1.0.2  
-**Status:** Proposed controlled architecture — subject to central PR review and approval  
+**Status:** Approved architecture v1.0.2 under delegated owner authority; release and project adoption remain pending  
 **Prepared:** 2026-12-19  
 **Owner:** Company Engineering System Owner  
 **Canonical implementation:** `skills/`  

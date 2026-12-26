@@ -2,7 +2,7 @@
 
 **Version:** 1.2.3  
 **Prepared:** 2026-12-19  
-**Status:** Proposed controlled catalogue — approval and release pending  
+**Status:** Approved controlled central catalogue v1.2.3 under delegated owner authority; specialist review, host verification and release remain pending  
 **Canonical location:** `skills/`  
 **Accountable owner:** Company Engineering System Owner; each Skill has a specialist accountable role.
 

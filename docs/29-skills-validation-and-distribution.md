@@ -1,8 +1,8 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.11  
+**Version:** 1.1.12  
 **Prepared:** 2026-12-26  
-**Status:** Proposed validation standard; approval and behavioral evidence pending  
+**Status:** Approved internal validation standard under delegated owner authority; supported-host behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
 **Scope:** All current and future company Skills  
 **Owner:** Company Engineering System Owner; specialist review by each Skill's accountable role.
@@ -170,4 +170,11 @@ Missing host activation evidence prevents claims of universal availability. Miss
 
 A source audit found five Skills absent by name from the lifecycle-routing table even though they were present in the catalogue, Governance and test matrix: `content-strategy-and-seo`, `customer-success-and-support`, `data-analytics-engineering`, `git-and-github-operations` and `performance-engineering`. The routing guide was updated to include explicit lifecycle routes for each. The Skills validator now checks exact set consistency across Governance links, the catalogue index, the architecture, lifecycle routing and the behavioral matrix, including stale and duplicate references. Link extraction is path-based, each Markdown destination is isolated before matching, and the matrix parser ignores header/separator rows. This is a deterministic catalogue-integrity check, not an LLM host activation test.
 
-The updated validator and routing guide require a fresh exact-head GitHub Actions run before this additional gate can be considered passed.
+The updated validator and routing guide passed exact-head GitHub Actions run #51961929965 on PR head `a435d05597bfb77045522b9ba528b28422e00ff7`.
+
+## 14. Delegated approval and exact-head validation — 2026-12-26
+
+- Delegated owner approval was exercised for the exact 38-Skill catalogue snapshot at `a435d05597bfb77045522b9ba528b28422e00ff7`, limited to controlled central instruction use; the scope and exclusions are recorded in `docs/26-owner-approval-and-activation.md`.
+- GitHub Actions run #51961929965 passed on the exact PR head using GitHub-hosted `ubuntu-latest`; it checked out merge ref `ecadd69` against base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
+- Documentation validation: 115 Markdown files passed. Skills validation: 38 discovered, 38 unique names, 0 structural errors; Governance, index, architecture, lifecycle routing and behavioral matrix consistency checks all passed.
+- This confirms deterministic structure and catalogue integrity only. Independent specialist sign-off, supported-host activation/behavior tests, immutable release and project/host adoption remain distinct and incomplete.

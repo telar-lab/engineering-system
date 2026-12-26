@@ -1,7 +1,7 @@
 # Skills Lifecycle, Selection & Routing
 
 **Version:** 1.0.2  
-**Status:** Proposed controlled operating guide  
+**Status:** Approved routing guide v1.0.2 under delegated owner authority; supported-host behavioral verification remains pending  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
 **Related:** POL-20, POL-19, docs/17-skills-governance.md, docs/29-skills-validation-and-distribution.md, docs/32-company-skills-architecture.md
