@@ -1,6 +1,6 @@
 ---
 name: product-management
-version: 1.0.1
+version: 1.0.2
 description: "Use for product discovery, customer/problem framing, requirements, prioritization, roadmap decisions, acceptance criteria, outcome metrics or scope control."
 owner: Product / Business Lead
 standards: "POL-02; POL-10"
