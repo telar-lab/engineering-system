@@ -287,3 +287,10 @@ All 38 Skills in the original baseline were substantively deepened under the exp
 - 130 Markdown files passed; 50 Skills discovered; 50 unique names; 0 structural errors.
 - The 38 baseline Skills have patch-version increments and current reviewed dates. The 12 additions remain initial candidate Skills, not covered by the original approval.
 - This is structural validation only; host behavior, specialist approval, release and adoption remain open.
+
+
+## 25. Current approval and behavioral verification boundary — 2026-12-26
+
+The delegated approval recorded in docs/26 is valid only for exact historical source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. Since then, the 38 baseline Skills have been substantively updated and PATCH-versioned, and 12 additional Skills have been created. Therefore **the current 50-Skill candidate has no owner approval**. The historical approval must not be carried forward to any modified Skill version.
+
+The behavioral test matrix now contains 50 rows, but those prompts are test designs, not executed tests. Native supported-host activation must be executed for all 50 current versions, with positive and boundary/negative scenarios and risk-appropriate failure/recovery cases. Specialist review and fresh owner approval must also address the current exact snapshot. Structural CI does not satisfy these gates.
