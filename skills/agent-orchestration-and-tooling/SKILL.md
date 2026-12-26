@@ -56,3 +56,6 @@ Apply POL-07, POL-09, POL-20, docs/31-agent-operating-and-api-efficiency.md and 
 
 ## Tooling and verification
 Select orchestration frameworks, queues, state stores and MCP/tool adapters by schema support, permission isolation, resumability, observability and portability. Test timeout, cancellation, duplicate invocation, malformed tool output and interrupted execution using synthetic fixtures.
+
+
+For LLM/generative-AI threat enumeration, also consult the current OWASP GenAI LLM Top 10 2026 release (https://github.com/GenAI-Security-Project/GenAI-LLM-Top10). Treat it as awareness guidance and translate applicable risks into product-specific controls and tests; it is not a certification.
