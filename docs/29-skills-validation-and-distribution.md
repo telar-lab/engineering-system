@@ -1,6 +1,6 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.1.12  
+**Version:** 1.1.13  
 **Prepared:** 2026-12-26  
 **Status:** Approved internal validation standard under delegated owner authority; supported-host behavioral evidence pending  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
@@ -178,3 +178,10 @@ The updated validator and routing guide passed exact-head GitHub Actions run #51
 - GitHub Actions run #51961929965 passed on the exact PR head using GitHub-hosted `ubuntu-latest`; it checked out merge ref `ecadd69` against base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
 - Documentation validation: 115 Markdown files passed. Skills validation: 38 discovered, 38 unique names, 0 structural errors; Governance, index, architecture, lifecycle routing and behavioral matrix consistency checks all passed.
 - This confirms deterministic structure and catalogue integrity only. Independent specialist sign-off, supported-host activation/behavior tests, immutable release and project/host adoption remain distinct and incomplete.
+
+## 15. Final approval-record head validation — 2026-12-26
+
+- Exact PR #42 head: `4ed07a230131dc29b37957b5d712c43f204828cb`; base `main`: `584fd058583c9cb16449302694009cc468d05386`.
+- GitHub Actions run #51962314103 passed on GitHub-hosted `ubuntu-latest`, checking PR merge ref `8f15212`.
+- `validate_docs.py`: 115 Markdown files passed. `validate_skills.py`: 38 Skills discovered, 38 unique names, 0 structural errors; cross-document Governance/index/architecture/routing/matrix checks passed.
+- The delegated approval record, public-visibility execution policy and manual branch-protection status are included in this validated head. This remains structural/catalogue-integrity evidence only; specialist sign-off, supported-host activation tests, release and adoption remain separate.
