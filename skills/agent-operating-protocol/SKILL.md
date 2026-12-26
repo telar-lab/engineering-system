@@ -1,9 +1,9 @@
 ---
 name: agent-operating-protocol
 description: "Use at the start of every material task, continuation or handoff for Telar Otagh Lab to orient from company/project records, select applicable Skills, execute safe work autonomously and preserve evidence and API efficiency."
-version: 1.1.0
+version: 1.1.1
 owner: Company Engineering System Owner
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-20 v1.0.0; POL-19; docs/17-skills-governance.md"
 ---
 
