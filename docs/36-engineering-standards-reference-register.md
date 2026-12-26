@@ -44,6 +44,9 @@ A reference is not automatically a contractual requirement. A mapping to a stand
 - SLSA v1.1 — https://slsa.dev/spec/v1.1/
 - OpenSSF Scorecard — https://openssf.org/scorecard/
 - OpenTelemetry Semantic Conventions — https://opentelemetry.io/docs/specs/semconv/
+- Unicode CLDR releases — https://cldr.unicode.org/downloads/cldr-49
+- UTS #35 — https://www.unicode.org/reports/tr35/
+- Google Search Central structured data policies — https://developers.google.com/search/docs/appearance/structured-data/sd-policies
 - DORA — https://dora.dev/
 
 ## 4. Reference governance
