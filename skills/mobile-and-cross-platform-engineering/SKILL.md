@@ -1,9 +1,9 @@
 ---
 name: mobile-and-cross-platform-engineering
 description: "Use when building or reviewing native, hybrid, progressive web or cross-platform mobile experiences, device integrations, app lifecycle, offline behavior or store delivery."
-version: 1.0.0
+version: 1.0.1
 owner: Mobile / Frontend Technical Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-03; POL-04; POL-05; POL-07"
 ---
 # Mobile & Cross-Platform Engineering
