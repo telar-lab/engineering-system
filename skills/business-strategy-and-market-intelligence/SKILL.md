@@ -53,3 +53,6 @@ Qualified demand, willingness-to-pay evidence, conversion, contribution margin, 
 
 ## References and maintenance
 Apply company strategy decisions, POL-02, POL-10, docs/13-metrics.md and docs/35. Revisit after material market, competitor, customer, pricing or cash-position changes.
+
+## Tooling and verification
+Prefer primary research, official statistics, transparent market databases and reproducible spreadsheet/model workbooks. Record source URLs, dates, geography, definitions and calculation formulas; treat third-party market estimates as directional until independently validated.
