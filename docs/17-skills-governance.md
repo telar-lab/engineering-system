@@ -1,8 +1,8 @@
 # Company Engineering Skills Governance
 
-**Version:** 1.2.3  
+**Version:** 1.3.0  
 **Prepared:** 2026-12-19  
-**Status:** Approved controlled central catalogue v1.2.3 under delegated owner authority; specialist review, host verification and release remain pending  
+**Status:** Expanded 50-Skill candidate in Draft PR #42; prior delegated approval applies only to the original 38-Skill snapshot  
 **Canonical location:** `skills/`  
 **Accountable owner:** Company Engineering System Owner; each Skill has a specialist accountable role.
 
@@ -10,7 +10,7 @@ Skills are reusable, versioned instructions that help humans and agents perform 
 
 ## 1. Canonical catalogue
 
-The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The controlled central catalogue defines 38 Skills; its exact snapshot is approved under delegated owner authority for central instruction use, while merge, release, adoption and behavioral verification remain separate states:
+The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The current proposal contains 50 Skills: the original 38-Skill snapshot has delegated approval for controlled central instruction use; 12 newly added candidates are not covered by that approval and remain under review. Merge, release, adoption and behavioral verification are separate states:
 
 ### Universal operating protocol
 - [agent-operating-protocol](../skills/agent-operating-protocol/SKILL.md) — mandatory documentation-first orientation, Skill selection, safe autonomous execution, approval boundaries and API/token efficiency.
@@ -63,6 +63,26 @@ The central `telar-lab/engineering-system` repository is the only canonical sour
 ### Knowledge and delivery
 - [documentation-engineering](../skills/documentation-engineering/SKILL.md) — source of truth, technical writing, decisions, evidence and handoff.
 - [release-management](../skills/release-management/SKILL.md) — readiness, approvals, rollout, rollback and release handoff.
+
+### Data, platform and engineering assurance
+- [data-engineering](../skills/data-engineering/SKILL.md) — Production ingestion, transformation, orchestration, lineage and data-platform reliability.
+- [platform-engineering](../skills/platform-engineering/SKILL.md) — Internal developer platforms, golden paths, infrastructure as code and self-service delivery.
+- [observability-engineering](../skills/observability-engineering/SKILL.md) — Telemetry architecture, SLO signals, dashboards, alerting and diagnostics.
+- [software-test-automation](../skills/software-test-automation/SKILL.md) — Automated test architecture, fixtures, contract/E2E/visual testing and CI feedback.
+- [software-supply-chain-assurance](../skills/software-supply-chain-assurance/SKILL.md) — Dependencies, SBOM, build provenance, artifact signing and release integrity.
+
+### Product experience and growth
+- [localization-and-internationalization](../skills/localization-and-internationalization/SKILL.md) — Multilingual and multi-region architecture, RTL/LTR, Unicode and locale-aware behavior.
+- [product-experimentation-and-optimization](../skills/product-experimentation-and-optimization/SKILL.md) — Product experiments, feature flags, A/B tests and conversion optimization.
+- [ux-writing-and-content-design](../skills/ux-writing-and-content-design/SKILL.md) — Product microcopy, labels, onboarding, errors, empty states and interface content.
+
+### AI/ML engineering
+- [ml-engineering-and-mlops](../skills/ml-engineering-and-mlops/SKILL.md) — Custom ML model training, evaluation, deployment, monitoring and lifecycle automation.
+
+### Company operations and governance
+- [people-and-talent-operations](../skills/people-and-talent-operations/SKILL.md) — Role design, hiring, onboarding, skills development and capacity continuity.
+- [vendor-and-procurement-management](../skills/vendor-and-procurement-management/SKILL.md) — Supplier due diligence, procurement, renewal, access and vendor lifecycle.
+- [governance-risk-and-compliance-operations](../skills/governance-risk-and-compliance-operations/SKILL.md) — Control mapping, risk registers, evidence collection and audit-readiness operations.
 
 The [Skill Catalogue](../skills/README.md), [Company Skills Architecture](32-company-skills-architecture.md) and [Lifecycle & Routing Guide](33-skills-lifecycle-and-routing.md) define grouping, coverage and selection. The [Product Design Workflow](28-product-design-workflow.md) and [Skills Validation & Distribution](29-skills-validation-and-distribution.md) provide focused operational standards.
 
@@ -157,6 +177,11 @@ The structural validator is not a complete YAML parser, semantic audit, security
 
 Review quarterly and after material policy, security, provider, model, host-discovery or workflow changes. Each Skill owner checks triggers, workflow, references, standards and evidence. Retire/merge obsolete or overlapping Skills through a PR with migration notes and updated routing/tests.
 
-## 9. Current catalogue state — 2026-12-26
+## 9. Historical 38-Skill approval checkpoint — 2026-12-26
 
-The 38-Skill catalogue, architecture, lifecycle routing and structural validator have been reviewed and approved under delegated Company Owner authority for controlled central instruction use at exact source snapshot `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`. The work remains in open Draft PR #42 and is not yet merged or released. Exact-head GitHub-hosted structural validation passed at PR head `75378819ad091dd6e66ea109a0e8d11599a3bb19` (run #51962491431). Independent specialist sign-off and supported-host positive/boundary activation remain pending; no project or host is claimed as adopted or behaviorally verified. See `docs/26-owner-approval-and-activation.md`, `docs/29-skills-validation-and-distribution.md` and `docs/34-skills-activation-and-specialist-review-plan.md`.
+The original 38-Skill catalogue, architecture, lifecycle routing and structural validator were reviewed and approved under delegated Company Owner authority for controlled central instruction use at exact source snapshot `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`. The work remains in open Draft PR #42 and is not yet merged or released. Exact-head GitHub-hosted structural validation passed at PR head `75378819ad091dd6e66ea109a0e8d11599a3bb19` (run #51962491431). Independent specialist sign-off and supported-host positive/boundary activation remain pending; no project or host is claimed as adopted or behaviorally verified. See `docs/26-owner-approval-and-activation.md`, `docs/29-skills-validation-and-distribution.md` and `docs/34-skills-activation-and-specialist-review-plan.md`.
+
+
+## 10. Expanded 50-Skill candidate — 2026-12-26
+
+The catalogue now contains 50 Skill files in the Draft PR branch. The 12 additions are candidate capabilities only; they are not covered by the earlier 38-Skill approval in docs/26. The capability/depth audit and new standards register are in docs/35-company-skills-capability-and-depth-audit.md and docs/36-engineering-standards-reference-register.md. Issue #54 tracks the expansion. All additions require scope review, cross-document routing, behavioral test cases, exact-head CI and appropriate specialist review before any release or adoption claim.
