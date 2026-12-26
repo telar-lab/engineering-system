@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-version: 1.0.1
+version: 1.0.2
 description: "Use when implementing or reviewing server-side APIs, domain logic, authorization, validation, integrations, background jobs, reliability or backend tests."
 owner: Backend Lead
 standards: "POL-03; POL-04; POL-05; POL-07"
