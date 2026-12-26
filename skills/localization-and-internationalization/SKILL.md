@@ -54,3 +54,6 @@ Do not translate legal, financial, safety or contractual text as authoritative w
 
 ## Completion criteria
 Supported locales are documented; all critical journeys pass locale-specific tests; RTL/LTR, formatting, accessibility, SEO and fallback behavior are verified; language owners and update process are explicit.
+
+## References and maintenance
+Apply WCAG 2.2, Unicode CLDR 49 / UTS #35, POL-15, docs/16-product-design-ux.md and the standards register. Re-review when locale data, Unicode, supported scripts, translation workflow or runtime internationalization libraries change.
