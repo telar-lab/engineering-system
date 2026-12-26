@@ -1,9 +1,9 @@
 ---
 name: data-analytics-engineering
 description: "Use when designing analytics events, reporting datasets, operational dashboards, KPI definitions, data pipelines, experimentation measurement or data quality controls."
-version: 1.0.0
+version: 1.0.1
 owner: Data / Product Analytics Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-02; POL-04; POL-07; POL-12"
 ---
 # Data & Analytics Engineering
