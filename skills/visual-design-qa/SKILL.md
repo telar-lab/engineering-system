@@ -52,3 +52,6 @@ High-severity visual defect count, responsive regression rate, design-to-code de
 
 ## References and maintenance
 Apply POL-05, POL-15, docs/16-product-design-ux.md and the approved project design source. Rebaseline only with design-owner approval; preserve previous baseline and reason for change.
+
+## Tooling and verification
+Use controlled screenshot capture, browser automation, image-diff tools and device emulation. Record browser/OS/font versions and rendering conditions. Treat automated visual scores as triage signals and inspect each high-impact difference against the approved design intent.
