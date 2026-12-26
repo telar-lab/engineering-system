@@ -30,3 +30,26 @@ Do not treat model self-grading as independent ground truth. Never log secrets o
 
 ## Completion criteria
 A repeatable evaluation suite and operational telemetry detect material quality/safety regressions; versions, limitations and human review are documented.
+
+
+## Evaluation design
+- Build a versioned task taxonomy and representative dataset from synthetic or approved examples; include normal, edge, adversarial, refusal and recovery cases.
+- Define task-specific rubrics before model comparison. Separate deterministic assertions from human judgment.
+- Pin model/provider, prompt, retrieval corpus, tool versions, temperature/decoding and evaluation code for reproducibility.
+- Use blinded human review where practical; measure reviewer agreement and adjudicate ambiguous cases.
+- Report sample size, uncertainty, confidence intervals where appropriate and known dataset bias.
+
+## Required artifacts
+Evaluation plan; dataset provenance; rubric; baseline results; regression report; trace schema; redaction policy; drift/alert thresholds; release comparison and rollback trigger.
+
+## Quality gates
+A model/prompt/tool change must not regress critical task success, safety, privacy or tool-boundary behavior beyond approved tolerances. Citation correctness, refusal behavior and permission boundaries are measured separately. Online signals are not treated as ground truth without validation.
+
+## Failure modes
+Avoid cherry-picked prompts, benchmark leakage, evaluator prompt bias, metric gaming, small-sample certainty, unredacted traces and treating user engagement as answer correctness.
+
+## Metrics
+Quality by task class, critical failure rate, evaluator agreement, regression rate, drift, refusal precision/recall, latency, retries and cost per successful task.
+
+## References and maintenance
+Apply docs/09-ai-engineering.md, NIST AI RMF/AI 600-1, ISO/IEC 42001 and docs/35. Rebuild datasets when product behavior, user tasks, risk or model capabilities materially change.
