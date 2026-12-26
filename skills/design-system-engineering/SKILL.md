@@ -33,3 +33,25 @@ Token inventory and semantic map; typography, spacing, grid and responsive found
 
 ## Guardrails
 Never redraw, recolor, crop destructively or replace approved logo/brand artwork without explicit permission. Do not derive a palette solely from generic industry convention; use verified brand material and deliberate contrast testing. Do not create a component library for hypothetical reuse. A design system is not a substitute for user research or page-level information architecture.
+
+
+## Token and component governance
+- Separate primitive tokens from semantic tokens and component-level decisions. Components must consume semantic roles rather than hardcoded palette values.
+- Define tokens for typography, spacing, layout, color, elevation, borders, motion, focus and status; include contrast-safe variants.
+- Specify component API, anatomy, variants, slots, responsive behavior, accessibility semantics and all interaction states.
+- Define contribution, review, deprecation, migration and versioning policy. Product design systems remain product-specific.
+
+## Required artifacts
+Token dictionary; component inventory; usage guidance; interaction/state matrix; accessibility annotations; design-to-code mapping; release/version policy; visual regression baselines.
+
+## Quality gates
+Components are accessible by default, responsive, documented and tested. Tokens have semantic names and contrast validation. Variant growth is justified by real use cases. Breaking changes include migration notes and compatibility checks. Design source and code implementation remain synchronized.
+
+## Failure modes
+Avoid one-off styling, token proliferation, global brand leakage between products, inaccessible default states, undocumented variants and design-system components that force product teams into unsuitable interaction patterns.
+
+## Metrics
+Component adoption, token compliance, duplicate component rate, design drift, accessibility defects, migration effort and time to deliver a consistent new flow.
+
+## References and maintenance
+Apply POL-15, docs/16-product-design-ux.md, docs/28-product-design-workflow.md, WCAG 2.2 and the capability/depth audit. Re-review on brand, typography, supported locale or framework changes.
