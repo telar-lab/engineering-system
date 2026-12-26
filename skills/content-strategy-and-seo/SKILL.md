@@ -1,9 +1,9 @@
 ---
 name: content-strategy-and-seo
 description: "Use when planning or auditing website content, editorial systems, technical SEO, search intent, structured data, internal linking or AI-search discoverability."
-version: 1.0.0
+version: 1.0.1
 owner: Content / SEO Lead
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-10; POL-11; POL-15"
 ---
 # Content Strategy & SEO
