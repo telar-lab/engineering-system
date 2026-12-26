@@ -261,3 +261,11 @@ The validator now checks, in addition to the prior metadata/workflow/output/guar
 - Documentation validator: 130 Markdown files passed. Skills validator: 50 discovered, 50 unique, 0 structural errors.
 - The validator result explicitly limits itself to structural checks; native-host activation, task behavior, specialist approval, release and adoption remain separate.
 - PR #42 remains Draft/open/unmerged. The 12 new candidates are not covered by the original 38-Skill delegated approval. Issues #53 and #54 remain open.
+
+
+## 22. Latest exact-head confirmation — 2026-12-26
+
+- Exact PR #42 head: 3b0e8b1ad9898df2cfa3e394cfafe8869043493b; base main: 584fd058583c9cb16449302694009cc468d05386.
+- GitHub-hosted Documentation Quality run #51970245617 (run 452) passed on this exact head.
+- 130 Markdown files passed; 50 Skills discovered; 50 unique names; 0 structural errors.
+- This confirms the latest documentation, audit and event-log updates. The validator's scope is structural only; specialist reviews and supported-host behavior remain unverified.
