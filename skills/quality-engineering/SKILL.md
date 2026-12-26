@@ -1,9 +1,9 @@
 ---
 name: quality-engineering
 description: "Use for risk-based verification, tests, regression checks, accessibility checks, browser validation, visual regression, defect triage and release-quality evidence. Invoke visual-design-qa for changes with material visual impact."
-version: 1.1.0
+version: 1.1.1
 owner: Technical Lead / QA
-reviewed: 2026-12-13
+reviewed: 2026-12-26
 standards: "POL-05; POL-15"
 ---
 # Quality Engineering
