@@ -1,6 +1,6 @@
 # Engineering Standards & Reference Register
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Initial authoritative reference baseline; applicability and project tailoring required  
 **Prepared / last verified:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
@@ -27,6 +27,8 @@ A reference is not automatically a contractual requirement. A mapping to a stand
 | Software supply chain | SLSA | Official v1.1 reference page was found marked **Retired** at verification time. | Historical/technical reference for build provenance and supply-chain integrity concepts only pending status resolution. | Do not adopt v1.1 as a current normative requirement until official status and successor guidance are reconciled. |
 | Open-source dependency posture | OpenSSF Scorecard | Active OpenSSF project/reference | Assess selected open-source project and dependency security practices. | Scores are signals, not proof of dependency safety or an approval decision. |
 | Observability | OpenTelemetry | Semantic Conventions registry v1.46.0 surfaced at verification time | Common naming and attributes for traces, metrics, logs, profiles and resources. | Pin the applicable stable conventions and instrumentation versions; do not assume every convention is stable. |
+| Localization / internationalization | Unicode CLDR / UTS #35 | CLDR 49 (2026-10-22); UTS #35 version 49, stable Unicode Technical Standard | Locale identifiers, plural rules, date/time/number/currency/unit formatting, collation, script and regional conventions. | Pin the runtime/library data version actually shipped; locale coverage varies by language. Do not hand-code locale rules. |
+| Search guidelines | Google Search Central | Continuously maintained official guidance; verify current page at adoption | Technical SEO, structured-data eligibility and search/content policies. | Structured data does not guarantee rich results or rankings; markup must match visible content and follow spam policies. |
 | Delivery performance | DORA | Current DORA guides and capability research; exact revision must be checked at adoption | Measure software delivery performance and identify system-level improvement capabilities. | Metrics are for learning and system improvement, not individual developer ranking or universal targets. |
 
 ## 3. Source links
