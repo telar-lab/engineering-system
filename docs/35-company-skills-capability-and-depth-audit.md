@@ -218,3 +218,8 @@ GitHub-hosted Documentation Quality run #51970245617 (run 452) passed on exact P
 ## 14. Baseline Skill version hygiene — 2026-12-26
 
 All 38 original Skills were deepened under the new operational contract and received a PATCH version increment plus reviewed date 2026-12-26. The 12 new candidate Skills remain initial version 1.0.0. Exact-head GitHub-hosted run #51970614544 passed on 10f5754f55e441bf98494feb9dc5b755e5c79358: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors. Version changes are not a release or approval.
+
+
+## 15. Exact-head confirmation after version refresh — 2026-12-26
+
+GitHub-hosted run #51970688040 (run 470) passed on exact PR #42 head a28dca55c2d1573aedb26c61603897d2a0f9983f: 130 Markdown files, 50 Skills, 50 unique names and 0 structural errors. All 38 baseline Skills have patch version increments and reviewed date 2026-12-26. The 12 new Skills remain candidates.
