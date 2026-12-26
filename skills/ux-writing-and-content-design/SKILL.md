@@ -53,3 +53,6 @@ Do not invent legal/financial commitments, medical/safety advice or customer pro
 
 ## Completion criteria
 Critical interface content is consistent, accessible, tested, approved by the correct owner and traceable to the exact product release.
+
+## References and maintenance
+Apply POL-15, docs/16-product-design-ux.md, WCAG 2.2, localization-and-internationalization and the product's approved terminology/brand guide. Re-review when product policy, voice, locale, accessibility target or interaction model changes.
