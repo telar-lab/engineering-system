@@ -1,9 +1,9 @@
 ---
 name: git-and-github-operations
 description: "Use for repository setup, branch and commit operations, pull requests, code review, GitHub API/CLI usage, merge coordination, repository hygiene or safe synchronization."
-version: 1.0.0
+version: 1.0.1
 owner: Technical Lead / Repository Maintainer
-reviewed: 2026-12-19
+reviewed: 2026-12-26
 standards: "POL-18; POL-19; POL-20; docs/18-branch-protection-and-merge-policy.md"
 ---
 # Git & GitHub Operations
