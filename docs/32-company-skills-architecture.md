@@ -1,6 +1,6 @@
 # Company Skills Architecture
 
-**Version:** 1.0.2  
+**Version:** 1.1.0  
 **Status:** Approved architecture v1.0.2 under delegated owner authority; release and project adoption remain pending  
 **Prepared:** 2026-12-19  
 **Owner:** Company Engineering System Owner  
@@ -152,10 +152,39 @@ Add a new Skill only when the capability has a distinct trigger, workflow, accou
 
 Retire or merge Skills when triggers overlap materially, no independent owner/workflow exists, the capability is obsolete or maintenance cost exceeds value. Preserve redirects/migration notes and update routing/tests before removal.
 
-## 8. Deferred capability boundaries
+## 8. Expanded capability architecture
 
-The catalogue deliberately does not create a standalone Skill for every corporate function. People operations, dedicated procurement/vendor management, jurisdiction-specific regulatory compliance and specialist tax/accounting remain deferred until recurring work justifies a distinct trigger, owner, workflow and validation set. Use the existing business, project, finance, contract, privacy and security Skills for bounded preparation, and route regulated determinations to qualified humans.
+The expanded candidate catalogue distinguishes universal company functions from core engineering capabilities and conditional specializations. The following 12 Skills have been added to the 38-Skill baseline as unapproved candidates:
+
+### Data, platform and engineering assurance
+- data-engineering
+- platform-engineering
+- observability-engineering
+- software-test-automation
+- software-supply-chain-assurance
+
+### Product experience and growth
+- localization-and-internationalization
+- product-experimentation-and-optimization
+- ux-writing-and-content-design
+
+### AI/ML engineering
+- ml-engineering-and-mlops
+
+### Company operations and governance
+- people-and-talent-operations
+- vendor-and-procurement-management
+- governance-risk-and-compliance-operations
+
+The conditional specializations commerce-systems-engineering, multi-tenant-saas-engineering and cloud-architecture-engineering remain deferred until recurring demand, a distinct owner/workflow and testable acceptance criteria justify them. Industry-specific extensions require a real project need and qualified domain owner.
+
+The full disposition of all 38 baseline Skills, proposed additions, depth contract and quality expectations are defined in docs/35-company-skills-capability-and-depth-audit.md. External source editions/status are recorded in docs/36-engineering-standards-reference-register.md.
 
 ## 9. Governance status
 
-The 38-Skill architecture is approved under delegated Company Owner authority for controlled central instruction use at exact source snapshot `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`. PR #42 remains open/Draft and unmerged; therefore the architecture is not yet part of `main`, released, installed or adopted by any project/host. Exact-head GitHub-hosted structural and cross-document validation passed on PR head `75378819ad091dd6e66ea109a0e8d11599a3bb19` (run #51962491431). Independent specialist review and supported-host behavioral tests remain pending. These states must not be conflated.
+The original 38-Skill architecture is approved under delegated Company Owner authority for controlled central instruction use at exact source snapshot `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`. PR #42 remains open/Draft and unmerged; therefore the architecture is not yet part of `main`, released, installed or adopted by any project/host. Exact-head GitHub-hosted structural and cross-document validation passed on PR head `75378819ad091dd6e66ea109a0e8d11599a3bb19` (run #51962491431). Independent specialist review and supported-host behavioral tests remain pending. These states must not be conflated.
+
+
+## 10. Expanded catalogue approval boundary
+
+The 12 additional Skills in the 50-Skill candidate are new proposal content and are not covered by the approval record for the original 38-Skill snapshot. They must pass the same structural, specialist, behavioral and governance gates, and receive exact-snapshot owner approval before release. Catalogue growth does not itself imply increased maturity.
