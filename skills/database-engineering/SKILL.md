@@ -1,6 +1,6 @@
 ---
 name: database-engineering
-version: 1.0.1
+version: 1.0.2
 description: "Use when designing or changing schemas, data models, indexes, migrations, transactions, data retention, backup or recovery procedures."
 owner: Data / Backend Lead
 standards: "POL-03; POL-04; POL-07; POL-12"
