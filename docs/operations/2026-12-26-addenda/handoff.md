@@ -1,0 +1,5 @@
+# Dated Addendum — Project Handoff (2026-12-26)
+
+**Source documents:** `docs/35-project-handoff-and-onboarding.md` (branch `feat/dual-workstation-engineering-standard-2026-12-23`), `docs/handoffs/otragh-handoff-2026-12-23.md`.
+
+**Addendum:** Current verified state for handoff: Mac has user-level fixes applied, backups created, system LaunchDaemons staged but requiring administrator install; Ubuntu services healthy and four Mac-role runners configured disabled/inactive with activation runbooks in `/home/ciadmin/runner-standard/README.md`; MSI live access BLOCKED with prepared unexecuted templates; project CI remains GitHub-hosted-only except Hossein main violation pending Draft PR #71 merge (owner approval required); Notion write BLOCKED with ready content in [Notion-ready update](../2026-12-26-notion-ready-update.md). No secrets included. Next safe actions: owner review/merge of docs/CI PRs, admin install of Mac LaunchDaemons in safe window, approved MSI access verification, and (only if owner changes policy) runner activation.

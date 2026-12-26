@@ -115,3 +115,16 @@ The initial portfolio audit in Sections 1–6 remains a dated snapshot. The foll
 - Issue #42 / PR #43 contract decisions, Issue #35 / PR #38 UX review, open content PRs #32/#34/#41, hosting verification and operations readiness remain material dependencies.
 
 This update does not close central Issue #3: Dama still needs the authorized R1 end-to-end change, R2 tabletop/sandbox exercise and retrospective. It does not close Issue #16: Sania and the remaining portfolio mapping/adoption work are still outstanding.
+
+## 2026-12-26 dated register reconciliation
+
+Verified live on 2026-12-26 ~13:20–13:50 UTC after a fresh mirror fetch and GitHub API read; historical sections above are preserved unchanged.
+
+| Project | Verified live heads (2026-12-26) | CI / runner status |
+|---|---|---|
+| Engineering System | `main` `c288b1c804a54cff217023d4a1d126bec7b0ca96` | `docs-quality.yml` hosted `ubuntu-latest`. Disabled dedicated runners: Mac role ID 22 `telar-mac-engineering-system`; MSI role ID 21 `msi-wsl-engineering-system` (offline, `telar-msi` added). |
+| Otragh | `main` `90f26b6563f44e16d7bb245122b915c308a35213`; `develop` `3d9591e9ab76050074478631a436d9fceb2a79e6` | main 7 / develop 10 workflows, all GitHub-hosted; PR #304 merged to main (`23722db6...`), PR #303 merged to develop (`bd4c20ff...`), PR #301 merged (`5c844ca1...`) trusted-ref restrictions, PR #69 closed/unmerged customer-source fix unrelated to CI. Disabled dedicated runners: Mac role ID 23 `telar-mac-otragh`; MSI role ID 22 `msi-wsl-otragh` (offline, `telar-msi`); legacy online runner 21 `telar-private-ci-otragh` remains. |
+| Hossein Mahdavi / Dama Gostar | `main` `a03d92b...` | `docs-quality.yml` still runs on `[self-hosted, linux-ci, hossein-mahdavi-services]` — GHU-11 violation; hosted fix in open Draft PR #71, unmerged; legacy online runner 22 `telar-private-ci-dama` matches those labels. Disabled dedicated runners: Mac role ID 23 `telar-mac-hossein-mahdavi-services`; MSI role ID 21 `msi-wsl-hossein-mahdavi-services` (offline, `telar-msi`). |
+| Sania Elevator | `main` `095e877...` | `docs-quality.yml` hosted `ubuntu-24.04`. Disabled dedicated runners: Mac role ID 22 `telar-mac-sania-elevator-platform`; MSI role ID 2 `msi-wsl-sania-elevator-platform` (offline, `telar-msi`). |
+
+No repository merge, deployment, release, visibility change or workflow reroute occurred during this reconciliation. Full evidence: [2026-12-26 dual-workstation hardening report](operations/2026-12-26-dual-workstation-hardening-and-runner-readiness.md).
