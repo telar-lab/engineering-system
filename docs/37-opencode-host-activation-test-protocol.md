@@ -1,7 +1,7 @@
 # Supported Host Activation Test Protocol — OpenCode
 
-**Version:** 1.0.0  
-**Status:** Proposed test design; not executed; no host activation or behavioral verification claimed  
+**Version:** 1.1.0  
+**Status:** OpenCode v2.6.7 Level B1 and B2 executed on an exact candidate head; Level C and specialist approval remain open  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
 **Tracking:** [Issue #53](https://github.com/telar-lab/engineering-system/issues/53)  
@@ -213,3 +213,31 @@ The experimental endpoint is accepted only as a version-pinned diagnostic seam f
 ### Exact-PR-head evidence discipline
 
 The initial diagnostic run used GitHub's synthetic PR merge ref and was not accepted as exact-head evidence. Both CI workflows now explicitly checkout `github.event.pull_request.head.sha` (or `github.sha` on push) and assert `git rev-parse HEAD` equals that expected SHA. The subsequent exact-head run passed; live current run IDs and SHAs are maintained in PR #42 and Issue #53.
+
+## 12. Native SkillTool permission and invocation — exact-head B2 PASS (2026-12-27)
+
+### Source-level call path
+
+The pinned OpenCode v2.6.7 source at tag commit `e78283a2217c8c7501c5b45a4687ab1781f8e8c2` exposes the native Skill tool as `SkillTool.Plugin` in `packages/core/src/tool/plugin/skill.ts`. Its executor resolves the requested Skill, calls `Permission.Service.assert` with action `skill` and the Skill approval resources, then obtains the instructions and prepares the tool output. The permission assertion precedes body preparation.
+
+The experimental `POST /api/experimental/session/:sessionID/skill` endpoint is **not** accepted as B2 evidence: its `SessionSkill.get` path resolves instructions without calling `Permission.Service.assert`. The harness does not use this endpoint.
+
+### Deterministic host integration test
+
+- Harness: `scripts/test_opencode_skilltool_permissions.py`.
+- Workflow job: `OpenCode v2.6.7 native SkillTool permission and invocation` in `.github/workflows/opencode-skills-activation.yml`.
+- The test runs the pinned native OpenCode server and uses a loopback-only OpenAI-compatible mock provider to submit a deterministic native tool-call response. No external provider, API key, paid inference, real model or internet model endpoint is used.
+- **Allow case:** the mock provider requests `skill(agent-operating-protocol)`; the native SkillTool loads and returns the exact Skill body.
+- **Deny case:** the session receives an explicit deny rule for that Skill; the same native tool call is rejected and the Skill body is not exposed.
+- The test verifies both the provider-visible tool result and the session transcript. It validates actual host tool invocation and permission enforcement, not the model's decision to select a Skill.
+
+### Exact-head evidence
+
+On exact candidate SHA `101388a257d63ebcc8bf3252d5375d8297c25f4c`:
+
+- **Level A PASS:** Documentation Quality run [#52139859919](https://github.com/telar-lab/engineering-system/actions/runs/52139859919), run 553. Checkout SHA verified; 133 Markdown files; 8 unit tests; 50 Skills; zero structural errors; 31 routing scenarios with all 50 Skills referenced.
+- **Level B1 PASS:** OpenCode Native Skills Activation run [#52139859911](https://github.com/telar-lab/engineering-system/actions/runs/52139859911), run 44. All 50 Skills discovered and exact-matched; unknown Skill returned 404.
+- **Level B2 PASS:** the same workflow run [#52139859911](https://github.com/telar-lab/engineering-system/actions/runs/52139859911), job `OpenCode v2.6.7 native SkillTool permission and invocation`. Allow and deny cases both passed; denied Skill body was not exposed. The test used a loopback mock provider and no inference.
+
+Level C model selection/instruction following remains **BLOCKED / NOT RUN**. Specialist reviews remain **NOT RUN**. Fresh owner approval for the exact 50-Skill snapshot remains **NOT GRANTED**. The experimental file endpoint remains a version-pinned B1 diagnostic, not a stable public API. PR #42 remains Draft/open/unmerged.
+
