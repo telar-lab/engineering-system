@@ -268,7 +268,7 @@ The 38 baseline capabilities and their retain/deepen/split/specialist-review dec
 
 ### Current evidence boundary
 
-The 50-file inventory and cross-document catalogue are structurally validated on exact PR #42 head `512fbec1a2e748cd4bf700e50513a9081de1681e` by GitHub-hosted run [#52123865434](https://github.com/telar-lab/engineering-system/actions/runs/52092158613). This does not constitute a full substantive review of every Skill. A per-file content-quality review, independent domain reviews, native-host activation, model-behavior evaluation and fresh exact-snapshot owner approval remain separate gates. No current Skill is represented as Released, Adopted or Behaviorally Verified.
+The 50-file inventory and cross-document catalogue are structurally validated on exact PR #42 head `512fbec1a2e748cd4bf700e50513a9081de1681e` by GitHub-hosted run [#52123865434](https://github.com/telar-lab/engineering-system/actions/runs/52123865434). This does not constitute a full substantive review of every Skill. A per-file content-quality review, independent domain reviews, native-host activation, model-behavior evaluation and fresh exact-snapshot owner approval remain separate gates. No current Skill is represented as Released, Adopted or Behaviorally Verified.
 
 
 The live PR head and latest exact-head CI are maintained in PR #42 and Issue #53. The SHA above is historical and must not be copied as the current head after a later documentation commit.
