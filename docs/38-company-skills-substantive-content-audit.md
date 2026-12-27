@@ -64,7 +64,7 @@ The structural validator now checks duplicate top-level YAML keys and duplicate 
 - [ ] Verify cited standards and external references against authoritative primary sources; record edition/status, applicability and last-verified date. Do not infer jurisdictional legal obligations.
 - [ ] Obtain independent specialist review for regulated and high-consequence domains.
 - [ ] Record findings with severity, exact file/version, evidence, owner and disposition; remediate any new blocking defects with patch-version changes.
-- [ ] Re-run exact-head GitHub-hosted CI after the current audit-document updates.
+- [x] Re-run exact-head GitHub-hosted CI after the current audit-document updates: Documentation Quality run [#52135549061](https://github.com/telar-lab/engineering-system/actions/runs/52135549061) and OpenCode Native Skills Activation run [#52135549056](https://github.com/telar-lab/engineering-system/actions/runs/52135549056) passed on exact head `4ed55af79f19b84ad03b2d1c1498d48ed5f9df61`.
 - [ ] Keep B2 permission/tool invocation, Level C model-behavior evaluation and fresh exact-snapshot owner approval as separate gates in Issue #53.
 
 ## 7. Per-Skill content disposition — first/second-pass review
@@ -136,3 +136,12 @@ POL-19 remains controlling: GitHub-hosted standard runners only; no local/self-h
 OpenCode v2.6.7 was installed on a GitHub-hosted `ubuntu-latest` runner from the installer pinned to tag `v2.6.7`. The no-inference workflow passed on exact PR head `e0a912a8a7f8cc633a87c27cdc15267cfe3865d1` in [run #52134599345](https://github.com/telar-lab/engineering-system/actions/runs/52134599345): 50 repository Skills discovered, all 50 exact model-facing bodies matched, and unknown Skill returned HTTP 404. The host exposed three allowed built-ins (`opencode`, `report`, `browser`) in addition to the 50 repository Skills.
 
 This is Level B1 evidence only. The experimental file endpoint calls `Skill.Service.read` but bypasses `SkillTool.Plugin` permission assertion; B2 permission/tool invocation remains NOT RUN. Level C model selection/instruction following remains NOT RUN. The workflow now checks out and verifies the exact PR head; any subsequent candidate change requires a fresh run.
+
+
+## 10. Latest exact-head CI and native-host evidence — 2026-12-27
+
+On exact PR #42 head `4ed55af79f19b84ad03b2d1c1498d48ed5f9df61`, GitHub-hosted Documentation Quality run [#52135549061](https://github.com/telar-lab/engineering-system/actions/runs/52135549061) (run 531) passed: 132 Markdown files, three validator unit tests, 50 Skills discovered, 50 unique names and zero structural errors. OpenCode Native Skills Activation run [#52135549056](https://github.com/telar-lab/engineering-system/actions/runs/52135549056) (run 22) passed: pinned OpenCode v2.6.7 discovered all 50 repository Skills, exact-matched all 50 model-facing bodies and returned 404 for an unknown Skill. Both workflows verified the checked-out SHA equals the exact PR head.
+
+This confirms Level A and Level B1 only. Level B2 native SkillTool permission enforcement/invocation remains NOT RUN; Level C model selection/instruction following remains NOT RUN. The experimental endpoint is version-pinned and not a stable API contract.
+
+**Live status rule:** Check PR #42 and Issue #53 for the latest exact head and workflow runs. Any later candidate change requires fresh exact-head evidence.
