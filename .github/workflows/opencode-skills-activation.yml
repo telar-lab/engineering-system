@@ -5,6 +5,7 @@ on:
     paths:
       - "skills/**"
       - "scripts/test_opencode_skill_activation.py"
+      - "scripts/test_opencode_skilltool_permissions.py"
       - ".github/workflows/opencode-skills-activation.yml"
       - "docs/37-opencode-host-activation-test-protocol.md"
       - "docs/38-company-skills-substantive-content-audit.md"
@@ -88,3 +89,28 @@ jobs:
             exit 1
           fi
           python3 scripts/test_opencode_skill_activation.py
+
+  native-skilltool-permission:
+    name: OpenCode v2.6.7 native SkillTool permission and invocation
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exact PR head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify checked out revision
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Install pinned OpenCode version
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 60 -fsSL https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/install -o "$RUNNER_TEMP/opencode-install.sh"
+          bash "$RUNNER_TEMP/opencode-install.sh" --version 2.6.7 --no-modify-path
+          mv "$HOME/.opencode/bin" "$RUNNER_TEMP/opencode-bin"
+          rm -rf "$HOME/.opencode"
+          "$RUNNER_TEMP/opencode-bin/opencode" --version | tee "$RUNNER_TEMP/opencode-version.txt"
+          grep -q "2.6.7" "$RUNNER_TEMP/opencode-version.txt"
+      - name: Verify native SkillTool permission allow and deny without model inference
+        shell: bash
+        run: python3 scripts/test_opencode_skilltool_permissions.py "$RUNNER_TEMP/opencode-bin/opencode"
