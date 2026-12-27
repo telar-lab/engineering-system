@@ -1,6 +1,6 @@
 ---
 name: ai-engineering
-version: 1.0.3
+version: 1.0.4
 description: "Use when designing or integrating AI-enabled product capabilities with existing models/providers, retrieval, agents, prompts, tool permissions, safety, quality or cost controls."
 owner: Product + Technical Lead
 standards: "POL-09; docs/09-ai-engineering.md"
@@ -59,7 +59,7 @@ Watch for hallucination, prompt injection, retrieval leakage, unsafe tool invoca
 Task success, factuality/groundedness, refusal correctness, tool-call precision, escalation rate, latency percentiles, cost per successful task, safety incident rate and human correction rate.
 
 ## References and maintenance
-Apply docs/09-ai-engineering.md, NIST AI RMF 1.0, NIST AI 600-1, ISO/IEC 42001 and the standards register. Track current framework/model/provider documentation; re-evaluate after model, prompt, tool, data or risk changes.
+Apply docs/09-ai-engineering.md, NIST AI RMF 1.0, NIST AI 600-1, ISO/IEC 42001 and the standards register. As of 2026-12-27, NIST SI RMF 2.0 is an initial public draft (released 2026-12-09; comments due 2027-02-08), not a final replacement; track it separately. Re-evaluate after model, prompt, tool, data or risk changes.
 
 ## Tooling and verification
 Select model SDKs, prompt/version registries, eval harnesses, tracing and guardrail tools using current provider contracts, data residency, latency, portability and cost. Pin model/API versions where available and verify provider retention and logging settings before sending data.
