@@ -71,3 +71,10 @@ The structural validator now checks duplicate top-level YAML keys and duplicate 
 PR #42 remains Draft/open/unmerged. The current 50-Skill candidate is not covered by the historical owner approval, is not released or adopted, and is not behaviorally verified. No paid inference, host installation, production action or project adoption is authorized by this audit.
 
 POL-19 remains controlling: GitHub-hosted standard runners only; no local/self-hosted runner. No paid model/API or external spend without exact owner approval.
+
+
+## 8. Pinned native-host evidence — 2026-12-27
+
+OpenCode v2.6.7 was installed on a GitHub-hosted `ubuntu-latest` runner from the installer pinned to tag `v2.6.7`. The no-inference workflow passed on exact PR head `e0a912a8a7f8cc633a87c27cdc15267cfe3865d1` in [run #52134599345](https://github.com/telar-lab/engineering-system/actions/runs/52134599345): 50 repository Skills discovered, all 50 exact model-facing bodies matched, and unknown Skill returned HTTP 404. The host exposed three allowed built-ins (`opencode`, `report`, `browser`) in addition to the 50 repository Skills.
+
+This is Level B1 evidence only. The experimental file endpoint calls `Skill.Service.read` but bypasses `SkillTool.Plugin` permission assertion; B2 permission/tool invocation remains NOT RUN. Level C model selection/instruction following remains NOT RUN. The workflow now checks out and verifies the exact PR head; any subsequent candidate change requires a fresh run.
