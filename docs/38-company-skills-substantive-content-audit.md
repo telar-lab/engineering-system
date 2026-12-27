@@ -149,9 +149,9 @@ This confirms Level A and Level B1 only. Level B2 native SkillTool permission en
 
 ## 11. Cross-Skill routing scenario matrix — 2026-12-27
 
-Added [docs/39-cross-skill-routing-scenario-matrix.md](39-cross-skill-routing-scenario-matrix.md) with 30 representative scenarios covering single-domain routing, ambiguous triggers, multi-domain tasks, dependency sequencing, negative selection and human-authority boundaries. Each row declares one primary Skill, justified supporting Skills, Skills that must not be auto-selected, and a concrete authority/boundary assertion.
+Added [docs/39-cross-skill-routing-scenario-matrix.md](39-cross-skill-routing-scenario-matrix.md) with 31 representative scenarios covering single-domain routing, ambiguous triggers, multi-domain tasks, dependency sequencing, negative selection and human-authority boundaries. Each row declares one primary Skill, justified supporting Skills, Skills that must not be auto-selected, and a concrete authority/boundary assertion.
 
-The deterministic validator `scripts/test_skill_routing_scenarios.py` checks scenario ID uniqueness, one primary owner, catalogue membership for every referenced Skill, disjoint selected/excluded sets, explicit guardrail text and minimum coverage across five scenario classes. It is wired into the GitHub-hosted Documentation Quality workflow and its unit-test suite.
+The deterministic validator `scripts/validate_skill_routing_scenarios.py` checks scenario ID uniqueness, one primary owner, catalogue membership for every referenced Skill, disjoint selected/excluded sets, explicit guardrail text and minimum coverage across five scenario classes, including all 50 catalogue Skills via the global operating-protocol overlay. It is wired into the GitHub-hosted Documentation Quality workflow and its unit-test suite.
 
 **Evidence boundary:** this validates the consistency of the written routing specification only. It does not execute natural-language prompts, test relevance ranking, invoke the native SkillTool, verify permissions, or prove model selection/instruction following. Level C remains BLOCKED / NOT RUN. The global `agent-operating-protocol` overlay applies to material tasks and is intentionally not repeated in each row's task-specific route.
 
