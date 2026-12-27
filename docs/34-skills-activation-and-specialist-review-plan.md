@@ -119,7 +119,7 @@ Native supported-host activation is required for **all 50 current Skill versions
 Fresh owner approval must reference the exact 50-Skill snapshot only after the applicable independent reviews and behavioral gates are satisfied. No approval is implied by structural CI or by this plan.
 
 
-## 10. OpenCode candidate-host protocol — 2026-12-26
+## 10. Historical OpenCode candidate-host protocol checkpoint — 2026-12-26
 
 The first candidate-host test design is recorded in [docs/37-opencode-host-activation-test-protocol.md](37-opencode-host-activation-test-protocol.md). OpenCode is a documented compatibility candidate because its official documentation supports native `SKILL.md` discovery and configurable skill sources. This was a historical checkpoint. Section 11 supersedes its version-pin statement; no runtime test has run.
 
@@ -128,16 +128,16 @@ The protocol separates:
 - Level B: native host discovery and exact Skill-body loading, without model inference where a documented host test seam permits it;
 - Level C: real model selection and instruction-following tests, requiring an authorized inference route.
 
-A mocked provider may test host protocol mechanics only; it must never be reported as model behavior. Level B remains NOT RUN, Level C remains BLOCKED/NOT RUN, and specialist review remains NOT RUN. The current 50-Skill candidate remains unapproved.
+At that historical checkpoint, Level B had not run, Level C was BLOCKED/NOT RUN, and specialist review had not run. The later pinned source review and Level B1 result are recorded in Sections 12–13. A mocked provider still cannot be reported as model behavior.
 
 
-## 11. OpenCode pin and test-seam feasibility — 2026-12-27
+## 11. Historical OpenCode pin and test-seam feasibility checkpoint — 2026-12-27
 
 The candidate release is now pinned for future controlled testing to **OpenCode v2.6.7** (released 2026-12-22). This is a proposed reproducibility pin only; the binary has not yet been installed or executed in GitHub Actions. See [the detailed protocol](37-opencode-host-activation-test-protocol.md).
 
 Official documentation confirms configurable `skills` sources, path-derived Skill IDs, metadata-only advertisement and native body loading through the `skill` tool. The running server's `GET /api/skill` inventory route is a potentially useful diagnostic, but it is not documented as a stable public API. Upstream issue #63221 also records a cold-start race affecting one-shot API reads. Any future harness must verify the pinned source/route, use a persistent server, wait for initialization under a bounded timeout and preserve all responses.
 
-No direct, documented, non-inference seam for invoking the native Skill loader and capturing its exact body has been established. Consequently full Level B remains BLOCKED/NOT RUN, even if inventory discovery is later demonstrated. Level C remains BLOCKED/NOT RUN pending an authorized no-cost inference route. No specialist review or fresh owner approval is implied.
+At the time of this initial feasibility note, no non-inference seam had yet been established and Level B was still BLOCKED/NOT RUN. The later source inspection identified a version-pinned experimental body-read route and the exact-head Level B1 result is recorded in Sections 12–13. Level C remains BLOCKED/NOT RUN; no specialist review or fresh owner approval is implied.
 
 
 ## 12. Historical gate checkpoint — 2026-12-27
@@ -158,6 +158,6 @@ The 50-row matrix contains test designs, not executed behavioral evidence. Struc
 **Live status rule:** Always read the current exact head, base and latest exact-head CI from [PR #42](https://github.com/telar-lab/engineering-system/pull/42) and its linked [Issue #53](https://github.com/telar-lab/engineering-system/issues/53). This document must not be treated as a live SHA mirror because every documentation commit changes the head. Any later branch commit requires a new exact-head CI result.
 
 
-## 13. OpenCode native body-load harness update — 2026-12-27
+## 13. Historical OpenCode native body-load harness checkpoint — 2026-12-27
 
 The v2.6.7 tag source establishes a version-pinned, experimental `GET /api/experimental/skill/:skillID/file/*` route backed by `Skill.Service.read`, which uses the same content-resolution path as native Skill instructions. `GET /api/skill` supplies the registered Skill inventory. A no-inference GitHub-hosted harness checks all 50 IDs and exact bodies. Exact-head run [#52134599345](https://github.com/telar-lab/engineering-system/actions/runs/52134599345) passed on `e0a912a8a7f8cc633a87c27cdc15267cfe3865d1`. See `docs/37-opencode-host-activation-test-protocol.md` Section 11. The route is not stable API; this result proves only Level B1 for the pinned version, not SkillTool permission enforcement (B2) or model behavior (C).
