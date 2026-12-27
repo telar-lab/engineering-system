@@ -345,3 +345,12 @@ Exact-head structural validation after adding the protocol:
 - PR #42 head: 7cd2ac2ef8b0442ebaa79122a8c708fedf6cb2e0; base main: 584fd058583c9cb16449302694009cc468d05386.
 - GitHub-hosted Documentation Quality run #51995830342 (run 482) passed.
 - Documentation and Skills validators completed successfully; 50 Skills remain structurally validated only.
+
+
+## 31. OpenCode candidate version and native test feasibility — 2026-12-27
+
+The proposed OpenCode candidate is pinned to **v2.6.7** for reproducible future investigation; it has not yet been installed or run. Official Skills documentation confirms the configurable source mechanism, path-derived IDs, metadata-only advertisement, native `skill` tool body loading and permission behavior.
+
+The `GET /api/skill` route is treated only as an implementation-level diagnostic until its behavior is verified against the pinned source; it is not claimed to be a stable public API. A known upstream cold-start race (#63221) requires persistent-server readiness checks and bounded repeated reads, not a single cold one-shot CLI request.
+
+Current disposition: Level A remains structural CI only; Level B full native discovery plus exact-body load is BLOCKED/NOT RUN because a documented non-inference native-load seam has not been established; Level C remains BLOCKED/NOT RUN pending authorized no-cost inference. Specialist reviews and fresh exact-snapshot owner approval remain outstanding.
