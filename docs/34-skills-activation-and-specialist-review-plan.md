@@ -145,7 +145,8 @@ No direct, documented, non-inference seam for invoking the native Skill loader a
 This section supersedes conflicting historical wording in Sections 4, 6, 7 and 10 for the 50-Skill test scope. The SHA and CI run recorded below describe the snapshot at the time of this checkpoint, not a live branch pointer.
 
 - **Level A structural CI:** PASS on exact head; GitHub-hosted run [#52123865434](https://github.com/telar-lab/engineering-system/actions/runs/52123865434), job `Validate documentation and Skills`; Markdown/link validation and central Skills catalogue validation succeeded.
-- **Level B native host discovery and exact Skill-body loading:** BLOCKED / NOT RUN. OpenCode v2.6.7 is a candidate pin only; it has not been installed or executed. The documented inventory route is not a stable public contract, and no verified non-inference seam for invoking the native `skill` loader and capturing its exact body is established.
+- **Level B1 native registry discovery and exact Skill-body loading:** source-verified no-inference seam and GitHub-hosted harness are now implemented for pinned OpenCode v2.6.7; runtime result is pending the exact-head `OpenCode Native Skills Activation` workflow. Do not mark PASS until that workflow succeeds.
+- **Level B2 native Skill tool permission enforcement/invocation:** NOT RUN by the file-read harness; the experimental endpoint bypasses `SkillTool.Plugin` permission assertion.
 - **Level C model selection/instruction following:** BLOCKED / NOT RUN. No authorized no-cost inference route is established; no paid inference is permitted.
 - **Independent specialist review:** NOT RUN. Qualified independent reviewers are not identified in the evidence record.
 - **Fresh owner approval:** NOT GRANTED for the current 50-Skill snapshot.
@@ -155,3 +156,8 @@ The 50-row matrix contains test designs, not executed behavioral evidence. Struc
 
 
 **Live status rule:** Always read the current exact head, base and latest exact-head CI from [PR #42](https://github.com/telar-lab/engineering-system/pull/42) and its linked [Issue #53](https://github.com/telar-lab/engineering-system/issues/53). This document must not be treated as a live SHA mirror because every documentation commit changes the head. Any later branch commit requires a new exact-head CI result.
+
+
+## 13. OpenCode native body-load harness update — 2026-12-27
+
+The v2.6.7 tag source establishes a version-pinned, experimental `GET /api/experimental/skill/:skillID/file/*` route backed by `Skill.Service.read`, which uses the same content-resolution path as native Skill instructions. `GET /api/skill` supplies the registered Skill inventory. A no-inference GitHub-hosted harness now checks all 50 IDs and exact bodies. See `docs/37-opencode-host-activation-test-protocol.md` Section 11. The route is not stable API; its result proves only Level B1 for the pinned version, not SkillTool permission enforcement (B2) or model behavior (C).
