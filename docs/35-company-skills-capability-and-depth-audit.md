@@ -1,7 +1,7 @@
 # Company Skills Capability & Depth Audit
 
 **Version:** 1.0.2  
-**Status:** Initial comprehensive audit baseline; capability expansion and Skill deepening in progress  
+**Status:** Expanded 50-Skill candidate; catalogue disposition complete, per-file substantive audit in progress  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
 **Tracking:** [Issue #54](https://github.com/telar-lab/engineering-system/issues/54)
@@ -187,7 +187,7 @@ The following are default expectations, tailored by project risk and capability 
 
 - This audit does not release, merge, install or adopt Skills.
 - PR #42 remains Draft/open until its own required specialist and host-behavior gates are satisfied; the expansion work must not silently erase those gates.
-- Issue #53 continues to track the existing 38-Skill specialist review and supported-host activation requirements. Issue #54 tracks the broader capability/depth modernization.
+- Issue #53 tracks independent specialist review and supported-host activation for all 50 current Skill versions, followed by fresh exact-snapshot owner approval. Issue #54 tracks capability/depth modernization and the per-file content audit.
 - Exact PR head/base and CI status must be refreshed from GitHub before any status update. Historical SHA values remain historical.
 - POL-19 requires GitHub-hosted standard runners for engineering CI; no local/self-hosted runner.
 - No paid model/API calls, subscriptions or external spending without exact owner approval.
