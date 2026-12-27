@@ -356,9 +356,9 @@ The `GET /api/skill` route is treated only as an implementation-level diagnostic
 Current disposition: Level A remains structural CI only; Level B full native discovery plus exact-body load is BLOCKED/NOT RUN because a documented non-inference native-load seam has not been established; Level C remains BLOCKED/NOT RUN pending authorized no-cost inference. Specialist reviews and fresh exact-snapshot owner approval remain outstanding.
 
 
-## 32. Authoritative exact-head status — 2026-12-27
+## 32. Historical exact-head checkpoint — 2026-12-27
 
-This is the current checkpoint and supersedes earlier dated SHA/status statements in this document where they differ.
+This records the checkpoint at the SHA named below and supersedes earlier historical snapshots. It is not a live branch pointer.
 
 - PR #42 head: `512fbec1a2e748cd4bf700e50513a9081de1681e`; base `main`: `584fd058583c9cb16449302694009cc468d05386`.
 - GitHub-hosted Documentation Quality run [#52123865434](https://github.com/telar-lab/engineering-system/actions/runs/52092158613), run number 488, completed successfully on the exact head. Both Markdown/link validation and central Skills catalogue validation passed.
@@ -369,3 +369,6 @@ This is the current checkpoint and supersedes earlier dated SHA/status statement
 - POL-19 remains controlling: GitHub-hosted standard runners only; no local/self-hosted runner.
 
 Structural CI proves only the checks actually executed; it does not prove substantive Skill quality, native-host behavior, specialist competence, regulatory compliance or owner approval.
+
+
+**Live status rule:** The authoritative current PR head/base and latest exact-head CI result are maintained in [PR #42](https://github.com/telar-lab/engineering-system/pull/42) and [Issue #53](https://github.com/telar-lab/engineering-system/issues/53). Do not use this historical SHA as the live branch head. Every later documentation commit requires a new exact-head CI result.
