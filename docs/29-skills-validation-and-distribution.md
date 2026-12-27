@@ -360,8 +360,8 @@ Current disposition: Level A remains structural CI only; Level B full native dis
 
 This is the current checkpoint and supersedes earlier dated SHA/status statements in this document where they differ.
 
-- PR #42 head: `41a11e0d2b675b417e4bf688b3ad975b54ac47cf`; base `main`: `584fd058583c9cb16449302694009cc468d05386`.
-- GitHub-hosted Documentation Quality run [#52092158613](https://github.com/telar-lab/engineering-system/actions/runs/52092158613), run number 486, completed successfully on the exact head. Both Markdown/link validation and central Skills catalogue validation passed.
+- PR #42 head: `f7ed5e0dca5c4310eb3b1e8dff86d72ba5cc6152`; base `main`: `584fd058583c9cb16449302694009cc468d05386`.
+- GitHub-hosted Documentation Quality run [#52123772631](https://github.com/telar-lab/engineering-system/actions/runs/52092158613), run number 487, completed successfully on the exact head. Both Markdown/link validation and central Skills catalogue validation passed.
 - Catalogue: 50 unique Skill files. The matrix contains 50 positive and boundary/negative test designs; these are not execution results.
 - OpenCode v2.6.7 is only a candidate test pin, not installed or executed. Level B native discovery plus exact-body loading remains BLOCKED / NOT RUN; Level C real model behavior remains BLOCKED / NOT RUN without an authorized no-cost inference route.
 - Independent specialist reviews remain NOT RUN. Fresh exact-snapshot owner approval remains NOT GRANTED.
