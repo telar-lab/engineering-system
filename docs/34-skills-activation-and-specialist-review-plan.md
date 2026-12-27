@@ -173,10 +173,10 @@ The current candidate head for PR #42 is `b238b97e7d103de100f36aff2a3134ce42c110
 
 ## 15. Latest exact-head B1/B2 checkpoint — 2026-12-27
 
-Current candidate SHA: `101388a257d63ebcc8bf3252d5375d8297c25f4c`.
+Current candidate SHA: `66580f4098f776985fce67800ca7b1b0d39a8e84`.
 
-- **Level A PASS:** Documentation Quality [run #52139859919](https://github.com/telar-lab/engineering-system/actions/runs/52139859919): 133 Markdown files, 8 unit tests, 50 Skills, zero structural errors, 31 routing scenarios and all 50 Skill IDs referenced.
-- **Level B1 PASS:** OpenCode Native Skills Activation [run #52139859911](https://github.com/telar-lab/engineering-system/actions/runs/52139859911): OpenCode v2.6.7 discovered and exact-matched all 50 Skill bodies; unknown Skill returned 404.
+- **Level A PASS:** Documentation Quality [run #52140013394](https://github.com/telar-lab/engineering-system/actions/runs/52140013394): 133 Markdown files, 8 unit tests, 50 Skills, zero structural errors, 31 routing scenarios and all 50 Skill IDs referenced.
+- **Level B1 PASS:** OpenCode Native Skills Activation [run #52140013357](https://github.com/telar-lab/engineering-system/actions/runs/52140013357): OpenCode v2.6.7 discovered and exact-matched all 50 Skill bodies; unknown Skill returned 404.
 - **Level B2 PASS:** in the same run, the native SkillTool allow/deny job invoked `SkillTool.Plugin` through a loopback mock provider. The allow case returned the Skill body; the explicit deny case rejected loading and did not expose the body. No model inference or paid API was used.
 
 Level C remains BLOCKED / NOT RUN; specialist reviews remain NOT RUN; fresh exact-snapshot owner approval remains NOT GRANTED. No merge, release, persistent host installation or project adoption. PR #42 remains Draft/open/unmerged.
