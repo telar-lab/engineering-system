@@ -145,3 +145,20 @@ On exact PR #42 head `4ed55af79f19b84ad03b2d1c1498d48ed5f9df61`, GitHub-hosted D
 This confirms Level A and Level B1 only. Level B2 native SkillTool permission enforcement/invocation remains NOT RUN; Level C model selection/instruction following remains NOT RUN. The experimental endpoint is version-pinned and not a stable API contract.
 
 **Live status rule:** Check PR #42 and Issue #53 for the latest exact head and workflow runs. Any later candidate change requires fresh exact-head evidence.
+
+
+## 11. Cross-Skill routing scenario matrix — 2026-12-27
+
+Added [docs/39-cross-skill-routing-scenario-matrix.md](39-cross-skill-routing-scenario-matrix.md) with 30 representative scenarios covering single-domain routing, ambiguous triggers, multi-domain tasks, dependency sequencing, negative selection and human-authority boundaries. Each row declares one primary Skill, justified supporting Skills, Skills that must not be auto-selected, and a concrete authority/boundary assertion.
+
+The deterministic validator `scripts/test_skill_routing_scenarios.py` checks scenario ID uniqueness, one primary owner, catalogue membership for every referenced Skill, disjoint selected/excluded sets, explicit guardrail text and minimum coverage across five scenario classes. It is wired into the GitHub-hosted Documentation Quality workflow and its unit-test suite.
+
+**Evidence boundary:** this validates the consistency of the written routing specification only. It does not execute natural-language prompts, test relevance ranking, invoke the native SkillTool, verify permissions, or prove model selection/instruction following. Level C remains BLOCKED / NOT RUN. The global `agent-operating-protocol` overlay applies to material tasks and is intentionally not repeated in each row's task-specific route.
+
+## 12. Bounded authoritative-source verification — 2026-12-27
+
+A primary-source pass checked ISO/IEC 25010:2023, ISO/IEC 42001:2023, WCAG 2.2, OWASP ASVS 5.0.0, OWASP GenAI LLM Top 10 2026, SLSA 1.2, NIST SP 800-218, NIST AI/SI RMF, Unicode CLDR 49 / UTS #35 and OpenTelemetry Semantic Conventions 1.46.0. The register now distinguishes NIST AI RMF 1.0 / AI 600-1 as published references from the initial public draft SI RMF 2.0 (2026-12-09; comments due 2027-02-08). NIST SP 800-218 Rev. 1 / SSDF 1.2 remains listed as Draft; v1.1 remains Final.
+
+This pass is bounded, not exhaustive. OWASP SAMM, OpenSSF Scorecard, Google Search Central, DORA and jurisdiction-specific sources remain unverified in this pass. See [docs/36](36-engineering-standards-reference-register.md) for primary links and dispositions.
+
+The scenario matrix and source pass do not satisfy independent specialist review, Level B2, Level C or fresh exact-snapshot owner approval.
