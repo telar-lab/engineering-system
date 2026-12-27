@@ -35,7 +35,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/install -o "$RUNNER_TEMP/opencode-install.sh"
+          curl --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 60 -fsSL https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/install -o "$RUNNER_TEMP/opencode-install.sh"
           bash "$RUNNER_TEMP/opencode-install.sh" --version 2.6.7 --no-modify-path
           mv "$HOME/.opencode/bin" "$RUNNER_TEMP/opencode-bin"
           rm -rf "$HOME/.opencode"
