@@ -165,3 +165,9 @@ For every route, the agent must first load agent-operating-protocol, then the pr
 ## 11. Historical approval boundary — 2026-12-26
 
 The prior delegated owner approval applies only to exact historical source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. The 38 baseline Skills have since been changed and PATCH-versioned, and 12 additional Skills have been added. Therefore no part of the current 50-Skill candidate is covered by that historical approval. All current versions remain candidates pending fresh exact-snapshot owner approval after the applicable reviews and tests.
+
+## 11. Cross-Skill scenario matrix — 2026-12-27
+
+The 31-scenario cross-Skill routing matrix and deterministic consistency validator are recorded in [docs/39](39-cross-skill-routing-scenario-matrix.md). It covers all 50 catalogue Skills, including the global `agent-operating-protocol` overlay, across five scenario classes. This validates only the written route specification and does not prove runtime selection or model behavior.
+
+The global routing rules continue to apply: one primary task owner, narrowly justified specialists, separate verification roles, and no authority transfer from Skill selection. Production/external actions and human-reserved decisions remain approval-gated.
