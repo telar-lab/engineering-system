@@ -376,7 +376,7 @@ Structural CI proves only the checks actually executed; it does not prove substa
 
 ## 33. Substantive content audit extension — 2026-12-27
 
-The interim content audit is maintained in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). It records a 50-Skill metadata/heading inventory, targeted full-content reviews, confirmed duplication/reference/ownership findings and remediation. It explicitly does not claim that all 50 Skill bodies have received a full substantive review. The validator now detects duplicate YAML frontmatter keys and duplicate H2 headings; this remains structural evidence only. Issue #54 tracks the remaining per-file content audit; Issue #53 tracks specialist review, supported-host activation and fresh exact-snapshot owner approval.
+The interim content audit is maintained in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). It records full first/second-pass content review and a per-Skill disposition for all 50 bodies, confirmed duplication/reference/ownership findings and remediation. It does not claim independent specialist validation, authoritative-source verification or exhaustive scenario-based cross-Skill overlap testing. The validator now detects duplicate YAML frontmatter keys and duplicate H2 headings; this remains structural evidence only. Issue #54 tracks the remaining per-file content audit; Issue #53 tracks specialist review, supported-host activation and fresh exact-snapshot owner approval.
 
 
 ## 34. OpenCode no-inference host test seam — historical evidence checkpoint — 2026-12-27
