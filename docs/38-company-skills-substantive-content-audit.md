@@ -172,3 +172,16 @@ OpenCode Native Skills Activation run [#52138717471](https://github.com/telar-la
 The bounded primary-source verification is recorded in docs/36. It confirmed the cited current editions/statuses for ISO/IEC 25010:2023, ISO/IEC 42001:2023, WCAG 2.2, OWASP ASVS 5.0.0, OWASP GenAI LLM Top 10 2026, SLSA 1.2, NIST SP 800-218 and AI/SI RMF, Unicode CLDR 49 / UTS #35, and OpenTelemetry Semantic Conventions 1.46.0. NIST SI RMF 2.0 is a draft, not a final replacement. This source pass is bounded; remaining references and jurisdictional applicability still need review.
 
 Level B2, Level C, independent specialist reviews and fresh owner approval remain open. No release, merge, production installation or project adoption is authorized.
+
+## 15. Exact-head native SkillTool permission verification — 2026-12-27
+
+Candidate SHA `101388a257d63ebcc8bf3252d5375d8297c25f4c` passed the deterministic cross-Skill routing specification, native discovery/body loading and native SkillTool permission invocation checks:
+
+- [Documentation Quality run #52139859919](https://github.com/telar-lab/engineering-system/actions/runs/52139859919): PASS; 133 Markdown files, 8 unit tests, 50 Skills, zero structural errors, 31 routing scenarios and all 50 Skills referenced.
+- [OpenCode Native Skills Activation run #52139859911](https://github.com/telar-lab/engineering-system/actions/runs/52139859911): Level B1 PASS; all 50 Skill IDs discovered and all 50 model-facing bodies exact-matched; unknown Skill 404.
+- The same workflow's native SkillTool permission job: **Level B2 PASS**. A loopback-only mock provider requested the actual `skill` tool. The allow case returned the target Skill body; the deny case rejected the same invocation and did not expose the body. No model inference or paid API was used.
+
+This proves host tool invocation and permission enforcement for the pinned OpenCode v2.6.7 build only. It does not prove model selection or instruction following. The experimental session-skill endpoint is not used as B2 evidence because its source path does not call `Permission.Service.assert`.
+
+Level C remains BLOCKED / NOT RUN; independent specialist reviews remain NOT RUN; fresh owner approval for this exact snapshot remains NOT GRANTED. No merge, release, persistent installation, production action or project adoption.
+
