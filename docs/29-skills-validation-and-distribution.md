@@ -377,3 +377,8 @@ Structural CI proves only the checks actually executed; it does not prove substa
 ## 33. Substantive content audit extension — 2026-12-27
 
 The interim content audit is maintained in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). It records a 50-Skill metadata/heading inventory, targeted full-content reviews, confirmed duplication/reference/ownership findings and remediation. It explicitly does not claim that all 50 Skill bodies have received a full substantive review. The validator now detects duplicate YAML frontmatter keys and duplicate H2 headings; this remains structural evidence only. Issue #54 tracks the remaining per-file content audit; Issue #53 tracks specialist review, supported-host activation and fresh exact-snapshot owner approval.
+
+
+## 34. OpenCode no-inference host test seam — 2026-12-27
+
+A pinned v2.6.7 source review identified the experimental native Skill file route backed by `Skill.Service.read`; the no-inference GitHub-hosted harness is defined in `docs/37` Section 11 and implemented by `scripts/test_opencode_skill_activation.py` plus `.github/workflows/opencode-skills-activation.yml`. Level B1 remains pending exact-head workflow evidence until that run passes. Level B2 (native SkillTool permission assertion/invocation) and Level C (model selection/behavior) remain NOT RUN. This is a version-pinned diagnostic, not a stable API contract.
