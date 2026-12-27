@@ -9,7 +9,7 @@ standards: "POL-20 v1.0.0; POL-19; docs/17-skills-governance.md"
 
 # Agent Operating Protocol
 
-Mandatory universal entry Skill for every assistant, agent, automation and tool-using workflow acting for Telar Otagh Lab. Load this before specialist Skills. It coordinates work; it does not grant permissions.
+Mandatory universal entry Skill for every assistant, agent, automation and tool-using workflow acting for Telar Otragh Lab. Load this before specialist Skills. It coordinates work; it does not grant permissions.
 
 ## Required inputs
 Current user instruction; project/function identity; available conversation, repository, Notion and connected-tool context; exact task scope and outcome.
