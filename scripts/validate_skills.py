@@ -53,6 +53,11 @@ def main() -> int:
             fail(path, "malformed YAML frontmatter delimiters")
             continue
         frontmatter, body = parts[1], parts[2]
+
+        metadata_keys = re.findall(r"^([A-Za-z0-9_-]+):", frontmatter, re.MULTILINE)
+        duplicate_metadata_keys = sorted({key for key in metadata_keys if metadata_keys.count(key) > 1})
+        for key in duplicate_metadata_keys:
+            fail(path, f"duplicate YAML frontmatter key: {key}")
         name = metadata_value(frontmatter, "name")
         description = metadata_value(frontmatter, "description")
         version = metadata_value(frontmatter, "version")
