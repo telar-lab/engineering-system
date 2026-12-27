@@ -372,3 +372,8 @@ Structural CI proves only the checks actually executed; it does not prove substa
 
 
 **Live status rule:** The authoritative current PR head/base and latest exact-head CI result are maintained in [PR #42](https://github.com/telar-lab/engineering-system/pull/42) and [Issue #53](https://github.com/telar-lab/engineering-system/issues/53). Do not use this historical SHA as the live branch head. Every later documentation commit requires a new exact-head CI result.
+
+
+## 33. Substantive content audit extension — 2026-12-27
+
+The interim content audit is maintained in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). It records a 50-Skill metadata/heading inventory, targeted full-content reviews, confirmed duplication/reference/ownership findings and remediation. It explicitly does not claim that all 50 Skill bodies have received a full substantive review. The validator now detects duplicate YAML frontmatter keys and duplicate H2 headings; this remains structural evidence only. Issue #54 tracks the remaining per-file content audit; Issue #53 tracks specialist review, supported-host activation and fresh exact-snapshot owner approval.
