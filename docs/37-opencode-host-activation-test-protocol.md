@@ -198,7 +198,7 @@ Source references pinned to the exact upstream tag commit:
 - Test: `scripts/test_opencode_skill_activation.py`.
 - Runs on `ubuntu-latest` GitHub-hosted runner only; installs the exact v2.6.7 release through the installer script pinned to the same tag.
 - Starts an isolated local server, configures the repository `skills/` directory as an explicit native source, disables model-catalog fetching, supplies no provider credentials and performs no inference.
-- Compares the host-discovered IDs and model-facing `content` against the 50 repository Skill files, then fetches each exact `SKILL.md` body through the experimental endpoint and compares it with the source after frontmatter removal. The two built-in IDs `opencode` and `report` are allowed; all other unexpected IDs fail the test.
+- Compares the host-discovered IDs and model-facing `content` against the 50 repository Skill files, then fetches each exact `SKILL.md` body through the experimental endpoint and compares it with the source after frontmatter removal. The built-in IDs `opencode`, `report` and `browser` are allowed; all other unexpected IDs fail the test. The browser ID is OpenCode's bundled browser-plugin Skill, not a company Skill.
 - Checks that an unknown Skill returns HTTP 404.
 
 ### Evidence levels
