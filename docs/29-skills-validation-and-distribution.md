@@ -347,13 +347,13 @@ Exact-head structural validation after adding the protocol:
 - Documentation and Skills validators completed successfully; 50 Skills remain structurally validated only.
 
 
-## 31. OpenCode candidate version and native test feasibility — 2026-12-27
+## 31. Historical OpenCode candidate version and native test feasibility — 2026-12-27
 
-The proposed OpenCode candidate is pinned to **v2.6.7** for reproducible future investigation; it has not yet been installed or run. Official Skills documentation confirms the configurable source mechanism, path-derived IDs, metadata-only advertisement, native `skill` tool body loading and permission behavior.
+At the time of this initial feasibility checkpoint, OpenCode **v2.6.7** was only a proposed pin and had not yet been installed or run. The later pinned-host harness result is recorded in Section 34.
 
 The `GET /api/skill` route is treated only as an implementation-level diagnostic until its behavior is verified against the pinned source; it is not claimed to be a stable public API. A known upstream cold-start race (#63221) requires persistent-server readiness checks and bounded repeated reads, not a single cold one-shot CLI request.
 
-Current disposition: Level A remains structural CI only; Level B full native discovery plus exact-body load is BLOCKED/NOT RUN because a documented non-inference native-load seam has not been established; Level C remains BLOCKED/NOT RUN pending authorized no-cost inference. Specialist reviews and fresh exact-snapshot owner approval remain outstanding.
+At this historical checkpoint, Level A was structural CI only; Level B was BLOCKED/NOT RUN because the native body-load seam had not yet been identified; Level C was BLOCKED/NOT RUN pending authorized no-cost inference. The later Level B1 result is recorded in Section 34. Specialist reviews and fresh exact-snapshot owner approval remain outstanding.
 
 
 ## 32. Historical exact-head checkpoint — 2026-12-27
@@ -379,6 +379,9 @@ Structural CI proves only the checks actually executed; it does not prove substa
 The interim content audit is maintained in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). It records a 50-Skill metadata/heading inventory, targeted full-content reviews, confirmed duplication/reference/ownership findings and remediation. It explicitly does not claim that all 50 Skill bodies have received a full substantive review. The validator now detects duplicate YAML frontmatter keys and duplicate H2 headings; this remains structural evidence only. Issue #54 tracks the remaining per-file content audit; Issue #53 tracks specialist review, supported-host activation and fresh exact-snapshot owner approval.
 
 
-## 34. OpenCode no-inference host test seam — 2026-12-27
+## 34. OpenCode no-inference host test seam — historical evidence checkpoint — 2026-12-27
 
-A pinned v2.6.7 source review identified the experimental native Skill file route backed by `Skill.Service.read`; the no-inference GitHub-hosted harness is defined in `docs/37` Section 11 and implemented by `scripts/test_opencode_skill_activation.py` plus `.github/workflows/opencode-skills-activation.yml`. Level B1 passed on exact PR head `e0a912a8a7f8cc633a87c27cdc15267cfe3865d1` in GitHub-hosted run [#52134599345](https://github.com/telar-lab/engineering-system/actions/runs/52134599345): 50 repository Skills discovered, all 50 exact bodies matched and unknown Skill returned 404. Any later candidate change requires a fresh exact-head run. Level B2 (native SkillTool permission assertion/invocation) and Level C (model selection/behavior) remain NOT RUN. This is a version-pinned diagnostic, not a stable API contract.
+At this checkpoint, a pinned v2.6.7 source review had identified the experimental native Skill file route backed by `Skill.Service.read`; the no-inference GitHub-hosted harness is defined in `docs/37` Section 11 and implemented by `scripts/test_opencode_skill_activation.py` plus `.github/workflows/opencode-skills-activation.yml`. Level B1 passed on exact PR head `e0a912a8a7f8cc633a87c27cdc15267cfe3865d1` in GitHub-hosted run [#52134599345](https://github.com/telar-lab/engineering-system/actions/runs/52134599345): 50 repository Skills discovered, all 50 exact bodies matched and unknown Skill returned 404. Any later candidate change requires a fresh exact-head run. Level B2 (native SkillTool permission assertion/invocation) and Level C (model selection/behavior) remain NOT RUN. This is a version-pinned diagnostic, not a stable API contract.
+
+
+**Live status rule:** This section records its named historical exact-head result. The current PR head, latest Level A and Level B1 runs, and whether a later commit requires rerun are authoritative in [PR #42](https://github.com/telar-lab/engineering-system/pull/42) and [Issue #53](https://github.com/telar-lab/engineering-system/issues/53).
