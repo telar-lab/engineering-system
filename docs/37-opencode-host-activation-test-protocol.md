@@ -161,9 +161,9 @@ Relevant upstream issue: https://github.com/anomalyco/opencode/issues/63221
 This checkpoint supersedes the earlier "exact version NOT SET" wording in Section 8, but it does not change any execution result or approval state.
 
 
-## 10. Current repository checkpoint — 2026-12-27
+## 10. Historical repository checkpoint — 2026-12-27
 
-- Exact candidate source: PR #42 head `512fbec1a2e748cd4bf700e50513a9081de1681e` (50 `SKILL.md` files); base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
+- Candidate source at this checkpoint: PR #42 head `512fbec1a2e748cd4bf700e50513a9081de1681e` (50 `SKILL.md` files); base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
 - GitHub-hosted run [#52123865434](https://github.com/telar-lab/engineering-system/actions/runs/52092158613) passed the structural Markdown/link and catalogue validators on that exact head (Level A only).
 - OpenCode v2.6.7 is confirmed as a published candidate version by the official changelog, but it has not been installed or executed in this protocol. The v2.6.7 release date is 2026-12-22.
 - The current official Skills documentation confirms the native `skill` tool loads a selected Skill body and that permissions can allow, ask or deny loading. It does not document a direct non-inference invocation seam for that tool.
@@ -171,3 +171,6 @@ This checkpoint supersedes the earlier "exact version NOT SET" wording in Sectio
 - Level B remains BLOCKED / NOT RUN; Level C remains BLOCKED / NOT RUN; specialist reviews remain NOT RUN; fresh owner approval remains NOT GRANTED.
 
 Sources: [OpenCode v2.6.7 changelog](https://opencode.ai/changelog), [OpenCode Skills documentation](https://opencode.ai/docs/skills/), [upstream issue #63221](https://github.com/anomalyco/opencode/issues/63221).
+
+
+For live head and exact-head CI, consult PR #42 and Issue #53. This checkpoint is historical; a later documentation commit changes the candidate SHA and requires a fresh CI result.
