@@ -32,6 +32,13 @@ def metadata_value(frontmatter: str, key: str) -> str | None:
     return value
 
 
+def duplicate_level_two_headings(body: str) -> list[str]:
+    """Return normalized duplicate H2 headings, preserving one report per duplicate."""
+    headings = re.findall(r"^##\s+(.+?)\s*#*\s*$", body, re.MULTILINE)
+    normalized = [re.sub(r"\s+", " ", heading.strip()).casefold() for heading in headings]
+    return sorted({heading for heading in normalized if normalized.count(heading) > 1})
+
+
 def main() -> int:
     if not SKILLS_DIR.is_dir():
         print("ERROR: skills/ directory is missing")
@@ -94,10 +101,7 @@ def main() -> int:
         if not re.search(r"^#\s+.+", body, re.MULTILINE):
             fail(path, "main heading is missing")
 
-        section_headings = re.findall(r"^##\s+(.+?)\s*#*\s*$", body, re.MULTILINE)
-        normalized_headings = [re.sub(r"\s+", " ", heading.strip()).casefold() for heading in section_headings]
-        duplicate_headings = sorted({heading for heading in normalized_headings if normalized_headings.count(heading) > 1})
-        for heading in duplicate_headings:
+        for heading in duplicate_level_two_headings(body):
             fail(path, f"duplicate level-two section heading: {heading}")
         if not re.search(r"^##\s+(Required inputs|Inputs|Entry conditions)\b", body, re.MULTILINE):
             fail(path, "required inputs or entry conditions are missing")
