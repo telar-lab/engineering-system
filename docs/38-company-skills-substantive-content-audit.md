@@ -1,10 +1,10 @@
 # Company Skills Substantive Content Audit — Interim Findings
 
-**Version:** 0.1.0  
-**Status:** Interim audit; not complete and not an approval  
-**Prepared:** 2026-12-27  
-**Owner:** Company Engineering System Owner  
-**Tracking:** [Issue #54](https://github.com/telar-lab/engineering-system/issues/54)  
+**Version:** 0.1.0
+**Status:** Interim audit; not complete and not an approval
+**Prepared:** 2026-12-27
+**Owner:** Company Engineering System Owner
+**Tracking:** [Issue #54](https://github.com/telar-lab/engineering-system/issues/54)
 **Candidate PR:** [#42](https://github.com/telar-lab/engineering-system/pull/42)
 
 ## 1. Purpose and evidence boundary
