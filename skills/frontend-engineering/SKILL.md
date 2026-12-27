@@ -1,9 +1,9 @@
 ---
 name: frontend-engineering
 description: "Use for implementing, refactoring or debugging frontend interfaces, responsive pages, forms, dashboards, components, client state, accessibility, performance and design-system integration. Material visual changes require an inspected codebase and approved UX/UI handoff."
-version: 1.1.1
+version: 1.1.2
 owner: Frontend Lead
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 standards: "POL-04; POL-05; POL-15"
 ---
 # Frontend Engineering
@@ -56,8 +56,8 @@ Component/state inventory; route/rendering map; API/data contract references; re
 ## Failure modes
 Watch for hydration mismatch, stale cache leakage across users/tenants, race conditions, uncontrolled inputs, inaccessible custom widgets, unsafe HTML injection, over-fetching, unbounded client bundles, layout shift, keyboard traps and framework-specific security regressions.
 
-## Tooling and measurement
-Use browser devtools, profilers, accessibility inspection, bundle analyzers, network traces and automated tests. Pin browser/test versions where visual reproducibility matters. Measure Core Web Vitals where applicable, route-level JavaScript, error rate, interaction latency and user task completion; optimize only measured bottlenecks.
+## Tooling and verification
+Use browser devtools, profilers, accessibility inspection, bundle analyzers, network traces and automated tests. Pin browser/test versions where visual reproducibility matters. Preserve before/after traces and exact-SHA evidence; optimize only measured bottlenecks.
 
 ## References and maintenance
 Apply docs/04-development.md, docs/05-quality.md, docs/16-product-design-ux.md, POL-07 and WCAG 2.2 where applicable. Re-review on framework/runtime upgrades, rendering/cache changes, new locale/device support or changes to auth/session handling.
