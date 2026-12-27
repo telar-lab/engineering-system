@@ -14,6 +14,9 @@ on:
     branches:
       - main
     paths:
+      - "docs/29-skills-validation-and-distribution.md"
+      - "docs/34-skills-activation-and-specialist-review-plan.md"
+      - "docs/38-company-skills-substantive-content-audit.md"
       - "skills/**"
       - "scripts/test_opencode_skill_activation.py"
       - ".github/workflows/opencode-skills-activation.yml"
