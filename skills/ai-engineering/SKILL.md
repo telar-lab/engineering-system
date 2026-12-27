@@ -1,12 +1,15 @@
 ---
 name: ai-engineering
-version: 1.0.2
-description: "Use when designing or evaluating AI models, retrieval, agents, prompts, tool permissions, model integrations, safety, observability, quality or cost controls."
+version: 1.0.3
+description: "Use when designing or integrating AI-enabled product capabilities with existing models/providers, retrieval, agents, prompts, tool permissions, safety, quality or cost controls."
 owner: Product + Technical Lead
 standards: "POL-09; docs/09-ai-engineering.md"
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 ---
 # AI Engineering
+
+## Scope
+Own AI product architecture and integration using existing model/provider capabilities, including prompt/context design, retrieval/agent selection, tool boundaries and product safety. Custom training/fine-tuning, feature pipelines and model-serving lifecycle belong to `ml-engineering-and-mlops`; specialized retrieval architecture belongs to `rag-and-knowledge-systems`; formal task-level regression evaluation belongs to `ai-evaluation-and-observability`.
 ## Required inputs
 - Task and users
 - success/failure criteria
