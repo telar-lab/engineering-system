@@ -7,6 +7,7 @@ on:
       - "skills/**"
       - "scripts/validate_docs.py"
       - "scripts/validate_skills.py"
+      - "scripts/test_skill_routing_scenarios.py"
       - "tests/**"
       - ".github/workflows/docs-quality.yml"
   push:
@@ -45,3 +46,5 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Validate central Skills catalogue
         run: python3 scripts/validate_skills.py
+      - name: Validate cross-Skill routing scenario matrix
+        run: python3 scripts/test_skill_routing_scenarios.py
