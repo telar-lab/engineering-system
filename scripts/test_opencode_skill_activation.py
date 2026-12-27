@@ -18,7 +18,7 @@ SKILLS_DIR = ROOT / "skills"
 BASE_URL = os.environ.get("OPENCODE_BASE_URL", "http://127.0.0.1:4096").rstrip("/")
 USERNAME = os.environ.get("OPENCODE_SERVER_USERNAME", "opencode")
 PASSWORD = os.environ.get("OPENCODE_SERVER_PASSWORD")
-BUILTIN_IDS = {"opencode", "report"}
+BUILTIN_IDS = {"opencode", "report", "browser"}
 
 
 def request(url: str) -> tuple[int, bytes]:
