@@ -175,10 +175,10 @@ Level B2, Level C, independent specialist reviews and fresh owner approval remai
 
 ## 15. Exact-head native SkillTool permission verification — 2026-12-27
 
-Candidate SHA `101388a257d63ebcc8bf3252d5375d8297c25f4c` passed the deterministic cross-Skill routing specification, native discovery/body loading and native SkillTool permission invocation checks:
+Candidate SHA `66580f4098f776985fce67800ca7b1b0d39a8e84` passed the deterministic cross-Skill routing specification, native discovery/body loading and native SkillTool permission invocation checks:
 
-- [Documentation Quality run #52139859919](https://github.com/telar-lab/engineering-system/actions/runs/52139859919): PASS; 133 Markdown files, 8 unit tests, 50 Skills, zero structural errors, 31 routing scenarios and all 50 Skills referenced.
-- [OpenCode Native Skills Activation run #52139859911](https://github.com/telar-lab/engineering-system/actions/runs/52139859911): Level B1 PASS; all 50 Skill IDs discovered and all 50 model-facing bodies exact-matched; unknown Skill 404.
+- [Documentation Quality run #52140013394](https://github.com/telar-lab/engineering-system/actions/runs/52140013394): PASS; 133 Markdown files, 8 unit tests, 50 Skills, zero structural errors, 31 routing scenarios and all 50 Skills referenced.
+- [OpenCode Native Skills Activation run #52140013357](https://github.com/telar-lab/engineering-system/actions/runs/52140013357): Level B1 PASS; all 50 Skill IDs discovered and all 50 model-facing bodies exact-matched; unknown Skill 404.
 - The same workflow's native SkillTool permission job: **Level B2 PASS**. A loopback-only mock provider requested the actual `skill` tool. The allow case returned the target Skill body; the deny case rejected the same invocation and did not expose the body. No model inference or paid API was used.
 
 This proves host tool invocation and permission enforcement for the pinned OpenCode v2.6.7 build only. It does not prove model selection or instruction following. The experimental session-skill endpoint is not used as B2 evidence because its source path does not call `Permission.Service.assert`.
