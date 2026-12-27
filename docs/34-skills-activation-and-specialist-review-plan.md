@@ -144,7 +144,7 @@ No direct, documented, non-inference seam for invoking the native Skill loader a
 
 This section supersedes conflicting historical wording in Sections 4, 6, 7 and 10 for the 50-Skill test scope. The SHA and CI run recorded below describe the snapshot at the time of this checkpoint, not a live branch pointer.
 
-- **Level A structural CI:** PASS on exact head; GitHub-hosted run [#52123865434](https://github.com/telar-lab/engineering-system/actions/runs/52092158613), job `Validate documentation and Skills`; Markdown/link validation and central Skills catalogue validation succeeded.
+- **Level A structural CI:** PASS on exact head; GitHub-hosted run [#52123865434](https://github.com/telar-lab/engineering-system/actions/runs/52123865434), job `Validate documentation and Skills`; Markdown/link validation and central Skills catalogue validation succeeded.
 - **Level B native host discovery and exact Skill-body loading:** BLOCKED / NOT RUN. OpenCode v2.6.7 is a candidate pin only; it has not been installed or executed. The documented inventory route is not a stable public contract, and no verified non-inference seam for invoking the native `skill` loader and capturing its exact body is established.
 - **Level C model selection/instruction following:** BLOCKED / NOT RUN. No authorized no-cost inference route is established; no paid inference is permitted.
 - **Independent specialist review:** NOT RUN. Qualified independent reviewers are not identified in the evidence record.
