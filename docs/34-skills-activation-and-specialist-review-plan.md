@@ -1,10 +1,10 @@
 # Skills Activation & Independent Specialist Review Plan
 
-**Version:** 1.1.0  
-**Status:** Expanded activation/review protocol for the 50-Skill candidate; historical approval applies only to exact snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3; current 50-Skill candidate is unapproved  
-**Prepared:** 2026-12-26  
-**Owner:** Company Engineering System Owner  
-**Canonical catalogue:** `skills/*/SKILL.md` in this repository  
+**Version:** 1.1.0
+**Status:** Expanded activation/review protocol for the 50-Skill candidate; historical approval applies only to exact snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3; current 50-Skill candidate is unapproved
+**Prepared:** 2026-12-26
+**Owner:** Company Engineering System Owner
+**Canonical catalogue:** `skills/*/SKILL.md` in this repository
 **Related:** POL-19, POL-20, `docs/17-skills-governance.md`, `docs/26-owner-approval-and-activation.md`, `docs/29-skills-validation-and-distribution.md`, `docs/32-company-skills-architecture.md`, `docs/33-skills-lifecycle-and-routing.md`
 
 ## 1. Purpose and non-claims
