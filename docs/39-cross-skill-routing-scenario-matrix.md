@@ -10,7 +10,7 @@
 
 This matrix makes the 50-Skill routing design reviewable through concrete, repeatable task scenarios. It targets ambiguous triggers, multi-domain work, dependency ordering, scope collisions, negative selection and authority boundaries.
 
-The matrix is an **expected-route specification**, not an AI router. The accompanying validator checks that referenced Skill IDs exist, each scenario has one explicit primary owner, supporting and excluded Skills do not contradict one another, scenario IDs are unique, and required scenario classes are represented. It does not execute prompts, select Skills, prove that a host or model follows the route, or replace Level C behavioral testing.
+The global `agent-operating-protocol` overlay applies to every material task; it is intentionally not repeated in each row's task-specific primary/supporting route. The matrix is an **expected-route specification**, not an AI router. The accompanying validator checks that referenced Skill IDs exist, each scenario has one explicit primary owner, supporting and excluded Skills do not contradict one another, scenario IDs are unique, and required scenario classes are represented. It does not execute prompts, select Skills, prove that a host or model follows the route, or replace Level C behavioral testing.
 
 A scenario marked structurally valid is not behaviorally passed. Native host selection and instruction-following remain separate gates.
 
