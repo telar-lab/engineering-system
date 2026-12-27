@@ -1,10 +1,10 @@
 # Skills Validation & Distribution — Central Standard
 
-**Version:** 1.2.1  
-**Prepared:** 2026-12-26  
-**Status:** Validation standard for the expanded 50-Skill candidate; prior delegated approval remains limited to the original 38-Skill snapshot  
-**Canonical source:** `telar-lab/engineering-system/skills/`  
-**Scope:** All current and future company Skills  
+**Version:** 1.2.1
+**Prepared:** 2026-12-26
+**Status:** Validation standard for the expanded 50-Skill candidate; prior delegated approval remains limited to the original 38-Skill snapshot
+**Canonical source:** `telar-lab/engineering-system/skills/`
+**Scope:** All current and future company Skills
 **Owner:** Company Engineering System Owner; specialist review by each Skill's accountable role.
 
 ## 1. Canonical-source rule
@@ -385,7 +385,6 @@ At this checkpoint, a pinned v2.6.7 source review had identified the experimenta
 
 
 **Live status rule:** This section records its named historical exact-head result. The current PR head, latest Level A and Level B1 runs, and whether a later commit requires rerun are authoritative in [PR #42](https://github.com/telar-lab/engineering-system/pull/42) and [Issue #53](https://github.com/telar-lab/engineering-system/issues/53).
- 
 
 ## Cross-Skill routing matrix integration — 2026-12-27
 
