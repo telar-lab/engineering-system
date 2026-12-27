@@ -265,7 +265,8 @@ def run_case(
         if not loaded:
             raise RuntimeError(
                 "allow case did not deliver the native SkillTool body to the provider; "
-                f"tool_messages={combined[:2500]!r}; transcript={transcript[:2500]!r}"
+                f"tool_messages={combined[:2500]!r}; transcript={transcript[:2500]!r}; "
+                f"provider_requests={[(item.get('model'), [m.get('role') for m in item.get('messages', [])], [((t.get('function') or {}).get('name')) for t in item.get('tools', []) if isinstance(t, dict)]) for item in captured]!r}"
             )
         print(f"PASS: native SkillTool invocation loaded {SKILL_ID} when the session permission allowed it")
     elif label == "deny":
@@ -325,7 +326,7 @@ def main() -> int:
                         "mock": {
                             "name": "Deterministic SkillTool test",
                             "modelID": "mock-model",
-                            "limit": {"context": 8192, "output": 1024},
+                            "limit": {"context": 131072, "output": 4096},
                             "capabilities": {"tools": True, "input": ["text"], "output": ["text"]},
                         }
                     },
