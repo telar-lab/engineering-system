@@ -101,7 +101,7 @@ Do not upload credentials, environment dumps, home-directory contents or unrelat
 - No Skill may be labelled Approved, Released, Adopted or Behaviorally Verified merely because Level A or Level B passed.
 - PR #42 remains Draft/open until all required gates have genuine evidence. No tag, release, host installation to a project, production use or paid model/API usage is authorized by this document.
 
-## 8. Current execution status — 2026-12-26
+## 8. Historical execution status — 2026-12-26
 
 - OpenCode official format support: **DOCUMENTED** (official Skills documentation; not yet runtime-tested).
 - Exact OpenCode version/build pinned for this candidate: **NOT SET**.
