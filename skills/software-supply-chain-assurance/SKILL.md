@@ -1,9 +1,9 @@
 ---
 name: software-supply-chain-assurance
 description: "Use when governing software dependencies, SBOMs, build provenance, artifact signing, release integrity, dependency risk or third-party software supply-chain controls."
-version: 1.0.0
+version: 1.0.1
 owner: Security / Platform Engineering Lead
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 standards: "POL-06; POL-07; POL-18; NIST SSDF SP 800-218; SLSA v1.2; OpenSSF Scorecard"
 ---
 # Software Supply Chain Assurance
@@ -55,4 +55,4 @@ Do not expose secrets to untrusted builds. Do not publish or sign release artifa
 The release dependency/build path is inventoried, material risks are triaged, artifact identity is traceable and the evidence is attached to the exact release candidate.
 
 ## References and maintenance
-Apply NIST SSDF SP 800-218 v1.1, OWASP SAMM, OpenSSF Scorecard and docs/07-security-privacy.md. Verify the current status of supply-chain specifications before adoption; the SLSA v1.1 reference page was marked Retired during the 2026-12-26 register check. Re-review after dependency ecosystem, build platform, signing or release policy changes.
+Apply NIST SSDF SP 800-218 v1.1, OWASP SAMM, OpenSSF Scorecard, SLSA v1.2 and docs/07-security-privacy.md. Treat SLSA v1.2 as the current approved reference; v1.1 is retired historical material and must not be used as the current target. Verify actual attestation and platform support before claiming any SLSA level. Re-review after dependency ecosystem, build platform, signing or release policy changes.
