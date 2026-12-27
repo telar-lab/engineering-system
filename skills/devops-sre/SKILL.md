@@ -1,12 +1,15 @@
 ---
 name: devops-sre
-version: 1.0.2
+version: 1.0.3
 description: "Use when inspecting or changing environments, CI/CD, hosting, deployments, observability, reliability, backup/restore, capacity or operational readiness."
 owner: Technical Lead / Operations Owner
 standards: "POL-06; POL-12"
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 ---
 # DevOps & SRE
+
+## Scope
+Own service delivery operations, deployment/reliability engineering and operational readiness for the applications and environments in scope. `platform-engineering` owns reusable internal developer-platform capabilities; `observability-engineering` owns telemetry architecture and signal conventions; `backup-and-disaster-recovery` owns detailed backup/restore strategy and drills. Coordinate these capabilities without duplicating their specialist methods.
 ## Required inputs
 - Verified hosting/provider and environment inventory
 - runtime and deployment path
