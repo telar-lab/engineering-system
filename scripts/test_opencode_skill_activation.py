@@ -69,7 +69,7 @@ def main() -> None:
     missing = sorted(expected_ids - actual_ids)
     unexpected = sorted(actual_ids - expected_ids - BUILTIN_IDS)
     if missing or unexpected:
-        fail(f"discovery mismatch; missing={missing}; unexpected={unexpected}")
+        fail(f"discovery mismatch; actual={sorted(actual_ids)}; missing={missing}; unexpected={unexpected}")
 
     by_id = {item["id"]: item for item in discovered}
     for path in files:
