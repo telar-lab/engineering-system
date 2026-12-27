@@ -1,7 +1,7 @@
 # Company Skills Capability & Depth Audit
 
 **Version:** 1.0.2  
-**Status:** Expanded 50-Skill candidate; catalogue disposition complete, per-file substantive audit in progress  
+**Status:** Expanded 50-Skill candidate; catalogue disposition and first/second-pass content review complete, independent specialist/reference validation and scenario-based overlap testing remain open  
 **Prepared:** 2026-12-26  
 **Owner:** Company Engineering System Owner  
 **Tracking:** [Issue #54](https://github.com/telar-lab/engineering-system/issues/54)
@@ -276,4 +276,4 @@ The live PR head and latest exact-head CI are maintained in PR #42 and Issue #53
 
 ## 21. Interim substantive content findings — 2026-12-27
 
-The per-file content review has started and is tracked in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). The initial pass inventoried metadata and section headings across all 50 files and deeply inspected a targeted set of 21 files. It found and corrected duplicated section structures in `product-design-workflow` and `ux-ui-engineering`, a contradictory SLSA version reference in `software-supply-chain-assurance`, stale 38-Skill root/governance wording, missing validator duplicate-heading detection and several ownership-boundary ambiguities. The remaining 29 Skill bodies still require full content-level review. This is an interim audit, not specialist approval or release authorization.
+The first- and second-pass content review of all 50 Skill bodies and the per-Skill disposition matrix are recorded in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). It found and corrected duplicated section structures in `product-design-workflow` and `ux-ui-engineering`, a contradictory SLSA version reference in `software-supply-chain-assurance`, stale 38-Skill root/governance wording, missing validator duplicate-heading detection, repeated measurement guidance and several ownership-boundary ambiguities. The remaining content gates are authoritative-source verification, scenario-based cross-Skill routing/overlap tests and independent specialist review. This is not specialist approval or release authorization.
