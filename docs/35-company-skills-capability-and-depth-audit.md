@@ -272,3 +272,8 @@ The 50-file inventory and cross-document catalogue are structurally validated on
 
 
 The live PR head and latest exact-head CI are maintained in PR #42 and Issue #53. The SHA above is historical and must not be copied as the current head after a later documentation commit.
+
+
+## 21. Interim substantive content findings — 2026-12-27
+
+The per-file content review has started and is tracked in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). The initial pass inventoried metadata and section headings across all 50 files and deeply inspected a targeted set of 21 files. It found and corrected duplicated section structures in `product-design-workflow` and `ux-ui-engineering`, a contradictory SLSA version reference in `software-supply-chain-assurance`, stale 38-Skill root/governance wording, missing validator duplicate-heading detection and several ownership-boundary ambiguities. The remaining 29 Skill bodies still require full content-level review. This is an interim audit, not specialist approval or release authorization.
