@@ -32,6 +32,10 @@ class SkillRoutingScenarioTests(unittest.TestCase):
             selected = set(row["primary"]) | set(row["supporting"])
             self.assertFalse(selected & set(row["excluded"]), row["id"])
 
+    def test_global_operating_protocol_overlay_is_documented(self) -> None:
+        matrix = (ROOT / "docs/39-cross-skill-routing-scenario-matrix.md").read_text(encoding="utf-8")
+        self.assertIn("agent-operating-protocol", matrix)
+
     def test_authority_boundary_is_explicit(self) -> None:
         rows, errors = load_scenarios()
         self.assertEqual(errors, [])
