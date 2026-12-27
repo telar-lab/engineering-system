@@ -10,7 +10,7 @@ Skills are reusable, versioned instructions that help humans and agents perform 
 
 ## 1. Canonical catalogue
 
-The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The current proposal contains 50 Skills: the original 38-Skill snapshot has delegated approval for controlled central instruction use; 12 newly added candidates are not covered by that approval and remain under review. Merge, release, adoption and behavioral verification are separate states:
+The central `telar-lab/engineering-system` repository is the only canonical source for company-wide Skills. The current proposal contains 50 Skills. A historical delegated approval covered only the exact original 38-Skill snapshot; those 38 files have since been modified and 12 candidates have been added. Therefore none of the current 50 Skill versions is covered by that historical approval. All current versions remain pending applicable review and fresh exact-snapshot owner approval. Merge, release, adoption and behavioral verification are separate states:
 
 ### Universal operating protocol
 - [agent-operating-protocol](../skills/agent-operating-protocol/SKILL.md) — mandatory documentation-first orientation, Skill selection, safe autonomous execution, approval boundaries and API/token efficiency.
