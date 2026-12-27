@@ -163,8 +163,8 @@ This checkpoint supersedes the earlier "exact version NOT SET" wording in Sectio
 
 ## 10. Current repository checkpoint — 2026-12-27
 
-- Exact candidate source: PR #42 head `41a11e0d2b675b417e4bf688b3ad975b54ac47cf` (50 `SKILL.md` files); base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
-- GitHub-hosted run [#52092158613](https://github.com/telar-lab/engineering-system/actions/runs/52092158613) passed the structural Markdown/link and catalogue validators on that exact head (Level A only).
+- Exact candidate source: PR #42 head `f7ed5e0dca5c4310eb3b1e8dff86d72ba5cc6152` (50 `SKILL.md` files); base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
+- GitHub-hosted run [#52123772631](https://github.com/telar-lab/engineering-system/actions/runs/52092158613) passed the structural Markdown/link and catalogue validators on that exact head (Level A only).
 - OpenCode v2.6.7 is confirmed as a published candidate version by the official changelog, but it has not been installed or executed in this protocol. The v2.6.7 release date is 2026-12-22.
 - The current official Skills documentation confirms the native `skill` tool loads a selected Skill body and that permissions can allow, ask or deny loading. It does not document a direct non-inference invocation seam for that tool.
 - Upstream issue #63221 documents a cold-start race in the one-shot `/api/skill` inventory request. A persistent-server inventory probe could be diagnostic evidence only; it would not prove exact body loading or model behavior.
