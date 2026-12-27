@@ -1,15 +1,15 @@
 ---
 name: design-system-engineering
 description: "Use when creating, auditing, documenting or evolving a product-specific design system: brand and semantic color tokens, typography, spacing, grids, breakpoints, component foundations, variants, interaction states, RTL rules or design-to-code token synchronization."
-version: 1.0.1
+version: 1.0.2
 owner: Product Design + Frontend Lead
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 standards: "POL-15; Product Design Workflow v1.0"
 ---
 # Design System Engineering
 
 ## Purpose
-Create a coherent, maintainable visual and interaction language for one product. Standardize reusable foundations without forcing the same brand or visual style onto every Telar Otagh Lab product.
+Create a coherent, maintainable visual and interaction language for one product. Standardize reusable foundations without forcing the same brand or visual style onto every Telar Otragh Lab product.
 
 ## Inputs
 Approved brand identity and usage constraints; UX architecture and visual direction; existing code/design tokens and component library; target devices, writing direction, accessibility and localization requirements.
