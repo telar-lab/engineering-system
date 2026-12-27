@@ -140,9 +140,9 @@ Official documentation confirms configurable `skills` sources, path-derived Skil
 No direct, documented, non-inference seam for invoking the native Skill loader and capturing its exact body has been established. Consequently full Level B remains BLOCKED/NOT RUN, even if inventory discovery is later demonstrated. Level C remains BLOCKED/NOT RUN pending an authorized no-cost inference route. No specialist review or fresh owner approval is implied.
 
 
-## 12. Current authoritative gate status — 2026-12-27
+## 12. Historical gate checkpoint — 2026-12-27
 
-This section supersedes conflicting historical status wording in Sections 4, 6, 7 and 10. The authoritative candidate is the current 50-Skill catalogue at PR #42 head `512fbec1a2e748cd4bf700e50513a9081de1681e`, base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
+This section supersedes conflicting historical wording in Sections 4, 6, 7 and 10 for the 50-Skill test scope. The SHA and CI run recorded below describe the snapshot at the time of this checkpoint, not a live branch pointer.
 
 - **Level A structural CI:** PASS on exact head; GitHub-hosted run [#52123865434](https://github.com/telar-lab/engineering-system/actions/runs/52092158613), job `Validate documentation and Skills`; Markdown/link validation and central Skills catalogue validation succeeded.
 - **Level B native host discovery and exact Skill-body loading:** BLOCKED / NOT RUN. OpenCode v2.6.7 is a candidate pin only; it has not been installed or executed. The documented inventory route is not a stable public contract, and no verified non-inference seam for invoking the native `skill` loader and capturing its exact body is established.
@@ -152,3 +152,6 @@ This section supersedes conflicting historical status wording in Sections 4, 6, 
 - **Merge/release/project adoption:** NOT AUTHORIZED / NOT DONE. PR #42 remains Draft/open/unmerged.
 
 The 50-row matrix contains test designs, not executed behavioral evidence. Structural CI does not satisfy Level B, Level C, specialist review or owner approval. Do not mark the candidate Released, Adopted or Behaviorally Verified.
+
+
+**Live status rule:** Always read the current exact head, base and latest exact-head CI from [PR #42](https://github.com/telar-lab/engineering-system/pull/42) and its linked [Issue #53](https://github.com/telar-lab/engineering-system/issues/53). This document must not be treated as a live SHA mirror because every documentation commit changes the head. Any later branch commit requires a new exact-head CI result.
