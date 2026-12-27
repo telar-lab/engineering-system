@@ -7,6 +7,7 @@ on:
       - "skills/**"
       - "scripts/validate_docs.py"
       - "scripts/validate_skills.py"
+      - "tests/**"
       - ".github/workflows/docs-quality.yml"
   push:
     branches:
@@ -35,5 +36,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Validate Markdown links and formatting
         run: python3 scripts/validate_docs.py
+      - name: Test Skills validator helpers
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Validate central Skills catalogue
         run: python3 scripts/validate_skills.py
