@@ -39,7 +39,7 @@ Every capability must be classified into one of these layers:
 
 The company must not force every Skill into every project. Each Project Engineering Profile must select the applicable capability profile, risk overlays, target quality levels and evidence requirements.
 
-## 4. Disposition of all 38 current Skills
+## 4. Disposition of the 38 baseline Skills (historical catalogue)
 
 Disposition vocabulary:
 - **DEEPEN:** retain the Skill and expand its operational depth, artifacts, metrics and evidence gates.
@@ -88,7 +88,7 @@ Disposition vocabulary:
 | documentation-engineering | DEEPEN | Architecture docs, API docs, decision records, runbooks, customer docs, docs-as-code, versioning and information architecture. |
 | release-management | DEEPEN | Release strategy, artifact provenance, progressive delivery, compatibility, rollback, communication and post-release verification. |
 
-## 5. Proposed new capabilities
+## 5. Disposition of 12 additional candidate capabilities
 
 The following are justified candidates for the next catalogue increment. They are not automatically mandatory for every project.
 
@@ -245,3 +245,27 @@ GitHub-hosted run #51971210503 (run 476) passed on exact PR #42 head 2c7cbead143
 ## 19. Supply-chain reference status correction — 2026-12-26
 
 The standards register now identifies SLSA v1.2 as Approved/current and v1.1 as Retired historical material. The software-supply-chain-assurance Skill now points to v1.2 and requires verification of actual attestations/platform support before any level claim. GitHub-hosted run #51971489559 (run 479) passed on exact head 289a41774455cd91fcf68c6e90575138c123157c: 130 Markdown files; 50 Skills; 50 unique; 0 structural errors.
+
+
+## 20. Complete disposition map for the 50-Skill candidate — 2026-12-27
+
+The 38 baseline capabilities and their retain/deepen/split/specialist-review decisions are listed in Section 4. The following 12 additions complete the disposition map for the current 50-Skill candidate. These are catalogue-design dispositions, not independent specialist approval, native-host test results or release authorization.
+
+| Additional Skill | Disposition | Ownership boundary and acceptance focus |
+|---|---|---|
+| data-engineering | ADD / CONDITIONAL CORE | Distinct production data lifecycle from analytics engineering; lineage, orchestration, data contracts, quality, reliability and access governance. |
+| platform-engineering | SPLIT / DEEPEN | Own internal developer platform, golden paths, infrastructure as code and self-service; coordinate rather than duplicate DevOps/SRE operations. |
+| observability-engineering | SPLIT / DEEPEN | Own telemetry architecture, semantic conventions, SLO signals and alert quality; operational incident response remains with SRE/incident management. |
+| software-test-automation | SPLIT / DEEPEN | Own automated test architecture, fixtures, contract/E2E/visual automation and feedback; quality governance and release acceptance remain with Quality Engineering. |
+| localization-and-internationalization | ADD / CONDITIONAL SPECIALIZATION | Activate for multilingual/multi-region products; cover Unicode, CLDR, locale-aware formatting, RTL/LTR, accessibility and content expansion. |
+| product-experimentation-and-optimization | ADD / CONDITIONAL SPECIALIZATION | Activate where experimentation is appropriate; require valid hypotheses, guardrails, sample/measurement integrity, privacy and rollback/stop criteria. |
+| ux-writing-and-content-design | SPLIT / DEEPEN | Own interface language, content patterns and localization-ready microcopy; coordinate with UX/UI and content strategy without duplicating brand/content ownership. |
+| ml-engineering-and-mlops | SPLIT / CONDITIONAL SPECIALIZATION | Own custom model/data lifecycle, reproducibility, evaluation, deployment and drift; ordinary third-party model/API integration remains in AI Engineering. |
+| software-supply-chain-assurance | SPLIT / DEEPEN | Own dependency, SBOM, provenance and artifact integrity; coordinate with Security Engineering and Platform Engineering without claiming SLSA levels absent evidence. |
+| people-and-talent-operations | ADD / COMPANY OPERATIONS | Support role design, hiring process, onboarding and capacity records; employment decisions and jurisdiction-specific employment advice remain with authorized humans/counsel. |
+| vendor-and-procurement-management | ADD / COMPANY OPERATIONS | Own vendor lifecycle, due diligence, renewals and exit readiness; purchases, subscriptions, contracts, account creation and access grants require exact human approval. |
+| governance-risk-and-compliance-operations | ADD / COMPANY OPERATIONS | Coordinate control mapping, risk registers and evidence; legal interpretation, audit opinions, certification and risk acceptance remain with qualified/authorized parties. |
+
+### Current evidence boundary
+
+The 50-file inventory and cross-document catalogue are structurally validated on exact PR #42 head `41a11e0d2b675b417e4bf688b3ad975b54ac47cf` by GitHub-hosted run [#52092158613](https://github.com/telar-lab/engineering-system/actions/runs/52092158613). This does not constitute a full substantive review of every Skill. A per-file content-quality review, independent domain reviews, native-host activation, model-behavior evaluation and fresh exact-snapshot owner approval remain separate gates. No current Skill is represented as Released, Adopted or Behaviorally Verified.
