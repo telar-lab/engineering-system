@@ -174,3 +174,37 @@ Sources: [OpenCode v2.6.7 changelog](https://opencode.ai/changelog), [OpenCode S
 
 
 For live head and exact-head CI, consult PR #42 and Issue #53. This checkpoint is historical; a later documentation commit changes the candidate SHA and requires a fresh CI result.
+
+
+## 11. OpenCode v2.6.7 source-verified no-inference body-load seam — 2026-12-27
+
+The exact tag `v2.6.7` resolves to upstream commit `e78283a2217c8c7501c5b45a4687ab1781f8e8c2`. Its source exposes:
+
+- `GET /api/skill`, documented in the built-in OpenCode API reference, which returns registered `Skill.Info` records.
+- `GET /api/experimental/skill/:skillID/file/*`, explicitly tagged experimental and without compatibility guarantees. Its handler calls `Skill.Service.read(skillID, file)`. For `SKILL.md`, `Skill.Service.read` calls the same `Skill.content` body-resolution path used by `Skill.instructions` and by the native `SkillTool.Plugin`.
+- The native `SkillTool.Plugin` separately calls `skills.resolve`, `skills.approval`, `Permission.Service.assert`, `skills.instructions` and `Skill.prepare`. The experimental file endpoint does **not** call the tool permission assertion and does not execute model selection.
+
+Source references pinned to the exact upstream tag commit:
+
+- [Skill API route contract](https://github.com/anomalyco/opencode/blob/e78283a2217c8c7501c5b45a4687ab1781f8e8c2/packages/protocol/src/groups/skill.ts)
+- [Skill API handler](https://github.com/anomalyco/opencode/blob/e78283a2217c8c7501c5b45a4687ab1781f8e8c2/packages/server/src/handlers/skill.ts)
+- [Skill registry/content service](https://github.com/anomalyco/opencode/blob/e78283a2217c8c7501c5b45a4687ab1781f8e8c2/packages/core/src/skill.ts)
+- [Native Skill tool plugin](https://github.com/anomalyco/opencode/blob/e78283a2217c8c7501c5b45a4687ab1781f8e8c2/packages/core/src/tool/plugin/skill.ts)
+- [Official Skills discovery/configuration documentation](https://github.com/anomalyco/opencode/blob/e78283a2217c8c7501c5b45a4687ab1781f8e8c2/services/site/src/docs/content/skills.mdx)
+
+### Automated harness
+
+- Workflow: `.github/workflows/opencode-skills-activation.yml`.
+- Test: `scripts/test_opencode_skill_activation.py`.
+- Runs on `ubuntu-latest` GitHub-hosted runner only; installs the exact v2.6.7 release through the installer script pinned to the same tag.
+- Starts an isolated local server, configures the repository `skills/` directory as an explicit native source, disables model-catalog fetching, supplies no provider credentials and performs no inference.
+- Compares the host-discovered IDs and model-facing `content` against the 50 repository Skill files, then fetches each exact `SKILL.md` body through the experimental endpoint and compares it with the source after frontmatter removal. The two built-in IDs `opencode` and `report` are allowed; all other unexpected IDs fail the test.
+- Checks that an unknown Skill returns HTTP 404.
+
+### Evidence levels
+
+- **Level B1 — native registry discovery and exact body loading:** eligible to PASS only when the pinned workflow succeeds on the exact current PR head.
+- **Level B2 — native Skill tool permission enforcement and actual tool invocation:** NOT RUN by this endpoint harness. Upstream source shows the permission assertion in `SkillTool.Plugin`, but this is not runtime evidence from our host test.
+- **Level C — model selection and instruction following:** remains NOT RUN; no inference is invoked by this harness.
+
+The experimental endpoint is accepted only as a version-pinned diagnostic seam for this exact host release. It is not a public compatibility promise and must not be used by production integrations without a separate stability review.
