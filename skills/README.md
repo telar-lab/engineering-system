@@ -1,6 +1,6 @@
 # Company Engineering Skills Catalogue
 
-**Proposed catalogue:** 50 Skills (38 approved baseline + 12 new candidates pending approval)  
+**Proposed catalogue:** 50 candidate Skills (all current versions pending fresh exact-snapshot owner approval)  
 **Canonical source:** `telar-lab/engineering-system/skills/`  
 **Governance:** [Company Skills Governance](../docs/17-skills-governance.md)  
 **Architecture:** [Company Skills Architecture](../docs/32-company-skills-architecture.md)  
