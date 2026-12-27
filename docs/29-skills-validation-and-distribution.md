@@ -354,3 +354,18 @@ The proposed OpenCode candidate is pinned to **v2.6.7** for reproducible future 
 The `GET /api/skill` route is treated only as an implementation-level diagnostic until its behavior is verified against the pinned source; it is not claimed to be a stable public API. A known upstream cold-start race (#63221) requires persistent-server readiness checks and bounded repeated reads, not a single cold one-shot CLI request.
 
 Current disposition: Level A remains structural CI only; Level B full native discovery plus exact-body load is BLOCKED/NOT RUN because a documented non-inference native-load seam has not been established; Level C remains BLOCKED/NOT RUN pending authorized no-cost inference. Specialist reviews and fresh exact-snapshot owner approval remain outstanding.
+
+
+## 32. Authoritative exact-head status — 2026-12-27
+
+This is the current checkpoint and supersedes earlier dated SHA/status statements in this document where they differ.
+
+- PR #42 head: `41a11e0d2b675b417e4bf688b3ad975b54ac47cf`; base `main`: `584fd058583c9cb16449302694009cc468d05386`.
+- GitHub-hosted Documentation Quality run [#52092158613](https://github.com/telar-lab/engineering-system/actions/runs/52092158613), run number 486, completed successfully on the exact head. Both Markdown/link validation and central Skills catalogue validation passed.
+- Catalogue: 50 unique Skill files. The matrix contains 50 positive and boundary/negative test designs; these are not execution results.
+- OpenCode v2.6.7 is only a candidate test pin, not installed or executed. Level B native discovery plus exact-body loading remains BLOCKED / NOT RUN; Level C real model behavior remains BLOCKED / NOT RUN without an authorized no-cost inference route.
+- Independent specialist reviews remain NOT RUN. Fresh exact-snapshot owner approval remains NOT GRANTED.
+- PR #42 remains Draft/open/unmerged. No tag, release, host installation, project adoption or paid inference has occurred.
+- POL-19 remains controlling: GitHub-hosted standard runners only; no local/self-hosted runner.
+
+Structural CI proves only the checks actually executed; it does not prove substantive Skill quality, native-host behavior, specialist competence, regulatory compliance or owner approval.
