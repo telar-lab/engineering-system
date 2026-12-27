@@ -161,3 +161,12 @@ The 50-row matrix contains test designs, not executed behavioral evidence. Struc
 ## 13. Historical OpenCode native body-load harness checkpoint — 2026-12-27
 
 The v2.6.7 tag source establishes a version-pinned, experimental `GET /api/experimental/skill/:skillID/file/*` route backed by `Skill.Service.read`, which uses the same content-resolution path as native Skill instructions. `GET /api/skill` supplies the registered Skill inventory. A no-inference GitHub-hosted harness checks all 50 IDs and exact bodies. Exact-head run [#52134599345](https://github.com/telar-lab/engineering-system/actions/runs/52134599345) passed on `e0a912a8a7f8cc633a87c27cdc15267cfe3865d1`. See `docs/37-opencode-host-activation-test-protocol.md` Section 11. The route is not stable API; this result proves only Level B1 for the pinned version, not SkillTool permission enforcement (B2) or model behavior (C).
+
+## 14. Latest exact-head evidence — 2026-12-27
+
+The current candidate head for PR #42 is `b238b97e7d103de100f36aff2a3134ce42c11065` (base `main` at `584fd058583c9cb16449302694009cc468d05386`). The following GitHub-hosted standard-runner checks verified this exact SHA:
+
+- **Level A / Documentation Quality — PASS:** run [#52138717534](https://github.com/telar-lab/engineering-system/actions/runs/52138717534), run 542. Checkout SHA verified; 133 Markdown files passed; 8 unit tests passed; 50 Skills discovered; 50 unique names; zero structural errors; 31 cross-Skill scenarios validated with all 50 Skill IDs referenced.
+- **Level B1 / OpenCode native discovery and exact body loading — PASS:** run [#52138717471](https://github.com/telar-lab/engineering-system/actions/runs/52138717471), run 33. Pinned OpenCode v2.6.7 discovered all 50 repository Skills, exact-matched all 50 model-facing bodies, and returned 404 for an unknown Skill. Three built-ins were separately allowed. No provider credentials or model inference were used.
+
+**Still open:** Level B2 native SkillTool permission enforcement/invocation; Level C real model selection/instruction following (BLOCKED / NOT RUN absent authorized no-cost inference); independent qualified specialist reviews; fresh owner approval for this exact 50-Skill SHA. No merge, release, persistent host install, production action or project adoption. PR #42 remains Draft/open/unmerged.
