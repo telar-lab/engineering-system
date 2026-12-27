@@ -129,3 +129,12 @@ The protocol separates:
 - Level C: real model selection and instruction-following tests, requiring an authorized inference route.
 
 A mocked provider may test host protocol mechanics only; it must never be reported as model behavior. Level B remains NOT RUN, Level C remains BLOCKED/NOT RUN, and specialist review remains NOT RUN. The current 50-Skill candidate remains unapproved.
+
+
+## 11. OpenCode pin and test-seam feasibility — 2026-12-27
+
+The candidate release is now pinned for future controlled testing to **OpenCode v2.6.7** (released 2026-12-22). This is a proposed reproducibility pin only; the binary has not yet been installed or executed in GitHub Actions. See [the detailed protocol](37-opencode-host-activation-test-protocol.md).
+
+Official documentation confirms configurable `skills` sources, path-derived Skill IDs, metadata-only advertisement and native body loading through the `skill` tool. The running server's `GET /api/skill` inventory route is a potentially useful diagnostic, but it is not documented as a stable public API. Upstream issue #63221 also records a cold-start race affecting one-shot API reads. Any future harness must verify the pinned source/route, use a persistent server, wait for initialization under a bounded timeout and preserve all responses.
+
+No direct, documented, non-inference seam for invoking the native Skill loader and capturing its exact body has been established. Consequently full Level B remains BLOCKED/NOT RUN, even if inventory discovery is later demonstrated. Level C remains BLOCKED/NOT RUN pending an authorized no-cost inference route. No specialist review or fresh owner approval is implied.
