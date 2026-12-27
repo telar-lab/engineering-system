@@ -64,6 +64,8 @@ def validate_scenarios() -> tuple[list[str], int, int]:
     rows, parse_errors = load_scenarios()
     errors.extend(parse_errors)
     catalogue = {path.parent.name for path in SKILLS_DIR.glob("*/SKILL.md")}
+    if "agent-operating-protocol" not in catalogue:
+        errors.append("required global overlay Skill is missing: agent-operating-protocol")
     seen_ids: set[str] = set()
     seen_skills: set[str] = set()
     seen_classes: set[str] = set()
@@ -99,6 +101,8 @@ def validate_scenarios() -> tuple[list[str], int, int]:
             if skill not in catalogue:
                 errors.append(f"{scenario_id}: unknown Skill ID {skill!r}")
 
+    if "agent-operating-protocol" not in MATRIX.read_text(encoding="utf-8"):
+        errors.append("matrix must document the global agent-operating-protocol overlay")
     if len(rows) < 20:
         errors.append(f"scenario coverage too small: {len(rows)} (minimum 20)")
     missing_classes = REQUIRED_CLASSES - seen_classes
