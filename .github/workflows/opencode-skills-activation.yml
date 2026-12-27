@@ -37,7 +37,9 @@ jobs:
           set -euo pipefail
           curl -fsSL https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/install -o "$RUNNER_TEMP/opencode-install.sh"
           bash "$RUNNER_TEMP/opencode-install.sh" --version 2.6.7 --no-modify-path
-          "$HOME/.opencode/bin/opencode" --version | tee "$RUNNER_TEMP/opencode-version.txt"
+          mv "$HOME/.opencode/bin" "$RUNNER_TEMP/opencode-bin"
+          rm -rf "$HOME/.opencode"
+          "$RUNNER_TEMP/opencode-bin/opencode" --version | tee "$RUNNER_TEMP/opencode-version.txt"
           grep -q "2.6.7" "$RUNNER_TEMP/opencode-version.txt"
       - name: Verify native discovery and exact Skill bodies without inference
         shell: bash
@@ -46,13 +48,17 @@ jobs:
           mkdir -p "$RUNNER_TEMP/opencode-config"
           export OPENCODE_CONFIG_DIR="$RUNNER_TEMP/opencode-config"
           mkdir -p "$GITHUB_WORKSPACE/.opencode/skills"
-          cp -R "$GITHUB_WORKSPACE/skills/." "$GITHUB_WORKSPACE/.opencode/skills/"
+          for skill_dir in "$GITHUB_WORKSPACE"/skills/*; do
+            if [ -f "$skill_dir/SKILL.md" ]; then
+              cp -R "$skill_dir" "$GITHUB_WORKSPACE/.opencode/skills/"
+            fi
+          done
           export OPENCODE_SERVER_USERNAME="opencode"
           export OPENCODE_SERVER_PASSWORD="native-skill-test-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           export OPENCODE_DISABLE_MODELS_FETCH="true"
           export OPENCODE_BASE_URL="http://127.0.0.1:4096"
           cd "$GITHUB_WORKSPACE"
-          "$HOME/.opencode/bin/opencode" serve --hostname 127.0.0.1 --port 4096 > "$RUNNER_TEMP/opencode-server.log" 2>&1 &
+          "$RUNNER_TEMP/opencode-bin/opencode" serve --hostname 127.0.0.1 --port 4096 > "$RUNNER_TEMP/opencode-server.log" 2>&1 &
           server_pid=$!
           trap 'status=$?; kill "$server_pid" 2>/dev/null || true; if [ "$status" -ne 0 ]; then cat "$RUNNER_TEMP/opencode-server.log"; fi; exit "$status"' EXIT
           ready=false
