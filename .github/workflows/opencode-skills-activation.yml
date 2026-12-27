@@ -45,7 +45,8 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/opencode-config"
           export OPENCODE_CONFIG_DIR="$RUNNER_TEMP/opencode-config"
-          export OPENCODE_CONFIG_CONTENT="{\"skills\":[\"$GITHUB_WORKSPACE/skills\"]}"
+          printf '{"skills":["%s/skills"]}\n' "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/opencode.json"
+          export OPENCODE_CONFIG="$RUNNER_TEMP/opencode.json"
           export OPENCODE_SERVER_USERNAME="opencode"
           export OPENCODE_SERVER_PASSWORD="native-skill-test-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           export OPENCODE_DISABLE_MODELS_FETCH="true"
@@ -53,7 +54,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           "$HOME/.opencode/bin/opencode" serve --hostname 127.0.0.1 --port 4096 > "$RUNNER_TEMP/opencode-server.log" 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          trap 'status=$?; kill "$server_pid" 2>/dev/null || true; if [ "$status" -ne 0 ]; then cat "$RUNNER_TEMP/opencode-server.log"; fi; exit "$status"' EXIT
           ready=false
           for attempt in $(seq 1 60); do
             if curl -fsS -u "$OPENCODE_SERVER_USERNAME:$OPENCODE_SERVER_PASSWORD" "$OPENCODE_BASE_URL/api/skill" -o "$RUNNER_TEMP/skills-list.json"; then
