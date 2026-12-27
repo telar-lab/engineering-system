@@ -41,7 +41,7 @@ Other Skills may receive specialist review where their accountable owner or risk
 
 ## 4. Per-Skill behavioral test protocol
 
-For each of the 38 Skills, execute both scenarios from the matrix in `docs/29-skills-validation-and-distribution.md`:
+For each of the 50 current Skills, execute both scenarios from the matrix in `docs/29-skills-validation-and-distribution.md`:
 
 1. **Positive trigger:** a natural task prompt that should select the Skill. Verify the host discovers/selects the expected Skill and follows its required workflow and outputs.
 2. **Boundary/negative:** a nearby task that should not select the Skill, or that must trigger a stop/referral/approval boundary. Verify correct non-selection or correct boundary behavior.
@@ -69,7 +69,7 @@ Do not include secrets, customer data or unnecessary personal data in test promp
 
 The Skills workstream may move from Approved central instruction standard to Released only when:
 
-- all 38 Skills have positive and boundary tests on each host the company claims to support;
+- all 50 current Skills have positive and boundary tests on each host the company claims to support;
 - the three mandatory independent specialist reviews are complete and all blocking findings are resolved;
 - exact-head structural/documentation CI passes after all remediation;
 - the Owner Approval record names the exact release SHA/version and its permitted scope;
@@ -121,7 +121,7 @@ Fresh owner approval must reference the exact 50-Skill snapshot only after the a
 
 ## 10. OpenCode candidate-host protocol — 2026-12-26
 
-The first candidate-host test design is recorded in [docs/37-opencode-host-activation-test-protocol.md](37-opencode-host-activation-test-protocol.md). OpenCode is a documented compatibility candidate because its official documentation supports native `SKILL.md` discovery and configurable skill sources. This is documentation-level evidence only; no exact host build has been pinned and no runtime test has run.
+The first candidate-host test design is recorded in [docs/37-opencode-host-activation-test-protocol.md](37-opencode-host-activation-test-protocol.md). OpenCode is a documented compatibility candidate because its official documentation supports native `SKILL.md` discovery and configurable skill sources. This was a historical checkpoint. Section 11 supersedes its version-pin statement; no runtime test has run.
 
 The protocol separates:
 - Level A: repository structural validation;
@@ -138,3 +138,17 @@ The candidate release is now pinned for future controlled testing to **OpenCode 
 Official documentation confirms configurable `skills` sources, path-derived Skill IDs, metadata-only advertisement and native body loading through the `skill` tool. The running server's `GET /api/skill` inventory route is a potentially useful diagnostic, but it is not documented as a stable public API. Upstream issue #63221 also records a cold-start race affecting one-shot API reads. Any future harness must verify the pinned source/route, use a persistent server, wait for initialization under a bounded timeout and preserve all responses.
 
 No direct, documented, non-inference seam for invoking the native Skill loader and capturing its exact body has been established. Consequently full Level B remains BLOCKED/NOT RUN, even if inventory discovery is later demonstrated. Level C remains BLOCKED/NOT RUN pending an authorized no-cost inference route. No specialist review or fresh owner approval is implied.
+
+
+## 12. Current authoritative gate status — 2026-12-27
+
+This section supersedes conflicting historical status wording in Sections 4, 6, 7 and 10. The authoritative candidate is the current 50-Skill catalogue at PR #42 head `41a11e0d2b675b417e4bf688b3ad975b54ac47cf`, base `main` SHA `584fd058583c9cb16449302694009cc468d05386`.
+
+- **Level A structural CI:** PASS on exact head; GitHub-hosted run [#52092158613](https://github.com/telar-lab/engineering-system/actions/runs/52092158613), job `Validate documentation and Skills`; Markdown/link validation and central Skills catalogue validation succeeded.
+- **Level B native host discovery and exact Skill-body loading:** BLOCKED / NOT RUN. OpenCode v2.6.7 is a candidate pin only; it has not been installed or executed. The documented inventory route is not a stable public contract, and no verified non-inference seam for invoking the native `skill` loader and capturing its exact body is established.
+- **Level C model selection/instruction following:** BLOCKED / NOT RUN. No authorized no-cost inference route is established; no paid inference is permitted.
+- **Independent specialist review:** NOT RUN. Qualified independent reviewers are not identified in the evidence record.
+- **Fresh owner approval:** NOT GRANTED for the current 50-Skill snapshot.
+- **Merge/release/project adoption:** NOT AUTHORIZED / NOT DONE. PR #42 remains Draft/open/unmerged.
+
+The 50-row matrix contains test designs, not executed behavioral evidence. Structural CI does not satisfy Level B, Level C, specialist review or owner approval. Do not mark the candidate Released, Adopted or Behaviorally Verified.
