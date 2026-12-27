@@ -199,7 +199,7 @@ The updated validator and routing guide passed exact-head GitHub Actions run #51
 - `validate_docs.py`: 115 Markdown files passed. `validate_skills.py`: 38 Skills discovered, 38 unique names, 0 structural errors; cross-document Governance/index/architecture/routing/matrix checks passed.
 - The delegated approval record, public-visibility execution policy and manual branch-protection status are included in this validated head. This remains structural/catalogue-integrity evidence only; specialist sign-off, supported-host activation tests, release and adoption remain separate.
 
-## 16. Authoritative current status and remaining evidence gates — 2026-12-26
+## 16. Historical authoritative status and evidence-gate checkpoint — 2026-12-26
 
 This section supersedes earlier proposal/pending/NOT VERIFIED statements in Sections 7, 9, 10, 12, 14 and 15 where those statements describe the current state. Earlier sections remain as dated historical evidence and are not rewritten as if later evidence existed at that time.
 
@@ -289,7 +289,7 @@ All 38 Skills in the original baseline were substantively deepened under the exp
 - This is structural validation only; host behavior, specialist approval, release and adoption remain open.
 
 
-## 25. Current approval and behavioral verification boundary — 2026-12-26
+## 25. Historical approval and behavioral verification boundary — 2026-12-26
 
 The delegated approval recorded in docs/26 is valid only for exact historical source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. Since then, the 38 baseline Skills have been substantively updated and PATCH-versioned, and 12 additional Skills have been created. Therefore **the current 50-Skill candidate has no owner approval**. The historical approval must not be carried forward to any modified Skill version.
 
@@ -316,7 +316,7 @@ The delegated approval in docs/26 applies only to historical source snapshot 0dd
 - Structural CI does not satisfy behavioral, specialist or owner-approval gates.
 
 
-## 28. Latest exact-head validation — current 50-Skill candidate — 2026-12-26
+## 28. Historical latest exact-head validation — 50-Skill candidate — 2026-12-26
 
 - Exact PR #42 head: 2c7cbead143cd26d999fd3bee9051cd14abb2b23; base main: 584fd058583c9cb16449302694009cc468d05386.
 - GitHub-hosted Documentation Quality run #51971210503 (run 476) passed on this exact head.
@@ -326,7 +326,7 @@ The delegated approval in docs/26 applies only to historical source snapshot 0dd
 - Structural CI does not satisfy host behavior, specialist review, fresh owner approval, merge, release or project adoption.
 
 
-## 29. Standards-register correction and exact-head validation — 2026-12-26
+## 29. Historical standards-register correction and exact-head validation — 2026-12-26
 
 The standards register now identifies SLSA v1.2 as the current Approved specification and v1.1 as Retired historical material. The supply-chain Skill and standards register were updated accordingly.
 
