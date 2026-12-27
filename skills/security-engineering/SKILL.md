@@ -1,12 +1,15 @@
 ---
 name: security-engineering
-version: 1.0.2
+version: 1.0.3
 description: "Use for threat modeling, security reviews, privacy/data-flow assessment, authorization, dependency/supply-chain risk, vulnerability remediation or secure design."
 owner: Technical Lead / Security Owner
 standards: "POL-07; POL-08"
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 ---
 # Security Engineering
+
+## Scope
+Own product/application security architecture, threat modeling, secure engineering controls, vulnerability triage and authorized security verification. `software-supply-chain-assurance` owns the dedicated dependency inventory, SBOM, build provenance, artifact signing and release-integrity evidence; coordinate shared risks without duplicating ownership.
 ## Required inputs
 - Authorized assessment scope
 - assets and data classifications
@@ -19,7 +22,7 @@ reviewed: 2026-12-26
 1. Identify assets, actors, trust boundaries, entry points and abuse cases.
 2. Classify data and map collection, processing, storage, sharing and deletion.
 3. Apply least privilege, secure defaults, server-side authorization and secret management.
-4. Review injection, XSS, CSRF, SSRF, access control, dependency and supply-chain risks.
+4. Review injection, XSS, CSRF, SSRF, access control and application security risks; route SBOM/provenance/signing controls to software-supply-chain-assurance.
 5. Threat-model sensitive flows: auth, payment, uploads, admin, tenant isolation and AI tools.
 6. Define logging, alerting, incident response and vulnerability remediation.
 7. Verify fixes with tests/evidence; record residual risk and owner.
