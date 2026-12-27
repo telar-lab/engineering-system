@@ -233,11 +233,11 @@ The experimental `POST /api/experimental/session/:sessionID/skill` endpoint is *
 
 ### Exact-head evidence
 
-On exact candidate SHA `101388a257d63ebcc8bf3252d5375d8297c25f4c`:
+On exact candidate SHA `66580f4098f776985fce67800ca7b1b0d39a8e84`:
 
-- **Level A PASS:** Documentation Quality run [#52139859919](https://github.com/telar-lab/engineering-system/actions/runs/52139859919), run 553. Checkout SHA verified; 133 Markdown files; 8 unit tests; 50 Skills; zero structural errors; 31 routing scenarios with all 50 Skills referenced.
-- **Level B1 PASS:** OpenCode Native Skills Activation run [#52139859911](https://github.com/telar-lab/engineering-system/actions/runs/52139859911), run 44. All 50 Skills discovered and exact-matched; unknown Skill returned 404.
-- **Level B2 PASS:** the same workflow run [#52139859911](https://github.com/telar-lab/engineering-system/actions/runs/52139859911), job `OpenCode v2.6.7 native SkillTool permission and invocation`. Allow and deny cases both passed; denied Skill body was not exposed. The test used a loopback mock provider and no inference.
+- **Level A PASS:** Documentation Quality run [#52140013394](https://github.com/telar-lab/engineering-system/actions/runs/52140013394), run 553. Checkout SHA verified; 133 Markdown files; 8 unit tests; 50 Skills; zero structural errors; 31 routing scenarios with all 50 Skills referenced.
+- **Level B1 PASS:** OpenCode Native Skills Activation run [#52140013357](https://github.com/telar-lab/engineering-system/actions/runs/52140013357), run 44. All 50 Skills discovered and exact-matched; unknown Skill returned 404.
+- **Level B2 PASS:** the same workflow run [#52140013357](https://github.com/telar-lab/engineering-system/actions/runs/52140013357), job `OpenCode v2.6.7 native SkillTool permission and invocation`. Allow and deny cases both passed; denied Skill body was not exposed. The test used a loopback mock provider and no inference.
 
 Level C model selection/instruction following remains **BLOCKED / NOT RUN**. Specialist reviews remain **NOT RUN**. Fresh owner approval for the exact 50-Skill snapshot remains **NOT GRANTED**. The experimental file endpoint remains a version-pinned B1 diagnostic, not a stable public API. PR #42 remains Draft/open/unmerged.
 
