@@ -1,10 +1,10 @@
 ---
 name: backend-engineering
-version: 1.0.2
+version: 1.0.3
 description: "Use when implementing or reviewing server-side APIs, domain logic, authorization, validation, integrations, background jobs, reliability or backend tests."
 owner: Backend Lead
 standards: "POL-03; POL-04; POL-05; POL-07"
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 ---
 # Backend Engineering
 ## Required inputs
@@ -59,8 +59,8 @@ Domain model and state transitions; API contract; authorization matrix; input/ou
 ## Failure modes
 Watch for broken object-level authorization, mass assignment, race conditions, lost updates, duplicate side effects, unsafe deserialization, SSRF, injection, N+1 queries, unbounded jobs, hidden coupling and API changes that break existing clients.
 
-## Tooling and measurement
-Use contract/schema validation, static analysis, dependency scanning, database query plans, integration tests and tracing. Track API latency percentiles, error rate, saturation, job age/failure, database contention and support-impacting defects.
+## Tooling and verification
+Use contract/schema validation, static analysis, dependency scanning, database query plans, integration tests and tracing. Capture tool versions, exact-SHA results and diagnostic evidence without sensitive payloads.
 
 ## References and maintenance
 Apply docs/03-architecture.md, docs/04-development.md, docs/05-quality.md, docs/07-security-privacy.md, OWASP ASVS 5.0.0 where applicable and the current provider/API documentation. Re-review when auth, tenancy, external integrations, data classification or public API contracts change.
