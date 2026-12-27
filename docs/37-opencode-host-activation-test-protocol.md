@@ -208,3 +208,8 @@ Source references pinned to the exact upstream tag commit:
 - **Level C — model selection and instruction following:** remains NOT RUN; no inference is invoked by this harness.
 
 The experimental endpoint is accepted only as a version-pinned diagnostic seam for this exact host release. It is not a public compatibility promise and must not be used by production integrations without a separate stability review.
+
+
+### Exact-PR-head evidence discipline
+
+The first successful host run executed against GitHub's synthetic PR merge ref, so it is useful as a diagnostic but is not accepted as exact-PR-head evidence. Both CI workflows now explicitly checkout `github.event.pull_request.head.sha` (or `github.sha` on push) and assert `git rev-parse HEAD` equals that expected SHA before running validators. Level B1 remains pending a successful run under this exact-head checkout rule.
