@@ -162,7 +162,7 @@ The 50-row matrix contains test designs, not executed behavioral evidence. Struc
 
 The v2.6.7 tag source establishes a version-pinned, experimental `GET /api/experimental/skill/:skillID/file/*` route backed by `Skill.Service.read`, which uses the same content-resolution path as native Skill instructions. `GET /api/skill` supplies the registered Skill inventory. A no-inference GitHub-hosted harness checks all 50 IDs and exact bodies. Exact-head run [#52134599345](https://github.com/telar-lab/engineering-system/actions/runs/52134599345) passed on `e0a912a8a7f8cc633a87c27cdc15267cfe3865d1`. See `docs/37-opencode-host-activation-test-protocol.md` Section 11. The route is not stable API; this result proves only Level B1 for the pinned version, not SkillTool permission enforcement (B2) or model behavior (C).
 
-## 14. Latest exact-head evidence — 2026-12-27
+## 14. Historical exact-head evidence — 2026-12-27 (superseded by Section 15)
 
 The current candidate head for PR #42 is `b238b97e7d103de100f36aff2a3134ce42c11065` (base `main` at `584fd058583c9cb16449302694009cc468d05386`). The following GitHub-hosted standard-runner checks verified this exact SHA:
 
@@ -170,3 +170,14 @@ The current candidate head for PR #42 is `b238b97e7d103de100f36aff2a3134ce42c110
 - **Level B1 / OpenCode native discovery and exact body loading — PASS:** run [#52138717471](https://github.com/telar-lab/engineering-system/actions/runs/52138717471), run 33. Pinned OpenCode v2.6.7 discovered all 50 repository Skills, exact-matched all 50 model-facing bodies, and returned 404 for an unknown Skill. Three built-ins were separately allowed. No provider credentials or model inference were used.
 
 **Still open:** Level B2 native SkillTool permission enforcement/invocation; Level C real model selection/instruction following (BLOCKED / NOT RUN absent authorized no-cost inference); independent qualified specialist reviews; fresh owner approval for this exact 50-Skill SHA. No merge, release, persistent host install, production action or project adoption. PR #42 remains Draft/open/unmerged.
+
+## 15. Latest exact-head B1/B2 checkpoint — 2026-12-27
+
+Current candidate SHA: `101388a257d63ebcc8bf3252d5375d8297c25f4c`.
+
+- **Level A PASS:** Documentation Quality [run #52139859919](https://github.com/telar-lab/engineering-system/actions/runs/52139859919): 133 Markdown files, 8 unit tests, 50 Skills, zero structural errors, 31 routing scenarios and all 50 Skill IDs referenced.
+- **Level B1 PASS:** OpenCode Native Skills Activation [run #52139859911](https://github.com/telar-lab/engineering-system/actions/runs/52139859911): OpenCode v2.6.7 discovered and exact-matched all 50 Skill bodies; unknown Skill returned 404.
+- **Level B2 PASS:** in the same run, the native SkillTool allow/deny job invoked `SkillTool.Plugin` through a loopback mock provider. The allow case returned the Skill body; the explicit deny case rejected loading and did not expose the body. No model inference or paid API was used.
+
+Level C remains BLOCKED / NOT RUN; specialist reviews remain NOT RUN; fresh exact-snapshot owner approval remains NOT GRANTED. No merge, release, persistent host installation or project adoption. PR #42 remains Draft/open/unmerged.
+
