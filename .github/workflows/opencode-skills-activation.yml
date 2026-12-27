@@ -1,0 +1,85 @@
+name: OpenCode Native Skills Activation
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/test_opencode_skill_activation.py"
+      - ".github/workflows/opencode-skills-activation.yml"
+      - "docs/37-opencode-host-activation-test-protocol.md"
+  push:
+    branches:
+      - main
+    paths:
+      - "skills/**"
+      - "scripts/test_opencode_skill_activation.py"
+      - ".github/workflows/opencode-skills-activation.yml"
+      - "docs/37-opencode-host-activation-test-protocol.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opencode-skills-activation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-skill-loading:
+    name: OpenCode v2.6.7 native Skill discovery and body loading
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install pinned OpenCode version
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/install -o "$RUNNER_TEMP/opencode-install.sh"
+          bash "$RUNNER_TEMP/opencode-install.sh" --version 2.6.7 --no-modify-path
+          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+          "$HOME/.opencode/bin/opencode" --version | tee "$RUNNER_TEMP/opencode-version.txt"
+          grep -q "2.6.7" "$RUNNER_TEMP/opencode-version.txt"
+      - name: Start isolated no-inference OpenCode server
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/opencode-config"
+          export OPENCODE_CONFIG_DIR="$RUNNER_TEMP/opencode-config"
+          export OPENCODE_CONFIG_CONTENT="{\"skills\":[\"$GITHUB_WORKSPACE/skills\"]}"
+          export OPENCODE_SERVER_USERNAME="opencode"
+          export OPENCODE_SERVER_PASSWORD="native-skill-test-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export OPENCODE_DISABLE_MODELS_FETCH="true"
+          cd "$GITHUB_WORKSPACE"
+          "$HOME/.opencode/bin/opencode" serve --hostname 127.0.0.1 --port 4096 > "$RUNNER_TEMP/opencode-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/opencode-server.pid"
+          echo "OPENCODE_SERVER_PASSWORD=$OPENCODE_SERVER_PASSWORD" >> "$GITHUB_ENV"
+          echo "OPENCODE_SERVER_USERNAME=$OPENCODE_SERVER_USERNAME" >> "$GITHUB_ENV"
+          echo "OPENCODE_CONFIG_DIR=$OPENCODE_CONFIG_DIR" >> "$GITHUB_ENV"
+          echo "OPENCODE_CONFIG_CONTENT=$OPENCODE_CONFIG_CONTENT" >> "$GITHUB_ENV"
+          echo "OPENCODE_BASE_URL=http://127.0.0.1:4096" >> "$GITHUB_ENV"
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl -fsS -u "$OPENCODE_SERVER_USERNAME:$OPENCODE_SERVER_PASSWORD" "http://127.0.0.1:4096/api/skill" -o "$RUNNER_TEMP/skills-list.json"; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$(cat "$RUNNER_TEMP/opencode-server.pid")" 2>/dev/null; then
+              cat "$RUNNER_TEMP/opencode-server.log"
+              exit 1
+            fi
+            sleep 1
+          done
+          if [ "$ready" != "true" ]; then
+            cat "$RUNNER_TEMP/opencode-server.log"
+            exit 1
+          fi
+      - name: Verify native discovery and exact Skill bodies without inference
+        run: python3 scripts/test_opencode_skill_activation.py
+      - name: Stop isolated OpenCode server
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/opencode-server.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/opencode-server.pid")" 2>/dev/null || true
+          fi
