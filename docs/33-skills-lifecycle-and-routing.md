@@ -1,9 +1,9 @@
 # Skills Lifecycle, Selection & Routing
 
-**Version:** 1.1.0  
-**Status:** Expanded 50-Skill routing candidate; historical approval applies only to exact snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3; current 50-Skill candidate is unapproved  
-**Prepared:** 2026-12-26  
-**Owner:** Company Engineering System Owner  
+**Version:** 1.1.0
+**Status:** Expanded 50-Skill routing candidate; historical approval applies only to exact snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3; current 50-Skill candidate is unapproved
+**Prepared:** 2026-12-26
+**Owner:** Company Engineering System Owner
 **Related:** POL-20, POL-19, docs/17-skills-governance.md, docs/29-skills-validation-and-distribution.md, docs/32-company-skills-architecture.md
 
 ## 1. Standard invocation
