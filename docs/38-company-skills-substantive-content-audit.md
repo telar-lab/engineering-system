@@ -162,3 +162,13 @@ A primary-source pass checked ISO/IEC 25010:2023, ISO/IEC 42001:2023, WCAG 2.2, 
 This pass is bounded, not exhaustive. OWASP SAMM, OpenSSF Scorecard, Google Search Central, DORA and jurisdiction-specific sources remain unverified in this pass. See [docs/36](36-engineering-standards-reference-register.md) for primary links and dispositions.
 
 The scenario matrix and source pass do not satisfy independent specialist review, Level B2, Level C or fresh exact-snapshot owner approval.
+
+## 13. Latest routing and source verification checkpoint — 2026-12-27
+
+The 31-scenario routing matrix in [docs/39](39-cross-skill-routing-scenario-matrix.md) now passes deterministic consistency validation on exact candidate SHA `b238b97e7d103de100f36aff2a3134ce42c11065`, with all 50 Skills represented including the global operating-protocol overlay. Documentation Quality run [#52138717534](https://github.com/telar-lab/engineering-system/actions/runs/52138717534) passed on that SHA: 133 Markdown files, 8 unit tests, 50 Skills, zero structural errors and all 31 scenarios valid.
+
+OpenCode Native Skills Activation run [#52138717471](https://github.com/telar-lab/engineering-system/actions/runs/52138717471) passed Level B1 on the same SHA: all 50 Skill IDs discovered, all 50 model-facing bodies exact-matched and unknown Skill rejected. No inference was used.
+
+The bounded primary-source verification is recorded in docs/36. It confirmed the cited current editions/statuses for ISO/IEC 25010:2023, ISO/IEC 42001:2023, WCAG 2.2, OWASP ASVS 5.0.0, OWASP GenAI LLM Top 10 2026, SLSA 1.2, NIST SP 800-218 and AI/SI RMF, Unicode CLDR 49 / UTS #35, and OpenTelemetry Semantic Conventions 1.46.0. NIST SI RMF 2.0 is a draft, not a final replacement. This source pass is bounded; remaining references and jurisdictional applicability still need review.
+
+Level B2, Level C, independent specialist reviews and fresh owner approval remain open. No release, merge, production installation or project adoption is authorized.
