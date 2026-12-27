@@ -60,8 +60,8 @@ Environment inventory; configuration/secret ownership map; CI/CD workflow; artif
 ## Failure modes
 Avoid mutable snowflake servers, manual undocumented deployments, secrets in CI logs, alert fatigue, untested rollback, hidden configuration drift, single points of failure and unbounded resource consumption.
 
-## Tooling and measurement
-Select CI/CD, infrastructure-as-code, telemetry, secrets and deployment tools from verified provider support and company policy. POL-19 requires GitHub-hosted standard runners for engineering CI; do not propose local/self-hosted runners as an alternative. Track deployment frequency, change lead time, change failure rate, failed deployment recovery time, SLO attainment, toil and cost with DORA-style system-level interpretation.
+## Tooling and verification
+Select CI/CD, infrastructure-as-code, telemetry, secrets and deployment tools from verified provider support and company policy. POL-19 requires GitHub-hosted standard runners for engineering CI; do not propose local/self-hosted runners as an alternative. Verify runner class, provider capabilities, artifact identity and operational configuration against current evidence.
 
 ## Metrics
 Availability and latency SLOs, deployment lead time, change failure rate, recovery time, alert precision, toil, capacity headroom, restore-test success and cost per service/user.
