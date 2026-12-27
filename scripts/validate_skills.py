@@ -93,6 +93,12 @@ def main() -> int:
 
         if not re.search(r"^#\s+.+", body, re.MULTILINE):
             fail(path, "main heading is missing")
+
+        section_headings = re.findall(r"^##\\s+(.+?)\\s*#*\\s*$", body, re.MULTILINE)
+        normalized_headings = [re.sub(r"\\s+", " ", heading.strip()).casefold() for heading in section_headings]
+        duplicate_headings = sorted({heading for heading in normalized_headings if normalized_headings.count(heading) > 1})
+        for heading in duplicate_headings:
+            fail(path, f"duplicate level-two section heading: {heading}")
         if not re.search(r"^##\s+(Required inputs|Inputs|Entry conditions)\b", body, re.MULTILINE):
             fail(path, "required inputs or entry conditions are missing")
         if not re.search(r"^##\s+(Workflow|Required sequence|Orientation and source-of-truth sequence)\b", body, re.MULTILINE):
