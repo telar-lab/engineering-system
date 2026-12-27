@@ -2,7 +2,7 @@
 
 **Version:** 1.0.3  
 **Status:** Initial authoritative reference baseline; applicability and project tailoring required  
-**Prepared / last verified:** 2026-12-26  
+**Prepared / last verified:** 2026-12-27  
 **Owner:** Company Engineering System Owner  
 **Tracking:** [Issue #54](https://github.com/telar-lab/engineering-system/issues/54)
 
@@ -22,7 +22,7 @@ A reference is not automatically a contractual requirement. A mapping to a stand
 | Secure development maturity | OWASP SAMM | SAMM v2 model | Assess and incrementally improve software assurance maturity across the lifecycle. | Maturity model, not a certification or one-size-fits-all process. |
 | Secure software development | NIST SP 800-218 | SSDF v1.1, final (2022-02-03) | Integrate secure development practices into the SDLC. | Baseline is version 1.1 final; SP 800-218 Rev.1 / v1.2 was listed as a draft on 2025-12-17 and must not be represented as final. |
 | Generative AI secure development | NIST SP 800-218A | Final community profile (2024-07-26) | Supplement SSDF practices for generative AI and dual-use foundation model development. | Use only where the product/workflow is in scope; not a general AI product certification. |
-| AI risk management | NIST AI RMF | AI RMF 1.0 (2023) and Generative AI Profile NIST AI 600-1 (2024) | Identify, govern, map, measure and manage AI system risks. | NIST states AI RMF is being revised; a draft SI RMF 2.0 appeared in December 2026. Track drafts separately and do not treat them as final requirements. |
+| AI risk management | NIST AI RMF / SI RMF | AI RMF 1.0 (2023) and NIST AI 600-1 (2024) remain published baselines. Initial public draft SI RMF 2.0 released 2026-12-09; comments due 2027-02-08. | Identify, govern, map, measure and manage AI system risks using the published baseline while tracking the proposed revision. | SI RMF 2.0 is a draft, not a final replacement. Do not silently substitute draft language or claim it is an approved normative baseline. |
 | AI management system | ISO/IEC 42001 | 2023 edition, published International Standard | Organizational AI management-system governance for entities developing or using AI systems. | Management-system standard; no claim of certification or conformance without formal assessment. |
 | GenAI application security | OWASP GenAI LLM Top 10 | 2026 current release, published 2026-08-04 | Awareness and threat enumeration for LLM and generative-AI application risks, including agentic systems. | Awareness guidance, not a verification standard or certification; map relevant risks to concrete controls and tests. |
 | Software supply chain | SLSA | Version 1.2, **Approved/current**; version 1.1 is marked **Retired**. | Use the Build and Source tracks to reason about artifact provenance, source integrity and verification; select track/level targets based on product risk and platform capability. | SLSA is one part of supply-chain assurance; it does not prove code quality, producer trust or transitive dependency safety. Verify actual attestations and platform support; do not claim a level without evidence. |
@@ -74,3 +74,36 @@ Unknown jurisdiction, contractual obligations or regulated status must be record
 ## 6. Maintenance
 
 Review this register quarterly and when an issuing body publishes a new edition, draft, retirement notice or material clarification. The primary source controls status. A draft may be tracked for awareness but must never be silently promoted to a normative baseline.
+
+
+## 7. Primary-source verification pass — 2026-12-27
+
+This is a bounded verification pass against issuing-body / project-owner sources. It does not constitute a complete revalidation of every reference in this register or a legal/compliance assessment.
+
+| Reference | Primary-source observation on 2026-12-27 | Register disposition |
+|---|---|---|
+| ISO/IEC 25010:2023 | ISO catalogue identifies edition 2, publication 2023-11, status Published / International Standard. | Confirmed; keep the edition explicit. |
+| ISO/IEC 42001:2023 | ISO catalogue identifies edition 1, publication 2023-12, status Published / International Standard. | Confirmed; management-system standard, not evidence of certification. |
+| W3C WCAG 2.2 | W3C identifies WCAG 2.2 as a Recommendation dated 2024-12-12 and points to the latest published version. | Confirmed; project must select a target conformance level and perform applicable manual testing. |
+| OWASP ASVS | Official project site lists version 5.0.0 as a stable release published 2025-05-30. | Confirmed; select risk-appropriate requirements; no conformance claim from reference alone. |
+| OWASP GenAI LLM Top 10 | Official project repository identifies 2026 as the current release, published 2026-08-04. | Confirmed as awareness guidance, not a verification standard or certification. |
+| SLSA | Official v1.2 specification page identifies Version 1.2 and Status: Approved. | Confirmed; do not claim a track/level without actual attestation and verification evidence. |
+| NIST SP 800-218 | NIST publications register continues to list SP 800-218 Rev. 1 / SSDF 1.2 as Draft (initial public draft 2025-12-17); SP 800-218 v1.1 remains Final (2022-02-03). The draft comment period closed 2026-01-30. | Confirmed; v1.1 remains the final baseline in this register. Track v1.2 as a draft, not final. |
+| NIST AI risk framework | NIST's current page records the initial public draft of SI RMF 2.0 on 2026-12-09, with comments due 2027-02-08; AI RMF 1.0 was released 2023-01-26. | Updated terminology and status; AI RMF 1.0 / AI 600-1 remain the published references, SI RMF 2.0 remains draft. |
+| Unicode CLDR / UTS #35 | Unicode identifies CLDR 49, dated 2026-10-21/22; the release notes list CLDR 49 and 49.1. | Confirmed; pin the actual CLDR/runtime data release shipped by each product. |
+| OpenTelemetry Semantic Conventions | Official documentation surfaced Semantic Conventions 1.46.0 at verification time. | Confirmed as a registry snapshot; pin instrumentation and convention stability per implementation. |
+
+Primary sources:
+- ISO/IEC 25010:2023: https://www.iso.org/standard/25010
+- ISO/IEC 42001:2023: https://www.iso.org/standard/42001
+- WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- OWASP ASVS: https://asvs.owasp.org/
+- OWASP GenAI LLM Top 10: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10
+- SLSA v1.2: https://slsa.dev/spec/v1.2/
+- NIST SSDF publications: https://csrc.nist.gov/Projects/ssdf/publications
+- NIST SI / AI RMF: https://www.nist.gov/itl/si-risk-management-framework
+- Unicode CLDR 49: https://cldr.unicode.org/downloads/cldr-49
+- UTS #35: https://www.unicode.org/reports/tr35/
+- OpenTelemetry Semantic Conventions: https://opentelemetry.io/docs/specs/semconv/
+
+**Not covered by this pass:** OWASP SAMM, OpenSSF Scorecard, Google Search Central policy details, DORA, and jurisdiction-specific legal/regulatory sources. Their entries remain reference pointers requiring adoption-time verification.
