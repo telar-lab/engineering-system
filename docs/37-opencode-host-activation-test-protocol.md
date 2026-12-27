@@ -115,7 +115,7 @@ Do not upload credentials, environment dumps, home-directory contents or unrelat
 This protocol defines a testable route; it is not itself test evidence or an approval.
 
 
-## 9. Version pin and native inspection feasibility checkpoint — 2026-12-27
+## 9. Historical version pin and native inspection feasibility checkpoint — 2026-12-27
 
 ### Candidate version pin
 
@@ -203,7 +203,7 @@ Source references pinned to the exact upstream tag commit:
 
 ### Evidence levels
 
-- **Level B1 — native registry discovery and exact body loading:** eligible to PASS only when the pinned workflow succeeds on the exact current PR head.
+- **Level B1 — native registry discovery and exact body loading:** PASS for the pinned v2.6.7 candidate on the exact PR head, as demonstrated by the latest successful `OpenCode Native Skills Activation` run linked from PR #42 and Issue #53. A later PR head requires a fresh run before carrying this status forward.
 - **Level B2 — native Skill tool permission enforcement and actual tool invocation:** NOT RUN by this endpoint harness. Upstream source shows the permission assertion in `SkillTool.Plugin`, but this is not runtime evidence from our host test.
 - **Level C — model selection and instruction following:** remains NOT RUN; no inference is invoked by this harness.
 
@@ -212,4 +212,4 @@ The experimental endpoint is accepted only as a version-pinned diagnostic seam f
 
 ### Exact-PR-head evidence discipline
 
-The first successful host run executed against GitHub's synthetic PR merge ref, so it is useful as a diagnostic but is not accepted as exact-PR-head evidence. Both CI workflows now explicitly checkout `github.event.pull_request.head.sha` (or `github.sha` on push) and assert `git rev-parse HEAD` equals that expected SHA before running validators. Level B1 remains pending a successful run under this exact-head checkout rule.
+The initial diagnostic run used GitHub's synthetic PR merge ref and was not accepted as exact-head evidence. Both CI workflows now explicitly checkout `github.event.pull_request.head.sha` (or `github.sha` on push) and assert `git rev-parse HEAD` equals that expected SHA. The subsequent exact-head run passed; live current run IDs and SHAs are maintained in PR #42 and Issue #53.
