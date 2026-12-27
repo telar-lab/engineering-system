@@ -61,14 +61,11 @@ The structural validator now checks duplicate top-level YAML keys and duplicate 
 
 - [x] Complete a first- and second-pass content review of all 50 Skill bodies and record per-file disposition below.
 - [ ] Run cross-Skill scenario-based routing/overlap tests for ambiguous tasks and record collision/resolution evidence.
-- [ ] Verify cited standards and external references against authoritative primary sources; record edition/status, applicability and last-verified date.
-- [ ] Obtain independent specialist review for regulated and high-consequence domains.
-- [ ] Reconcile cross-Skill overlap, routing, dependency order and ownership using concrete task scenarios.
 - [ ] Verify cited standards and external references against authoritative primary sources; record edition/status, applicability and last-verified date. Do not infer jurisdictional legal obligations.
-- [ ] Record findings with severity, exact file/version, evidence, owner and disposition; remediate blocking defects with patch-version changes.
-- [ ] Re-run exact-head GitHub-hosted CI after remediation.
-- [ ] Keep independent specialist review, supported-host activation, model-behavior evaluation and fresh exact-snapshot owner approval as separate gates in Issue #53.
-
+- [ ] Obtain independent specialist review for regulated and high-consequence domains.
+- [ ] Record findings with severity, exact file/version, evidence, owner and disposition; remediate any new blocking defects with patch-version changes.
+- [ ] Re-run exact-head GitHub-hosted CI after the current audit-document updates.
+- [ ] Keep B2 permission/tool invocation, Level C model-behavior evaluation and fresh exact-snapshot owner approval as separate gates in Issue #53.
 
 ## 7. Per-Skill content disposition — first/second-pass review
 
@@ -129,12 +126,12 @@ All 50 Skill bodies received a first- and second-pass content review. “No bloc
 
 ## 8. Release and authority status
 
-PR #42 remains Draft/open/unmerged. The current 50-Skill candidate is not covered by the historical owner approval, is not released or adopted, and is not behaviorally verified. No paid inference, host installation, production action or project adoption is authorized by this audit.
+PR #42 remains Draft/open/unmerged. The current 50-Skill candidate is not covered by the historical owner approval, is not released or adopted, and is not behaviorally verified. No paid inference, persistent project/production host installation, production action or project adoption is authorized by this audit. The ephemeral GitHub-hosted OpenCode test runner is the only host installation performed.
 
 POL-19 remains controlling: GitHub-hosted standard runners only; no local/self-hosted runner. No paid model/API or external spend without exact owner approval.
 
 
-## 8. Pinned native-host evidence — 2026-12-27
+## 9. Historical pinned native-host evidence — 2026-12-27
 
 OpenCode v2.6.7 was installed on a GitHub-hosted `ubuntu-latest` runner from the installer pinned to tag `v2.6.7`. The no-inference workflow passed on exact PR head `e0a912a8a7f8cc633a87c27cdc15267cfe3865d1` in [run #52134599345](https://github.com/telar-lab/engineering-system/actions/runs/52134599345): 50 repository Skills discovered, all 50 exact model-facing bodies matched, and unknown Skill returned HTTP 404. The host exposed three allowed built-ins (`opencode`, `report`, `browser`) in addition to the 50 repository Skills.
 
