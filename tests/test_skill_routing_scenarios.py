@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from test_skill_routing_scenarios import load_scenarios, validate_scenarios
+from validate_skill_routing_scenarios import load_scenarios, validate_scenarios
 
 
 class SkillRoutingScenarioTests(unittest.TestCase):
