@@ -78,7 +78,7 @@ The Skills workstream may move from Approved central instruction standard to Rel
 
 Until these conditions are met, retain Draft/open PR status and record each gate honestly.
 
-## 7. Current execution record — 2026-12-26
+## 7. Historical execution record — 2026-12-26
 
 Tracking Issue: [#53 — Complete independent specialist review and supported-host activation](https://github.com/telar-lab/engineering-system/issues/53).
 
