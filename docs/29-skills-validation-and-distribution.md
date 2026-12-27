@@ -138,7 +138,7 @@ No state is inferred from another. Merge is not release; project copy is not act
 
 The workstream may be declared **centrally released** only when:
 - the final catalogue and all local links pass structural and documentation validation on exact PR head;
-- all 38 Skills have required metadata, inputs, workflows, outputs, guardrails and coherent scope;
+- all 50 current Skills have required metadata, inputs, workflows, outputs, guardrails and coherent scope;
 - cross-Skill overlap/dependency and routing are reviewed;
 - each Skill has positive and boundary scenarios, with behavioral tests executed on at least one supported host if such host support is claimed;
 - specialist independent review and owner approval are recorded;
@@ -151,7 +151,7 @@ Missing host activation evidence prevents claims of universal availability. Miss
 
 ## 9. Historical consolidated checkpoint — 2026-12-19
 
-- Current proposal: **38 Skills**; Governance v1.2.3, architecture v1.0.2, routing v1.0.1 and this validation standard v1.1.2.
+- Historical proposal at that checkpoint: **38 Skills**; Governance v1.2.3, architecture v1.0.2, routing v1.0.1 and this validation standard v1.1.2.
 - Source-read structural audit: 35 existing Skills plus 3 new business/privacy Skills passed the required metadata, input, workflow, guardrail and output checks (38/38). This is a source-read audit, not a local execution of the Python script.
 - Exact PR #42 head: `f95c3d0c24517c606dc53a5a2a6309ead2e44104`.
 - GitHub Actions Documentation Quality run #326 failed before any job step ran; job steps were empty. This is BLOCKED / NOT VERIFIED, not a content-test failure and not a PASS.
@@ -168,7 +168,7 @@ Missing host activation evidence prevents claims of universal availability. Miss
 - `python3 scripts/validate_skills.py`: **38 Skills discovered, 38 unique names, 0 structural errors**; result explicitly states structural checks only.
 - Attempt 1 of the same run failed before steps executed; attempt 2 is the first valid content-level evidence. Do not treat the first attempt as a content failure.
 - PR #41 was merged into `main` as `584fd058583c9cb16449302694009cc468d05386` after run #51960703113 passed on its exact updated head (85 Markdown files validated). PR #42 was retargeted to `main` and reconciled with that base in merge commit `c3298984ed3706f72ba2f4fbe8394ad9527c8f7f`. The first post-reconciliation run #51961076591 exposed a missing final newline in the event log; it has been corrected, and a fresh exact-head run is required.
-- Independent specialist review, supported-host positive/boundary activation tests, owner approval of the exact 38-Skill catalogue version, merge, immutable release and adoption evidence remain separate pending gates. No Skill is thereby Approved, Released, Adopted or Behaviorally Verified.
+- Independent specialist review, supported-host positive/boundary activation tests, owner approval of the exact 38-Skill catalogue version at that historical checkpoint, merge, immutable release and adoption evidence remain separate pending gates. No Skill is thereby Approved, Released, Adopted or Behaviorally Verified.
 
 ## 12. Historical exact-head post-reconciliation validation — 2026-12-26
 
@@ -203,7 +203,7 @@ The updated validator and routing guide passed exact-head GitHub Actions run #51
 
 This section supersedes earlier proposal/pending/NOT VERIFIED statements in Sections 7, 9, 10, 12, 14 and 15 where those statements describe the current state. Earlier sections remain as dated historical evidence and are not rewritten as if later evidence existed at that time.
 
-- **Catalogue:** 38 Skills; approved under delegated Company Owner authority for controlled central instruction use at refreshed source snapshot `0dd83ba18dd30004a7c432c6340d87f4210bd6b3` (Section 11 of the Owner Approval record). This is not a public release or project adoption.
+- **Historical catalogue at that checkpoint:** 38 Skills; approved under delegated Company Owner authority for controlled central instruction use at refreshed source snapshot `0dd83ba18dd30004a7c432c6340d87f4210bd6b3` (Section 11 of the Owner Approval record). This is not a public release or project adoption.
 - **Current PR:** [PR #42](https://github.com/telar-lab/engineering-system/pull/42) is Draft/open and targets `main`; exact head `75378819ad091dd6e66ea109a0e8d11599a3bb19`; base `584fd058583c9cb16449302694009cc468d05386`.
 - **Latest exact-head CI:** [run #51965981738](https://github.com/telar-lab/engineering-system/actions/runs/51965981738) passed on GitHub-hosted `ubuntu-latest`, checking PR head `0dd83ba18dd30004a7c432c6340d87f4210bd6b3`. Documentation validator: 116 Markdown files passed. Skills validator: 38 discovered, 38 unique, 0 structural errors; Governance/index/architecture/routing/matrix consistency passed.
 - **Specialist review:** NOT RUN. The three newly added Finance/Commercial, Contract/Legal and Privacy/Data Governance Skills require independent qualified review. Internal engineering review is not a substitute.
@@ -216,9 +216,9 @@ Use `docs/34-skills-activation-and-specialist-review-plan.md` for the controlled
 
 ## 17. Expanded 50-Skill candidate checkpoint — 2026-12-26
 
-- The original 38-Skill snapshot remains the only catalogue covered by the existing delegated owner approval in docs/26. The 12 newly added Skills are candidate content and are not yet approved, released, adopted or behaviorally verified.
+- The historical delegated approval in docs/26 applies only to the exact original 38-Skill snapshot. Those 38 Skill files have since been modified and 12 new candidates added; none of the current 50 Skill versions is covered by that approval. All 50 remain unapproved, unreleased, unadopted and not behaviorally verified.
 - New capability and depth audit: docs/35-company-skills-capability-and-depth-audit.md. Standards/reference register: docs/36-engineering-standards-reference-register.md.
-- Tracking Issue: #54. Existing Issue #53 remains open for specialist review and supported-host activation of the original 38-Skill release candidate; scope expansion does not close or waive it.
+- Tracking Issue: #54. Issue #53 covers independent specialist review and supported-host activation for all 50 current Skill versions, followed by fresh exact-snapshot owner approval.
 - The 50-Skill candidate requires fresh exact-head Documentation Quality CI, updated cross-document consistency, specialist scope review and a new positive/boundary test for each new Skill. Current exact-head CI is pending until all catalogue/index/routing/matrix changes are committed.
 - No merge, tag, public release, host installation, project adoption or paid model/API spend is authorized by this checkpoint.
 
