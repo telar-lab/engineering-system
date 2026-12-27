@@ -103,6 +103,8 @@ def validate_scenarios() -> tuple[list[str], int, int]:
 
     if "agent-operating-protocol" not in MATRIX.read_text(encoding="utf-8"):
         errors.append("matrix must document the global agent-operating-protocol overlay")
+    elif "agent-operating-protocol" in catalogue:
+        seen_skills.add("agent-operating-protocol")
     if len(rows) < 20:
         errors.append(f"scenario coverage too small: {len(rows)} (minimum 20)")
     missing_classes = REQUIRED_CLASSES - seen_classes
