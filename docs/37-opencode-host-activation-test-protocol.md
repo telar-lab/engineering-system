@@ -218,9 +218,9 @@ The initial diagnostic run used GitHub's synthetic PR merge ref and was not acce
 
 ### Source-level call path
 
-The pinned OpenCode v2.6.7 source at tag commit `e78283a2217c8c7501c5b45a4687ab1781f8e8c2` exposes the native Skill tool as `SkillTool.Plugin` in `packages/core/src/tool/plugin/skill.ts`. Its executor resolves the requested Skill, calls `Permission.Service.assert` with action `skill` and the Skill approval resources, then obtains the instructions and prepares the tool output. The permission assertion precedes body preparation.
+The pinned OpenCode v2.6.7 source at tag commit `e78283a2217c8c7501c5b45a4687ab1781f8e8c2` exposes the native Skill tool as [`SkillTool.Plugin`](https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/tool/plugin/skill.ts) (file blob `9a772c6649cb7a0a95ff21a51ecef4b7f4270e57`). Its executor resolves the requested Skill, calls [`Permission.Service.assert`](https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/permission.ts) (blob `97925518efec398397d221ca31d3616d1620fdc5`) with action `skill` and the Skill approval resources, then obtains the instructions and prepares the tool output. The permission assertion precedes body preparation.
 
-The experimental `POST /api/experimental/session/:sessionID/skill` endpoint is **not** accepted as B2 evidence: its `SessionSkill.get` path resolves instructions without calling `Permission.Service.assert`. The harness does not use this endpoint.
+The experimental `POST /api/experimental/session/:sessionID/skill` endpoint is **not** accepted as B2 evidence: its [`SessionSkill.get`](https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/session/skill.ts) implementation (blob `0338cd39375f645951bce14eb36108729d41cf53`) resolves instructions without calling `Permission.Service.assert`. The harness does not use this endpoint.
 
 ### Deterministic host integration test
 
