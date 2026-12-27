@@ -20,6 +20,7 @@ on:
       - "docs/38-company-skills-substantive-content-audit.md"
       - "skills/**"
       - "scripts/test_opencode_skill_activation.py"
+      - "scripts/test_opencode_skilltool_permissions.py"
       - ".github/workflows/opencode-skills-activation.yml"
       - "docs/37-opencode-host-activation-test-protocol.md"
 
@@ -113,4 +114,6 @@ jobs:
           grep -q "2.6.7" "$RUNNER_TEMP/opencode-version.txt"
       - name: Verify native SkillTool permission allow and deny without model inference
         shell: bash
-        run: python3 scripts/test_opencode_skilltool_permissions.py "$RUNNER_TEMP/opencode-bin/opencode"
+        run: |
+          python3 -m py_compile scripts/test_opencode_skilltool_permissions.py
+          python3 scripts/test_opencode_skilltool_permissions.py "$RUNNER_TEMP/opencode-bin/opencode"
