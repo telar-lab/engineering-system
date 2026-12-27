@@ -113,3 +113,49 @@ Do not upload credentials, environment dumps, home-directory contents or unrelat
 - Merge, release, installation, project adoption and production use: **NOT AUTHORIZED / NOT DONE**.
 
 This protocol defines a testable route; it is not itself test evidence or an approval.
+
+
+## 9. Version pin and native inspection feasibility checkpoint — 2026-12-27
+
+### Candidate version pin
+
+- Candidate release is pinned to **OpenCode v2.6.7**, released 2026-12-22.
+- Release evidence: https://github.com/anomalyco/opencode/releases/tag/v2.6.7
+- Official release history: https://opencode.ai/changelog
+- Official Skills behavior reference: https://opencode.ai/docs/skills
+- This is a proposed test pin, not a claim that v2.6.7 has been installed or executed in CI. The harness must verify the downloaded binary's reported version and distribution checksum before any result is accepted. If the artifact is unavailable or its version/checksum differs, fail closed.
+
+### What the official documentation establishes
+
+The current official Skills documentation establishes:
+- a configured local source can be added through the `skills` configuration array;
+- a directory containing `SKILL.md` is a Skill, and the path determines its ID;
+- the model-facing catalogue exposes ID/name/description rather than injecting all Skill bodies;
+- the native `skill` tool loads the selected definition's Markdown body without YAML frontmatter;
+- Skill permission rules can allow, ask or deny loading.
+
+For this repository, the isolated test configuration must register `./skills` from the repository root and must exclude alternate/global skill sources. The harness must validate path-derived IDs rather than frontmatter display names.
+
+### Native inspection route — limits and safeguards
+
+OpenCode's running server has been observed to expose a Skill inventory route at `GET /api/skill` in the OpenCode repository's issue/discussion evidence. However, this endpoint is not described as a stable public API in the official Skills documentation. Treat it as an implementation-level diagnostic only until the pinned v2.6.7 source confirms its route, response schema and lifecycle behavior.
+
+Do not use a cold one-shot `opencode --standalone api get /api/skill` response as definitive evidence. OpenCode issue #63221 documents a startup race in which the one-shot API request can run before plugin/Skill initialization and return an empty or partial catalogue. A candidate harness must start a persistent isolated server, wait for its readiness, poll the same project-scoped inventory until initialization is stable under a bounded timeout, and retain every response. An empty response after timeout is BLOCKED/FAIL according to the predeclared assertion; it is never silently treated as a successful empty catalogue.
+
+Relevant upstream issue: https://github.com/anomalyco/opencode/issues/63221
+
+### Level B disposition
+
+- Inventory discovery: **POTENTIALLY TESTABLE** through the running server's native inventory route, subject to source verification and cold-start/race controls.
+- Exact body loading without model inference: **NO VERIFIED PUBLIC TEST SEAM IDENTIFIED**. The official documentation describes the model-facing `skill` tool but does not document a direct non-inference API for invoking it and capturing its returned body.
+- Therefore full Level B for the 50 Skills remains **BLOCKED / NOT RUN**. Do not mark any Skill Level B PASS until both native discovery and exact body loading are proven against the pinned build with captured evidence.
+- A custom script that reads the repository files or parses frontmatter is only a fixture/expected-inventory generator. It is not OpenCode discovery or loading evidence.
+
+### Level C and other gates
+
+- Level C real model/task behavior: **BLOCKED / NOT RUN**; no authorized no-cost inference route has been established.
+- Independent specialist reviews: **NOT RUN**.
+- Fresh owner approval for the current 50-Skill snapshot: **NOT GRANTED**.
+- No install to project/production hosts, merge, release, or paid inference is authorized.
+
+This checkpoint supersedes the earlier "exact version NOT SET" wording in Section 8, but it does not change any execution result or approval state.
