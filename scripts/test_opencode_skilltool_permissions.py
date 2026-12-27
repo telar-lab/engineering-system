@@ -355,15 +355,22 @@ def main() -> int:
                 for _ in range(60):
                     if process.poll() is not None:
                         raise RuntimeError(f"OpenCode server exited early; log: {log_path.read_text(errors='replace')[-6000:]}")
-                    status, payload = api_request(
-                        base_url, "GET", f"/api/skill?location%5Bdirectory%5D={project}"
-                    )
+                    try:
+                        status, payload = api_request(
+                            base_url, "GET", f"/api/skill?location%5Bdirectory%5D={project}"
+                        )
+                    except RuntimeError as error:
+                        status, payload = 0, str(error).encode()
                     if status == 200:
                         ready = True
                         break
                     time.sleep(1)
                 if not ready:
-                    raise RuntimeError(f"OpenCode server did not become ready; last HTTP {status}: {payload[:1000]!r}")
+                    log_excerpt = log_path.read_text(encoding="utf-8", errors="replace")[-8000:]
+                    raise RuntimeError(
+                        f"OpenCode server did not become ready; last HTTP {status}: {payload[:1000]!r}; "
+                        f"server log:\\n{log_excerpt}"
+                    )
 
                 allow_rules = [{"action": "skill", "resource": "*", "effect": "allow"}]
                 deny_rules = [
