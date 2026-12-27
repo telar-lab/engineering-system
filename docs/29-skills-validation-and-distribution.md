@@ -385,3 +385,12 @@ At this checkpoint, a pinned v2.6.7 source review had identified the experimenta
 
 
 **Live status rule:** This section records its named historical exact-head result. The current PR head, latest Level A and Level B1 runs, and whether a later commit requires rerun are authoritative in [PR #42](https://github.com/telar-lab/engineering-system/pull/42) and [Issue #53](https://github.com/telar-lab/engineering-system/issues/53).
+ 
+
+## Cross-Skill routing matrix integration — 2026-12-27
+
+The company-wide cross-Skill routing specification is maintained in [docs/39-cross-skill-routing-scenario-matrix.md](39-cross-skill-routing-scenario-matrix.md). Its deterministic validator is part of Documentation Quality CI. It checks catalogue references, one primary owner per scenario, selected/excluded route separation, unique IDs, authority assertions and scenario-class coverage. This is specification consistency only; it is not native host behavior or model selection evidence.
+
+On exact candidate SHA `b238b97e7d103de100f36aff2a3134ce42c11065`, GitHub-hosted Documentation Quality run [#52138717534](https://github.com/telar-lab/engineering-system/actions/runs/52138717534) passed: 133 Markdown files, 8 unit tests, 50 Skills, zero structural errors, and 31 routing scenarios referencing all 50 Skills. OpenCode Native Skills Activation run [#52138717471](https://github.com/telar-lab/engineering-system/actions/runs/52138717471) also passed Level B1 on the same SHA: all 50 repository Skills discovered, all 50 model-facing bodies exact-matched, unknown Skill rejected with 404. No model inference was used.
+
+Level B2, Level C, specialist reviews and fresh owner approval remain separate open gates. PR #42 remains Draft/open/unmerged.
