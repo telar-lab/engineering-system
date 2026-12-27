@@ -15,8 +15,8 @@ class SkillRoutingScenarioTests(unittest.TestCase):
     def test_matrix_is_consistent_with_catalogue(self) -> None:
         errors, scenario_count, skill_count = validate_scenarios()
         self.assertEqual(errors, [])
-        self.assertGreaterEqual(scenario_count, 20)
-        self.assertGreaterEqual(skill_count, 40)
+        self.assertGreaterEqual(scenario_count, 31)
+        self.assertEqual(skill_count, 50)
 
     def test_scenario_ids_are_unique_and_primary_is_singular(self) -> None:
         rows, errors = load_scenarios()
