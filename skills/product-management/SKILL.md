@@ -1,10 +1,10 @@
 ---
 name: product-management
-version: 1.0.2
+version: 1.0.3
 description: "Use for product discovery, customer/problem framing, requirements, prioritization, roadmap decisions, acceptance criteria, outcome metrics or scope control."
 owner: Product / Business Lead
 standards: "POL-02; POL-10"
-reviewed: 2026-12-26
+reviewed: 2026-12-27
 ---
 # Product Management
 ## Required inputs
@@ -51,8 +51,8 @@ Every material initiative has a named user/problem, evidence level, measurable o
 ## Failure modes
 Avoid solution-first roadmaps, proxy metrics, false precision in scoring, unvalidated personas, scope creep, feature factories, roadmap dates presented as commitments, and post-hoc metric selection.
 
-## Tooling and measurement
-Use product analytics, feedback repositories, research records and roadmaps only when their data quality and access are verified. Define metric formula, event source, denominator, cohort, time window, owner and known bias before using a KPI. Review outcomes after launch and record whether the hypothesis was supported, rejected or inconclusive.
+## Tooling and verification
+Use product analytics, feedback repositories, research records and roadmaps only when their data quality and access are verified. Preserve metric definitions, event lineage, cohort filters and source limitations with each decision record. Review outcomes after launch and record whether the hypothesis was supported, rejected or inconclusive.
 
 ## Metrics
 Track activation/time-to-value, task success, retention, adoption, conversion, customer-reported outcomes, support burden and outcome per unit cost where applicable. Interpret by cohort and product context; do not optimize one metric at the expense of user trust or quality.
