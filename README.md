@@ -47,6 +47,7 @@
 | Skills Lifecycle & Routing | [33-skills-lifecycle-and-routing](docs/33-skills-lifecycle-and-routing.md) |
 | Company Skills Capability & Depth Audit | [35-company-skills-capability-and-depth-audit](docs/35-company-skills-capability-and-depth-audit.md) |
 | Engineering Standards Reference Register | [36-engineering-standards-reference-register](docs/36-engineering-standards-reference-register.md) |
+| Company Skills Substantive Content Audit | [38-company-skills-substantive-content-audit](docs/38-company-skills-substantive-content-audit.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
