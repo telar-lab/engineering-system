@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
@@ -53,15 +54,26 @@ def main() -> None:
         fail(f"expected exactly 50 unique repository Skills; found files={len(files)}, ids={len(expected_ids)}")
 
     query = urlencode({"location[directory]": str(ROOT)})
-    status, payload = request(f"{BASE_URL}/api/skill?{query}")
-    if status != 200:
-        fail(f"GET /api/skill returned HTTP {status}: {payload[:500].decode(errors='replace')}")
-    try:
-        listing = json.loads(payload)
-        discovered = listing["data"]
-    except (ValueError, KeyError, TypeError) as error:
-        fail(f"invalid /api/skill response: {error}")
-
+    listing = None
+    discovered = []
+    last_status = 0
+    last_error = ""
+    for _attempt in range(30):
+        last_status, payload = request(f"{BASE_URL}/api/skill?{query}")
+        if last_status == 200:
+            try:
+                listing = json.loads(payload)
+                discovered = listing["data"]
+                current_ids = {item.get("id") for item in discovered}
+                if expected_ids.issubset(current_ids):
+                    break
+            except (ValueError, KeyError, TypeError) as error:
+                last_error = str(error)
+        else:
+            last_error = payload[:500].decode(errors="replace")
+        time.sleep(1)
+    if listing is None:
+        fail(f"GET /api/skill did not return valid JSON; HTTP {last_status}; {last_error}")
     discovered_ids = [item.get("id") for item in discovered]
     if len(discovered_ids) != len(set(discovered_ids)):
         fail("host returned duplicate Skill IDs")
@@ -69,7 +81,12 @@ def main() -> None:
     missing = sorted(expected_ids - actual_ids)
     unexpected = sorted(actual_ids - expected_ids - BUILTIN_IDS)
     if missing or unexpected:
-        fail(f"discovery mismatch; actual={sorted(actual_ids)}; missing={missing}; unexpected={unexpected}")
+        config_status, config_payload = request(f"{BASE_URL}/api/config?{query}")
+        try:
+            config_entries = json.loads(config_payload) if config_status == 200 else config_payload[:500].decode(errors="replace")
+        except ValueError:
+            config_entries = config_payload[:500].decode(errors="replace")
+        fail(f"discovery mismatch; actual={sorted(actual_ids)}; missing={missing}; unexpected={unexpected}; config_status={config_status}; config={config_entries}")
 
     by_id = {item["id"]: item for item in discovered}
     for path in files:
