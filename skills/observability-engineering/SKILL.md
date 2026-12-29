@@ -1,7 +1,7 @@
 ---
 name: observability-engineering
-description: "Use when designing telemetry architecture, logs, metrics, traces, profiles, SLO signals, dashboards, alerting or production diagnostic coverage."
-version: 1.0.0
+description: "Use when the primary task is to create or improve operational visibility through logs, metrics, traces, profiling, SLO signals, dashboards, alerts or diagnostic coverage. Choose this for instrumentation and detection; optimizing a measured latency or throughput bottleneck belongs to performance-engineering."
+version: 1.0.1
 owner: SRE / Observability Lead
 reviewed: 2026-12-26
 standards: "POL-06; POL-08; POL-12; OpenTelemetry Semantic Conventions"
