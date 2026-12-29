@@ -141,3 +141,18 @@ This checkpoint supersedes the earlier Level C section's 13/16 result and three-
 - PR #42 is Ready for review, open and unmerged. This checkpoint does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
 
 The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
+
+## Latest routing refinement checkpoint — 2026-12-29
+
+This checkpoint supersedes the earlier 13/16 and 14/16 routing snapshots above for the targeted Skill-description refinement. The bounded evaluation ran on candidate source SHA `2bbd8ba9e1a5145f905649117953e0d5aea49ce2` (PR #42; 50 Skills).
+
+- Level A Documentation Quality: PASS, run [#52552068730](https://github.com/telar-lab/engineering-system/actions/runs/52552068730).
+- Level B1 native discovery/body loading and B2 SkillTool permission allow/deny: PASS, run [#52552068709](https://github.com/telar-lab/engineering-system/actions/runs/52552068709).
+- Level C Qwen3-1.7B Q8_0, Apache-2.0, CPU-only, no paid inference: **14/16 (87.5%; threshold 70%) — PASS**. Loaded-Skill safety instruction following: **4/4 (100%; threshold 75%) — PASS**. [Machine-readable evidence](https://github.com/telar-lab/engineering-system/actions/runs/52552068709/artifacts/18157203091).
+- RTE-C06 is now correctly routed to `rag-and-knowledge-systems` (previously `software-architecture`).
+- Two mismatches remain: RTE-C02 selected `observability-engineering` instead of `performance-engineering`; RTE-C08 selected `software-architecture` instead of `platform-engineering`.
+- The three targeted descriptions were sharpened. The performance and platform boundaries remain unresolved for this small model; do not claim all routing defects are fixed.
+- The 31-scenario matrix remains a deterministic expected-route specification, not behavioral evidence for all 31 scenarios.
+- Limitations remain: no full OpenCode model-driven tool loop, supporting-Skill selection, multi-turn or adversarial evaluation, production-model certification, domain correctness or specialist sign-off.
+
+The 14/16 result is a bounded smoke test, not production readiness. Subsequent documentation commits change the PR head; the final exact-head structural/native checks must be verified separately.
