@@ -298,3 +298,7 @@ The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequ
 ## Latest routing evidence addendum — 2026-12-29
 
 The content/ownership refinements for performance, RAG and platform routing were behaviorally sampled on candidate source SHA `2bbd8ba9e1a5145f905649117953e0d5aea49ce2`. The Qwen3-1.7B Q8_0 bounded evaluation scored 14/16 (87.5%; threshold 70%); RTE-C06 now selects `rag-and-knowledge-systems`, while RTE-C02 and RTE-C08 remain mismatches. Level A and native OpenCode B1/B2 checks passed on that source. See [docs/39](39-cross-skill-routing-scenario-matrix.md) for the exact run/artifact and limitations. This does not constitute a full domain-depth review, specialist approval or production certification.
+
+## Exact-head routing stability addendum — 2026-12-29
+
+The exact-head rerun on `77fc3e0216ec5c2e6d366027a1034bdfebb2396c` passed structural and native-host checks; the bounded model routing score was 13/16 (81.25%). The preceding Skill-content snapshot scored 14/16, with RTE-C06 changing back to `software-architecture` on this rerun. This variance means the routing refinement is not yet demonstrated as stable. Three mismatches remain; see [docs/39](39-cross-skill-routing-scenario-matrix.md). This is not a full domain-depth review or specialist approval.
