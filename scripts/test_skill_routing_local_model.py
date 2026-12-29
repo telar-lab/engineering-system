@@ -40,7 +40,7 @@ CASES = [
     ("RTE-C14", "Create an SBOM and verify dependency provenance and signed build artifacts.", "software-supply-chain-assurance"),
     ("RTE-C15", "Plan an accessible RTL/LTR bilingual interface with locale-aware dates and currency.", "localization-and-internationalization"),
     ("RTE-C16", "Define product outcomes, roadmap priorities and measurable product goals.", "product-management"),
-)
+]
 
 def read_catalogue() -> list[dict[str, str]]:
     rows = []
