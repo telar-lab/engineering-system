@@ -1,7 +1,7 @@
 ---
 name: platform-engineering
-description: "Use when designing internal developer platforms, reusable delivery paths, infrastructure as code, environment provisioning, deployment interfaces or developer self-service capabilities."
-version: 1.0.0
+description: "Use when building reusable internal developer-platform capabilities across repositories or teams, especially CI/CD templates, golden paths, infrastructure-as-code modules, environment provisioning, deployment interfaces or developer self-service. Choose this over software-architecture when the deliverable is a repeatable platform capability rather than a system architecture decision."
+version: 1.0.1
 owner: Platform Engineering Lead
 reviewed: 2026-12-26
 standards: "POL-06; POL-12; POL-19; POL-20"
