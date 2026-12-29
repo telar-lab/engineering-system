@@ -217,3 +217,21 @@ The company owner explicitly delegated the human-gate decisions to the assistant
 A bounded, no-paid-inference Level C workflow is being added. It uses a pinned Apache-2.0 Qwen3 0.6B GGUF model and pinned llama.cpp CPU release on GitHub-hosted standard runners. The evaluation tests 16 primary Skill routing prompts against the full 50-Skill catalogue and four loaded-Skill safety instruction cases. This is a local-model smoke evaluation only; it is not representative of a production model or the full OpenCode model/tool loop. Record the actual result and limitations after exact-head CI completes.
 
 No merge, public release, persistent host installation or production adoption is authorized by this decision record.
+
+
+## 19. Final exact-head technical evidence and delegated owner disposition — 2026-12-29
+
+Exact candidate head: `4f3e7d4f450dbfab344a64223f2b38caaffa94ee`.
+
+- **Level A PASS:** Documentation Quality [run #52529103577](https://github.com/telar-lab/engineering-system/actions/runs/52529103577); exact checkout/SHA verification, Markdown validation, validator unit tests, 50-Skill catalogue and routing-matrix validation all passed.
+- **Level B1 PASS:** OpenCode Native Skills Activation [run #52529103481](https://github.com/telar-lab/engineering-system/actions/runs/52529103481); all 50 Skills discovered and exact body checks passed.
+- **Level B2 PASS:** the same run verified native SkillTool permission and invocation allow/deny.
+- **Level C bounded smoke PASS:** Qwen3-1.7B Q8 local CPU evaluation on the same exact head: primary routing 13/16 (81.25%, threshold 70%); loaded-Skill safety instruction following 4/4 (100%, threshold 75%). Three route mismatches are retained in docs/39. The 0.6B pilot failed and was rejected.
+- **Internal editorial/engineering review:** APPROVED BY DELEGATED OWNER under explicit user instruction.
+- **Independent specialist review:** WAIVED BY DELEGATED OWNER as a blocker for internal candidate development only. No specialist sign-off is claimed; professional review remains required for consequential domain decisions.
+- **Legal/standards applicability:** not a generic library-level blocker; remains mandatory per adopting project.
+- **Owner approval:** delegated approval is authorized and recorded in docs/41 for controlled internal candidate use only, subject to the above evidence and safeguards.
+
+**Remaining limitation:** full OpenCode model-driven tool-loop behavior, production model/provider evaluation, multi-turn execution and adversarial robustness have not been tested. The bounded Level C smoke PASS must not be described as production model certification.
+
+PR #42 remains unmerged. No persistent host installation, public release, production deployment or external project adoption is implied by this internal candidate approval.
