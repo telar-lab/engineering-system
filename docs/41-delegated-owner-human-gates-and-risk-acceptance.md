@@ -109,7 +109,7 @@ Those are separate release/adoption decisions and must be recorded with the actu
 
 Complete this section only after all final commits and CI results are available.
 
-- Canonical final candidate SHA and run IDs: see the latest exact-head checkpoint in PR #42 and docs/34 Section 19. These values are intentionally not duplicated here because updating this decision record changes the branch SHA.
+- Canonical final candidate SHA and run IDs: see the latest exact-head checkpoint in PR #42 and the dated checkpoints in docs/34 (older section numbers are historical, not live status mirrors). These values are intentionally not duplicated here because updating this decision record changes the branch SHA.
 - Base main SHA: 584fd058583c9cb16449302694009cc468d05386
 - Level A: PASS on the exact candidate head (Documentation Quality run #52529103577).
 - Level B1/B2: PASS on the exact candidate head (OpenCode Native Skills Activation run #52529103481).
