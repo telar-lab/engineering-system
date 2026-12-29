@@ -252,3 +252,5 @@ This checkpoint explicitly supersedes the older Section 19 snapshot (SHA 4f3e7d4
 - PR #42 is Ready for review, open and unmerged. This checkpoint does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
 
 The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
+
+Documentation reconciliation note (2026-12-29): docs/41 now points to the latest exact-head checkpoint in PR #42 rather than a fixed historical section number. The canonical current branch head and workflow evidence are maintained in the PR description after exact-head CI completes.
