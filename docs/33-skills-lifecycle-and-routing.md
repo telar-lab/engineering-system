@@ -188,3 +188,7 @@ This checkpoint supersedes earlier status statements in this document that descr
 - PR #42 is Ready for review, open and unmerged. This checkpoint does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
 
 The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
+
+## Latest exact-head validation update — 2026-12-29
+
+The targeted Skill ownership-boundary refinement and its bounded behavior evidence are recorded in [docs/39](39-cross-skill-routing-scenario-matrix.md). On candidate source SHA `2bbd8ba9e1a5145f905649117953e0d5aea49ce2`, Qwen3-1.7B Q8_0 routed 14/16 cases correctly (87.5%; threshold 70%) and passed 4/4 curated loaded-Skill safety cases (100%; threshold 75%). RTE-C06 was corrected; RTE-C02 and RTE-C08 remain disclosed mismatches. Level A documentation quality and Level B1/B2 OpenCode native discovery/permission checks passed on that source SHA. This does not certify production behavior or the full OpenCode tool loop. PR #42 remains open and unmerged; no release, persistent installation or project adoption is implied.
