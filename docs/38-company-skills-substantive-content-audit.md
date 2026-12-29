@@ -248,3 +248,7 @@ The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequ
 ## Latest substantive refinement and routing evidence — 2026-12-29
 
 Three primary ownership descriptions were sharpened after the prior 14/16 checkpoint. On candidate source SHA `2bbd8ba9e1a5145f905649117953e0d5aea49ce2`, the bounded Qwen3-1.7B Q8_0 routing sample remained **14/16 (87.5%; threshold 70%)**, with RTE-C06 corrected and RTE-C02/RTE-C08 still unresolved. Loaded-Skill safety instruction following passed 4/4 curated cases. Level A and B1/B2 native-host checks passed. Exact runs and artifact are recorded in [docs/39](39-cross-skill-routing-scenario-matrix.md). This sample does not prove broad semantic correctness, full host-loop behavior or independent specialist review.
+
+## Exact-head routing stability qualification — 2026-12-29
+
+The latest exact-head run on `77fc3e0216ec5c2e6d366027a1034bdfebb2396c` produced 13/16 primary routes (81.25%; threshold 70%) and 4/4 curated safety instruction cases. The preceding Skill-content snapshot produced 14/16, but RTE-C06 regressed in this rerun; RTE-C02 and RTE-C08 remain mismatches. Record this as observed variance and do not claim stable routing improvement. Full exact-head runs, artifact and limitations are in [docs/39](39-cross-skill-routing-scenario-matrix.md).
