@@ -1,7 +1,7 @@
 ---
 name: performance-engineering
-description: "Use when diagnosing or improving application performance, Core Web Vitals, API latency, database query cost, throughput, memory or load capacity."
-version: 1.0.1
+description: "Use when the primary task is to diagnose, benchmark or improve runtime performance: latency, throughput, database-query cost, Core Web Vitals, memory or load capacity. Choose this over observability when a measured bottleneck must be analyzed or optimized; telemetry design alone belongs to observability-engineering."
+version: 1.0.2
 owner: Frontend / Backend / Platform Lead
 reviewed: 2026-12-26
 standards: "POL-03; POL-04; POL-05; POL-06"
