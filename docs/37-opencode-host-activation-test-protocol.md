@@ -241,3 +241,13 @@ On exact candidate SHA `66580f4098f776985fce67800ca7b1b0d39a8e84`:
 
 Level C model selection/instruction following remains **BLOCKED / NOT RUN**. Specialist reviews remain **NOT RUN**. Fresh owner approval for the exact 50-Skill snapshot remains **NOT GRANTED**. The experimental file endpoint remains a version-pinned B1 diagnostic, not a stable public API. PR #42 remains Draft/open/unmerged.
 
+
+
+## 13. Canonical exact-head run evidence — 2026-12-29
+
+The following workflow runs were independently retrieved from GitHub and both completed with conclusion `success` on PR #42 head `caea7a23b4b7f8e1c84561516a280fcc038fa35c`:
+
+- [Documentation Quality run #52140150914](https://github.com/telar-lab/engineering-system/actions/runs/52140150914): job `Validate documentation and Skills` completed successfully.
+- [OpenCode Native Skills Activation run #52140150952](https://github.com/telar-lab/engineering-system/actions/runs/52140150952): both `OpenCode v2.6.7 native Skill discovery and body loading` and `OpenCode v2.6.7 native SkillTool permission and invocation` jobs completed successfully.
+
+The run-level evidence is summarized in PR #42 and Issue #53. These results apply only to the exact SHA above. Any subsequent branch commit invalidates the exact-head claim until the relevant workflows pass again. Level C, specialist review and fresh owner approval remain separate open gates.
