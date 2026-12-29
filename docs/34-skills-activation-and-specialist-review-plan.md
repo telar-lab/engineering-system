@@ -196,3 +196,10 @@ The prior Section 15 SHA and run IDs are historical and superseded. The canonica
 - **Disposition:** PR #42 remains Draft/open/unmerged. No release, persistent host installation, production action or project adoption.
 
 The exact-head run evidence above is historical as soon as any subsequent commit changes the branch head. The next candidate SHA must receive fresh applicable CI before it can be called validated.
+
+
+## 17. Independent specialist review packet
+
+The actionable review instructions, domain-specific questions, qualification/independence requirements, severity rubric, response template and eight-domain tracking matrix are prepared in [docs/40-independent-specialist-review-packets.md](40-independent-specialist-review-packets.md).
+
+Packet preparation is not a review result. At this checkpoint no qualified independent reviewer has been identified or signed off; all eight domain rows remain NOT RUN. The final review candidate SHA must be frozen before reviewers begin. Any later change to an in-scope Skill requires review against the new exact SHA.
