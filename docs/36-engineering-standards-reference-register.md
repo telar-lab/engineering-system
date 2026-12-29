@@ -1,8 +1,8 @@
 # Engineering Standards & Reference Register
 
-**Version:** 1.0.3  
+**Version:** 1.0.4  
 **Status:** Initial authoritative reference baseline; applicability and project tailoring required  
-**Prepared / last verified:** 2026-12-27  
+**Prepared / last verified:** 2026-12-29  
 **Owner:** Company Engineering System Owner  
 **Tracking:** [Issue #54](https://github.com/telar-lab/engineering-system/issues/54)
 
@@ -19,7 +19,7 @@ A reference is not automatically a contractual requirement. A mapping to a stand
 | Product quality | ISO/IEC 25010 | 2023 edition, published International Standard | Product quality model for requirements, evaluation and quality attributes. | Model reference only; does not prescribe one universal numeric score or certify a product. |
 | Accessibility | W3C WCAG | WCAG 2.2, W3C Recommendation; publication history confirms Recommendation status | Web content accessibility requirements and test planning. Select target conformance level per project. | Automated scans alone do not prove conformance; jurisdiction/customer requirements may differ. |
 | Application security | OWASP ASVS | Version 5.0.0, stable release published 2025-05-30 | Verifiable security requirements for web applications and services; use risk-appropriate requirement subsets. | Not a substitute for threat modeling, architecture review or authorized penetration testing. |
-| Secure development maturity | OWASP SAMM | SAMM v2 model | Assess and incrementally improve software assurance maturity across the lifecycle. | Maturity model, not a certification or one-size-fits-all process. |
+| Secure development maturity | OWASP SAMM | Current project listing: 2.2.0; SAMM v2 model family | Assess and incrementally improve software assurance maturity across the lifecycle. | Maturity model, not a certification or one-size-fits-all process. |
 | Secure software development | NIST SP 800-218 | SSDF v1.1, final (2022-02-03) | Integrate secure development practices into the SDLC. | Baseline is version 1.1 final; SP 800-218 Rev.1 / v1.2 was listed as a draft on 2025-12-17 and must not be represented as final. |
 | Generative AI secure development | NIST SP 800-218A | Final community profile (2024-07-26) | Supplement SSDF practices for generative AI and dual-use foundation model development. | Use only where the product/workflow is in scope; not a general AI product certification. |
 | AI risk management | NIST AI RMF / SI RMF | AI RMF 1.0 (2023) and NIST AI 600-1 (2024) remain published baselines. Initial public draft SI RMF 2.0 released 2026-12-09; comments due 2027-02-08. | Identify, govern, map, measure and manage AI system risks using the published baseline while tracking the proposed revision. | SI RMF 2.0 is a draft, not a final replacement. Do not silently substitute draft language or claim it is an approved normative baseline. |
@@ -30,7 +30,7 @@ A reference is not automatically a contractual requirement. A mapping to a stand
 | Observability | OpenTelemetry | Semantic Conventions registry v1.46.0 surfaced at verification time | Common naming and attributes for traces, metrics, logs, profiles and resources. | Pin the applicable stable conventions and instrumentation versions; do not assume every convention is stable. |
 | Localization / internationalization | Unicode CLDR / UTS #35 | CLDR 49 (2026-10-22); UTS #35 version 49, stable Unicode Technical Standard | Locale identifiers, plural rules, date/time/number/currency/unit formatting, collation, script and regional conventions. | Pin the runtime/library data version actually shipped; locale coverage varies by language. Do not hand-code locale rules. |
 | Search guidelines | Google Search Central | Continuously maintained official guidance; verify current page at adoption | Technical SEO, structured-data eligibility and search/content policies. | Structured data does not guarantee rich results or rankings; markup must match visible content and follow spam policies. |
-| Delivery performance | DORA | Current DORA guides and capability research; exact revision must be checked at adoption | Measure software delivery performance and identify system-level improvement capabilities. | Metrics are for learning and system improvement, not individual developer ranking or universal targets. |
+| Delivery performance | DORA | Current official guide describes five delivery performance metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate. The guide references DORA's 2025 research; re-check before adoption. | Measure software delivery throughput and instability for one service at a time; use trends for system improvement. | Context matters; do not turn metrics into individual performance rankings or universal targets. |
 
 ## 3. Source links
 
@@ -107,3 +107,29 @@ Primary sources:
 - OpenTelemetry Semantic Conventions: https://opentelemetry.io/docs/specs/semconv/
 
 **Not covered by this pass:** OWASP SAMM, OpenSSF Scorecard, Google Search Central policy details, DORA, and jurisdiction-specific legal/regulatory sources. Their entries remain reference pointers requiring adoption-time verification.
+
+
+## 8. Additional primary-source verification and legal-framework pointers — 2026-12-29
+
+This supplementary pass closes the previously listed source-pointer checks for SAMM, Scorecard, Google structured-data policy and DORA. It also adds EU legal-framework pointers for project owners to assess where relevant. It is not legal advice, a jurisdictional determination, a compliance assessment or certification.
+
+| Reference | Primary-source observation on 2026-12-29 | Register disposition |
+|---|---|---|
+| OWASP SAMM | OWASP project listing identifies latest version 2.2.0; the model describes five business functions and fifteen security practices with risk-driven maturity levels. | Update the register from the generic v2 label to 2.2.0; select practices and target maturity by organizational risk, not as certification. |
+| OpenSSF Scorecard | Official Scorecard site describes checks for risky open-source project practices and supports GitHub Action and CLI use. No fixed normative standard edition is claimed. | Treat as a versioned tool/check signal; pin action/CLI version and inspect individual check semantics at adoption. A score is not proof of dependency safety. |
+| Google Search Central structured data | Official policy says markup must represent visible, relevant page content and comply with search spam/content policies; Google does not guarantee rich-result display even for valid markup. | Confirmed as continuously maintained official guidance; re-check policy and feature-specific docs at implementation time. |
+| DORA delivery performance | Official DORA metrics guide identifies five measures: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate, grouped into throughput and instability. | Use service-level trends for learning; do not use as individual developer rankings or universal targets. |
+| EU General Data Protection Regulation (GDPR), Regulation (EU) 2016/679 | EUR-Lex official text sets rules for processing personal data and its free movement; material scope is defined in Article 2 and territorial scope in Article 3. | Legal framework pointer only. A qualified privacy/legal owner must assess controller/processor roles, processing, territorial reach, national laws and project-specific obligations. |
+| EU Artificial Intelligence Act, Regulation (EU) 2024/1689 | EUR-Lex consolidated text includes scope rules for providers, deployers, importers, distributors and certain product manufacturers; the Regulation's obligations and application dates vary by provision. | Legal framework pointer only. Determine role, system classification, intended purpose, territorial scope and applicable dates with qualified counsel; do not infer that every AI feature is high-risk or that the Act replaces GDPR. |
+
+Primary sources added:
+- OWASP SAMM project and version: https://owasp.org/projects/samm
+- OWASP SAMM model: https://owaspsamm.org/model/
+- OpenSSF Scorecard: https://scorecard.dev/
+- Google Search Central structured data policies: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- DORA software delivery metrics: https://dora.dev/guides/dora-metrics/
+- DORA metrics history: https://dora.dev/insights/dora-metrics-history/
+- GDPR, Regulation (EU) 2016/679: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
+- AI Act, Regulation (EU) 2024/1689: https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
+
+**Remaining standards/legal work:** This register now has primary-source pointers for all entries, but project-by-project applicability, exact control mapping, contractual requirements, national transposition/enforcement details, and qualified legal/privacy review remain open. No EU or other jurisdiction is assumed for every company project. The project profile must name the relevant markets, users, processing locations, roles and accountable reviewer before a legal applicability decision is recorded.
