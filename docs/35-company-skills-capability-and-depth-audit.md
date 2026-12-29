@@ -277,3 +277,20 @@ The live PR head and latest exact-head CI are maintained in PR #42 and Issue #53
 ## 21. Interim substantive content findings — 2026-12-27
 
 The first- and second-pass content review of all 50 Skill bodies and the per-Skill disposition matrix are recorded in [docs/38-company-skills-substantive-content-audit.md](38-company-skills-substantive-content-audit.md). It found and corrected duplicated section structures in `product-design-workflow` and `ux-ui-engineering`, a contradictory SLSA version reference in `software-supply-chain-assurance`, stale 38-Skill root/governance wording, missing validator duplicate-heading detection, repeated measurement guidance and several ownership-boundary ambiguities. The remaining content gates are authoritative-source verification, scenario-based cross-Skill routing/overlap tests and independent specialist review. This is not specialist approval or release authorization.
+
+
+## Company Skills v2 — final controlled internal candidate checkpoint (2026-12-29)
+
+This checkpoint supersedes earlier status statements in this document that describe the 50-Skill catalogue as awaiting Level C evaluation or fresh delegated-owner approval.
+
+- Candidate snapshot verified at this checkpoint: `11b2e46fb2e6f5e60943fc70c097661d2b036d2c` (PR #42; 50 Skills).
+- Level A PASS: [Documentation Quality run #52529912430](https://github.com/telar-lab/engineering-system/actions/runs/52529912430).
+- Level B1 and B2 PASS: [OpenCode Native Skills Activation run #52529912394](https://github.com/telar-lab/engineering-system/actions/runs/52529912394); native discovery/body loading and SkillTool permission allow/deny both passed.
+- Level C bounded local-model smoke PASS on the same run: Qwen3-1.7B Q8_0, Apache-2.0, CPU-only, no paid inference; primary routing 14/16 (87.5%, threshold 70%) and loaded-Skill safety instruction following 4/4 (100%, threshold 75%). [Machine-readable evidence](https://github.com/telar-lab/engineering-system/actions/runs/52529912394/artifacts/18148731175).
+- Two routing mismatches remain disclosed: RTE-C02 (observability-engineering selected instead of performance-engineering) and RTE-C08 (software-architecture selected instead of platform-engineering).
+- Internal editorial/engineering review: APPROVED BY DELEGATED OWNER under explicit owner delegation.
+- Independent specialist review: WAIVED BY DELEGATED OWNER as a blocker for this bounded internal candidate only. No specialist review is claimed to have occurred.
+- Project-level legal/standards applicability and qualified professional oversight for consequential decisions remain mandatory.
+- PR #42 is Ready for review, open and unmerged. This checkpoint does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
+
+The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
