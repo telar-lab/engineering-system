@@ -254,3 +254,14 @@ This checkpoint explicitly supersedes the older Section 19 snapshot (SHA 4f3e7d4
 The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
 
 Documentation reconciliation note (2026-12-29): docs/41 now points to the latest exact-head checkpoint in PR #42 rather than a fixed historical section number. The canonical current branch head and workflow evidence are maintained in the PR description after exact-head CI completes.
+
+## Latest exact-head validation update — 2026-12-29
+
+The targeted Skill description refinement was validated on candidate source SHA `2bbd8ba9e1a5145f905649117953e0d5aea49ce2` (PR #42; 50 Skills):
+- Level A PASS: [Documentation Quality run #52552068730](https://github.com/telar-lab/engineering-system/actions/runs/52552068730).
+- Level B1/B2 PASS: [OpenCode Native Skills Activation run #52552068709](https://github.com/telar-lab/engineering-system/actions/runs/52552068709); native discovery/body loading and SkillTool permission allow/deny passed.
+- Level C PASS: Qwen3-1.7B Q8_0, CPU-only, no paid inference; primary routing 14/16 (87.5%; threshold 70%) and loaded-Skill safety instruction following 4/4 (100%; threshold 75%). [Evidence artifact](https://github.com/telar-lab/engineering-system/actions/runs/52552068709/artifacts/18157203091).
+- RTE-C06 is corrected; RTE-C02 and RTE-C08 remain unresolved and explicitly disclosed in docs/39.
+- Full model-driven OpenCode tool loop, multi-turn/adversarial behavior, production model/provider evaluation and independent specialist review have not been performed. No specialist sign-off is claimed.
+
+This is evidence for the source SHA above. Any subsequent commit requires final exact-head CI verification. PR #42 remains open and unmerged; release, persistent installation, production deployment and external project adoption remain separate decisions.
