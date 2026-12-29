@@ -1,7 +1,7 @@
 ---
 name: rag-and-knowledge-systems
-description: "Use when building retrieval-augmented generation, enterprise knowledge search, document ingestion, embeddings, chunking, reranking, citations or grounded answer systems."
-version: 1.0.1
+description: "Use when building document-grounded assistants or enterprise knowledge systems: source ingestion, permission-aware retrieval, embeddings, chunking, hybrid search, reranking, citations, grounded answers, freshness or deletion propagation. Choose this over general software-architecture when the core problem is retrieving and safely answering from a document or knowledge corpus."
+version: 1.0.2
 owner: AI / Data Engineering Lead
 reviewed: 2026-12-26
 standards: "POL-09; POL-07; POL-11"
