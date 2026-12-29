@@ -199,3 +199,17 @@ For PR #42 exact head `caea7a23b4b7f8e1c84561516a280fcc038fa35c`, GitHub reports
 - Level B2: native SkillTool allow/deny and invocation passed with a loopback-only deterministic mock provider; denied Skill body was not exposed. No model inference or paid API was used.
 
 The 31-scenario matrix remains a deterministic specification consistency check, not model behavior. Level C remains BLOCKED / NOT RUN; independent qualified specialist reviews remain NOT RUN; fresh owner approval for the exact final snapshot remains NOT GRANTED. No merge, release, persistent installation, production action or project adoption is authorized.
+
+
+## 17. Delegated owner review disposition and behavioral evaluation plan — 2026-12-29
+
+The company owner explicitly delegated the human-gate decisions to the assistant and stated that its approval is to be treated as the owner's approval. The bounded decision and residual-risk acceptance are recorded in [docs/41-delegated-owner-human-gates-and-risk-acceptance.md](41-delegated-owner-human-gates-and-risk-acceptance.md).
+
+Disposition:
+- All 50 Skill bodies have received first- and second-pass AI-assisted content review as recorded above; the owner accepts that review for internal candidate development.
+- Independent specialist review is WAIVED as a blocking precondition for this internal candidate only. No independent specialist review is claimed; the specialist tracking matrix remains NOT RUN.
+- Project-specific legal/standards applicability is not a universal library-level gate. Each adopting project must perform it before consequential use.
+- A bounded no-cost local-model evaluation is being added for 16 primary routing cases over the full 50-Skill catalogue and four loaded-Skill safety instruction cases. Its actual score and exact-head run must be recorded before any Level C smoke-test PASS is claimed.
+- This evaluation does not prove production model quality, exhaustive routing, full OpenCode model/tool-loop behavior, professional correctness or regulatory compliance.
+
+The 31-scenario matrix remains a deterministic expected-route specification. The 16-case local-model evaluation is separate behavioral evidence. Neither substitutes for professional review when a consequential real-world decision requires it.
