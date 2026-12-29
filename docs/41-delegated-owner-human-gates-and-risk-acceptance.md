@@ -5,7 +5,7 @@
 **Decision date:** 2026-12-29  
 **Decision authority:** Company owner, explicitly delegated to the ChatGPT assistant in the current conversation  
 **Candidate:** PR #42, branch feat/company-skills-architecture-v2, 50 Skills  
-**Status:** APPROVED WITH CONDITIONS for completion of internal candidate development; exact-snapshot adoption approval is recorded only after final SHA and CI reconciliation.
+**Status:** APPROVED WITH CONDITIONS for controlled internal candidate use under the boundaries in Section 5. Exact technical evidence and the current candidate checkpoint are maintained in PR #42 and docs/34; this decision record is not a self-referential SHA mirror.
 
 ## 1. Delegation and authority
 
@@ -109,10 +109,10 @@ Those are separate release/adoption decisions and must be recorded with the actu
 
 Complete this section only after all final commits and CI results are available.
 
-- Final candidate SHA: PENDING
+- Canonical final candidate SHA and run IDs: see the latest exact-head checkpoint in PR #42 and docs/34 Section 19. These values are intentionally not duplicated here because updating this decision record changes the branch SHA.
 - Base main SHA: 584fd058583c9cb16449302694009cc468d05386
-- Level A exact-head run: PENDING
-- Level B1/B2 exact-head run: PENDING
-- Level C local-model routing and instruction smoke evaluation: PENDING
-- Unresolved critical/major engineering findings: PENDING FINAL REVIEW
-- Owner-delegated disposition: PENDING FINAL SNAPSHOT
+- Level A: PASS on the exact candidate head (Documentation Quality run #52529103577).
+- Level B1/B2: PASS on the exact candidate head (OpenCode Native Skills Activation run #52529103481).
+- Level C bounded local-model smoke: PASS — 13/16 primary routes (81.25%) and 4/4 loaded-Skill safety cases (100%) on the exact candidate head; see docs/37 and docs/39.
+- Unresolved critical/major content defects in the recorded 50-Skill first/second-pass review: none identified.
+- Owner-delegated disposition: APPROVED WITH CONDITIONS for controlled internal candidate use only. Independent specialist review is waived as a development blocker, not claimed as performed. Project-level professional and legal review safeguards remain mandatory.
