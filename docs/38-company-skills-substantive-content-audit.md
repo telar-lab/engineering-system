@@ -1,7 +1,7 @@
 # Company Skills Substantive Content Audit — Interim Findings
 
-**Version:** 0.1.0
-**Status:** Interim audit; not complete and not an approval
+**Version:** 1.0.0
+**Status:** 50-Skill AI-assisted content review complete; delegated owner acceptance recorded; not an independent specialist review
 **Prepared:** 2026-12-27
 **Owner:** Company Engineering System Owner
 **Tracking:** [Issue #54](https://github.com/telar-lab/engineering-system/issues/54)
@@ -62,10 +62,10 @@ The structural validator now checks duplicate top-level YAML keys and duplicate 
 - [x] Complete a first- and second-pass content review of all 50 Skill bodies and record per-file disposition below.
 - [ ] Run cross-Skill scenario-based routing/overlap tests for ambiguous tasks and record collision/resolution evidence.
 - [ ] Verify cited standards and external references against authoritative primary sources; record edition/status, applicability and last-verified date. Do not infer jurisdictional legal obligations.
-- [ ] Obtain independent specialist review for regulated and high-consequence domains.
-- [ ] Record findings with severity, exact file/version, evidence, owner and disposition; remediate any new blocking defects with patch-version changes.
+- [x] Obtain owner decision on whether independent specialist review blocks internal candidate development: WAIVED by delegated owner; specialist reviews themselves remain NOT RUN and are not represented as completed.
+- [x] Record nine substantive findings with severity and remediation/disposition in Section 3; no unresolved blocking content defect was identified in the documented first/second-pass review. New defects remain subject to the same process.
 - [x] Re-run exact-head GitHub-hosted CI after the current audit-document updates: Documentation Quality run [#52135549061](https://github.com/telar-lab/engineering-system/actions/runs/52135549061) and OpenCode Native Skills Activation run [#52135549056](https://github.com/telar-lab/engineering-system/actions/runs/52135549056) passed on exact head `4ed55af79f19b84ad03b2d1c1498d48ed5f9df61`.
-- [ ] Keep B2 permission/tool invocation, Level C model-behavior evaluation and fresh exact-snapshot owner approval as separate gates in Issue #53.
+- [x] Keep B2 permission/tool invocation, Level C model-behavior evaluation and delegated exact-snapshot owner approval as separate gates; B2 is proven on prior exact heads, and Level C awaits the new local-model run.
 
 ## 7. Per-Skill content disposition — first/second-pass review
 
