@@ -181,3 +181,18 @@ Current candidate SHA: `66580f4098f776985fce67800ca7b1b0d39a8e84`.
 
 Level C remains BLOCKED / NOT RUN; specialist reviews remain NOT RUN; fresh exact-snapshot owner approval remains NOT GRANTED. No merge, release, persistent host installation or project adoption. PR #42 remains Draft/open/unmerged.
 
+
+
+## 16. Canonical exact-head checkpoint — 2026-12-29
+
+The prior Section 15 SHA and run IDs are historical and superseded. The canonical PR #42 head at the start of this checkpoint was `caea7a23b4b7f8e1c84561516a280fcc038fa35c`.
+
+- **Level A PASS:** Documentation Quality run [#52140150914](https://github.com/telar-lab/engineering-system/actions/runs/52140150914), exact PR-head checkout verified; 133 Markdown files, 8 validator unit tests, 50 Skills, 50 unique names, zero structural errors, 31 routing scenarios and all 50 Skill IDs covered.
+- **Level B1 PASS:** OpenCode Native Skills Activation run [#52140150952](https://github.com/telar-lab/engineering-system/actions/runs/52140150952), exact PR-head checkout verified; OpenCode v2.6.7 discovered all 50 Skills, exact-matched all 50 model-facing bodies and returned 404 for an unknown Skill.
+- **Level B2 PASS:** the same native-host workflow completed its separate native SkillTool permission/invocation job. The allow case loaded `agent-operating-protocol`; explicit deny blocked the invocation without exposing the Skill body. This used a loopback-only deterministic mock provider, not model inference.
+- **Level C:** BLOCKED / NOT RUN; no authorized no-cost inference route is established.
+- **Independent qualified specialist review:** NOT RUN.
+- **Fresh owner approval for the exact final 50-Skill snapshot:** NOT GRANTED.
+- **Disposition:** PR #42 remains Draft/open/unmerged. No release, persistent host installation, production action or project adoption.
+
+The exact-head run evidence above is historical as soon as any subsequent commit changes the branch head. The next candidate SHA must receive fresh applicable CI before it can be called validated.
