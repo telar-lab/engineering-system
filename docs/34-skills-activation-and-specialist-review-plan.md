@@ -265,3 +265,13 @@ The targeted Skill description refinement was validated on candidate source SHA 
 - Full model-driven OpenCode tool loop, multi-turn/adversarial behavior, production model/provider evaluation and independent specialist review have not been performed. No specialist sign-off is claimed.
 
 This is evidence for the source SHA above. Any subsequent commit requires final exact-head CI verification. PR #42 remains open and unmerged; release, persistent installation, production deployment and external project adoption remain separate decisions.
+
+## Exact-head rerun — 2026-12-29
+
+On exact candidate SHA `77fc3e0216ec5c2e6d366027a1034bdfebb2396c`:
+- Level A PASS: [Documentation Quality run #52552822463](https://github.com/telar-lab/engineering-system/actions/runs/52552822463).
+- Level B1/B2 PASS: [OpenCode Native Skills Activation run #52552822439](https://github.com/telar-lab/engineering-system/actions/runs/52552822439).
+- Level C PASS at threshold: Qwen3-1.7B Q8_0 primary routing 13/16 (81.25%; threshold 70%); loaded-Skill safety instruction following 4/4 (100%; threshold 75%). [Artifact](https://github.com/telar-lab/engineering-system/actions/runs/52552822439/artifacts/18157248408).
+- The prior exact Skill-content run scored 14/16; this rerun scored 13/16 and RTE-C06 regressed to `software-architecture`. Treat the one-case variance as a routing-stability limitation, not a confirmed durable improvement. Three mismatches are disclosed in docs/39.
+
+No full OpenCode model-driven tool loop, multi-turn/adversarial behavior, production-provider evaluation or independent specialist review has been performed. No specialist sign-off is claimed.
