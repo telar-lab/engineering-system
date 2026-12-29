@@ -1,7 +1,7 @@
 ---
 name: software-architecture
-version: 1.0.2
-description: "Use when assessing or changing system structure, module boundaries, architecture decisions, API contracts, quality attributes, deployment topology or technical trade-offs."
+version: 1.0.3
+description: "Use when making system-wide structural decisions: domain and module boundaries, architecture trade-offs, API contracts, quality attributes, deployment topology or migration strategy. Choose this for cross-cutting architecture decisions, not for a domain-specific implementation (such as RAG) or reusable developer-platform/CI golden paths."
 owner: Technical Lead
 standards: "POL-03"
 reviewed: 2026-12-26
