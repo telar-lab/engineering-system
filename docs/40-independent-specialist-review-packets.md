@@ -216,3 +216,12 @@ A disposition of APPROVE is valid only for the named domain and exact reviewed S
 The specialist-review gate is complete only when each applicable domain has a real independent qualified reviewer, a conflict declaration, exact-SHA review evidence, recorded findings and accepted dispositions. Any N/A decision requires an explicit rationale and owner acceptance.
 
 After all applicable reviews and Level C evaluation are complete, freeze the final candidate SHA and request fresh owner approval for that exact 50-Skill snapshot. Until then, PR #42 remains Draft/open/unmerged and the catalogue remains a candidate, not an adopted company-wide release.
+
+
+## 8. Delegated owner waiver — 2026-12-29
+
+Under the explicit owner delegation recorded in [docs/41-delegated-owner-human-gates-and-risk-acceptance.md](41-delegated-owner-human-gates-and-risk-acceptance.md), independent specialist review is WAIVED as a blocking precondition for completing the internal Company Skills v2 candidate.
+
+This does not mean the eight specialist reviews were performed. All rows in the tracking matrix remain NOT RUN, and no reviewer identity, qualification, conflict declaration or specialist approval is implied.
+
+The waiver is limited to internal candidate development and controlled evaluation. Any consequential real-world legal, accounting, tax, employment, privacy, regulated-finance, procurement, security or other high-consequence decision still requires the appropriate qualified professional and accountable human approval before action.
