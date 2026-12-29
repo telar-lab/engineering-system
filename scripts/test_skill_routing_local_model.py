@@ -64,7 +64,7 @@ def request_completion(catalogue: list[dict[str, str]], task: str) -> tuple[str,
         "Choose the narrowest responsible owner; supporting Skills are out of scope. "
         "Return only a JSON object with one key primary_skill whose value is an exact listed ID."
     )
-    user = f"Task:\n{task}\n\nAvailable Skills (all current catalogue entries):\n{options}\n\nReturn {{\\"primary_skill\\":\\"exact-id\\"}}."
+    user = f'Task:\n{task}\n\nAvailable Skills (all current catalogue entries):\n{options}\n\nReturn {{"primary_skill":"exact-id"}}.'
     payload = {
         "model": MODEL_ID,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
