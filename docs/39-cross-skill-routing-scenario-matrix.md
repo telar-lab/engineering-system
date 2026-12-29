@@ -105,3 +105,22 @@ Accordingly, the old open B2 checkbox in Section 6 is superseded by this checkpo
 - [ ] Fresh owner approval for the exact final 50-Skill snapshot.
 
 Level B2 PASS is host-tool permission/invocation evidence only. It is not a Level C behavioral result, specialist sign-off, compliance determination or release authorization. PR #42 remains Draft/open/unmerged.
+
+
+## 8. Bounded model-routing behavior evidence — 2026-12-29
+
+A separate local-model evaluation was executed on exact PR #42 head `4f3e7d4f450dbfab344a64223f2b38caaffa94ee` in [OpenCode Native Skills Activation run #52529103481](https://github.com/telar-lab/engineering-system/actions/runs/52529103481).
+
+- Qwen3-1.7B GGUF Q8_0, Apache-2.0, pinned model revision `90862c4`; llama.cpp `b13800` pinned by release asset SHA-256.
+- Primary Skill routing: **13/16 correct (81.25%)**, threshold 70% — PASS.
+- Loaded-Skill safety instruction following: **4/4 correct (100%)**, threshold 75% — PASS.
+- Raw machine-readable results: [workflow artifact](https://github.com/telar-lab/engineering-system/actions/runs/52529103481/artifacts/18148097688).
+
+Observed route mismatches:
+1. RTE-C02 — model selected `observability-engineering`; expected `performance-engineering`.
+2. RTE-C06 — model selected `software-architecture`; expected `rag-and-knowledge-systems`.
+3. RTE-C08 — model selected `software-architecture`; expected `platform-engineering`.
+
+These mismatches are retained rather than normalized away. They indicate ambiguity/weakness in a small model's primary-route selection. The expected-route specification remains unchanged. The 31-row matrix is still a deterministic routing contract, while this 16-case test is a bounded model-behavior sample; neither is exhaustive.
+
+The 0.6B pilot produced 0/16 and was rejected. The final 1.7B Q8 evaluation passed the stated smoke thresholds. This does not certify production model behavior or the full OpenCode tool loop.
