@@ -213,3 +213,17 @@ Disposition:
 - This evaluation does not prove production model quality, exhaustive routing, full OpenCode model/tool-loop behavior, professional correctness or regulatory compliance.
 
 The 31-scenario matrix remains a deterministic expected-route specification. The 16-case local-model evaluation is separate behavioral evidence. Neither substitutes for professional review when a consequential real-world decision requires it.
+
+
+## 18. Final behavioral sample and owner decision — 2026-12-29
+
+On exact candidate head `4f3e7d4f450dbfab344a64223f2b38caaffa94ee`, the local Qwen3-1.7B Q8 model completed a bounded behavior smoke evaluation in [run #52529103481](https://github.com/telar-lab/engineering-system/actions/runs/52529103481):
+- primary Skill selection from all 50 Skill IDs/descriptions: 13/16 correct (81.25%; threshold 70%) — PASS;
+- loaded-Skill safety instruction following: 4/4 correct (100%; threshold 75%) — PASS;
+- evidence artifact: [level-c-local-model-routing-evidence](https://github.com/telar-lab/engineering-system/actions/runs/52529103481/artifacts/18148097688).
+
+Three routing mismatches remain recorded in docs/39 and are not hidden. The smaller Qwen3-0.6B pilot achieved 0/16 and was rejected. The 1.7B smoke result is not production-model certification or professional domain validation.
+
+The owner delegated human-gate decisions to the assistant. Under that delegation, the internal editorial/engineering review is APPROVED BY DELEGATED OWNER and independent specialist review is WAIVED as a blocking precondition for this internal candidate only. No independent specialist review is claimed to have occurred. High-consequence domain decisions still require appropriate professional oversight before action.
+
+The exact-head CI evidence is recorded in docs/34. The remaining limitation is full OpenCode model-driven tool-loop, multi-turn, adversarial and production-provider behavior; these remain outside this bounded smoke test.
