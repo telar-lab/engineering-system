@@ -1,7 +1,7 @@
 ---
 name: rag-and-knowledge-systems
-description: "Use when building document-grounded assistants or enterprise knowledge systems: source ingestion, permission-aware retrieval, embeddings, chunking, hybrid search, reranking, citations, grounded answers, freshness or deletion propagation. Choose this over general software-architecture when the core problem is retrieving and safely answering from a document or knowledge corpus."
-version: 1.0.2
+description: "Primary owner for retrieval pipelines and permission-aware knowledge search over document or enterprise corpora: ingestion, parsing, chunking, embeddings, hybrid retrieval, reranking, source ACL filtering, citations, freshness and deletion propagation. Choose this when the product must find and ground answers in a knowledge corpus; general application structure alone belongs to software-architecture."
+version: 1.0.3
 owner: AI / Data Engineering Lead
 reviewed: 2026-12-26
 standards: "POL-09; POL-07; POL-11"
