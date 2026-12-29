@@ -6,6 +6,8 @@ on:
       - "skills/**"
       - "scripts/test_opencode_skill_activation.py"
       - "scripts/test_opencode_skilltool_permissions.py"
+      - "scripts/test_skill_routing_local_model.py"
+      - "scripts/test_skill_routing_local_model.py"
       - ".github/workflows/opencode-skills-activation.yml"
       - "docs/37-opencode-host-activation-test-protocol.md"
       - "docs/38-company-skills-substantive-content-audit.md"
@@ -117,3 +119,60 @@ jobs:
         run: |
           python3 -m py_compile scripts/test_opencode_skilltool_permissions.py
           python3 scripts/test_opencode_skilltool_permissions.py "$RUNNER_TEMP/opencode-bin/opencode"
+
+  local-model-routing-evaluation:
+    name: Local open-weight model Skill routing evaluation (no paid inference)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact PR head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify checked out revision
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Download pinned llama.cpp CPU release and verify digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/llama"
+          curl --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 120 -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/b13800/llama-b13800-bin-ubuntu-x64.tar.gz" -o "$RUNNER_TEMP/llama.tar.gz"
+          echo "7c3d012802bdb004a4b0a07fdd750e6aff465504d827337c91697bec0888aa08  $RUNNER_TEMP/llama.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/llama.tar.gz" -C "$RUNNER_TEMP/llama"
+          LLAMA_SERVER="$(find "$RUNNER_TEMP/llama" -type f -name llama-server -print -quit)"
+          test -n "$LLAMA_SERVER"
+          echo "LLAMA_SERVER=$LLAMA_SERVER" >> "$GITHUB_ENV"
+      - name: Download pinned Apache-2.0 Qwen3 0.6B Q4 model
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/model"
+          curl --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 180 -fL "https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF/resolve/afe8ad3/Qwen3-0.6B-Q4_0.gguf?download=true" -o "$RUNNER_TEMP/model/Qwen3-0.6B-Q4_0.gguf"
+          test "$(stat -c%s "$RUNNER_TEMP/model/Qwen3-0.6B-Q4_0.gguf")" -gt 350000000
+      - name: Run bounded 16-case real local-model routing evaluation
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LOCAL_MODEL_ID="qwen3-0.6b-q4_0"
+          export LOCAL_MODEL_BASE_URL="http://127.0.0.1:8080/v1"
+          export LOCAL_MODEL_RESULTS="artifacts/level-c-routing-results.json"
+          "$LLAMA_SERVER" --model "$RUNNER_TEMP/model/Qwen3-0.6B-Q4_0.gguf" --host 127.0.0.1 --port 8080 --ctx-size 8192 --threads 2 --n-gpu-layers 0 --alias "$LOCAL_MODEL_ID" --jinja > "$RUNNER_TEMP/llama-server.log" 2>&1 &
+          server_pid=$!
+          trap 'status=$?; kill "$server_pid" 2>/dev/null || true; if [ "$status" -ne 0 ]; then cat "$RUNNER_TEMP/llama-server.log"; fi; exit "$status"' EXIT
+          ready=false
+          for attempt in $(seq 1 240); do
+            if curl -fsS "http://127.0.0.1:8080/health" >/dev/null; then ready=true; break; fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then cat "$RUNNER_TEMP/llama-server.log"; exit 1; fi
+            sleep 1
+          done
+          test "$ready" = "true"
+          python3 -m py_compile scripts/test_skill_routing_local_model.py
+          python3 scripts/test_skill_routing_local_model.py
+      - name: Upload local-model evaluation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: level-c-local-model-routing-evidence
+          path: artifacts/level-c-routing-results.json
+          if-no-files-found: warn
+          retention-days: 30
