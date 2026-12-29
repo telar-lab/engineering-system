@@ -133,3 +133,22 @@ Primary sources added:
 - AI Act, Regulation (EU) 2024/1689: https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
 
 **Remaining standards/legal work:** This register now has primary-source pointers for all entries, but project-by-project applicability, exact control mapping, contractual requirements, national transposition/enforcement details, and qualified legal/privacy review remain open. No EU or other jurisdiction is assumed for every company project. The project profile must name the relevant markets, users, processing locations, roles and accountable reviewer before a legal applicability decision is recorded.
+
+
+## 9. EU AI Act timeline correction — consolidated law as of 2026-12-29
+
+The prior Section 8 AI Act entry was a general pointer. The EUR-Lex consolidated text is dated 27 July 2026 and includes the amendments to application dates. The European Commission and AI Act Service Desk state that most provisions apply from 2 August 2026, with important exceptions:
+- prohibited practices and AI literacy obligations applied from 2 February 2025;
+- governance and general-purpose AI model obligations applied from 2 August 2025;
+- high-risk use cases under Annex III apply from 2 December 2027;
+- high-risk AI systems embedded in regulated products under Annex I apply from 2 August 2028;
+- certain further amended provisions have their own dates under Article 113.
+
+This register records dates for awareness only. Applicability depends on the system, intended purpose, provider/deployer/importer/distributor role, territorial scope and the relevant amended provision. Do not rely on the original 2024 timeline without checking the consolidated text.
+
+Primary sources checked 2026-12-29:
+- EUR-Lex consolidated AI Act, current consolidated version 27 July 2026: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=OJ%3AL_202401689
+- European Commission AI regulatory framework and current implementation timeline: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+- AI Act Service Desk, Article 113: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+
+**Applicability remains open at project level.** No project-level legal conclusion, conformity assessment or compliance claim is made by this register.
