@@ -156,3 +156,21 @@ This checkpoint supersedes the earlier 13/16 and 14/16 routing snapshots above f
 - Limitations remain: no full OpenCode model-driven tool loop, supporting-Skill selection, multi-turn or adversarial evaluation, production-model certification, domain correctness or specialist sign-off.
 
 The 14/16 result is a bounded smoke test, not production readiness. Subsequent documentation commits change the PR head; the final exact-head structural/native checks must be verified separately.
+
+## Exact-head rerun and routing variance — 2026-12-29
+
+A further exact-head rerun on candidate SHA `77fc3e0216ec5c2e6d366027a1034bdfebb2396c` completed successfully at the workflow level, but the model score was **13/16 (81.25%; threshold 70%)**, not the 14/16 observed on the preceding Skill-content snapshot `2bbd8ba9e1a5145f905649117953e0d5aea49ce2`. Both runs used the same Qwen3-1.7B Q8_0 evaluation method and same three refined Skill descriptions. The observed one-case score variance means the 14/16 result is not stable enough to claim a reliable improvement.
+
+Exact-head evidence for `77fc3e0216ec5c2e6d366027a1034bdfebb2396c`:
+- Level A Documentation Quality PASS: [run #52552822463](https://github.com/telar-lab/engineering-system/actions/runs/52552822463).
+- Level B1 native discovery/body loading and B2 SkillTool permission allow/deny PASS: [run #52552822439](https://github.com/telar-lab/engineering-system/actions/runs/52552822439).
+- Level C bounded Qwen3-1.7B Q8_0 smoke PASS: 13/16 (81.25%; threshold 70%); loaded-Skill safety instruction following 4/4 (100%; threshold 75%). [Exact-head evidence artifact](https://github.com/telar-lab/engineering-system/actions/runs/52552822439/artifacts/18157248408).
+
+Mismatches on this exact-head run:
+1. RTE-C02 — selected `observability-engineering`; expected `performance-engineering`.
+2. RTE-C06 — selected `software-architecture`; expected `rag-and-knowledge-systems`.
+3. RTE-C08 — selected `software-architecture`; expected `platform-engineering`.
+
+The previous 14/16 run on `2bbd8ba9e1a5145f905649117953e0d5aea49ce2` selected RAG correctly, but this exact-head rerun did not. Retain both results as separate observations; do not present the better score as stable. The 31-scenario matrix remains a deterministic expected-route specification, not behavioral proof for all scenarios.
+
+The stated threshold is passed, but routing variance and three recurring boundary failures remain known limitations. No full OpenCode model-driven tool loop, supporting-Skill selection, multi-turn/adversarial evaluation, production-model certification, domain correctness or specialist sign-off is claimed.
