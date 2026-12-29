@@ -116,3 +116,7 @@ Complete this section only after all final commits and CI results are available.
 - Level C bounded local-model smoke: PASS — 13/16 primary routes (81.25%) and 4/4 loaded-Skill safety cases (100%) on the exact candidate head; see docs/37 and docs/39.
 - Unresolved critical/major content defects in the recorded 50-Skill first/second-pass review: none identified.
 - Owner-delegated disposition: APPROVED WITH CONDITIONS for controlled internal candidate use only. Independent specialist review is waived as a development blocker, not claimed as performed. Project-level professional and legal review safeguards remain mandatory.
+
+## Latest evidence reconciliation — 2026-12-29
+
+The latest bounded internal-candidate evidence is recorded in [docs/39](39-cross-skill-routing-scenario-matrix.md) and [docs/34](34-skills-activation-and-specialist-review-plan.md): candidate source SHA `2bbd8ba9e1a5145f905649117953e0d5aea49ce2`; Level A and B1/B2 PASS; Level C routing 14/16 (87.5%) and loaded-Skill safety 4/4 (100%). RTE-C02 and RTE-C08 remain unresolved. The delegated owner disposition remains limited to controlled internal candidate development/use under the safeguards already stated here. Independent specialist review has not occurred; it is not represented as a PASS. This evidence does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
