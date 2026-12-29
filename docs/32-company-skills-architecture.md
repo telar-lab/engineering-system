@@ -193,3 +193,20 @@ The original 38-Skill architecture is approved under delegated Company Owner aut
 ## 10. Expanded catalogue approval boundary
 
 The prior delegated approval applies only to exact historical 38-Skill source snapshot 0dd83ba18dd30004a7c432c6340d87f4210bd6b3. The 38 baseline Skills have since been substantively changed and PATCH-versioned, and 12 new Skills have been added; therefore the current 50-Skill candidate has no owner approval yet. All current versions require applicable review, validation and fresh exact-snapshot owner approval before release. Catalogue growth does not itself imply increased maturity.
+
+
+## Company Skills v2 — final controlled internal candidate checkpoint (2026-12-29)
+
+This checkpoint supersedes earlier status statements in this document that describe the 50-Skill catalogue as awaiting Level C evaluation or fresh delegated-owner approval.
+
+- Candidate snapshot verified at this checkpoint: `11b2e46fb2e6f5e60943fc70c097661d2b036d2c` (PR #42; 50 Skills).
+- Level A PASS: [Documentation Quality run #52529912430](https://github.com/telar-lab/engineering-system/actions/runs/52529912430).
+- Level B1 and B2 PASS: [OpenCode Native Skills Activation run #52529912394](https://github.com/telar-lab/engineering-system/actions/runs/52529912394); native discovery/body loading and SkillTool permission allow/deny both passed.
+- Level C bounded local-model smoke PASS on the same run: Qwen3-1.7B Q8_0, Apache-2.0, CPU-only, no paid inference; primary routing 14/16 (87.5%, threshold 70%) and loaded-Skill safety instruction following 4/4 (100%, threshold 75%). [Machine-readable evidence](https://github.com/telar-lab/engineering-system/actions/runs/52529912394/artifacts/18148731175).
+- Two routing mismatches remain disclosed: RTE-C02 (observability-engineering selected instead of performance-engineering) and RTE-C08 (software-architecture selected instead of platform-engineering).
+- Internal editorial/engineering review: APPROVED BY DELEGATED OWNER under explicit owner delegation.
+- Independent specialist review: WAIVED BY DELEGATED OWNER as a blocker for this bounded internal candidate only. No specialist review is claimed to have occurred.
+- Project-level legal/standards applicability and qualified professional oversight for consequential decisions remain mandatory.
+- PR #42 is Ready for review, open and unmerged. This checkpoint does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
+
+The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
