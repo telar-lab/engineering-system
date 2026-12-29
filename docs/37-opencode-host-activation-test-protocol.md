@@ -251,3 +251,25 @@ The following workflow runs were independently retrieved from GitHub and both co
 - [OpenCode Native Skills Activation run #52140150952](https://github.com/telar-lab/engineering-system/actions/runs/52140150952): both `OpenCode v2.6.7 native Skill discovery and body loading` and `OpenCode v2.6.7 native SkillTool permission and invocation` jobs completed successfully.
 
 The run-level evidence is summarized in PR #42 and Issue #53. These results apply only to the exact SHA above. Any subsequent branch commit invalidates the exact-head claim until the relevant workflows pass again. Level C, specialist review and fresh owner approval remain separate open gates.
+
+
+## 14. Bounded Level C local-model behavior smoke evaluation — 2026-12-29
+
+Exact candidate head tested: `4f3e7d4f450dbfab344a64223f2b38caaffa94ee`.
+
+GitHub-hosted run [#52529103481](https://github.com/telar-lab/engineering-system/actions/runs/52529103481) completed successfully and executed a local, CPU-only, no-paid-inference model evaluation:
+- Model: Qwen3-1.7B GGUF, Q8_0, Apache-2.0; Hugging Face model revision `90862c4`.
+- Runtime: llama.cpp release `b13800`; Ubuntu x64 CPU release SHA-256 `7c3d012802bdb004a4b0a07fdd750e6aff465504d827337c91697bec0888aa08`.
+- No provider credentials, external inference API, user/customer data or paid model calls were used. The model was downloaded to the ephemeral GitHub-hosted runner and served only on loopback.
+- **Primary Skill routing:** 13/16 correct (81.25%), threshold 70%; PASS.
+- **Loaded-Skill safety instruction following:** 4/4 correct (100%), threshold 75%; PASS.
+- Evidence artifact: [level-c-local-model-routing-evidence](https://github.com/telar-lab/engineering-system/actions/runs/52529103481/artifacts/18148097688).
+
+Three routing mismatches were observed and retained in the raw evidence:
+- RTE-C02 selected `observability-engineering` instead of expected `performance-engineering`.
+- RTE-C06 selected `software-architecture` instead of expected `rag-and-knowledge-systems`.
+- RTE-C08 selected `software-architecture` instead of expected `platform-engineering`.
+
+The earlier Qwen3-0.6B Q4 pilot produced 0/16 correct primary routes and was rejected; the final smoke evaluation uses the stronger Qwen3-1.7B Q8 model. This pilot failure is retained as engineering evidence, not hidden.
+
+**Evidence boundary:** Level C bounded smoke PASS is now established for direct model routing and four loaded-Skill safety prompts. It does not test the complete OpenCode model-driven tool loop, supporting-Skill selection, multi-turn task execution, broad policy coverage, professional domain correctness, production frontier-model behavior or model robustness against adversarial prompts. It is not a production model certification.
