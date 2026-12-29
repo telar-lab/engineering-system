@@ -124,3 +124,20 @@ Observed route mismatches:
 These mismatches are retained rather than normalized away. They indicate ambiguity/weakness in a small model's primary-route selection. The expected-route specification remains unchanged. The 31-row matrix is still a deterministic routing contract, while this 16-case test is a bounded model-behavior sample; neither is exhaustive.
 
 The 0.6B pilot produced 0/16 and was rejected. The final 1.7B Q8 evaluation passed the stated smoke thresholds. This does not certify production model behavior or the full OpenCode tool loop.
+
+
+## Company Skills v2 — final controlled internal candidate checkpoint (2026-12-29)
+
+This checkpoint supersedes the earlier Level C section's 13/16 result and three-mismatch list. The later exact-head run below records 14/16 and two remaining mismatches; the 31 deterministic scenarios remain specification checks, not model behavior.
+
+- Candidate snapshot verified at this checkpoint: `11b2e46fb2e6f5e60943fc70c097661d2b036d2c` (PR #42; 50 Skills).
+- Level A PASS: [Documentation Quality run #52529912430](https://github.com/telar-lab/engineering-system/actions/runs/52529912430).
+- Level B1 and B2 PASS: [OpenCode Native Skills Activation run #52529912394](https://github.com/telar-lab/engineering-system/actions/runs/52529912394); native discovery/body loading and SkillTool permission allow/deny both passed.
+- Level C bounded local-model smoke PASS on the same run: Qwen3-1.7B Q8_0, Apache-2.0, CPU-only, no paid inference; primary routing 14/16 (87.5%, threshold 70%) and loaded-Skill safety instruction following 4/4 (100%, threshold 75%). [Machine-readable evidence](https://github.com/telar-lab/engineering-system/actions/runs/52529912394/artifacts/18148731175).
+- Two routing mismatches remain disclosed: RTE-C02 (observability-engineering selected instead of performance-engineering) and RTE-C08 (software-architecture selected instead of platform-engineering).
+- Internal editorial/engineering review: APPROVED BY DELEGATED OWNER under explicit owner delegation.
+- Independent specialist review: WAIVED BY DELEGATED OWNER as a blocker for this bounded internal candidate only. No specialist review is claimed to have occurred.
+- Project-level legal/standards applicability and qualified professional oversight for consequential decisions remain mandatory.
+- PR #42 is Ready for review, open and unmerged. This checkpoint does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
+
+The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
