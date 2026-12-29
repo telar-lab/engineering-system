@@ -47,7 +47,7 @@ def read_catalogue() -> list[dict[str, str]]:
     for path in sorted(Path("skills").glob("*/SKILL.md")):
         text = path.read_text(encoding="utf-8")
         match = re.search(r'^description:\\s*(.+)$', text, re.MULTILINE)
-        description = match.group(1).strip().strip('"\\'') if match else ""
+        description = match.group(1).strip().strip('"').strip("'") if match else ""
         rows.append({"id": path.parent.name, "description": description[:320]})
     if len(rows) != 50:
         raise RuntimeError(f"Expected 50 Skills, found {len(rows)}")
