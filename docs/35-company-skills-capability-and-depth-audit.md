@@ -294,3 +294,7 @@ This checkpoint supersedes earlier status statements in this document that descr
 - PR #42 is Ready for review, open and unmerged. This checkpoint does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
 
 The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
+
+## Latest routing evidence addendum — 2026-12-29
+
+The content/ownership refinements for performance, RAG and platform routing were behaviorally sampled on candidate source SHA `2bbd8ba9e1a5145f905649117953e0d5aea49ce2`. The Qwen3-1.7B Q8_0 bounded evaluation scored 14/16 (87.5%; threshold 70%); RTE-C06 now selects `rag-and-knowledge-systems`, while RTE-C02 and RTE-C08 remain mismatches. Level A and native OpenCode B1/B2 checks passed on that source. See [docs/39](39-cross-skill-routing-scenario-matrix.md) for the exact run/artifact and limitations. This does not constitute a full domain-depth review, specialist approval or production certification.
