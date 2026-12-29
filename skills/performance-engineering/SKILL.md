@@ -1,7 +1,7 @@
 ---
 name: performance-engineering
-description: "Use when the primary task is to diagnose, benchmark or improve runtime performance: latency, throughput, database-query cost, Core Web Vitals, memory or load capacity. Choose this over observability when a measured bottleneck must be analyzed or optimized; telemetry design alone belongs to observability-engineering."
-version: 1.0.2
+description: "Primary owner for measuring, diagnosing and fixing a demonstrated runtime bottleneck: slow SQL, repeated API work, latency, throughput, Core Web Vitals, memory or load capacity. Traces and metrics are evidence inputs, not the task owner; choose observability-engineering only when the deliverable is telemetry, dashboards, SLOs or alerting rather than performance remediation."
+version: 1.0.3
 owner: Frontend / Backend / Platform Lead
 reviewed: 2026-12-26
 standards: "POL-03; POL-04; POL-05; POL-06"
