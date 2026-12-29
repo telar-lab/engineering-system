@@ -56,7 +56,7 @@ def read_catalogue() -> list[dict[str, str]]:
     return rows
 
 def request_completion(catalogue: list[dict[str, str]], task: str) -> tuple[str, str]:
-    options = "\\n".join(f"- {row['id']}: {row['description']}" for row in catalogue)
+    options = "\n".join(f"- {row['id']}: {row['description']}" for row in catalogue)
     system = (
         "You are a task router for a software and business engineering company. "
         "Select exactly one primary Skill that owns the requested task. "
@@ -64,7 +64,7 @@ def request_completion(catalogue: list[dict[str, str]], task: str) -> tuple[str,
         "Choose the narrowest responsible owner; supporting Skills are out of scope. "
         "Return only a JSON object with one key primary_skill whose value is an exact listed ID."
     )
-    user = f"Task:\\n{task}\\n\\nAvailable Skills (all current catalogue entries):\\n{options}\\n\\nReturn {{\\"primary_skill\\":\\"exact-id\\"}}."
+    user = f"Task:\n{task}\n\nAvailable Skills (all current catalogue entries):\n{options}\n\nReturn {{\\"primary_skill\\":\\"exact-id\\"}}."
     payload = {
         "model": MODEL_ID,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -131,7 +131,7 @@ def main() -> int:
         "results": results,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("model", "case_count", "correct_count", "accuracy", "minimum_pass_rate", "passed")}, indent=2))
     return 0 if report["passed"] else 1
 
