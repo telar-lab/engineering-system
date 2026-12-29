@@ -161,3 +161,13 @@ The repository register is a dated snapshot, not a live dashboard. Refresh GitHu
 - [Policy Decision Record template](templates/policy-decision-record.md)
 
 These documents separate authored, validated, reviewed, approved, merged, released, adopted and verified states. They do not authorize merges or account/platform changes by themselves.
+
+
+## Company Skills v2 — governance and review
+
+- [Independent specialist review packets](docs/40-independent-specialist-review-packets.md)
+- [Delegated owner human-gate decisions and risk acceptance](docs/41-delegated-owner-human-gates-and-risk-acceptance.md)
+- [50-Skill substantive content audit](docs/38-company-skills-substantive-content-audit.md)
+- [Cross-Skill routing scenario matrix](docs/39-cross-skill-routing-scenario-matrix.md)
+
+Owner delegation may waive independent review as a blocker for internal candidate development; it does not create a specialist opinion, legal determination, certification or production authorization.
