@@ -7,7 +7,6 @@ on:
       - "scripts/test_opencode_skill_activation.py"
       - "scripts/test_opencode_skilltool_permissions.py"
       - "scripts/test_skill_routing_local_model.py"
-      - "scripts/test_skill_routing_local_model.py"
       - ".github/workflows/opencode-skills-activation.yml"
       - "docs/37-opencode-host-activation-test-protocol.md"
       - "docs/38-company-skills-substantive-content-audit.md"
@@ -23,6 +22,7 @@ on:
       - "skills/**"
       - "scripts/test_opencode_skill_activation.py"
       - "scripts/test_opencode_skilltool_permissions.py"
+      - "scripts/test_skill_routing_local_model.py"
       - ".github/workflows/opencode-skills-activation.yml"
       - "docs/37-opencode-host-activation-test-protocol.md"
 
