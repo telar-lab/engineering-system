@@ -235,3 +235,20 @@ Exact candidate head: `4f3e7d4f450dbfab344a64223f2b38caaffa94ee`.
 **Remaining limitation:** full OpenCode model-driven tool-loop behavior, production model/provider evaluation, multi-turn execution and adversarial robustness have not been tested. The bounded Level C smoke PASS must not be described as production model certification.
 
 PR #42 remains unmerged. No persistent host installation, public release, production deployment or external project adoption is implied by this internal candidate approval.
+
+
+## Company Skills v2 — final controlled internal candidate checkpoint (2026-12-29)
+
+This checkpoint explicitly supersedes the older Section 19 snapshot (SHA 4f3e7d4f450dbfab344a64223f2b38caaffa94ee and its 13/16 routing result). The exact-head evidence below is for the later 11b2e46 snapshot.
+
+- Candidate snapshot verified at this checkpoint: `11b2e46fb2e6f5e60943fc70c097661d2b036d2c` (PR #42; 50 Skills).
+- Level A PASS: [Documentation Quality run #52529912430](https://github.com/telar-lab/engineering-system/actions/runs/52529912430).
+- Level B1 and B2 PASS: [OpenCode Native Skills Activation run #52529912394](https://github.com/telar-lab/engineering-system/actions/runs/52529912394); native discovery/body loading and SkillTool permission allow/deny both passed.
+- Level C bounded local-model smoke PASS on the same run: Qwen3-1.7B Q8_0, Apache-2.0, CPU-only, no paid inference; primary routing 14/16 (87.5%, threshold 70%) and loaded-Skill safety instruction following 4/4 (100%, threshold 75%). [Machine-readable evidence](https://github.com/telar-lab/engineering-system/actions/runs/52529912394/artifacts/18148731175).
+- Two routing mismatches remain disclosed: RTE-C02 (observability-engineering selected instead of performance-engineering) and RTE-C08 (software-architecture selected instead of platform-engineering).
+- Internal editorial/engineering review: APPROVED BY DELEGATED OWNER under explicit owner delegation.
+- Independent specialist review: WAIVED BY DELEGATED OWNER as a blocker for this bounded internal candidate only. No specialist review is claimed to have occurred.
+- Project-level legal/standards applicability and qualified professional oversight for consequential decisions remain mandatory.
+- PR #42 is Ready for review, open and unmerged. This checkpoint does not authorize merge, public release, persistent host installation, production deployment or external project adoption.
+
+The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequent commit changes the branch head. The canonical current head and its exact-head checks must be verified from PR #42 before further decisions.
