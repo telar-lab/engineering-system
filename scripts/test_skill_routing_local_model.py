@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 BASE_URL = os.environ.get("LOCAL_MODEL_BASE_URL", "http://127.0.0.1:8080/v1").rstrip("/")
-MODEL_ID = os.environ.get("LOCAL_MODEL_ID", "qwen3-0.6b-q4_0")
+MODEL_ID = os.environ.get("LOCAL_MODEL_ID", "qwen3-1.7b-q8_0")
 OUT = Path(os.environ.get("LOCAL_MODEL_RESULTS", "artifacts/level-c-routing-results.json"))
 MIN_PASS_RATE = float(os.environ.get("LEVEL_C_MIN_PASS_RATE", "0.70"))
 
@@ -108,7 +108,7 @@ def main() -> int:
             "latency_seconds": round(time.monotonic() - started, 3),
             "raw_response": raw[:2000], "error": error,
         })
-        print(f"{case_id}: expected={expected} selected={selected!r} correct={ok}", flush=True)
+        print(f"{case_id}: expected={expected} selected={selected!r} correct={ok} raw={raw[:350]!r}", flush=True)
 
     correct = sum(row["correct"] for row in results)
     rate = correct / len(results)
@@ -123,7 +123,7 @@ def main() -> int:
         "minimum_pass_rate": MIN_PASS_RATE,
         "passed": rate >= MIN_PASS_RATE and all(row["valid_skill_id"] for row in results),
         "limitations": [
-            "0.6B local open-weight model; not representative of a production frontier model.",
+            "1.7B local open-weight model; not representative of a production frontier model.",
             "Tests primary Skill choice from the full 50-ID catalogue only.",
             "Does not test OpenCode's full model-driven tool loop, supporting-Skill selection, multi-turn behavior, or domain correctness.",
             "A passing result is smoke-test evidence only, not specialist sign-off or production readiness.",
