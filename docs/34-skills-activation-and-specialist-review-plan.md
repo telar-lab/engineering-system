@@ -203,3 +203,17 @@ The exact-head run evidence above is historical as soon as any subsequent commit
 The actionable review instructions, domain-specific questions, qualification/independence requirements, severity rubric, response template and eight-domain tracking matrix are prepared in [docs/40-independent-specialist-review-packets.md](40-independent-specialist-review-packets.md).
 
 Packet preparation is not a review result. At this checkpoint no qualified independent reviewer has been identified or signed off; all eight domain rows remain NOT RUN. The final review candidate SHA must be frozen before reviewers begin. Any later change to an in-scope Skill requires review against the new exact SHA.
+
+
+## 18. Delegated owner decision and local-model Level C evaluation
+
+The company owner explicitly delegated the human-gate decisions to the assistant and stated that its approval is to be treated as the owner's approval. The resulting bounded owner decision and risk acceptance are recorded in [docs/41-delegated-owner-human-gates-and-risk-acceptance.md](41-delegated-owner-human-gates-and-risk-acceptance.md).
+
+- Internal editorial/engineering review: APPROVED BY DELEGATED OWNER, based on the recorded 50-Skill content review and exact-head automated evidence.
+- Independent specialist review: WAIVED BY DELEGATED OWNER as a blocker for internal candidate development only. No specialist review is claimed to have occurred. Professional review remains mandatory before consequential decisions in regulated/high-consequence domains.
+- Project-level legal and standards applicability: not a generic library release blocker; remains mandatory for each adopting project.
+- Exact-snapshot owner approval: delegated authority is granted, but the final decision must cite the exact SHA and final workflow evidence.
+
+A bounded, no-paid-inference Level C workflow is being added. It uses a pinned Apache-2.0 Qwen3 0.6B GGUF model and pinned llama.cpp CPU release on GitHub-hosted standard runners. The evaluation tests 16 primary Skill routing prompts against the full 50-Skill catalogue and four loaded-Skill safety instruction cases. This is a local-model smoke evaluation only; it is not representative of a production model or the full OpenCode model/tool loop. Record the actual result and limitations after exact-head CI completes.
+
+No merge, public release, persistent host installation or production adoption is authorized by this decision record.
