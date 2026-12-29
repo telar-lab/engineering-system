@@ -192,3 +192,7 @@ The SHA and run IDs above are a dated checkpoint, not a live mirror: any subsequ
 ## Latest exact-head validation update — 2026-12-29
 
 The targeted Skill ownership-boundary refinement and its bounded behavior evidence are recorded in [docs/39](39-cross-skill-routing-scenario-matrix.md). On candidate source SHA `2bbd8ba9e1a5145f905649117953e0d5aea49ce2`, Qwen3-1.7B Q8_0 routed 14/16 cases correctly (87.5%; threshold 70%) and passed 4/4 curated loaded-Skill safety cases (100%; threshold 75%). RTE-C06 was corrected; RTE-C02 and RTE-C08 remain disclosed mismatches. Level A documentation quality and Level B1/B2 OpenCode native discovery/permission checks passed on that source SHA. This does not certify production behavior or the full OpenCode tool loop. PR #42 remains open and unmerged; no release, persistent installation or project adoption is implied.
+
+## Exact-head rerun — routing stability qualification (2026-12-29)
+
+The exact-head validation on `77fc3e0216ec5c2e6d366027a1034bdfebb2396c` passed Level A and native OpenCode B1/B2, and the bounded local-model smoke passed its 70% threshold at 13/16. The prior 14/16 run on the immediately preceding Skill-content snapshot scored one case higher; RTE-C06 was correct there but reverted to `software-architecture` in the latest run. RTE-C02 and RTE-C08 also remain mismatches. Treat routing as threshold-passing but not yet stable. Exact evidence and scope limits are in [docs/39](39-cross-skill-routing-scenario-matrix.md). No production model or full host-loop certification is implied.
