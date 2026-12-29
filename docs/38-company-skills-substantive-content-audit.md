@@ -185,3 +185,17 @@ This proves host tool invocation and permission enforcement for the pinned OpenC
 
 Level C remains BLOCKED / NOT RUN; independent specialist reviews remain NOT RUN; fresh owner approval for this exact snapshot remains NOT GRANTED. No merge, release, persistent installation, production action or project adoption.
 
+
+
+## 16. Canonical exact-head evidence reconciliation — 2026-12-29
+
+Earlier sections naming SHA `66580f4098f776985fce67800ca7b1b0d39a8e84` and runs `52140013394` / `52140013357` are historical checkpoints, not the current candidate.
+
+For PR #42 exact head `caea7a23b4b7f8e1c84561516a280fcc038fa35c`, GitHub reports:
+
+- Documentation Quality [run #52140150914](https://github.com/telar-lab/engineering-system/actions/runs/52140150914): completed / success; its validation job completed successfully.
+- OpenCode Native Skills Activation [run #52140150952](https://github.com/telar-lab/engineering-system/actions/runs/52140150952): completed / success; both native discovery/body-load and native SkillTool permission/invocation jobs completed successfully.
+- Level B1: all 50 Skills discovered and exact-matched; unknown Skill rejected.
+- Level B2: native SkillTool allow/deny and invocation passed with a loopback-only deterministic mock provider; denied Skill body was not exposed. No model inference or paid API was used.
+
+The 31-scenario matrix remains a deterministic specification consistency check, not model behavior. Level C remains BLOCKED / NOT RUN; independent qualified specialist reviews remain NOT RUN; fresh owner approval for the exact final snapshot remains NOT GRANTED. No merge, release, persistent installation, production action or project adoption is authorized.
