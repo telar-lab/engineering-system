@@ -91,3 +91,17 @@ This check is **routing-spec consistency only**. It does not execute natural-lan
 - [ ] Obtain fresh owner approval for the exact final 50-Skill SHA after the above gates.
 
 **Disposition:** This matrix is a deterministic design/consistency artifact. It is not a behavioral PASS, specialist review, compliance statement, approval or release authorization.
+
+
+## 7. Gate-status reconciliation — 2026-12-29
+
+The routing matrix remains a deterministic specification artifact and its validation does not establish model behavior. The separate native SkillTool permission/invocation gate (Level B2) has since passed on PR #42 exact head `caea7a23b4b7f8e1c84561516a280fcc038fa35c`, in OpenCode Native Skills Activation run [#52140150952](https://github.com/telar-lab/engineering-system/actions/runs/52140150952). Its native SkillTool job passed both explicit allow and deny cases using a loopback-only mock provider; no model inference was performed.
+
+Accordingly, the old open B2 checkbox in Section 6 is superseded by this checkpoint. The remaining gates are:
+
+- [ ] Level C real model selection and instruction-following evaluation; BLOCKED / NOT RUN pending an authorized no-cost inference route.
+- [ ] Independent qualified specialist review for applicable Finance/Accounting, Legal, Privacy, People, Procurement, GRC, AI/ML and Security/Supply Chain domains.
+- [ ] Verify remaining standards/reference entries and project/jurisdiction applicability with qualified owners.
+- [ ] Fresh owner approval for the exact final 50-Skill snapshot.
+
+Level B2 PASS is host-tool permission/invocation evidence only. It is not a Level C behavioral result, specialist sign-off, compliance determination or release authorization. PR #42 remains Draft/open/unmerged.
