@@ -142,3 +142,5 @@ Verified live on 2026-12-26 ~13:20–13:50 UTC after a fresh mirror fetch and Gi
 No repository merge, deployment, release, visibility change or workflow reroute occurred during this reconciliation. Full evidence: [2026-12-26 dual-workstation hardening report](operations/2026-12-26-dual-workstation-hardening-and-runner-readiness.md).
 
 Late update (~14:20 UTC): the legacy Hossein (ID 22) and Otragh (ID 21) runner registrations were deleted via the GitHub API; the late evidence addendum records the refreshed runner state.
+
+2026-12-30 update: legacy `linux-ci`/`msi` labels were removed from all four MSI registrations and six stale self-hosted workflow registrations were disabled; Hossein `main` remains self-hosted pending PR #71 owner approval. See [2026-12-30 infrastructure closure](operations/2026-12-30-infrastructure-closure.md).
