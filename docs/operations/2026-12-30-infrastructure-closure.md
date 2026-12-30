@@ -1,4 +1,4 @@
-# Infrastructure Closure Audit — 2026-12-30 (13:30–13:48 UTC)
+# Infrastructure Closure Audit — 2026-12-30 (13:30–14:20 UTC)
 
 This addendum records the 2026-12-30 infrastructure-closure audit. It preserves earlier reports as history and updates live state, completed cleanup, and exact blockers. No merge, release, deployment, Production action, database/payment/SMS change, auto-login change, FileVault change, canonical VM disk write, or administrator-only installation was performed.
 
@@ -113,6 +113,7 @@ Hossein open PRs #58 (non-draft), #64 (draft), and #43 (draft) were not closed o
 - local OpenCode API HTTP health (200/401 healthy), tunnel/MCP reachability, real MCP `initialize`, supervisor service state, single process chain (`supervisors=1 servers=1`), crash-loop counter (`opencode_nrestarts<=5`), dedicated-runner policy (`listeners=0`), disk pressure (alert at >=85% used or <3 GiB available), and separate informational `legacy_runner` state.
 - Alert transitions to `/home/ciadmin/.local/state/telar-infra/alerts.log` and nonzero exit on DOWN. Manual tests on 2026-12-30 returned rc 0 with `STATUS overall=UP ... dedicated_runners=UP(EXPECTED_DISABLED(listeners=0)) ... disk_pressure=UP(used=47% avail=18.5G) ... mcp_protocol=UP(initialize=ok)`.
 - A transient `service_chain DOWN (supervisors=2 servers=1)` alert was recorded at 13:41:43 UTC during the audit window and recovered at 13:43:15 UTC with `supervisors=1 servers=1`; supervisor PID 1596 and server PID 2296 never restarted (`NRestarts=0`). The check was tightened to exact command-line matching and re-tested UP. No duplicate listener or service restart was observed.
+- Controlled alert verification (13:48 UTC): with an isolated state directory and a deliberately unreachable tunnel URL, the monitor returned `rc=1`, logged `ALERT DOWN tunnel_mcp` and `ALERT DOWN mcp_protocol`, then on recovery returned `rc=0` and logged `RECOVERED` transitions after 2 seconds. A separate synthetic threshold test forced crash-loop and disk-pressure DOWN paths (`rc=1`); production thresholds remain 5 restarts, 85% used, and 3 GiB available.
 
 ### 4.4 MSI/WSL2 live verification
 
@@ -132,3 +133,13 @@ Hossein open PRs #58 (non-draft), #64 (draft), and #43 (draft) were not closed o
 3. Mac administrator authorization + maintenance window for System LaunchDaemons, passphrase-protected restricted tunnel key and System keychain item, final canonical backup/clone, and no-login cutover.
 4. Physical access/console for two cold boots without login, iPhone Wi-Fi/Cellular tests, and tunnel/network failover tests.
 5. MSI host access and maintenance window for live verification; Notion integration if an authorized connector is provided.
+
+## 7. 14:12–14:20 UTC final workflow/state audit
+
+A second audit parsed workflow YAML `runs-on` values across all remote branches and pull-request heads for the four repositories (engineering-system 58 refs, Otragh 464, Hossein 140, Sania 16). The text-pattern false positive for Otragh `runner-policy.yml` was excluded because the workflow only rejects self-hosted runners and runs on `ubuntu-24.04`.
+
+- **Default branches:** engineering-system, Otragh, and Sania default branches remain GitHub-hosted only. Hossein `main` remains the sole default-branch policy violation: `.github/workflows/docs-quality.yml` job `documentation` uses `[self-hosted, linux-ci, hossein-mahdavi-services]`.
+- **Active/queued jobs:** GitHub API reported `queued=0` and `in_progress=0` for all four repositories at 14:19 UTC.
+- **Open risky PRs/branches:** Hossein open PR #58 (non-draft), #64 (draft), and #43 (draft) still carry the old self-hosted `docs-quality.yml` snapshot; they cannot match a runner because `linux-ci` was removed and all dedicated runners are offline. Engineering-system historical branches/closed PRs #44/#45/#46/#50 carry `linux-ci` snapshots (also unmatchable). Sania historical branch/closed PR #6 carry `linux-ci` snapshots (also unmatchable).
+- **Otragh latent label match:** several historical Otragh branches/closed PR refs carry workflows using `[self-hosted, Linux, X64, otragh]` or the same plus `telar-msi`. Those labels still exist on the offline Otragh runners, so the workflows would match if a dedicated runner were ever activated. Currently zero managed runner listeners exist and all eight dedicated runners are offline; do not activate them until historical workflow snapshots are retired or runner labels are narrowed.
+- **Restrictions preserved:** no branch/PR history was deleted, no open collaborator PR was closed or rewritten, no Vercel/database/payment/SMS/production setting was changed, and no secret or key was printed or created.
