@@ -65,11 +65,11 @@ verify_no_legacy_jobs() {
     fi
     while IFS=$'\t' read -r run_id status run_name; do
       [[ -n "$run_id" ]] || continue
-      if ! job_info="$(gh_ci api "repos/telar-lab/${repo}/actions/runs/${run_id}/jobs?per_page=100" --jq '.jobs[] | select(.status != "completed") | [(.runner_name // ""), ((.labels // []) | join(",")), .status, .name] | @tsv' 2>&1)"; then
+      if ! job_info="$(gh_ci api "repos/telar-lab/${repo}/actions/runs/${run_id}/jobs?per_page=100" --jq '.jobs[] | select(.status != "completed") | [(.runner_name // ""), ((.labels // []) | join(",")), .status, .name] | join("|")' 2>&1)"; then
         echo "ERROR: cannot inspect jobs for ${repo} run ${run_id}: $job_info" >&2
         exit 1
       fi
-      while IFS=$'\t' read -r rname labels jstatus jname; do
+      while IFS='|' read -r rname labels jstatus jname; do
         [[ -n "$rname$labels$jstatus$jname" ]] || continue
         local legacy
         for legacy in "${LEGACY_RUNNER_NAMES[@]}"; do
@@ -80,6 +80,10 @@ verify_no_legacy_jobs() {
         done
         if [[ ",${labels}," == *",linux-ci,"* || ",${labels}," == *",telar-private-ci,"* ]]; then
           echo "ERROR: active/queued job uses legacy linux-ci/private labels: repo=${repo} run=${run_id} job=${jname} labels=${labels} status=${jstatus}" >&2
+          exit 1
+        fi
+        if [[ ",${labels}," == *",self-hosted,"* ]]; then
+          echo "ERROR: active/queued self-hosted job could depend on legacy runner: repo=${repo} run=${run_id} job=${jname} labels=${labels} status=${jstatus}" >&2
           exit 1
         fi
       done < <(printf '%s\n' "$job_info")

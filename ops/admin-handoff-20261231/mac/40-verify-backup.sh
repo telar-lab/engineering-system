@@ -28,13 +28,14 @@ EXPECTED_DISK_SHA="$(meta_get "$BACKUP_DIR/meta/backup.env" SOURCE_DISK_SHA256)"
 DISK_REL="Data/$DISK_NAME"
 
 log "Verifying backup: $BACKUP_DIR (mode=${MODE:-unknown})"
-manifest_bundle "$BUNDLE" > "$BACKUP_DIR/meta/manifest-verify-now.sha256"
+rm -f "$BACKUP_DIR/VERIFY_PASSED"
+if ! manifest_bundle "$BUNDLE" > "$BACKUP_DIR/meta/manifest-verify-now.sha256"; then
+  die "Could not compute current backup manifest; refusing to mark verified."
+fi
 if ! /usr/bin/cmp -s "$BACKUP_DIR/meta/manifest-backup.sha256" "$BACKUP_DIR/meta/manifest-verify-now.sha256"; then
-  rm -f "$BACKUP_DIR/VERIFY_PASSED"
   die "Backup manifest mismatch: backup files do not match recorded manifest."
 fi
 if ! /usr/bin/cmp -s "$BACKUP_DIR/meta/manifest-source.sha256" "$BACKUP_DIR/meta/manifest-backup.sha256"; then
-  rm -f "$BACKUP_DIR/VERIFY_PASSED"
   die "Source vs backup manifest mismatch."
 fi
 ACTUAL_DISK_SHA="$(/usr/bin/awk -v f="$DISK_REL" '$2==f {print $1}' "$BACKUP_DIR/meta/manifest-verify-now.sha256")"

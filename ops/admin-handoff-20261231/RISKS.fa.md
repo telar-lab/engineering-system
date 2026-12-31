@@ -11,6 +11,8 @@
 - بکاپ روی همان Data volume (مسیر `/Users/quy/opencode-backups/mac-2026-12-26`) ساخته می‌شود. این یک بکاپ مستقل از نظر process/زمان است اما **Disaster Recovery خارج از سیستم/آفلاین** محسوب نمی‌شود. کپی خارجی جداگانه باید توسط Administrator و با تأیید انجام شود.
 - `ditto` فضای کامل bundle را مصرف می‌کند (حدود ۱۵ GiB برای canonical)؛ preflight فضای آزاد را بررسی می‌کند. اگر فضا کم باشد، عملیات بدون تغییر متوقف می‌شود.
 - `50-restore-test.sh` روی پورت `2223` بوت می‌کند و VM کانونیکال را تغییر نمی‌دهد؛ اما اگر پورت اشغال باشد یا host key مطابقت نکند، fail می‌شود. تست drill روی bundle قدیمی (۱۲-۱۷) ممکن است host key متفاوت داشته باشد و در حالت drill بررسی fingerprint غیرفعال است.
+- بازبودن پورت `2223` توسط QEMU user-net به‌تنهایی به معنی آماده‌شدن sshd داخل VM نیست؛ `50` و `80` اکنون تا دریافت واقعی host key نوع `ssh-ed25519` از طریق `ssh-keyscan` تلاش می‌کنند و سپس fingerprint را بررسی می‌کنند. `50` توقف graceful را به PID واقعی wrapper پایتون (از فایل pid در state dir) می‌فرستد، نه صرفاً به پروسهٔ والد `sudo`.
+- `40-verify-backup.sh` قبل از هر بررسی، نشانگر قدیمی `VERIFY_PASSED` را حذف می‌کند و در صورت شکست محاسبه/تطابق manifest، نشانگر تأیید نمی‌سازد؛ بنابراین نتیجهٔ تأیید قبلی پس از تغییر یا خرابی بکاپ قابل اتکا نیست.
 - `91-restore-canonical-vm.sh` قبل از جایگزینی، bundle فعلی را با rename حفظ می‌کند و manifest را دوباره بررسی می‌کند؛ در صورت شکست manifest، restore قبلی برمی‌گردد. با این حال پیش از اجرا باید تأیید شود VM/UTM متوقف است و فضای کافی وجود دارد.
 
 ## ۳. ریسک‌های Key / Keychain
@@ -30,10 +32,10 @@
 - LaunchDaemonهای فعلی از قبل نصب نشده‌اند؛ اما اگر نسخهٔ قدیمی روی سیستم باشد، `70` ابتدا آن را backup و bootout می‌کند.
 
 ## ۵. ریسک‌های Ubuntu
-- `10-stop-disable-mask-legacy-runners.sh` قبل از توقف هر unit، از GitHub API بررسی می‌کند که runner registration قدیمی باقی نمانده و هیچ run/job فعال یا queued وابسته به runnerهای legacy (`telar-private-ci-otragh`, `telar-private-ci-dama`, labelهای `linux-ci`/`telar-private-ci`) وجود نداشته باشد. اگر `gh` احراز هویت نداشته باشد یا API خطا بدهد یا query ناموفق باشد، **هیچ سرویسی متوقف نمی‌شود** و اسکریپت با خطا خارج می‌شود.
+- `10-stop-disable-mask-legacy-runners.sh` قبل از توقف هر unit، از GitHub API بررسی می‌کند که runner registration قدیمی باقی نمانده و هیچ run/job فعال یا queued وابسته به runnerهای legacy (`telar-private-ci-otragh`, `telar-private-ci-dama`, labelهای `linux-ci`/`telar-private-ci` یا هر job با label `self-hosted`) وجود نداشته باشد. اگر `gh` احراز هویت نداشته باشد یا API خطا بدهد یا query ناموفق باشد، **هیچ سرویسی متوقف نمی‌شود** و اسکریپت با خطا خارج می‌شود. پارس خروجی job با جداکنندهٔ غیرفاصله انجام می‌شود تا `runner_name` خالی (jobهای queued) باعث جابه‌جایی ستون‌ها نشود.
 - بررسی GitHub در لحظهٔ اجرا انجام می‌شود و پنجرهٔ زمانی کوچکی بین بررسی و توقف وجود دارد؛ بهتر است در پنجرهٔ Maintenance و بدون job در حال اجرا انجام شود.
 - `80-rollback-legacy-runners.sh` واحدها را از بکاپ برمی‌گرداند اما آن‌ها را start نمی‌کند؛ فعال‌سازی مجدد باید آگاهانه انجام شود.
-- `20-install-logrotate.sh` در صورت نبودن `logrotate` از `apt-get install` استفاده می‌کند و به مخزن apt/شبکه نیاز دارد؛ اگر package در دسترس نباشد بدون تغییر کانفیگ متوقف می‌شود. `logrotate -d` قبل از فعال‌سازی بررسی می‌شود.
+- `20-install-logrotate.sh` در صورت نبودن `logrotate` از `apt-get install` استفاده می‌کند و به مخزن apt/شبکه نیاز دارد؛ اگر package در دسترس نباشد بدون تغییر کانفیگ متوقف می‌شود. کانفیگ ابتدا در فایل کاندید اعتبارسنجی (`logrotate -d`) می‌شود و فقط در صورت موفقیت به‌صورت اتمیک جای کانفیگ قبلی را می‌گیرد؛ در صورت شکست، کانفیگ قبلی دست‌نخورده می‌ماند.
 - کانفیگ logrotate از `copytruncate` استفاده می‌کند؛ برای لاگ‌های فعال ممکن است چند خط از دست برود ولی سرویس restart نمی‌شود. مسیرها باید مطابق حالت واقعی Ubuntu باشند.
 - `30-install-restricted-tunnel-key.sh` فقط یک خط با محدودیت `restrict,port-forwarding,permitlisten="127.0.0.1:18766"` اضافه می‌کند؛ اگر کلید تکراری با گزینهٔ متفاوت باشد، fail می‌کند. `AllowTcpForwarding=no` در sshd باعث خطا می‌شود و باید دستی اصلاح شود.
 - توکن `gh` فعلی (`telar-lab`) حدود `2026-12-31T19:36Z` منقضی می‌شود؛ پیش از اجرا باید معتبر باشد.

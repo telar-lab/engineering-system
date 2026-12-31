@@ -21,18 +21,21 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 [[ "$LABEL" =~ ^[A-Za-z0-9._-]+$ ]] || die "Invalid label: $LABEL"
-if [[ "$SOURCE_BUNDLE" == "$CANON_BUNDLE" ]]; then
+SOURCE_BUNDLE="$(cd "$SOURCE_BUNDLE" 2>/dev/null && pwd)" || die "Source bundle not found: $SOURCE_BUNDLE"
+CANON_REAL="$(cd "$CANON_BUNDLE" 2>/dev/null && pwd -P || true)"
+SOURCE_REAL="$(cd "$SOURCE_BUNDLE" 2>/dev/null && pwd -P || true)"
+if [[ -n "$CANON_REAL" && "$SOURCE_REAL" == "$CANON_REAL" ]]; then
   MODE="canonical"
+  SOURCE_BUNDLE="$CANON_BUNDLE"
 else
   MODE="drill"
 fi
-
-SOURCE_BUNDLE="$(cd "$SOURCE_BUNDLE" 2>/dev/null && pwd)" || die "Source bundle not found: $SOURCE_BUNDLE"
 DISK="$SOURCE_BUNDLE/Data/$DISK_NAME"
 [[ -d "$SOURCE_BUNDLE" ]] || die "Source bundle not a directory: $SOURCE_BUNDLE"
 [[ -f "$DISK" ]] || die "Source disk missing: $DISK"
 [[ -f "$SOURCE_BUNDLE/Data/efi_vars.fd" ]] || die "Source efi_vars.fd missing"
-[[ -f "$SOURCE_BUNDLE/Config.plist" ]] || die "Source Config.plist missing"
+[[ -f "$SOURCE_BUNDLE/config.plist" ]] || die "Source config.plist missing"
+/usr/bin/plutil -lint "$SOURCE_BUNDLE/config.plist" >/dev/null || die "Source config.plist is not a valid plist"
 
 if [[ "$MODE" == "canonical" ]]; then
   require_utm_not_running
@@ -40,7 +43,7 @@ fi
 assert_bundle_stopped "$SOURCE_BUNDLE" "$DISK"
 
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-DEST="$BACKUP_PARENT/vm-independent-${STAMP}-${LABEL}"
+DEST="$BACKUP_PARENT/vm-independent-${STAMP}-${MODE}"
 [[ -e "$DEST" || -e "$DEST.partial.$$" ]] && die "Destination already exists: $DEST"
 mkdir -p "$BACKUP_PARENT"
 avail_kib="$(/bin/df -Pk "$BACKUP_PARENT" | /usr/bin/awk 'NR==2 {print $4}')"

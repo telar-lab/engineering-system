@@ -68,25 +68,51 @@ TEST_DISK="$TEST_BUNDLE/Data/$DISK_NAME"
 [[ -f "$TEST_DISK" ]] || die "Test bundle disk missing after copy: $TEST_DISK"
 
 WRAPPER_PID=""
+INNER_PID=""
 TEST_SCAN=""
 TEST_KEYLINE=""
-cleanup() {
-  local rc=$?
-  if [[ -n "$WRAPPER_PID" ]] && kill -0 "$WRAPPER_PID" 2>/dev/null; then
-    log "cleanup: stopping test wrapper pid=$WRAPPER_PID"
-    kill -TERM "$WRAPPER_PID" 2>/dev/null || true
+PID_FILE="$TEST_STATE/headless-vm.pid"
+read_inner_pid() {
+  if [[ -z "$INNER_PID" && -f "$PID_FILE" ]]; then
+    local candidate
+    candidate="$(cat "$PID_FILE" 2>/dev/null || true)"
+    if [[ "$candidate" =~ ^[0-9]+$ ]]; then
+      INNER_PID="$candidate"
+    fi
+  fi
+}
+stop_test_vm() {
+  read_inner_pid
+  local target="${INNER_PID:-$WRAPPER_PID}"
+  if [[ -n "$target" ]] && kill -0 "$target" 2>/dev/null; then
+    log "stopping restore test wrapper python pid=$target (sudo parent=${WRAPPER_PID:-none})"
+    kill -TERM "$target" 2>/dev/null || true
     local i
-    for i in $(seq 1 140); do
+    for i in $(seq 1 150); do
+      kill -0 "$target" 2>/dev/null || break
+      sleep 1
+    done
+    if kill -0 "$target" 2>/dev/null; then
+      log "test wrapper still alive; sending KILL to test wrapper only"
+      kill -KILL "$target" 2>/dev/null || true
+    fi
+  fi
+  if [[ -n "$WRAPPER_PID" ]]; then
+    local j
+    for j in $(seq 1 15); do
       kill -0 "$WRAPPER_PID" 2>/dev/null || break
       sleep 1
     done
     if kill -0 "$WRAPPER_PID" 2>/dev/null; then
-      log "cleanup: test wrapper still alive; sending KILL to test wrapper only"
-      kill -KILL "$WRAPPER_PID" 2>/dev/null || true
+      kill -TERM "$WRAPPER_PID" 2>/dev/null || true
     fi
     wait "$WRAPPER_PID" 2>/dev/null || true
     WRAPPER_PID=""
   fi
+}
+cleanup() {
+  local rc=$?
+  stop_test_vm
   rm -f "$TEST_SCAN" "$TEST_KEYLINE" 2>/dev/null || true
   return "$rc"
 }
@@ -107,26 +133,21 @@ log "Starting headless restore test on 127.0.0.1:$TEST_PORT (no UTM GUI; separat
 WRAPPER_PID=$!
 
 ready=0
-i=0
-while [[ "$i" -lt 420 ]]; do
+deadline=$(( $(date +%s) + 420 ))
+while [[ $(date +%s) -lt $deadline ]]; do
   if ! kill -0 "$WRAPPER_PID" 2>/dev/null; then
     log "Wrapper exited early; log follows:"
     tail -n 40 "$TEST_LOG/wrapper.out" 2>/dev/null || true
     die "Restore test VM exited before SSH became reachable."
   fi
-  if /usr/bin/nc -z -w 2 127.0.0.1 "$TEST_PORT" >/dev/null 2>&1; then
+  read_inner_pid
+  if /usr/bin/ssh-keyscan -T 3 -p "$TEST_PORT" 127.0.0.1 > "$TEST_SCAN" 2>/dev/null && /usr/bin/grep -q ' ssh-ed25519 ' "$TEST_SCAN"; then
     ready=1
     break
   fi
-  i=$((i + 1))
-  sleep 1
+  sleep 2
 done
-[[ "$ready" -eq 1 ]] || die "Timed out waiting for restored VM SSH port 127.0.0.1:$TEST_PORT."
-sleep 2
-/usr/bin/ssh-keyscan -p "$TEST_PORT" 127.0.0.1 > "$TEST_SCAN" 2>/dev/null || true
-if ! /usr/bin/grep -q ' ssh-ed25519 ' "$TEST_SCAN"; then
-  die "Restored VM did not return an ed25519 SSH host key."
-fi
+[[ "$ready" -eq 1 ]] || die "Timed out waiting for restored VM ed25519 SSH host key on 127.0.0.1:$TEST_PORT."
 /usr/bin/grep -m1 ' ssh-ed25519 ' "$TEST_SCAN" > "$TEST_KEYLINE"
 ACTUAL_FP="$(/usr/bin/ssh-keygen -lf "$TEST_KEYLINE" | /usr/bin/awk '{print $2}')"
 [[ -n "$ACTUAL_FP" ]] || die "Could not parse restored VM host key fingerprint."
@@ -138,17 +159,7 @@ if [[ "$MODE" == "canonical" && "$ACTUAL_FP" != "$EXPECTED_FP" ]]; then
 fi
 
 log "Stopping restore test VM gracefully"
-kill -TERM "$WRAPPER_PID" 2>/dev/null || true
-i=0
-while [[ "$i" -lt 150 ]] && kill -0 "$WRAPPER_PID" 2>/dev/null; do
-  i=$((i + 1))
-  sleep 1
-done
-if kill -0 "$WRAPPER_PID" 2>/dev/null; then
-  die "Restore test wrapper did not stop within 150s; leaving test VM for inspection."
-fi
-wait "$WRAPPER_PID" 2>/dev/null || true
-WRAPPER_PID=""
+stop_test_vm
 if [[ -n "$(disk_user_pids "$TEST_DISK" || true)" ]] || /usr/sbin/lsof -t -- "$TEST_DISK" >/dev/null 2>&1; then
   die "Test disk still open after graceful stop; inspect logs: $TEST_LOG"
 fi

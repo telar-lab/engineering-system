@@ -39,20 +39,22 @@ command -v logrotate >/dev/null 2>&1 || { echo "ERROR: logrotate still missing a
 if [[ -f /etc/logrotate.d/telar-infra ]]; then
   cp -p /etc/logrotate.d/telar-infra "$BACKUP/telar-infra.pre"
 fi
-install -o root -g root -m 0644 "$CONFIG_SRC" /etc/logrotate.d/telar-infra
-install -o root -g root -m 0644 "$CONFIG_SRC" /etc/logrotate.d/telar-infra.tmp
-mv /etc/logrotate.d/telar-infra.tmp /etc/logrotate.d/telar-infra
-
-if ! logrotate -d /etc/logrotate.d/telar-infra > "$BACKUP/logrotate-debug.log" 2>&1; then
-  echo "ERROR: logrotate -d validation failed; debug saved at $BACKUP/logrotate-debug.log" >&2
+CANDIDATE="/etc/logrotate.d/.telar-infra.candidate.$$"
+cleanup_candidate() { rm -f "$CANDIDATE" 2>/dev/null || true; }
+trap cleanup_candidate EXIT
+install -o root -g root -m 0644 "$CONFIG_SRC" "$CANDIDATE"
+if ! logrotate -d "$CANDIDATE" > "$BACKUP/logrotate-debug.log" 2>&1; then
+  echo "ERROR: logrotate -d validation failed; prior config left untouched; debug saved at $BACKUP/logrotate-debug.log" >&2
   tail -n 30 "$BACKUP/logrotate-debug.log" >&2 || true
   exit 1
 fi
 if grep -qiE '^error:' "$BACKUP/logrotate-debug.log"; then
-  echo "ERROR: logrotate debug contains errors; see $BACKUP/logrotate-debug.log" >&2
+  echo "ERROR: logrotate debug contains errors; prior config left untouched; see $BACKUP/logrotate-debug.log" >&2
   grep -iE '^error:' "$BACKUP/logrotate-debug.log" >&2 || true
   exit 1
 fi
+mv "$CANDIDATE" /etc/logrotate.d/telar-infra
+trap - EXIT
 
 if systemctl list-unit-files logrotate.timer >/dev/null 2>&1 && systemctl list-unit-files logrotate.timer | grep -q '^logrotate\.timer'; then
   systemctl enable --now logrotate.timer
