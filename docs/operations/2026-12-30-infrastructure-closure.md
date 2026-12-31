@@ -251,3 +251,43 @@ A second audit parsed workflow YAML `runs-on` values across all remote branches 
 | PR #52 docs/CI + governance preserved (8 dedicated runners offline, workflows disabled, PR #101/#71 unmerged) | **PASS (this change)** | Section 10/event log/register updated; exact-head hosted CI rerun; no GitHub/workflow/runner/merge changes. |
 
 Mission status remains **PARTIAL**; no completion or physical acceptance is claimed. Owner/admin actions remain: (1) Ubuntu administrator stop/disable/mask legacy Otragh unit (registration deleted; verify no runner job first) and install/configure system logrotate via staged package; (2) Mac Stage B maintenance window per `STAGE-B-RUNBOOK.md`, clearing loginwindow immediately before the physical maintenance power cycle and testing two anonymous cold boots; (3) performance comparison after those fixes, including optional reversible VM CPU tuning to 4 logical cores after clone backup; (4) iPhone Wi-Fi/Cellular and network reconnect tests.
+
+## 11. Mac performance recovery & headless cutover attempt — 2026-12-31 12:14–12:18 UTC
+
+**Status: BLOCKED / PARTIAL; verification-only.** This attempt followed the next execution order but found no noninteractive Administrator authorization/session, maintenance window, or physical console/device access. **No production change was executed** (no service stop/disable/mask, no logrotate install, no VM stop/config/backup, no keys/Keychain/authorized_keys, no LaunchDaemon/LaunchAgent/loginwindow change, no cold boot, no network/iPhone test). Evidence: `/home/ciadmin/.local/state/telar-infra/2026-12-30/phase-attempt-20261231-report.md`; Ubuntu read-only checks and Mac staging addenda.
+
+### 11.1 Phase 1 — Ubuntu CPU recovery
+
+- **Recheck PASS:** `actions.runner.telar-lab-otragh.telar-private-ci-otragh.service` remains `enabled`, active/activating auto-restart, `Restart=always`/`RestartSec=10`; NRestarts **127→131** (12:14:48–12:15:55Z) and **134→135** (12:16:57–12:17:19Z), MainPID cycling. Sampled processes: `/opt/actions-runner/otragh/runsvc.sh`, `./externals/node24/bin/node ./bin/RunnerService.js`, `/opt/actions-runner/otragh/bin/Runner.Listener run --startuptype service` (user github-runner); `Runner.Listener` consumed ~101–104% CPU during each ~18 s run, then exited and systemd restarted after 10 s. Journal reports `The runner registration has been deleted from the server`.
+- **Active job/runner verification PASS:** all eight dedicated repo-scoped runners offline/busy=false; no queued runs in any of the four repos; the one Otragh in-progress run `52962798918` / job `163979533070` ("Backend quality gates", 12:15:16Z) ran on hosted `ubuntu-24.04` runner `GitHub Actions 1000006333`, group `GitHub Actions`, labels `ubuntu-24.04` — not on the legacy or dedicated runners. No legacy job can target the deleted registration.
+- **Stop/disable/mask BLOCKED:** Ubuntu `sudo -n true` and `sudo -n -l` return rc=1 (`sudo: interactive authentication is required`); no Administrator credential/session available. Unit state unchanged; restart loop not stopped (NRestarts 135 at 12:17:19Z). Hossein legacy unit remained `inactive (dead)`, MainPID 0, NRestarts 0 (not activated; `UnitFileState=enabled` pre-existing).
+- **System logrotate BLOCKED:** `logrotate` absent, `/etc/logrotate.d/telar-infra` not installed; staged installer requires root. Staged cleanup/logrotate scripts pass `bash -n` only; not executed. Active user timer `telar-log-rotate.timer` remains active.
+- **Health re-test PASS:** OpenCode API `127.0.0.1:49374/api/info` HTTP 401 (healthy auth-required); tunnel `127.0.0.1:18766/health` HTTP 200; MCP `initialize` over tunnel returned serverInfo OK; `opencode.service`, `telar-health.timer`, `telar-log-rotate.timer` active; health log 12:15:26Z `overall=UP` (supervisor=1/server=1, crash_loop UP, dedicated listeners=0, disk 47% used/18.4 GiB free).
+
+### 11.2 Phase 2 — Mac Stage B headless cutover
+
+- **BLOCKED:** Mac noninteractive administrator check `sudo -n -l` returned exit 1, stderr `sudo: a password is required`; no interactive Administrator session/maintenance window/physical console available. Stage B was not started: canonical VM still `started`; no stopped-VM clone/backup; keys directory absent; no Telar system LaunchDaemons; user LaunchAgents unchanged; `TALAppsToRelaunchAtLogin` still Firefox/Finder/UTM (UTM Hide=1); Data volume 64 GiB free; no backup/canonical VM modification.
+- **Self-host constraint recorded:** the Ubuntu host `telar-private-ci` is a QEMU guest (`systemd-detect-virt=qemu`; Hardware Vendor QEMU, Standard PC Q35; 8 vCPU / 4096 MB matching canonical UTM QEMU args) running inside the canonical UTM VM on the Mac. Stopping the canonical VM terminates this OpenCode agent session, so Stage B must be driven from an interactive Mac/out-of-VM Administrator session, not from inside the guest agent.
+- Mac read-only state at 12:16Z: UTM PID 890, QEMUHelper 891, QEMULauncher 894 (ps 284.9%; top 166–232% CPU; RSS ~5.07 GB), Node MCP PID 481 on 127.0.0.1:18765, tunnel PID 482; load 2.59–2.70; memory_pressure free 90%; swap 0; CPU limit 100/no thermal warning.
+- Staging docs addendum only (no plist/script/installer behavior changed), backups in `/Users/quy/telar-mac-agent/backups/stage-a-20261231-pre/`: `README.txt` 16,977 bytes, `STAGE-B-RUNBOOK.md` 26,466 bytes.
+
+### 11.3 Phase 3 & 4 — performance tuning and real acceptance
+
+- **Phase 3 BLOCKED:** no after-restart-loop CPU/RAM measurement (loop still active); no stopping of canonical VM, no valid stopped-VM backup, no VM CPU 8→4 config change, no tuning experiment/rollback measurement. Recheck before values only: Ubuntu 8 vCPU/3392 MiB, swap 0, ~88–99% idle in 30 s samples, memory ~1397 MB used/~1995 MB available; Mac load ~2.6, memory_pressure 90% free, swap 0, 64 GiB free, QEMULauncher 166–232% in 15 s samples.
+- **Phase 4 NOT TESTED / BLOCKED:** no physical cold boot without login, no Dock/UTM/Terminal/Node/Exec window check, no iPhone Wi-Fi/Cellular OpenCode test, no network disconnect/reconnect or tunnel/MCP recovery test. No claims of physical acceptance.
+
+### 11.4 Acceptance snapshot after attempt
+
+| Criterion | Status | Evidence/gap |
+|---|---|---|
+| Phase 1 recheck Otragh unit/jobs + health | **PASS** | Unit restarts NRestarts 135; all active jobs hosted; OpenCode/tunnel/MCP health UP. |
+| Phase 1 stop/disable/mask Otragh + stop loop | **BLOCKED** | Ubuntu `sudo -n` rc=1 (interactive auth required); loop active. |
+| Phase 1 keep Hossein inactive | **PASS (preserved)** | Hossein unit inactive/dead, MainPID 0, NRestarts 0. |
+| Phase 1 system logrotate installed/validated | **BLOCKED** | logrotate absent; root installer not executed. |
+| Phase 2 Stage B clone backup/keys/LaunchDaemons/loginwindow/cutover/rollback | **BLOCKED** | Mac `sudo -n -l` requires password; guest self-host; no maintenance window/console. |
+| Phase 3 after-fix CPU/RAM comparison and reversible VM CPU 8→4 tuning | **BLOCKED** | Prerequisite fixes/backup not possible; no config change. |
+| Phase 4 two physical no-login cold boots + GUI/window absence + background services | **NOT TESTED** | No physical/maintenance access. |
+| Phase 4 iPhone Wi-Fi/Cellular + network reconnect/tunnel-MCP recovery | **NOT TESTED** | No device/network maintenance access. |
+| PR #52 docs + exact-head hosted CI + governance preserved | **PASS (this change)** | Section 11/event log/register updated; hosted CI rerun; no merge/workflow/runner/secret/Production change. |
+
+**Acceptance-based progress for this attempt:** verification items PASS (Phase 1 health/recheck/job attribution, Hossein not activated, docs/CI); all effective remediation and physical acceptance gates remain **BLOCKED/NOT TESTED**. Mission remains **PARTIAL**.
