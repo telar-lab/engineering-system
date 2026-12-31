@@ -27,29 +27,21 @@ STAMP="$(meta_get "$BACKUP_DIR/install.env" STAMP)"
 UID_Q="$(/usr/bin/id -u quy)"
 log "Rolling back system LaunchDaemons using backup: $BACKUP_DIR"
 
+# Stop all new system/user jobs first, then restore files BEFORE bootstrapping
+# anything so restored daemons cannot start with the newly installed files.
 for label in $SYSTEM_LABELS; do
   /bin/launchctl bootout "system/$label" >/dev/null 2>&1 || true
-  if [[ -f "$BACKUP_DIR/system-plists/$label.plist" ]]; then
-    install -o root -g wheel -m 644 "$BACKUP_DIR/system-plists/$label.plist" "/Library/LaunchDaemons/$label.plist"
-    /bin/launchctl bootstrap system "/Library/LaunchDaemons/$label.plist" >/dev/null 2>&1 || log "WARN: could not bootstrap restored system/$label"
-    log "Restored original system plist: $label"
-  else
-    rm -f "/Library/LaunchDaemons/$label.plist"
-    log "Removed newly installed system plist (none existed before): $label"
-  fi
 done
-
 for label in $USER_AGENTS; do
   /bin/launchctl bootout "gui/$UID_Q/$label" >/dev/null 2>&1 || true
-  if [[ -f "$BACKUP_DIR/user-agents/$label.plist" ]]; then
-    install -o quy -g staff -m 644 "$BACKUP_DIR/user-agents/$label.plist" "/Users/quy/Library/LaunchAgents/$label.plist"
-    rm -f "/Users/quy/Library/LaunchAgents-disabled/$label.plist.disabled-headless-$STAMP"
-    if [[ "$label" == "com.telar.mac-agent-mcp" || "$label" == "com.telar.mac-agent-tunnel" || "$label" == "com.telar.log-maintenance" ]]; then
-      /bin/launchctl bootstrap "gui/$UID_Q" "/Users/quy/Library/LaunchAgents/$label.plist" >/dev/null 2>&1 || log "WARN: could not bootstrap restored user agent $label"
-    fi
-    log "Restored user LaunchAgent: $label"
-  fi
 done
+deadline=$(( $(date +%s) + 30 ))
+while /usr/bin/pgrep -f "$WRAPPER" >/dev/null 2>&1 && [[ $(date +%s) -lt $deadline ]]; do
+  sleep 1
+done
+if /usr/bin/pgrep -f "$WRAPPER" >/dev/null 2>&1; then
+  log "WARN: headless wrapper still present after bootout; inspect before restarting old agents"
+fi
 
 for rel in run-headless-vm.py rotate-logs.sh headless-launchdaemons/start-reverse-tunnel-headless.sh headless-launchdaemons/headless-ssh-askpass.sh headless-launchdaemons/com.telar.headless-vm.plist headless-launchdaemons/com.telar.mac-agent-mcp.plist headless-launchdaemons/com.telar.mac-agent-tunnel.plist headless-launchdaemons/com.telar.log-maintenance.plist; do
   if [[ -f "$BACKUP_DIR/agent-files/$rel" ]]; then
@@ -61,6 +53,28 @@ for rel in run-headless-vm.py rotate-logs.sh headless-launchdaemons/start-revers
     else
       install -o quy -g staff -m 755 "$BACKUP_DIR/agent-files/$rel" "$dest"
     fi
+  fi
+done
+
+for label in $SYSTEM_LABELS; do
+  if [[ -f "$BACKUP_DIR/system-plists/$label.plist" ]]; then
+    install -o root -g wheel -m 644 "$BACKUP_DIR/system-plists/$label.plist" "/Library/LaunchDaemons/$label.plist"
+    /bin/launchctl bootstrap system "/Library/LaunchDaemons/$label.plist" >/dev/null 2>&1 || log "WARN: could not bootstrap restored system/$label"
+    log "Restored original system plist: $label"
+  else
+    rm -f "/Library/LaunchDaemons/$label.plist"
+    log "Removed newly installed system plist (none existed before): $label"
+  fi
+done
+
+for label in $USER_AGENTS; do
+  if [[ -f "$BACKUP_DIR/user-agents/$label.plist" ]]; then
+    install -o quy -g staff -m 644 "$BACKUP_DIR/user-agents/$label.plist" "/Users/quy/Library/LaunchAgents/$label.plist"
+    rm -f "/Users/quy/Library/LaunchAgents-disabled/$label.plist.disabled-headless-$STAMP"
+    if [[ "$label" == "com.telar.mac-agent-mcp" || "$label" == "com.telar.mac-agent-tunnel" || "$label" == "com.telar.log-maintenance" ]]; then
+      /bin/launchctl bootstrap "gui/$UID_Q" "/Users/quy/Library/LaunchAgents/$label.plist" >/dev/null 2>&1 || log "WARN: could not bootstrap restored user agent $label"
+    fi
+    log "Restored user LaunchAgent: $label"
   fi
 done
 

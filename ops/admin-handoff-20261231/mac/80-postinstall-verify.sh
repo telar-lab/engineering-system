@@ -41,10 +41,19 @@ while [[ $(date +%s) -lt $deadline ]]; do
   sleep 2
 done
 
+tunnel_ready=0
+tunnel_deadline=$(( $(date +%s) + 90 ))
+while [[ $(date +%s) -lt $tunnel_deadline ]]; do
+  if /usr/bin/pgrep -f "/usr/bin/ssh -N -T.*-p 2222" >/dev/null 2>&1; then
+    tunnel_ready=1
+    break
+  fi
+  sleep 2
+done
 if /usr/bin/pgrep -f "$AGENT/tools/qemu-headless-launcher" >/dev/null 2>&1; then ok "headless QEMU launcher process present"; else bad "headless QEMU launcher process absent"; fi
 if /usr/bin/pgrep -f "$WRAPPER" >/dev/null 2>&1; then ok "headless VM wrapper present"; else bad "headless VM wrapper absent"; fi
 if /usr/bin/pgrep -f "/usr/local/bin/node server.js" >/dev/null 2>&1; then ok "MCP node server present"; else bad "MCP node server absent"; fi
-if /usr/bin/pgrep -f "/usr/bin/ssh -N -T.*-p 2222" >/dev/null 2>&1; then ok "reverse tunnel SSH process present"; else bad "reverse tunnel SSH process absent"; fi
+if [[ "$tunnel_ready" -eq 1 ]]; then ok "reverse tunnel SSH process present"; else bad "reverse tunnel SSH process absent after wait"; fi
 
 if /usr/bin/nc -z -w 2 127.0.0.1 2222 >/dev/null 2>&1; then ok "headless guest SSH reachable on 127.0.0.1:2222"; else bad "127.0.0.1:2222 not reachable after wait"; fi
 if /usr/bin/nc -z -w 2 127.0.0.1 18765 >/dev/null 2>&1; then ok "Mac MCP reachable on 127.0.0.1:18765"; else bad "127.0.0.1:18765 not reachable after wait"; fi

@@ -83,19 +83,48 @@ read_inner_pid() {
 }
 stop_test_vm() {
   read_inner_pid
-  local target="${INNER_PID:-$WRAPPER_PID}"
-  if [[ -n "$target" ]] && kill -0 "$target" 2>/dev/null; then
-    log "stopping restore test wrapper python pid=$target (sudo parent=${WRAPPER_PID:-none})"
-    kill -TERM "$target" 2>/dev/null || true
+  local targets=()
+  if [[ -n "$INNER_PID" ]]; then
+    targets+=("$INNER_PID")
+  fi
+  # Fallback for early-failure paths where the wrapper PID file was not yet
+  # written: match only this run's unique state directory on the command line,
+  # so the sudo parent and python wrapper are both stopped.
+  if [[ -n "$TEST_STATE" ]]; then
+    local p
+    while IFS= read -r p; do
+      [[ "$p" =~ ^[0-9]+$ ]] || continue
+      [[ "$p" == "$$" ]] && continue
+      local seen=0 t
+      for t in ${targets[@]+"${targets[@]}"}; do
+        [[ "$t" == "$p" ]] && { seen=1; break; }
+      done
+      if [[ "$seen" -eq 0 ]]; then targets+=("$p"); fi
+    done < <(/usr/bin/pgrep -f -- "--state-dir ${TEST_STATE}( |$)" 2>/dev/null || true)
+  fi
+  if [[ "${#targets[@]}" -gt 0 ]]; then
+    local target
+    for target in "${targets[@]}"; do
+      if kill -0 "$target" 2>/dev/null; then
+        log "stopping restore test wrapper pid=$target (sudo parent=${WRAPPER_PID:-none})"
+        kill -TERM "$target" 2>/dev/null || true
+      fi
+    done
     local i
     for i in $(seq 1 150); do
-      kill -0 "$target" 2>/dev/null || break
+      local alive=0 t
+      for t in "${targets[@]}"; do
+        if kill -0 "$t" 2>/dev/null; then alive=1; break; fi
+      done
+      if [[ "$alive" -eq 0 ]]; then break; fi
       sleep 1
     done
-    if kill -0 "$target" 2>/dev/null; then
-      log "test wrapper still alive; sending KILL to test wrapper only"
-      kill -KILL "$target" 2>/dev/null || true
-    fi
+    for target in "${targets[@]}"; do
+      if kill -0 "$target" 2>/dev/null; then
+        log "test wrapper still alive; sending KILL to test wrapper pid=$target"
+        kill -KILL "$target" 2>/dev/null || true
+      fi
+    done
   fi
   if [[ -n "$WRAPPER_PID" ]]; then
     local j

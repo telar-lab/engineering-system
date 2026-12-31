@@ -39,6 +39,9 @@ if ! /usr/bin/security find-generic-password -a "$KEYCHAIN_ACCOUNT" -s "$KEYCHAI
   die "System Keychain item missing: $KEYCHAIN_SERVICE"
 fi
 if ! /usr/bin/ssh-keygen -lf "$KNOWN_HOSTS" >/dev/null 2>&1 || [[ ! -s "$KNOWN_HOSTS" ]]; then die "Pinned known_hosts invalid: $KNOWN_HOSTS"; fi
+EXPECTED_FP="SHA256:1+X3dDkP4pouJSp7vCGGAfkRKZGuf208c4gFIdGn9oE"
+ACTUAL_PINNED_FP="$(pinned_fingerprint)"
+[[ "$ACTUAL_PINNED_FP" == "$EXPECTED_FP" ]] || die "Pinned known_hosts fingerprint mismatch: got ${ACTUAL_PINNED_FP:-none}, expected $EXPECTED_FP"
 if ! /usr/bin/codesign --verify --strict "$LAUNCHER" >/dev/null 2>&1; then die "Launcher code signature invalid: $LAUNCHER"; fi
 for plist in "$ASSETS_DIR"/*.plist; do /usr/bin/plutil -lint "$plist" >/dev/null || die "Invalid plist: $plist"; done
 for script in "$ASSETS_DIR"/*.sh "$ASSETS_DIR/rotate-logs.sh"; do [[ -f "$script" ]] && { /bin/bash -n "$script" || die "Shell syntax error: $script"; }; done
@@ -134,6 +137,10 @@ for label in $SYSTEM_LABELS; do
   /bin/launchctl print "system/$label" >/dev/null || die "launchd label not loaded after install: $label. Roll back with: sudo $SCRIPT_DIR/90-rollback-launchdaemons.sh --backup $INSTALL_BACKUP"
 done
 chown -R root:wheel "$INSTALL_BACKUP"
+log "Installed system LaunchDaemons; running post-install end-to-end verification before declaring cutover complete."
+if ! /bin/bash "$SCRIPT_DIR/80-postinstall-verify.sh"; then
+  die "Post-install verification failed; automatic rollback to $INSTALL_BACKUP will now run."
+fi
 INSTALL_COMPLETE=1
-log "Installed system LaunchDaemons. RunAtLoad should now start the headless VM; next run 80-postinstall-verify.sh."
+log "Cutover installed and post-install verification PASSED; run 60-clear-loginwindow.sh immediately before the physical no-login cold-boot tests."
 log "Rollback backup: $INSTALL_BACKUP"

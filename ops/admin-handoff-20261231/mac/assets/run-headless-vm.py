@@ -165,7 +165,9 @@ def main():
     p.add_argument("--hostfwd", default="tcp:127.0.0.1:2222-:22")
     p.add_argument("--state-dir", default=STATE_DIR)
     p.add_argument("--log-dir", default=LOG_DIR)
-    p.add_argument("--cpus", type=int, default=8)
+    # Default 4 vCPUs matches the host's 4 physical cores (8 threads) and
+    # avoids over-provisioning all 8 logical CPUs; override in the plist if needed.
+    p.add_argument("--cpus", type=int, default=4)
     p.add_argument("--memory-mb", type=int, default=4096)
     p.add_argument("--allow-utm", action="store_true")
     p.add_argument("--allow-existing-disk-user", action="store_true")

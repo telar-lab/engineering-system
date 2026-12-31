@@ -138,7 +138,7 @@ sudo ./50-restore-test.sh --backup "$BDR_CANON" --mode canonical --port 2223
 > نکته: بکاپ روی همان Data volume ذخیره می‌شود و APFS/کپی مستقل است؛ برای Disaster Recovery آفلاین/خارج از سیستم، نسخهٔ خارجی جداگانه لازم است.
 
 ### مرحلهٔ ۶ — نصب LaunchDaemonهای سیستمی (Cutover)
-پیش‌شرط: `$BDR_CANON` سه نشانگر بالا را داشته باشد و VM کانونیکال هنوز متوقف باشد. اسکریپت `70` در preflight هش دیسک کانونیکال را با هش بکاپ تأییدشده مقایسه می‌کند و اگر VM تغییر کرده باشد متوقف می‌شود.
+پیش‌شرط: `$BDR_CANON` سه نشانگر بالا را داشته باشد، VM کانونیکال هنوز متوقف باشد و مرحلهٔ Ubuntu `30` (نصب کلید عمومی محدود) قبلاً انجام شده باشد؛ در غیر این صورت `70` پس از نصب، verify را ناموفق می‌بیند و به‌صورت خودکار rollback می‌کند. اسکریپت `70` در preflight هش دیسک کانونیکال و fingerprint پین‌شدهٔ `known_hosts` را بررسی می‌کند و اگر VM تغییر کرده باشد متوقف می‌شود.
 ```bash
 sudo ./70-install-launchdaemons.sh
 ```
@@ -148,9 +148,11 @@ sudo ./70-install-launchdaemons.sh
 - ۴ LaunchDaemon سیستمی `root:wheel 644` در `/Library/LaunchDaemons` نصب و bootstrap می‌شود:
   `com.telar.headless-vm`, `com.telar.mac-agent-mcp`, `com.telar.mac-agent-tunnel`, `com.telar.log-maintenance`.
 - در صورت خطا در هر مرحله بعد از بکاپ، rollback خودکار با `90-rollback-launchdaemons.sh` تلاش می‌شود.
-- بعد از نصب، `RunAtLoad` باعث بالا آمدن VM به‌صورت headless می‌شود.
+- بعد از نصب، `RunAtLoad` باعث بالا آمدن VM به‌صورت headless می‌شود؛ `70` به‌صورت خودکار `80-postinstall-verify.sh` را اجرا می‌کند و فقط در صورت PASS، نصب را کامل اعلام می‌کند؛ هر شکست verify باعث rollback خودکار می‌شود.
+- wrapper به‌صورت پیش‌فرض `4 vCPU` (متناسب با ۴ هستهٔ فیزیکی Mac) و `4096 MiB` RAM اجرا می‌کند؛ برای تغییر بعدی می‌توان در plist آرگومان `--cpus`/`--memory-mb` افزود.
 
-### مرحلهٔ ۷ — بررسی پس از نصب
+### مرحلهٔ ۷ — بررسی مستقل پس از نصب (اختیاری/تکرارپذیر)
+`70` این بررسی را خودکار انجام می‌دهد؛ برای مشاهدهٔ مستقل یا پس از هر تغییر:
 ```bash
 sudo ./80-postinstall-verify.sh
 ```
@@ -166,7 +168,7 @@ sudo ./80-postinstall-verify.sh
 ```bash
 ./60-clear-loginwindow.sh
 ```
-سپس **هیچ اپ GUI اجرا نکنید** و Mac را خاموش و دوباره روشن کنید؛ در صفحهٔ Login مکث کنید و لاگین نکنید. سپس از Ubuntu یا مسیر مستقل بررسی کنید:
+سپس **هیچ اپ GUI اجرا نکنید** و Mac را خاموش و دوباره روشن کنید؛ در صفحهٔ Login مکث کنید و لاگین نکنید. سپس از Ubuntu یا مسیر مستقل (مثلاً iPhone/OpenTunnel یا پس از ورود برای جمع‌آوری لاگ‌ها) بررسی کنید:
 - listenerهای 2222/18765 روی Mac و 18766 روی Ubuntu؛
 - پاسخ MCP/OpenCode؛
 - نبودن پنجره/آیکون Dock/UTM GUI/Terminal/Node/QEMU window؛
@@ -290,6 +292,16 @@ shasum -a 256 -c MANIFEST.sha256
 
 ---
 
+## ۷.۵. تصمیم معماری شبکه (User Networking در برابر vmnet-shared)
+
+برای اجرای headless، **QEMU user networking با `-netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22` انتخاب شده است** (نه `vmnet-shared`):
+
+- `vmnet-shared` به entitlement امنیتی `com.apple.vm.networking`/UTM QEMUHelper و bridge میزبان وابسته است؛ `qemu-headless-launcher` سفارشی فقط entitlementهای `hypervisor` و `allow-jit` را دارد و بدون تغییر signing/entitlement نمی‌تواند `vmnet-shared` را اجرا کند.
+- user networking بدون root/daemon اضافی، فقط SSH مهمان را روی `127.0.0.1:2222` در دسترس می‌گذارد؛ تونل معکوس Mac→Ubuntu از همان مسیر استفاده می‌کند و مهمان با DHCP آدرس `10.0.2.15` می‌گیرد.
+- دسترسی iPhone به OpenCode به IP مهمان وابسته نیست: OpenCode remote/OpenTunnel روی سرور Ubuntu فعال است (`remoteAccepted=true`، route ذخیره‌شده در `~/.config/opencode/service.json` و اتصال‌های خروجی فعال به Cloudflare)؛ خروجی NAT در user networking این مسیر را برای Wi-Fi و Cellular حفظ می‌کند. باید پس از cutover و Cold Boot با iPhone واقعی تأیید شود.
+- در معماری فعلی `vmnet-shared` نیز مهمان فقط روی bridge داخلی Mac (`192.168.64.0/24`) بود و از LAN (`10.193.20.0/24`) مستقیماً در دسترس نبود؛ بنابراین LAN دستگاه‌های دیگر تغییری نمی‌کند. تنها آدرس SSH از Mac از `192.168.64.2` به `127.0.0.1:2222` منتقل می‌شود (با همان known_hosts پین‌شده).
+- محدودیت آگاهانه: در user networking دسترسی مستقیم LAN به پورت‌های مهمان وجود ندارد؛ اگر روزی لازم شد، باید با entitlement/امضا یا port-forward کنترل‌شده روی Mac طراحی و تست شود.
+
 ## ۸. چیزهایی که این بسته اثبات نمی‌کند
 
 - این بسته فقط scripts/plists/docs است؛ اجرای privileged انجام نشده و هیچ پذیرشی (PASS) بدون شواهد واقعی مجاز نیست.
@@ -297,3 +309,16 @@ shasum -a 256 -c MANIFEST.sha256
 - Benchmark نهایی CPU/RAM بعد از توقف loop اتراغ و بکاپ/restore باید در پنجرهٔ Maintenance اندازه‌گیری شود.
 - بکاپ روی همان دیسک Mac جایگزین بکاپ خارج از سیستم/آفلاین نیست.
 - جزئیات کامل ریسک‌ها در `RISKS.fa.md`.
+
+## ۹. ترتیب کمینه و پاسخ «یک نشست Mac + یک نشست Ubuntu»
+
+ترتیب کمینه با کمترین جابه‌جایی Administrator (همه از یک حضور فیزیکی روی Mac، با یک Terminal ادمین Mac و یک نشست root در Ubuntu):
+
+1. **Mac:** `00-preflight.sh` → `sudo ./10-create-tunnel-key.sh` (ساخت کلید و آیتم System Keychain؛ فایل `.pub` را به Ubuntu منتقل کنید).
+2. **Ubuntu (یک نشست):** `sudo ./run-all-ubuntu.sh --pubkey /path/to/tunnel_ed25519.pub` (پیش‌نیاز: توکن `gh` معتبر؛ اکنون تا حدود `2026-12-31T19:36Z`). این کار loop واحد legacy را متوقف و state را آرشیو، `logrotate` را نصب و کلید تونل را نصب می‌کند. این تغییرات باید **قبل از توقف VM کانونیکال** انجام شوند تا در بکاپ کانونیکال ثبت شوند.
+3. **Mac:** drill مسیر بکاپ/بازیابی روی bundle قدیمی (`30` → `40` → `50 --mode drill`) در حالی که VM کانونیکال هنوز روشن است؛ سپس `20-stop-canonical-vm.sh` (نیازمند drill marker؛ نشست داخل VM قطع می‌شود)، سپس `30` بکاپ کانونیکال → `40` → `50 --mode canonical` → `70` (که `80` را خودکار اجرا و در صورت شکست rollback می‌کند) → `60-clear-loginwindow.sh`.
+4. **فیزیکی:** دو بار Restart/Cold Boot بدون Login و بررسی نبودن پنجره/Dock/UTM/Terminal/Node، سپس تست واقعی iPhone در Wi-Fi و Cellular و قطع/وصل شبکه. این موارد نیاز به تأیید فیزیکی دارند و صرفاً با اسکریپت اثبات نمی‌شوند.
+
+- **آیا یک نشست کوتاه Mac کافی است؟** برای همهٔ کارهای privileged Mac (کلید/Keychain، drill، توقف VM، بکاپ/verify/restore، cutover و rollback احتمالی) یک نشست Terminal ادمین Mac کافی است؛ فقط ممکن است sudo در فاصلهٔ مراحل طولانی دوباره رمز بخواهد. تست‌های Cold Boot و iPhone نیازمند حضور فیزیکی جداگانه‌اند ولی مجوز ریشهٔ جدید نمی‌خواهند.
+- **آیا یک نشست Ubuntu کافی است؟** بله، اگر `run-all-ubuntu.sh` یک‌بار با کلید عمومی آماده و توکن معتبر `gh` اجرا شود؛ در صورت شکست میانی، اسکریپت متوقف و rollbackها (`80`/`81`) جداگانه در همان نشست اجرا می‌شوند.
+- اگر `70` به دلیل نبودن کلید Ubuntu یا خطای verify rollback کند، VM کانونیکال متوقف می‌ماند؛ علت را رفع و `70` را دوباره اجرا کنید (نشانگرهای بکاپ/verify/restore حفظ می‌شوند).

@@ -69,6 +69,12 @@ STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 BACKUP="/var/backups/telar/authorized-keys-${STAMP}"
 install -d -m 0700 /var/backups/telar "$BACKUP"
 cp -p "$AUTH" "$BACKUP/authorized_keys.pre"
+rollback_auth() {
+  cp -p "$BACKUP/authorized_keys.pre" "$AUTH"
+  chown ciadmin:ciadmin "$AUTH"
+  chmod 600 "$AUTH"
+  echo "ERROR: $1; previous authorized_keys restored from $BACKUP/authorized_keys.pre" >&2
+}
 TMPNEW="$(mktemp "$SSH_DIR/.authorized_keys.XXXXXX")"
 /usr/bin/python3 - "$AUTH" "$TMPNEW" "$LINE" <<'PY'
 import sys
@@ -86,14 +92,17 @@ chmod 600 "$TMPNEW"
 mv "$TMPNEW" "$AUTH"
 TMPNEW=""
 
-"$SSHD" -t || { echo "ERROR: sshd configuration test failed after adding key" >&2; exit 1; }
+if ! "$SSHD" -t; then
+  rollback_auth "sshd configuration test failed after adding key"
+  exit 1
+fi
 ALLOW="$("$SSHD" -T 2>/dev/null | awk '/^allowtcpforwarding / {print $2; exit}')"
 if [[ "${ALLOW:-}" == "no" ]]; then
-  echo "ERROR: effective sshd AllowTcpForwarding is no; reverse tunnel would be refused. Fix sshd config manually." >&2
+  rollback_auth "effective sshd AllowTcpForwarding is no; reverse tunnel would be refused"
   exit 1
 fi
 if [[ ! -s "$AUTH" ]] || ! grep -Fq "$LINE" "$AUTH"; then
-  echo "ERROR: restricted authorized_keys line verification failed" >&2
+  rollback_auth "restricted authorized_keys line verification failed"
   exit 1
 fi
 echo "OK   installed restricted tunnel key (fingerprint $FP)"
