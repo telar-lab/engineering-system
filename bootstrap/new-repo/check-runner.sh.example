@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -u
+NAME="${1:-}"
+[[ -n "$NAME" ]] || { echo "usage: $0 telar-mac-<repo>|telar-msi-<repo>"; exit 2; }
+ROOT="${RUNNER_ROOT:-/home/ciadmin/actions-runners}"
+BASE="$ROOT/$NAME"
+[[ -f "$BASE/.runner" ]] || { echo "HEALTH=NOT_CONFIGURED"; exit 1; }
+UNIT=$(ls /home/ciadmin/.config/systemd/user/actions.runner.*."$NAME".service 2>/dev/null | head -1 || true)
+UNIT=${UNIT:+$(basename "$UNIT" .service)}
+STATE=$([[ -n "${UNIT:-}" ]] && systemctl --user is-active "$UNIT" 2>/dev/null || echo unknown)
+ENABLED=$([[ -n "${UNIT:-}" ]] && systemctl --user is-enabled "$UNIT" 2>/dev/null || echo unknown)
+LISTENERS=$(pgrep -fc "$BASE/bin/Runner.Listener" 2>/dev/null || true); LISTENERS=${LISTENERS:-0}
+CRED=$(stat -c '%a' "$BASE/.credentials" 2>/dev/null || echo missing)
+echo "runner=$NAME state=$STATE enabled=$ENABLED listeners=$LISTENERS credentials_mode=$CRED"
+[[ "$STATE" == active && "$LISTENERS" -ge 1 && "$CRED" == 600 ]] && echo HEALTH=UP || echo HEALTH=EXPECTED_DISABLED_OR_DOWN

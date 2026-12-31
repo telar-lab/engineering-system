@@ -1,0 +1,13 @@
+# Current Handoff — <Repository>
+
+- Date (UTC):
+- Owner / reviewer:
+- Repo head / PR:
+- CI policy: GitHub-hosted Actions only (GHU-11); dedicated runners registered disabled?
+- Mac runner: `telar-mac-<repo>` (ID, state offline, unit disabled/inactive)
+- MSI runner: `telar-msi-<repo>` / `msi-wsl-<repo>` (ID, state offline; live MSI verification BLOCKED/unverified)
+- Services/ports (no secrets):
+- Health evidence (commands, timestamps):
+- Recovery/rollback:
+- Known gaps / approvals needed:
+- Next safe action:

@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Template only. Dry-run by default; pass --apply only after owner approval.
+# Requires gh auth allowed to read repo and create runner registration tokens.
+set -euo pipefail
+REPO=""; ROLE=""; RUNNER_TAR=""; APPLY=0; ROOT="${RUNNER_ROOT:-/home/ciadmin/actions-runners}"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --repo) REPO="$2"; shift 2;;
+    --role) ROLE="$2"; shift 2;;
+    --runner-tar) RUNNER_TAR="$2"; shift 2;;
+    --root) ROOT="$2"; shift 2;;
+    --apply) APPLY=1; shift;;
+    *) echo "unknown argument: $1" >&2; exit 2;;
+  esac
+done
+[[ "$REPO" =~ ^telar-lab/[a-z0-9-]+$ ]] || { echo "--repo must be telar-lab/<existing-repo>" >&2; exit 2; }
+[[ "$ROLE" == "telar-mac" || "$ROLE" == "telar-msi" ]] || { echo "--role must be telar-mac or telar-msi" >&2; exit 2; }
+# Non-destructive existence check: never register a runner for a nonexistent repository.
+gh repo view "$REPO" --json nameWithOwner --jq .nameWithOwner >/dev/null
+REPO_NAME="${REPO#telar-lab/}"
+NAME="${ROLE}-${REPO_NAME}"
+LABELS="${ROLE},linux,x64,${REPO_NAME}"
+echo "dry-run: repo=$REPO name=$NAME labels=self-hosted,${LABELS} root=$ROOT apply=$APPLY"
+[[ "$APPLY" == 1 ]] || exit 0
+[[ -n "$RUNNER_TAR" && -f "$RUNNER_TAR" ]] || { echo "--runner-tar is required with --apply" >&2; exit 2; }
+mkdir -p "$ROOT/$NAME"
+tar -xzf "$RUNNER_TAR" -C "$ROOT/$NAME"
+TOKEN_FILE=$(mktemp); chmod 600 "$TOKEN_FILE"
+trap 'rm -f "$TOKEN_FILE"' EXIT
+gh api --method POST "repos/$REPO/actions/runners/registration-token" --jq .token > "$TOKEN_FILE"
+( cd "$ROOT/$NAME" && ./config.sh --unattended --url "https://github.com/$REPO" --token "$(cat "$TOKEN_FILE")" --name "$NAME" --labels "$LABELS" --work _work )
+rm -f "$TOKEN_FILE"
+chmod 700 "$ROOT/$NAME"
+chmod 600 "$ROOT/$NAME"/.runner "$ROOT/$NAME"/.credentials "$ROOT/$NAME"/.credentials_rsaparams
+# Install the systemd unit disabled/inactive under GHU-11. Do not start without versioned owner approval.
+echo "Configured $NAME. Service must remain disabled/inactive under GHU-11 until owner-approved activation."

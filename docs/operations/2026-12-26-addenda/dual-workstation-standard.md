@@ -1,0 +1,5 @@
+# Dated Addendum — Dual-Workstation Standard (2026-12-26)
+
+**Source document:** `docs/31-dual-workstation-engineering-standard.md` (branch `feat/dual-workstation-engineering-standard-2026-12-23`), plus older `docs/31-multi-device-development-and-runner-standard.md` and `docs/31-self-hosted-runner-security-baseline.md` on sibling branches.
+
+**Addendum:** Both dedicated hosts now have four repository-scoped disabled runner registrations matching the four active repositories. Mac-role runners run on the Mac-hosted Ubuntu VM with labels `self-hosted,Linux,X64,telar-mac,<repo>`, directories mode 700, credential files mode 600, systemd user units disabled/inactive and listener count 0. MSI-role runners are offline as `msi-wsl-<repo>`; `telar-msi` label was added to all four registrations via API, but live MSI host readiness is **BLOCKED / NOT VERIFIED**. The standard's runner-activation section is subordinate to current GHU-11: no project workflow may target dedicated runners until a new versioned owner-approved policy exists. New-repository repeatability is standardized in [docs/40](../../40-new-repository-bootstrap-standard.md).

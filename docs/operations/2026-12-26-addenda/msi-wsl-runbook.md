@@ -1,0 +1,5 @@
+# Dated Addendum — MSI/WSL2 Runbook (2026-12-26)
+
+**Source documents:** `docs/msi-wsl-ci-runner-operations-2026-12-21.md`, `docs/workstation-readiness-and-private-ci-2026-12-19.md` (branch `docs/msi-workstation-readiness-2026-12-19`), `docs/TELAR-INFRASTRUCTURE-FINAL-ACCEPTANCE-REPORT-2026-12-21.md`.
+
+**Addendum:** Live MSI host access was unavailable on 2026-12-26; no Windows/native/WSL state was changed or freshly verified. **Status: BLOCKED / NOT VERIFIED** for Windows Startup, Task Scheduler, WSL2 distro, systemd, Docker, resource, health/recovery. GitHub-side facts verified: four offline `msi-wsl-<repo>` registrations exist (engineering-system ID 21, otragh ID 22, hossein-mahdavi-services ID 21, sania-elevator-platform ID 2); `telar-msi` label was added to all four via API. Prepared unexecuted templates and diagnostic script are staged at `/home/ciadmin/runner-standard/msi-wsl/` (README, `diagnose-msi.ps1`, `install-wsl-runner-unit.sh.example`). Activation requires owner approval and live host evidence; runners must remain disabled/offline under GHU-11.

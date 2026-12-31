@@ -1,0 +1,18 @@
+# Telar infrastructure log rotation (systemd logrotate compatible).
+# Installed as /etc/logrotate.d/telar-infra by 20-install-logrotate.sh.
+/home/ciadmin/.local/state/telar-infra/health.log
+/home/ciadmin/.local/state/telar-infra/alerts.log
+/home/ciadmin/.local/state/opencode/supervisor.log
+/home/ciadmin/.local/share/opencode/log/opencode.log
+{
+    su ciadmin ciadmin
+    daily
+    rotate 14
+    maxsize 20M
+    dateext
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}

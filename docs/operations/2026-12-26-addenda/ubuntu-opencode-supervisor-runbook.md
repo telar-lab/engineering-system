@@ -1,0 +1,5 @@
+# Dated Addendum — Ubuntu/OpenCode/Supervisor Runbook (2026-12-26)
+
+**Source context:** prior Ubuntu/OpenCode operations evidence in engineering-system operational branches; live state rechecked on `telar-private-ci` 2026-12-26 13:40–13:44 UTC.
+
+**Addendum:** `opencode.service` active since 13:05:46 UTC running `/home/ciadmin/.local/bin/opencode-supervisor.sh` (PID 1624, inode 572039 matching disk `fd/255`, SHA-256 `fc54f285887a37500a4a6778ca3e6d2c86c65d8644e01c8f35da607820ed1dc6`). Exactly one OpenCode server (PID 2275) listens on `127.0.0.1:49374`; `/api/info` returns expected HTTP 401 without credentials. Supervisor log proves startup recovery/backoff at 13:05:47–13:07:06 UTC; no duplicate listener and no crash loop observed. `telar-health.timer` active with 2-minute status logs. Single owner/startup path: user systemd service managed by linger; no restart was required or performed this mission. Destructive restart/failover tests remain NOT TESTED pending approval; do not run duplicates.

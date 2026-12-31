@@ -1,0 +1,5 @@
+# Dated Addendum — Recovery and Disaster Recovery (2026-12-26)
+
+**Source context:** prior recovery evidence and `/home/ciadmin/infrastructure-recovery-checkpoint-2026-12-24.md` (local record, not in repo).
+
+**Addendum:** Verified recovery behaviors: Ubuntu supervisor recovered OpenCode at boot (13:05:47 failed -> 13:06:09 launch -> 13:06:34 healthy -> 13:07:06 recovered after transient failure) without crash loop; Mac `start-main-vm.py` uses exclusive lock, refuses other running VMs, checks canonical UUID and retries safely; tunnel uses single-attempt SSH with `ExitOnForwardFailure` and health monitor independently probes local tunnel MCP. Backups created: `/Users/quy/opencode-backups/mac-2026-12-26/` (start script prior/current backup, all com.telar LaunchAgents, UTM saved state). No bundles/disks/backups deleted; experimental VM untouched. UTM cold boot after reboot, FileVault unlock path, Mac LaunchDaemon takeover, live tunnel restart and MSI host recovery remain **NOT TESTED / BLOCKED** awaiting approval and safe window.
