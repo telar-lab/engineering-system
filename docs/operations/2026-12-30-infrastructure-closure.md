@@ -291,3 +291,55 @@ Mission status remains **PARTIAL**; no completion or physical acceptance is clai
 | PR #52 docs + exact-head hosted CI + governance preserved | **PASS (this change)** | Section 11/event log/register updated; hosted CI rerun; no merge/workflow/runner/secret/Production change. |
 
 **Acceptance-based progress for this attempt:** verification items PASS (Phase 1 health/recheck/job attribution, Hossein not activated, docs/CI); all effective remediation and physical acceptance gates remain **BLOCKED/NOT TESTED**. Mission remains **PARTIAL**.
+
+## 12. Comprehensive mission audit and recovery tests — 2026-12-31 12:41–12:46 UTC
+
+**Status: PARTIAL / BLOCKED; verification and two user-level recovery tests executed, no privileged or production change.** Evidence: `/home/ciadmin/.local/state/telar-infra/2026-12-30/comprehensive-mission-20261231.md`; Mac staging backups `/Users/quy/telar-mac-agent/backups/stage-a-20261231-pre/`.
+
+### 12.1 Live state and permissions
+
+- Mac `qolzams-MacBook-Pro.local`: macOS 11.7.11 build 20G1443, Darwin 20.6.0 x86_64, Intel Core i7-4770HQ, 8 logical / 4 physical CPUs, 16 GiB RAM; command identity `uid=502(quy)` in `staff`/`admin`. `sudo -n -l` and `sudo -n /usr/bin/id` rc=1, `sudo: a password is required`. Admin group membership is not root; no passwordless admin path exists.
+- Ubuntu `telar-private-ci` (QEMU guest): Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic, 8 vCPU, 3392 MiB RAM, `ciadmin` uid 1000; `sudo -n /usr/bin/id` and `sudo -n systemctl` rc=1, `sudo: interactive authentication is required`.
+- Mac canonical VM `6C3BA266-006F-4B42-83DC-1971C73E2E60` (`Telar-Private_CI`) = bundle `telar-private-ci-backup-2026-12-20.utm`, disk `910302A1-5156-4009-8F3A-A4E8F5FE8038.qcow2`, MAC `FA:7E:15:72:45:93`; started via UTM PID 890 / QEMUHelper 891 / QEMULauncher 894, args `-smp cpus=8,sockets=1,cores=4,threads=2 -m 4096 -netdev vmnet-shared`. Stopped bundles: `217E95E3...` (`Telar-Private_CI.utm`), `CEF40C8D...` (TSC-Test), `1D196E81...` (backup 2026-12-17). Data free 64 GiB; memory_pressure free 89%; swap 0; CPU limit 100/no thermal warning; QEMULauncher sampled ~201.9% CPU / RSS ~2,026,412 KB.
+- Ubuntu guest: load ~0.83, vmstat 87–93% idle, memory used ~1392 MB / available ~1999 MB, swap 0, root 47% used / 19 GiB free; `Linger=yes`; `opencode.service` active/enabled NRestarts 0; health/log-rotate timers active; health log `overall=UP legacy_runner=active`; Otragh legacy unit still active/restarting `NRestarts=213` (`Restart=always`); Hossein inactive/dead NRestarts 0; system `logrotate` absent.
+
+### 12.2 SSH, tunnel and MCP health
+
+- Current Mac key `/Users/quy/.ssh/telar_opencode.pub` fingerprint `SHA256:ZoNoixsBUdhbiwPbmRZcw4rp1BvrDdOp4OaU1JP+CZI` matches the single Ubuntu `authorized_keys` entry (`mac-to-telar-opencode`).
+- Ubuntu host ED25519 fingerprint `SHA256:1+X3dDkP4pouJSp7vCGGAfkRKZGuf208c4gFIdGn9oE` matches both Mac `~/.ssh/known_hosts` and pinned `/Users/quy/telar-mac-agent/headless-known_hosts` (`[127.0.0.1]:2222`).
+- Read-only Mac SSH batch test to `telar-private-ci` with `StrictHostKeyChecking=yes` and known_hosts succeeded (`SSH_OK host=telar-private-ci user=ciadmin`, rc=0).
+- Production restricted key `keys/tunnel_ed25519`, System Keychain item, and restricted `authorized_keys` line remain absent. Current MCP/tunnel are user LaunchAgents (`RunAtLoad`, `KeepAlive=1`), not pre-login system LaunchDaemons.
+- **Tunnel recovery test PASS (user level):** before 12:44:39Z tunnel SSH PID 482 and MCP Node PID 481; `kill -TERM 482` at 12:44:41Z -> LaunchAgent restarted script, new SSH PID 1976, exactly one reverse-tunnel process; Ubuntu `127.0.0.1:18766` listener, `/health` HTTP 200, MCP `initialize` returned `serverInfo` OK.
+- **MCP recovery test PASS (user level):** `kill -TERM 481` at 12:45:05Z -> LaunchAgent restarted Node PID 2000, single server; Mac listener `127.0.0.1:18765`; MCP `initialize` through Ubuntu tunnel returned OK; launchd MCP log shows stop and restart. These tests do not prove pre-login/cold-boot behavior, OpenCode restart, or network outage recovery.
+
+### 12.3 Network difference for future cutover
+
+- Current UTM uses `vmnet-shared`: Mac `bridge100=192.168.64.1/24`, guest `enp0s1=192.168.64.2/24`, default `192.168.64.1`; Mac SSH config targets host `192.168.64.2` port 22 with `StrictHostKeyChecking ask`.
+- Staged headless wrapper uses QEMU user networking `-netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22`; after cutover the guest interface address will change and tunnel/SSH must target `127.0.0.1:2222` with the already-pinned `[127.0.0.1]:2222` host key. Do not assume `192.168.64.2` after cutover.
+- Staging wrapper/installer/runbook previously copy-tested; no Stage B execution. Installer requires root and existing encrypted key/System Keychain item.
+
+### 12.4 GitHub / CI / PR audit
+
+- All eight dedicated runners across engineering-system, otragh, hossein-mahdavi-services, sania-elevator-platform are `offline` / `busy=false`. No queued or in-progress runs in the four repos at audit time.
+- Manually disabled workflows: engineering-system 1; otragh 4; sania-elevator-platform 1; hossein-mahdavi-services 0 (workflow state there remains owner/product decision).
+- PR #52 engineering-system: OPEN, non-Draft, CLEAN, MERGEABLE, head `31df544b4ca38cfb22385f83c8127307392e8fbe`, docs/infra staging only, unmerged.
+- PR #101 hossein-mahdavi-services: Draft OPEN, CLEAN, hosted `docs-quality.yml` only, unmerged pending owner/Vercel Production boundary.
+- PR #71 hossein-mahdavi-services: Draft OPEN, `UNSTABLE` (Vercel Deployment rate limited), unmerged and untouched.
+- No workflow, runner, PR merge, deployment, Production/Vercel, or billing change was made.
+
+### 12.5 Acceptance snapshot after comprehensive audit
+
+| Criterion | Status | Evidence/gap |
+|---|---|---|
+| Read-only state audit, health and SSH identity verification | **PASS** | Mac/Ubuntu state, fingerprints, health UP, runners offline, PR state re-verified. |
+| User-level tunnel and MCP auto-restart recovery | **PASS (user session)** | Live TERM tests; single processes restored; MCP initialize through tunnel OK. |
+| No-login system LaunchDaemons / pre-login MCP/tunnel/VM | **BLOCKED / NOT TESTED** | No admin session; staging only; physical cold boot untested. |
+| Ubuntu stop/disable/mask legacy Otragh + system logrotate | **BLOCKED** | `sudo -n` rc=1 interactive auth required; NRestarts 213; logrotate absent. |
+| Mac Stage B stopped-VM backup, keys/Keychain/authorized_keys, LaunchDaemons, loginwindow cutover/rollback | **BLOCKED** | `sudo -n` password required; canonical VM hosts current agent session; no maintenance window/out-of-VM console. |
+| CPU/RAM tuning with measured before/after | **BLOCKED** | No valid stopped-VM backup/tuning; Otragh loop remains; no config change. |
+| Two physical no-login cold boots + no GUI/Dock/UTM/Terminal/Node windows | **NOT TESTED / BLOCKED** | No physical console/maintenance access; loginwindow pref not durable proof. |
+| Real iPhone Wi-Fi/Cellular OpenCode + network reconnect recovery | **NOT TESTED / BLOCKED** | No physical iPhone/network access; HTTP/tunnel health is not device proof. |
+| MSI/WSL2 live verification and Notion update | **BLOCKED** | No MSI host access / Notion connector. |
+| Docs/CI preserved, PR #52 unmerged, no unrelated changes | **PASS (this change)** | Section 12/event log/register updated; hosted CI rerun; PR unmerged. |
+
+**Remaining human/admin actions:** (1) Ubuntu interactive administrator: stop/disable/mask legacy Otragh unit and install/configure system logrotate; (2) Mac interactive Administrator + maintenance window from Mac/out-of-VM console: create restricted encrypted tunnel key + System Keychain item + Ubuntu restricted `authorized_keys`, cleanly stop canonical VM, verify stopped-VM clone backup, install four system LaunchDaemons, remove/disable conflicting user LaunchAgents, clear loginwindow persistence immediately before physical power-off, validate rollback and duplicate refusal, then two physical no-login cold boots; (3) benchmark/tune vCPU 8→4 on a validated clone and record before/after; (4) physical iPhone Wi-Fi/Cellular and network reconnect tests; (5) MSI/WSL2 live verification and Notion update. Mission remains **PARTIAL**.
