@@ -1,7 +1,7 @@
 93108909ab2cda365d0595d2f3d3be12d2654d72fb2f56f46b3b8498d2d2ab4a  ./README.fa.md
 bcc9d6cf58c7f1a71609ad3537b47d61412a6af5774d86653ccfb29cdb77e3b0  ./RISKS.fa.md
 872f155a0eed1dd2680e58d70ef19ed754294ea76cb4212968a4c008947e2a21  ./mac/00-preflight.sh
-b5b7bb16cbece9e08825790acec034c77ccdc071d30135b4e9ddda88e07fbc47  ./mac/10-create-tunnel-key.sh
+bd0531a80ed72045051e7ce75d51f0ae0c963055a3a38dd1af266f93b2cf775c  ./mac/10-create-tunnel-key.sh
 71ebee9760a5391f9efab54dda39dc1fbb410f20de8f785717a4de6428a9b605  ./mac/20-stop-canonical-vm.sh
 c8a91443c8ed9c618e3d6ce660109f1e14f33dc3ef48980ac991039e236d3098  ./mac/30-backup-vm.sh
 53c9cdb2c97ffe8bab00c4609d208cd31932bcc66099f415d41a0b60c25ced55  ./mac/40-verify-backup.sh

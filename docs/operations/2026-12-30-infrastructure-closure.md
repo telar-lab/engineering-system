@@ -351,7 +351,7 @@ Mission status remains **PARTIAL**; no completion or physical acceptance is clai
 ### 13.1 Package contents and delivery
 
 - Package directory: `ops/admin-handoff-20261231/` in this repository; delivered copies on Mac `/Users/quy/telar-mac-agent/admin-handoff-20261231/` and Ubuntu `/home/ciadmin/admin-handoff-20261231/`.
-- `README.fa.md` (Persian runbook), `RISKS.fa.md` (risks/limitations/unproven items), `MANIFEST.sha256` (33 entries; manifest SHA-256 `ce01ebc0e691c13cad6a5269030c6011860999687e5e7dabdd4c87697de8d979`).
+- `README.fa.md` (Persian runbook), `RISKS.fa.md` (risks/limitations/unproven items), `MANIFEST.sha256` (33 entries; manifest SHA-256 `0d7f0baa2b3a95e391b259b90e43fe854bc0c11f6ed48927b8747ab18bf81fa5`).
 - Mac modular steps: `00-preflight.sh`, `10-create-tunnel-key.sh`, `20-stop-canonical-vm.sh`, `30-backup-vm.sh`, `40-verify-backup.sh`, `50-restore-test.sh`, `60-clear-loginwindow.sh`, `70-install-launchdaemons.sh`, `80-postinstall-verify.sh`, `90-rollback-launchdaemons.sh`, `91-restore-canonical-vm.sh`, plus `common.sh` and `assets/` (updated `run-headless-vm.py`, tunnel/askpass/log scripts, four plists, manifest helper).
 - Ubuntu scripts: `00-preflight.sh`, `10-stop-disable-mask-legacy-runners.sh`, `11-archive-legacy-runner-state.sh`, `20-install-logrotate.sh`, `30-install-restricted-tunnel-key.sh`, `80-rollback-legacy-runners.sh`, `81-rollback-logrotate.sh`, `90-postcheck.sh`, standalone `run-all-ubuntu.sh`, `telar-infra.logrotate`.
 

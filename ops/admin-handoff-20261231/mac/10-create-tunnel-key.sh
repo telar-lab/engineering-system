@@ -57,6 +57,10 @@ else
     log "Temporarily setting root default keychain to System.keychain (will restore: ${ORIG_DEFAULT:-unset})"
     /usr/bin/security default-keychain -d user -s /Library/Keychains/System.keychain >/dev/null
   fi
+  NOW_DEFAULT="$(/usr/bin/security default-keychain 2>/dev/null | /usr/bin/tr -d ' "' || true)"
+  if [[ "$NOW_DEFAULT" != "/Library/Keychains/System.keychain" ]]; then
+    die "Could not set System.keychain as default keychain (current: ${NOW_DEFAULT:-unknown}); refusing to prompt into an unknown keychain."
+  fi
   log "Adding System Keychain item $KEYCHAIN_SERVICE. Enter the SAME tunnel key passphrase at the security prompt."
   /usr/bin/security add-generic-password \
     -a "$KEYCHAIN_ACCOUNT" \
