@@ -343,3 +343,47 @@ Mission status remains **PARTIAL**; no completion or physical acceptance is clai
 | Docs/CI preserved, PR #52 unmerged, no unrelated changes | **PASS (this change)** | Section 12/event log/register updated; hosted CI rerun; PR unmerged. |
 
 **Remaining human/admin actions:** (1) Ubuntu interactive administrator: stop/disable/mask legacy Otragh unit and install/configure system logrotate; (2) Mac interactive Administrator + maintenance window from Mac/out-of-VM console: create restricted encrypted tunnel key + System Keychain item + Ubuntu restricted `authorized_keys`, cleanly stop canonical VM, verify stopped-VM clone backup, install four system LaunchDaemons, remove/disable conflicting user LaunchAgents, clear loginwindow persistence immediately before physical power-off, validate rollback and duplicate refusal, then two physical no-login cold boots; (3) benchmark/tune vCPU 8→4 on a validated clone and record before/after; (4) physical iPhone Wi-Fi/Cellular and network reconnect tests; (5) MSI/WSL2 live verification and Notion update. Mission remains **PARTIAL**.
+
+## 13. Administrator handoff package and staging script fixes — 2026-12-31 13:30–13:42 UTC
+
+**Status: package ready and validated read-only; privileged execution remains BLOCKED/NOT TESTED. No production, service, VM, key, LaunchDaemon, workflow, runner, or merge change.**
+
+### 13.1 Package contents and delivery
+
+- Package directory: `ops/admin-handoff-20261231/` in this repository; delivered copies on Mac `/Users/quy/telar-mac-agent/admin-handoff-20261231/` and Ubuntu `/home/ciadmin/admin-handoff-20261231/`.
+- `README.fa.md` (Persian runbook), `RISKS.fa.md` (risks/limitations/unproven items), `MANIFEST.sha256` (33 entries; manifest SHA-256 `ce01ebc0e691c13cad6a5269030c6011860999687e5e7dabdd4c87697de8d979`).
+- Mac modular steps: `00-preflight.sh`, `10-create-tunnel-key.sh`, `20-stop-canonical-vm.sh`, `30-backup-vm.sh`, `40-verify-backup.sh`, `50-restore-test.sh`, `60-clear-loginwindow.sh`, `70-install-launchdaemons.sh`, `80-postinstall-verify.sh`, `90-rollback-launchdaemons.sh`, `91-restore-canonical-vm.sh`, plus `common.sh` and `assets/` (updated `run-headless-vm.py`, tunnel/askpass/log scripts, four plists, manifest helper).
+- Ubuntu scripts: `00-preflight.sh`, `10-stop-disable-mask-legacy-runners.sh`, `11-archive-legacy-runner-state.sh`, `20-install-logrotate.sh`, `30-install-restricted-tunnel-key.sh`, `80-rollback-legacy-runners.sh`, `81-rollback-logrotate.sh`, `90-postcheck.sh`, standalone `run-all-ubuntu.sh`, `telar-infra.logrotate`.
+
+### 13.2 Defects fixed in staging/package scripts
+
+- **`run-headless-vm.py`**: added validated `--cpus` (2/4/6/8) and `--memory-mb` (2048..8192 in 512 MiB steps) options for later tuning, umask/state permission tightening, realpath canonical-disk detection, duplicate-disk lock refusal, QMP graceful stop retained. Updated Mac staging copy at `/Users/quy/telar-mac-agent/run-headless-vm.py` (backup `/Users/quy/telar-mac-agent/backups/staging-fix-20261231/`).
+- **Backup layout bug fixed before release**: backup bundle now resides at `<backup-dir>/bundle` while `meta/` markers/manifests live outside the bundle so manifest verification compares stable file sets; `30/40/50/91` updated consistently.
+- **`70-install-launchdaemons.sh`**: now requires latest canonical backup with `BACKUP_VERIFIED` + `VERIFY_PASSED` + `RESTORE_TEST_PASSED`, re-hashes the stopped canonical disk against the backup hash, backs up existing config/agent/plists, has an automatic `90-rollback-launchdaemons.sh` trap on post-backup failure, and installs 4 system LaunchDaemons dropping to `quy`.
+- **Tunnel key/Keychain**: `10-create-tunnel-key.sh` creates a passphrase-protected ed25519 key as `quy`, rejects empty passphrase, temporarily sets root default keychain to System and uses prompt-only `security add-generic-password -w` (no passphrase in argv/env/file/log), restores previous default keychain, verifies item metadata.
+- **Mac staging delegation**: `/Users/quy/telar-mac-agent/headless-launchdaemons/install-headless-launchdaemons.sh` now delegates to package `70-install-launchdaemons.sh`; staging scripts/plists copied from package assets; README and STAGE-B-RUNBOOK addenda added. Original files backed up under `/Users/quy/telar-mac-agent/backups/staging-fix-20261231/`.
+- **Ubuntu stop/disable/mask**: `10-stop-disable-mask-legacy-runners.sh` added fail-closed GitHub preflight before any unit stop (`gh` auth, runner registration, non-completed run/job labels/runner names; refuses on API/auth failure or any legacy-dependent job), retains unit/drop-in backup in `/var/backups/telar/legacy-units-<UTC>`, masks units, verifies no legacy process.
+- **Ubuntu logrotate**: `20-install-logrotate.sh` now checks apt candidate and installs `logrotate` noninteractively if missing (refuses if no candidate), backs up prior config, installs `root:root 0644`, validates with `logrotate -d`, enables/verifies `logrotate.timer` or cron fallback; `81-rollback-logrotate.sh` restores prior config.
+- **Ubuntu archive/rollback/postcheck**: root-only archive script, unit rollback without starting legacy runners, and `90-postcheck.sh` added; standalone interactive root `run-all-ubuntu.sh` runs preflight → 10 → 11 → 20 → optional 30 → 90 and stops on first error.
+- Ubuntu staging copies updated in `/home/ciadmin/runner-standard/ubuntu-legacy-runner-cleanup/` and `/home/ciadmin/runner-standard/ubuntu-logrotate/`; originals backed up in `/home/ciadmin/runner-standard/backups-20261231-pre-fix/`.
+
+### 13.3 Read-only validation and live checks
+
+- Mac preflight `00-preflight.sh` as `quy` (13:37:39Z): **PASS**. Confirmed UTM/utmctl/QEMU framework/launcher/codesign/Node/server.js, canonical bundle+disk, pinned host key fingerprint `SHA256:1+X3dDkP4pouJSp7vCGGAfkRKZGuf208c4gFIdGn9oE`, all script/plist/Python syntax, free space 67,073,192 KiB vs need 36,267,696 KiB. Expected warnings: tunnel key and System Keychain item not yet created; `utmctl status` started; UTM running; method drill not yet completed. Package manifest verify on Mac: all 33 files OK.
+- Ubuntu preflight `00-preflight.sh` as `ciadmin` (13:38Z): **PASS** after correcting `sshd -t` to warn when root-only config is unreadable by ciadmin (root scripts still enforce `sshd -t`). Confirmed Ubuntu 26.04, `gh` authenticated `telar-lab` (token expires ~19:36Z), root disk 47% used/18.4 GiB free, log paths present, logrotate absent with apt candidate `3.22.0-1build1`, no active runs in Hossein, one Otragh non-completed run `52973604035` (`Local Admin SPA Browser E2E`, push/develop) whose job runs on hosted `ubuntu-24.04` (not legacy), restricted tunnel key not installed, health `overall=UP`.
+- Ubuntu staging scripts syntax-checked (`bash -n`); package copies on Mac/Ubuntu verified against `MANIFEST.sha256`; Mac Python `ast.parse` and `plutil -lint` passed; earlier Mac bash syntax checks passed for all package scripts.
+- Live limit observation: Otragh legacy unit remains active/restarting (`NRestarts` 389→393 during 13:38–13:40Z). All eight dedicated runners remained `offline`/`busy=false`. No active jobs depend on legacy runners or `linux-ci`/`telar-private-ci` labels.
+
+### 13.4 Acceptance snapshot after package handoff
+
+| Criterion | Status | Evidence/gap |
+|---|---|---|
+| Administrator package with Persian README, scripts, preflight, backup/verify/restore-test, rollback, checks, manifest, risks | **PASS (delivered)** | `ops/admin-handoff-20261231/` + Mac/Ubuntu copies; manifest SHA-256 `ce01ebc0...`; all syntax/manifest/preflight checks PASS. |
+| Staging script review/fixes (Mac + Ubuntu) | **PASS (staging only)** | Updated assets/staging files and backups; no system/service mutation. |
+| Ubuntu stop/disable/mask + logrotate execution | **BLOCKED** | `sudo -n` interactive auth required; Otragh NRestarts 393; logrotate still absent. Scripts ready and gated. |
+| Mac key/System Keychain/authorized_keys, stopped-VM backup/restore-test, LaunchDaemon cutover/rollback | **BLOCKED** | `sudo -n` password required / no TTY admin session; canonical VM still started; drill marker not yet created. Scripts ready. |
+| CPU/RAM tuning with measured before/after; two physical no-login cold boots; iPhone Wi-Fi/Cellular + reconnect | **BLOCKED / NOT TESTED** | Requires maintenance window, validated backup/restore, physical console/device; no claim made. |
+| MSI/WSL2 live verification and Notion update | **BLOCKED** | No MSI host access / Notion connector. |
+| PR #52 docs/CI, PR #101/#71 unmerged, no unrelated workflow/runner/Production change | **PASS (this change)** | Package added to PR #52 branch; exact-head hosted CI to be rerun; no merge. |
+
+**Next required action:** Administrator runs Ubuntu package via `sudo ./run-all-ubuntu.sh --pubkey <tunnel_ed25519.pub>` from a real Ubuntu Terminal, and runs Mac package `00` → drill (`30`+`40`+`50` on a stopped bundle) → `10` → Ubuntu `30` → `20-stop-canonical-vm.sh` → `30` canonical backup → `40` → `50` canonical restore test → `70-install-launchdaemons.sh` → `80-postinstall-verify.sh` → `60` → two physical no-login cold boots from a local Mac console/Terminal. Status remains **PARTIAL/BLOCKED**; no physical acceptance is claimed.
