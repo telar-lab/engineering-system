@@ -24,6 +24,7 @@
 
 ## ۴. ریسک‌های LaunchDaemon / Cutover
 - اسکریپت `70` قبل از هر تغییر، هش دیسک کانونیکال را با بکاپ تأییدشده مقایسه می‌کند و فقط با وجود نشانگرهای `BACKUP_VERIFIED`، `VERIFY_PASSED` و `RESTORE_TEST_PASSED` اجرا می‌شود.
+- wrapper هدلس از `-netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22` استفاده می‌کند، در حالی که UTM فعلی روی `vmnet-shared` با IP مهمان `192.168.64.2` است. پس از cutover، IP مهمان به محدودهٔ DHCP شبکهٔ کاربری QEMU تغییر می‌کند و مسیرهای متکی به `192.168.64.2` (از جمله هر مسیر iPhone/LAN) باید به `127.0.0.1:2222`/تونل معکوس منتقل یا دوباره تست شوند. تصمیم نهایی `vmnet-shared` در برابر user networking و پذیرش iPhone/شبکه پس از benchmark و Cold Boot باید با شواهد واقعی ثبت شود (فعلاً NOT TESTED).
 - در صورت خطا بعد از ساخت بکاپ، rollback خودکار از طریق `90-rollback-launchdaemons.sh` تلاش می‌شود؛ با این حال rollback خودکار نیز به‌اندازهٔ rollback دستی آزموده نشده است و باید در پنجرهٔ Maintenance پایش شود.
 - `70` فایل‌های agent از جمله `run-headless-vm.py` جدید را نصب می‌کند. نسخهٔ جدید پارامترهای `--cpus` و `--memory-mb` را اعتبارسنجی می‌کند و از دسترسی هم‌زمان به دیسک canonical جلوگیری می‌کند؛ اما تغییر رفتار wrapper باید پس از نصب با `80-postinstall-verify.sh` و تست Cold Boot تأیید شود.
 - پاک‌کردن `TALAppsToRelaunchAtLogin` در حالی که GUI فعال است پایدار نیست و loginwindow ممکن است دوباره آن را پر کند. باید بلافاصله قبل از خاموش‌کردن فیزیکی (بدون اجرای اپ GUI) دوباره اجرا و پس از Cold Boot بررسی شود.
