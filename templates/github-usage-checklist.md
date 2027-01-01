@@ -25,18 +25,21 @@ Use this checklist for each repository and for any pull request that adds or cha
 - [ ] GHU-07: Every job sets `timeout-minutes`.
 - [ ] GHU-08: Workflows use minimal `permissions`; third-party actions are pinned to a full commit SHA.
 - [ ] GHU-09: No unapproved `schedule:` trigger, new workflow file or temporary workflow remains.
-- [ ] GHU-10: Local checks run first; commits are grouped; no push-per-edit rerun loops.
-- [ ] GHU-11: No unapproved self-hosted or paid runner; no runner on shared hosting such as cPanel.
+- [ ] GHU-10: Required validations are executed in GitHub Actions on the exact candidate SHA; local checks are optional convenience only; commits are grouped.
+- [ ] GHU-11: Every job uses a standard GitHub-hosted runner; self-hosted and Larger Runners are prohibited; no runner on shared hosting such as cPanel.
 - [ ] GHU-12: No test, audit, scan, quality gate or required evidence is removed or weakened.
 
-## Budget check
+## Runner and usage review (public-repository baseline)
 
-- Actions minutes used / included (source: GitHub Settings, Billing and plans, Plans and usage, Actions; include date):
+- Repository visibility verified (`public` / `private=false`; date and evidence):
+- Runner labels used (must be standard GitHub-hosted runners):
+- Any Larger Runner or self-hosted runner detected? (must be No):
 - Top workflows by run count:
 - Documentation-only runs:
 - Cancelled and rerun runs:
 - Failed-before-start runs (`runner_id` = 0):
-- Storage usage:
+- Artifact/cache/storage review (track separately from standard-runner compute):
+- If repository is private, policy reassessment issue/link:
 
 ## Approved exceptions
 
