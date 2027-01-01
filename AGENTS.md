@@ -1,11 +1,13 @@
 # Agent Instructions — Telar Otragh Lab Engineering System
 
 ## Mandatory read-first and execution protocol
-- Before every new task, topic, continuation or handoff, follow [POL-20](docs/31-agent-operating-and-api-efficiency.md) and load [agent-operating-protocol](skills/agent-operating-protocol/SKILL.md).
+- Before every new task, topic, continuation or handoff, follow [POL-20](docs/31-agent-operating-and-api-efficiency.md), [POL-21](docs/34-project-operations-management.md), [ACDP](docs/35-autonomous-continuous-development.md) and load [agent-operating-protocol](skills/agent-operating-protocol/SKILL.md).
 - Read this repository's README and relevant central standards/Skills, then the target project's AGENTS.md, docs index, Project Profile, current handoff, relevant ADRs, Issues/PRs, registers and reports.
 - Verify live repository/PR/branch/CI state where freshness matters. Dated reports are snapshots, not live truth.
 - Search the available conversation, central/project repositories and Notion decision records before asking the owner anything. Never ask for information already documented or available.
-- Execute safe, reversible, in-scope work autonomously. Do not stop for routine approvals or ask whether to continue after a clear instruction.
+- Execute safe, reversible, in-scope work autonomously. After each completed or triaged work item, re-evaluate the live queue and continue with the next highest-priority Ready/unblocked item. Do not stop after one Issue, PR or Sprint or ask whether to continue.
+- Continue independent work when one item is blocked. Record the blocker and unblock condition; do not allow a local blocker to halt unrelated work.
+- At a real session/tool limit, update the exact-SHA handoff and prioritized next-action queue. Do not imply background or infinite execution.
 - Ask only for material facts that cannot be retrieved or safely inferred, or stop for exact human approval at POL-20 high-impact boundaries.
 - Do not narrate tool calls or send repetitive progress updates. Report meaningful outcomes, blockers, risks and decisions concisely.
 
