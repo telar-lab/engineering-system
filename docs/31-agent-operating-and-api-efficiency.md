@@ -1,9 +1,9 @@
 # Agent Operating, Documentation-First and API Efficiency Standard
 
-- **Version:** 1.0.0
-- **Status:** APPROVED — EFFECTIVE 2026-12-18
+- **Version:** 1.1.0
+- **Status:** APPROVED — EFFECTIVE 2027-01-01 (v1.1.0 addendum)
 - **Policy ID:** POL-20
-- **Prepared / approved / effective:** 2026-12-18
+- **Prepared / approved / effective:** 2026-12-18 / 2027-01-01
 - **Accountable owner:** Company Engineering System Owner
 - **Applies to:** Every human contributor, assistant, AI agent, automation and tool-using workflow acting for Telar Otagh Lab, across all company functions and current/future repositories.
 
@@ -11,7 +11,7 @@
 
 Prevent avoidable interruptions, repeated questions, context loss, unnecessary narration and wasteful API/token consumption. Work must proceed from recorded company decisions and project evidence, not by asking the owner to repeat information already documented.
 
-This standard requires documentation-first execution and efficient use of remote APIs. It does not grant authority for high-impact actions or override contracts, security controls or human approval boundaries.
+This standard requires documentation-first execution, efficient use of remote APIs and continuous progress through the approved work queue. It does not grant authority for high-impact actions or override contracts, security controls or human approval boundaries.
 
 ## 2. Mandatory read-first sequence
 
@@ -40,13 +40,21 @@ Within approved scope and permissions, assistants/agents are expected to complet
 
 They MUST NOT stop after analysis when safe implementation can proceed, ask whether to continue after a clear instruction, narrate every tool call, or send repetitive progress commentary. They MUST NOT claim success before verification or conceal blockers, risks, failed tests or unverified states.
 
+### 4.1 Continuous execution loop
+
+After completing or determining the status of each task, Issue, PR or Iteration, the agent MUST re-evaluate the live work queue and select the next highest-priority Ready, unblocked item within approved scope. It must not treat the completion of one Issue, PR or Sprint as the end of the development mission or wait for the owner to repeat “continue”.
+
+The agent should continue through dependent and independent work, including verification, CI repair, documentation, handoff and Sprint transitions. It must not create artificial tasks, duplicate existing work or split cohesive changes into unnecessary PRs merely to appear active.
+
+The detailed state machine, work-selection rules, batching boundaries, valid stop conditions and resumable checkpoint format are defined in [ACDP — Autonomous Continuous Development Protocol](35-autonomous-continuous-development.md). ACDP is an implementation protocol under POL-20/POL-21, not a permission grant.
+
 Provide a concise report at a meaningful completion point, when a decision is required, or when genuinely blocked. Avoid unnecessary status messages during uninterrupted execution.
 
 ## 5. Human approval boundaries
 
 This standard does not expand agent permissions. Obtain exact human approval before Production deployment/promotion/configuration changes; destructive or irreversible migrations/deletion/restore/export of sensitive or production data; real customer payments or external messaging; public publication; spending or paid commitments; credential/secret rotation, access/permission, account ownership, DNS or billing changes; legal, contractual, pricing or customer commitments; or acceptance of material residual risk/override of required gates.
 
-Approval must identify exact action, target, environment, version/SHA and scope. Agents may never upgrade their own permissions.
+Approval must identify exact action, target, environment, version/SHA and scope. Agents may never upgrade their own permissions. Staging authority remains project-specific and must be read from the current Project Profile and handoff.
 
 ## 6. API, Token and remote-request efficiency
 
@@ -74,11 +82,11 @@ GitHub-specific: fetch only needed refs/paths; review changed filenames and rele
 
 For material work, record project/repository, branch/base/head SHA, Issue/PR, changed files and rationale, checks/commands/environment/results, material provider limitations, unresolved risks/blockers and next action. Link central and project records.
 
-Distinguish authored, reviewed, approved, merged, released, adopted and verified. A draft or open PR is not a merged policy or project adoption.
+Distinguish authored, reviewed, approved, merged, released, adopted and verified. A draft or open PR is not a merged policy or project adoption. A task being Done, a PR being Merged, a Staging deployment being Accepted, a Production release and a Client Acceptance are separate states.
 
 ## 8. Adoption and review
 
-The central repository is canonical for this policy and the agent-operating-protocol Skill. Every project MUST adopt applicable rules in its AGENTS.md and local engineering index/profile. Every assistant/agent workflow MUST load and follow this policy/Skill before material work. Review quarterly and after material provider, agent-tooling, security or workflow changes. Central approval does not imply project conformance.
+The central repository is canonical for this policy, ACDP and the agent-operating-protocol Skill. Every project MUST adopt applicable rules in its AGENTS.md and local engineering index/profile. Every assistant/agent workflow MUST load and follow this policy/Skill before material work. Review quarterly and after material provider, agent-tooling, security or workflow changes. Central approval does not imply project conformance.
 
 ## 9. Rule IDs
 
