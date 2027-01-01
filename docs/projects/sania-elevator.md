@@ -32,5 +32,6 @@ Continue discovery in the dedicated project conversation; update this profile on
 - Company operating standard: [POL-21 — Project Operations & Portfolio Management](../34-project-operations-management.md).
 - GitHub Project Discovery view: **NOT CREATED / NOT VERIFIED** as of 2027-01-01; follow central [Issue #58](https://github.com/telar-lab/engineering-system/issues/58).
 - Discovery is the only authorized lifecycle stage until scope and implementation authority are confirmed. Keep the existing Issue #1 as the canonical discovery record; do not create duplicate discovery tasks.
-- POL-20/POL-21 local adoption [PR #9](https://github.com/telar-lab/sania-elevator-platform/pull/9) merged to main at `89c78f02662f07c72079a88fa0ae6de3ea0f14d8`; exact-head and post-merge Documentation Quality PASS.
+- POL-20/POL-21 local adoption [PR #9](https://github.com/telar-lab/sania-elevator-platform/pull/9) and ACDP [PR #10](https://github.com/telar-lab/sania-elevator-platform/pull/10) merged to main at `7694f211354edf14036b673cded6c98772075e14`; exact-head and post-merge Documentation Quality PASS.
+- Discovery Issue #1 remains the canonical work item; client response and authorized decision-maker confirmation are pending. No implementation is authorized.
 - GitHub Discovery Project view remains NOT CREATED / NOT VERIFIED; central adoption tracker is Issue #58.

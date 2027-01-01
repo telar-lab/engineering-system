@@ -44,7 +44,7 @@ The owner explicitly authorized resuming Otragh product development on 2026-12-1
 ## Authorization
 **Authorized now:** bounded Otragh product development, beginning with Issue/PR #272, under the above controls.
 
-**Not authorized:** merge, release packaging, Staging deployment/QC dispatch, Production promotion/deploy, Production DB/backup/restore changes, cPanel/Cron/env changes, real payment/SMS, external spending, public publication, access/permission changes or secret rotation.
+**Not authorized:** merge to Production/release, release packaging, Staging deployment/QC dispatch, Production promotion/deploy, Production DB/backup/restore changes, cPanel/Cron/env changes, real payment/SMS, external spending, public publication, access/permission changes or secret rotation. Merge to the development branch is permitted only after PR review, exact-SHA CI, DoD and current ACDP controls; it never implies Staging or Production approval.
 
 Any such action requires separate owner approval identifying the exact action, target environment, version/SHA and scope.
 
@@ -56,5 +56,6 @@ Any such action requires separate owner approval identifying the exact action, t
 - GitHub Project execution board: **NOT CREATED / NOT VERIFIED** as of 2027-01-01; follow central [Issue #58](https://github.com/telar-lab/engineering-system/issues/58).
 - Canonical work remains in this repository's Issues, PRs, CI and project handoff. Do not duplicate tasks in Notion.
 - Development is owner-authorized; Release and Production remain frozen and require separate exact owner approval.
-- Local POL-21 adoption: [PR #520](https://github.com/telar-lab/otragh/pull/520) merged to develop at `f1eec11e58064d7fcc285c6e605ed46b31bbfa3c`; exact-head Backend Quality PASS and post-merge Backend/Browser checks on current develop SHA `792d0ad81b01c2456bdff68c7ca12e0e5066b6bd` PASS.
+- Local POL-21 adoption [PR #520](https://github.com/telar-lab/otragh/pull/520) merged to Develop; scoped POS RBAC [PR #519](https://github.com/telar-lab/otragh/pull/519) and ACDP [PR #521](https://github.com/telar-lab/otragh/pull/521) also merged. Status/control refresh [PR #523](https://github.com/telar-lab/otragh/pull/523) merged at current Develop SHA `0376706528d9e62dbc521beb75a34038f886da9e`; exact-head Backend Quality #53162236109 PASS.
+- Issue #372 remains open for complete RBAC and Separation of Duties; PR #518 remains blocked pending #372 and rebase. Sprint 0 is IN PROGRESS / NOT ACCEPTED.
 - GitHub Project board remains NOT CREATED / NOT VERIFIED; central adoption tracker is Issue #58.
