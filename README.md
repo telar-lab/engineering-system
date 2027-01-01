@@ -42,7 +42,8 @@
 | Project Capability Profiles | [24-project-type-tailoring](docs/24-project-type-tailoring.md) |
 | Standards Versioning & Adoption | [25-standards-versioning-and-adoption](docs/25-standards-versioning-and-adoption.md) |
 | GitHub Usage & CI Budget Control | [30-github-usage-and-ci-cost-control](docs/30-github-usage-and-ci-cost-control.md) |
-| Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |\n| Company Project Operations & Portfolio Management | [34-project-operations-management](docs/34-project-operations-management.md) |
+| Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |
+| Company Project Operations & Portfolio Management | [34-project-operations-management](docs/34-project-operations-management.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -56,7 +57,8 @@
 - [AI Evaluation](templates/ai-evaluation.md)
 - [Change Request](templates/change-request.md)
 - [Client Acceptance & Handover](templates/client-acceptance.md)
-- [UX/UI Review & Design Handoff](templates/ux-ui-review.md)\n- [Evidence-based Project Status Report](templates/project-status-report.md)
+- [UX/UI Review & Design Handoff](templates/ux-ui-review.md)
+- [Evidence-based Project Status Report](templates/project-status-report.md)
 
 ## Source of truth
 - این Repository: نسخه‌بندی و تاریخچه استانداردهای مشترک مهندسی، کنترل‌ها و Templateها.
