@@ -98,6 +98,8 @@ The central repository is canonical for this policy, ACDP and the agent-operatin
 | AOP-04 | Execute safe, reversible, in-scope work autonomously. |
 | AOP-05 | Ask only for material missing facts; stop for exact high-impact approvals. |
 | AOP-06 | Avoid unnecessary narration; report meaningful outcomes and blockers. |
+| AOP-07 | After each completed work item, re-select and continue the next Ready/unblocked item in scope. |
+| AOP-08 | Use resumable, exact-SHA checkpoints at session boundaries; never imply background execution. |
 | API-01 | Every API request has a concrete purpose. |
 | API-02 | Prefer sufficient local, cached or already-retrieved information. |
 | API-03 | Use targeted reads and batch independent requests. |
