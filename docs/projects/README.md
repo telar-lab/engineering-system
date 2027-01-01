@@ -3,15 +3,15 @@ Profiles are initialized from information available to the team. Unknowns are ex
 
 | Project | ID | Status | Engineering System adoption | Profile |
 |---|---|---|---|
-| Dama Gostar | HM-SERVICE-001 | Phase 1 frontend foundation in draft PR #45; main remains documentation baseline | PARTIAL — central baseline audit 2026-12-12; project-local adoption records remain open | [Profile](dama-gostar.md) |
-| Otragh | OTRAGH-CORE | Production product; work paused by owner instruction | NOT ASSESSED — read-only inventory only; no implementation work authorized | [Profile](otragh.md) |
+| Dama Gostar | HM-SERVICE-001 | Phase 1 delivery active; current exact status must be reconciled from live Issues/PRs and acceptance evidence | PARTIAL — project-local adoption exists; POL-21/GitHub Projects adoption pending | [Profile](dama-gostar.md) |
+| Otragh | OTRAGH-CORE | ACTIVE — owner-authorized product development; Release/Production frozen | Project-specific adoption and POL-21 board adoption require fresh evidence | [Profile](otragh.md) |
 | Banoye Shomal | BANOOYE-SHOMAL | Client product; two similarly named candidate repositories found; canonical mapping unresolved | BLOCKED — repo identity and write authority unresolved | [Profile](banoye-shomal.md) |
 | ResearchOS | RESEARCHOS | Product definition / PRD evolution; no verified company repository mapping | BLOCKED — repository identity and authority unresolved | [Profile](researchos.md) |
 | Sheypoor Shomal | SHEYPOOR-SHOMAL | Intake / scope not yet verified; no repository match found in current search | BLOCKED — identity, scope and repository mapping unresolved | [Profile](sheypoor-shomal.md) |
 | Hossein Mahdavi | HOSSEIN-MAHDAVI | Separate profile; relationship to Dama Gostar client/repository not established | BLOCKED — project identity and repository mapping unresolved | [Profile](hossein-mahdavi.md) |
 | Sania Elevator | SANIA-ELEVATOR | Discovery preparation complete; awaiting authorized client responses | PARTIAL — central baseline audit 2026-12-12; project-local adoption records remain open | [Profile](sania-elevator.md) |
 
-Update only with verified repository, environment, client and owner evidence. Never copy one project's stack or operational constraints into another.
+Update only with verified repository, environment, client and owner evidence. Never copy one project's stack or operational constraints into another. GitHub Projects URLs remain unset until live boards are created and read back.
 
 
 ## Portfolio adoption
@@ -19,7 +19,7 @@ Update only with verified repository, environment, client and owner evidence. Ne
 The Engineering System adoption portfolio is tracked in [Issue #16](https://github.com/telar-lab/engineering-system/issues/16). No project is presumed compliant. Two complementary pilots have been selected by comparative portfolio review: Dama Gostar for delivery-engineering adoption and Sania Elevator for discovery-governance adoption. Neither is a company-wide stack or architecture template. Future projects must receive a Project ID, profile and adoption record during intake.
 
 
-## 2026-12-12 portfolio baseline audit
+## Company Portfolio and Project Operations — 2027-01-01\n\nThe Notion Company Project Portfolio contains the four current canonical entries and is a management index only; GitHub Issues/PRs remain the execution source of truth. POL-21 v1.0.0 is merged on central `main` (PR #59; merge SHA `e8744dd36612f2d275ec4fb10d6057849b2ab38f`; Documentation Quality #611 PASS). GitHub Projects v2 boards are not yet created or adopted; track this work in [Issue #58](https://github.com/telar-lab/engineering-system/issues/58).\n\n- Otragh: owner-authorized development active; Release/Production frozen.\n- Dama Gostar: Phase 1 delivery active; use live Issue/PR state, not this summary, for exact status.\n- Sania Elevator: Discovery only; no implementation authorization implied.\n\n## 2026-12-12 portfolio baseline audit
 
 The initial read-only audit is recorded in [Portfolio Baseline Audit](../adoption/2026-12-12-portfolio-baseline-audit.md). Outcomes are not compliance declarations:
 - Dama Gostar: PARTIAL.
