@@ -10,6 +10,7 @@ Profiles are initialized from information available to the team. Unknowns are ex
 | Sheypoor Shomal | SHEYPOOR-SHOMAL | Intake / scope not yet verified; no repository match found in current search | BLOCKED — identity, scope and repository mapping unresolved | [Profile](sheypoor-shomal.md) |
 | Hossein Mahdavi | HOSSEIN-MAHDAVI | Separate profile; relationship to Dama Gostar client/repository not established | BLOCKED — project identity and repository mapping unresolved | [Profile](hossein-mahdavi.md) |
 | Sania Elevator | SANIA-ELEVATOR | Discovery only; awaiting authorized client response; no implementation approved | POL-20/POL-21 PR #9 and ACDP PR #10 merged; GitHub Discovery view pending | [Profile](sania-elevator.md) |
+| Engineering System | TELAR-ENG-SYS | Active internal governance; POL-20/POL-21/ACDP, operational templates and company portfolio register maintained | Central PRs #59, #61, #62, #63 and #64 merged; GitHub Company Portfolio Project pending | [Profile](../../README.md) |
 
 Update only with verified repository, environment, client and owner evidence. Never copy one project's stack or operational constraints into another. GitHub Projects URLs remain unset until live boards are created and read back.
 
@@ -21,7 +22,7 @@ The Engineering System adoption portfolio is tracked in [Issue #16](https://gith
 
 ## Company Portfolio and Project Operations — 2027-01-01
 
-The Notion Company Project Portfolio is the company-wide portfolio index and currently contains eight records: four projects with verified canonical repositories (Otragh, Dama Gostar, Sania Elevator, Engineering System) and four Blocked/Unverified portfolio-only records (Banoye Shomal, ResearchOS, Sheypoor Shomal and the separate Hossein Mahdavi engagement). It is a management index only; GitHub Issues/PRs remain the execution source of truth. POL-21 v1.0.0 is merged on central `main` (PR #59; Documentation Quality #611 PASS); POL-20 v1.1.0 / ACDP is merged via PR #61; daily/weekly/iteration templates via PR #62; verified project adoption evidence via PR #63. Current central main at this portfolio review: `649501f79ce6862ab81528792f85113907a897f1`.
+The Notion Company Project Portfolio is the company-wide portfolio index and currently contains eight records: four projects with verified canonical repositories (Otragh, Dama Gostar, Sania Elevator, Engineering System) and four Blocked/Unverified portfolio-only records (Banoye Shomal, ResearchOS, Sheypoor Shomal and the separate Hossein Mahdavi engagement). It is a management index only; GitHub Issues/PRs remain the execution source of truth. POL-21 v1.0.0 is merged on central `main` (PR #59; Documentation Quality #611 PASS); POL-20 v1.1.0 / ACDP via PR #61; daily/weekly/iteration templates via PR #62; local project adoption evidence via PR #63; final project portfolio evidence via PR #64. PR #64 exact-head Documentation Quality #53162932790 and post-merge #53163066975 both PASS. Current central main: `f83b3512860e0cecfd5e8c0a8f6be1b63fbd7a80`.
 
 - Otragh: POL-21 [PR #520](https://github.com/telar-lab/otragh/pull/520), scoped POS RBAC [PR #519](https://github.com/telar-lab/otragh/pull/519), ACDP [PR #521](https://github.com/telar-lab/otragh/pull/521) and status/control refresh [PR #523](https://github.com/telar-lab/otragh/pull/523) merged to Develop. Current Develop: `0376706528d9e62dbc521beb75a34038f886da9e`; exact-head Backend Quality #53162236109 PASS. Issue #372 remains open; Sprint 0 is not accepted; Production remains frozen.
 - Dama Gostar: GitHub-hosted CI correction [PR #121](https://github.com/telar-lab/hossein-mahdavi-services/pull/121), POL-21 [PR #122](https://github.com/telar-lab/hossein-mahdavi-services/pull/122), ACDP [PR #123](https://github.com/telar-lab/hossein-mahdavi-services/pull/123) and evidence sync [PR #125](https://github.com/telar-lab/hossein-mahdavi-services/pull/125) merged. Current main: `0b9c786190e78f665ab179c241b479ba5e3934c1`; exact-head and post-merge Documentation Quality PASS. Product delivery gates remain open.
@@ -41,7 +42,7 @@ The initial read-only audit is recorded in [Portfolio Baseline Audit](../adoptio
 Pilot approach selected from current portfolio evidence:
 - Dama Gostar: bounded delivery-engineering adoption pilot (R2 controls; no Production authority).
 - Sania Elevator: discovery-governance adoption pilot (no implementation authorization).
-These are complementary pilots, not a company-wide stack or architecture template. Otragh is excluded while paused.
+These are complementary pilots, not a company-wide stack or architecture template. Otragh's active-development governance adoption is now recorded separately in its profile. Company-wide POL-20/POL-21/ACDP local adoption is complete for the three verified project repositories; GitHub Projects board adoption remains pending.
 
 
 ## Portfolio-only records (no verified canonical repository)
