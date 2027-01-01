@@ -5,6 +5,8 @@
 - Project ID:
 - Product / client:
 - Repository:
+- Repository visibility (verify GitHub metadata; company default: PUBLIC):
+- Internal GitHub Project URL / visibility (keep Private unless explicitly approved):
 - Default branch:
 - Project Owner:
 - Product Owner:
@@ -41,6 +43,9 @@
 - Constraints and verified facts:
 
 ## Data, security and privacy
+- Public-repository exposure review (POL-07): date / reviewer / evidence:
+- Public Issues/PR/comments/logs sanitized before publication: YES / NO / UNKNOWN
+- Client-identifying references approved for public disclosure: exact approval reference or NONE
 - Data classification:
 - Data owner / custodian:
 - Trust boundaries / processors:
@@ -71,4 +76,4 @@
 - Last audit outcome and evidence:
 - Next review date:
 
-Unknown values must be marked UNKNOWN / PENDING OWNER DECISION, not inferred.
+Unknown values must be marked UNKNOWN / PENDING OWNER DECISION, not inferred. Apply [POL-07 Public Repository Data-Handling Standard](../../docs/36-public-repository-data-handling.md) whenever repository visibility is Public. Public visibility includes Git history and collaboration metadata; internal project visibility does not privatize linked repository items.
