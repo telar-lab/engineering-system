@@ -2,7 +2,7 @@
 
 نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
 
-> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12) + addenda POL-19 تا POL-21.** سیاست‌های پایه POL-00 تا POL-18 در `main` ادغام شده‌اند؛ مرجع تغییرناپذیر نسخه پایه: `66d6cc02784a8145c165dcae26908dd74da2dedc`. افزونه‌های POL-19 (GitHub usage و CI budget)، POL-20 (Agent operating و API efficiency) و POL-21 (Company Project Operations & Portfolio Management) به‌ترتیب در 2026-12-16، 2026-12-18 و 2027-01-01 تصویب و مؤثر شده‌اند و همگی در `main` ثبت شده‌اند. Tag/Release رسمی GitHub برای این مجموعه هنوز منتشر نشده است. تصویب مرکزی به معنی Adoption یا انطباق خودکار پروژه‌ها و اثبات اجرای کنترل نیست؛ هر پروژه باید شواهد Adoption خودش را ثبت کند. جزئیات و تاریخ بازبینی در Policy Register.
+> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12) + addenda POL-19 تا POL-21.** سیاست‌های پایه POL-00 تا POL-18 در `main` ادغام شده‌اند؛ مرجع تغییرناپذیر نسخه پایه: `66d6cc02784a8145c165dcae26908dd74da2dedc`. افزونه‌های POL-19 (GitHub usage و CI budget)، POL-20 (Agent operating و API efficiency؛ v1.1.0 شامل ACDP) و POL-21 (Company Project Operations & Portfolio Management) تصویب شده‌اند. ACDP حلقه اجرای پیوسته، جلوگیری از کار تکراری و Checkpoint قابل بازیابی را تعریف می‌کند؛ هیچ مجوز Production یا اجرای پس‌زمینه ایجاد نمی‌کند. Tag/Release رسمی GitHub برای این مجموعه هنوز منتشر نشده است. تصویب مرکزی به معنی Adoption یا انطباق خودکار پروژه‌ها و اثبات اجرای کنترل نیست؛ هر پروژه باید شواهد Adoption خودش را ثبت کند. جزئیات و تاریخ بازبینی در Policy Register.
 
 ## هدف
 یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
