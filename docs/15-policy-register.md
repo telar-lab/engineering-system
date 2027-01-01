@@ -2,7 +2,7 @@
 
 **Register version:** 1.7.0  
 **Baseline:** Telar Otragh Lab Shared Engineering System v1.0.0  
-**Status:** APPROVED — EFFECTIVE 2026-12-12; POL-19 v1.1.0 addendum APPROVED — EFFECTIVE 2026-12-25; POL-20 addendum APPROVED — EFFECTIVE 2026-12-18  
+**Status:** APPROVED — EFFECTIVE 2026-12-12; POL-19 v1.1.0 addendum APPROVED — EFFECTIVE 2026-12-25; POL-20 addendum APPROVED — EFFECTIVE 2026-12-18; POL-21 addendum APPROVED — EFFECTIVE 2027-01-01  
 **Decision date:** 2026-12-12  
 **Approving authority:** Mohammad Goli Talari, Company Owner / Business & Product Lead  
 **Decision method:** The owner explicitly delegated the review and approval of the complete policy set to the engineering reviewer in the current conversation and expressly confirmed that the reviewer's approval constitutes the owner's approval. The reviewer completed a cross-functional review and recorded the decisions below. This records the delegation truthfully; it is not a cryptographic signature or legal opinion.
