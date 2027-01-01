@@ -111,3 +111,5 @@ Overall outcome remains **PARTIAL**. The project is not declared compliant or Pr
 - GitHub Project execution board: **NOT CREATED / NOT VERIFIED** as of 2027-01-01; follow central [Issue #58](https://github.com/telar-lab/engineering-system/issues/58).
 - Canonical execution records remain this repository's Issues, PRs, CI, milestones and project handoff. Do not duplicate tasks in Notion.
 - Client-facing reporting must be rebuilt from live issue/PR and exact-SHA QA evidence; this central profile's historical checkpoints are not current delivery proof.
+- POL-19 GitHub-hosted CI correction [PR #121](https://github.com/telar-lab/hossein-mahdavi-services/pull/121) and POL-21 local adoption [PR #122](https://github.com/telar-lab/hossein-mahdavi-services/pull/122) merged; exact-head and post-merge Documentation Quality PASS.
+- GitHub Project execution board remains NOT CREATED / NOT VERIFIED; central adoption tracker is Issue #58.
