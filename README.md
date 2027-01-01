@@ -44,6 +44,7 @@
 | GitHub Usage & CI Budget Control | [30-github-usage-and-ci-cost-control](docs/30-github-usage-and-ci-cost-control.md) |
 | Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |
 | Company Project Operations & Portfolio Management | [34-project-operations-management](docs/34-project-operations-management.md) |
+| Autonomous Continuous Development | [35-autonomous-continuous-development](docs/35-autonomous-continuous-development.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -59,6 +60,7 @@
 - [Client Acceptance & Handover](templates/client-acceptance.md)
 - [UX/UI Review & Design Handoff](templates/ux-ui-review.md)
 - [Evidence-based Project Status Report](templates/project-status-report.md)
+- [Portable Agent Handoff](templates/agent-handoff.md)
 
 ## Source of truth
 - این Repository: نسخه‌بندی و تاریخچه استانداردهای مشترک مهندسی، کنترل‌ها و Templateها.
@@ -142,6 +144,7 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 ## Engineering System Maintenance
 - [GitHub usage and CI budget control](docs/30-github-usage-and-ci-cost-control.md)
 - [Agent operating and API efficiency](docs/31-agent-operating-and-api-efficiency.md)
+- [Autonomous Continuous Development Protocol](docs/35-autonomous-continuous-development.md)
 - [Agent Operating Protocol Skill](skills/agent-operating-protocol/SKILL.md)
 
 - [Standards versioning and adoption](docs/25-standards-versioning-and-adoption.md)
