@@ -17,14 +17,15 @@ Skills provide reusable instructions to agents and contributors. They do not gra
 - ai-engineering — model/agent design, tool permissions, evaluation and cost controls.
 - documentation-engineering — source-of-truth, technical writing and traceability.
 - release-management — readiness, approvals, rollout, rollback and handoff.
-- agent-operating-protocol — documentation-first execution, autonomous in-scope work, no-repeat questions, concise communication and API/token efficiency.
+- agent-operating-protocol — documentation-first execution, autonomous continuous work selection, resumable checkpoints, no-repeat questions, concise communication and API/token efficiency.
 
 ## Mandatory rules
-1. Follow POL-20 and load `agent-operating-protocol`; read central and project instructions, profiles, handoffs and relevant records before acting.
+1. Follow POL-20 and POL-21 and load `agent-operating-protocol`; read central and project instructions, profiles, handoffs and relevant records before acting.
 2. Verify live repository state when freshness matters; do not treat dated reports as live truth.
 3. Search existing conversation and documentation before asking the owner; never ask for already-documented facts.
-4. Execute safe, reversible, in-scope work autonomously; ask only for material missing facts or exact high-impact approvals.
-5. Avoid unnecessary narration; report meaningful outcomes, blockers and decisions concisely.
+4. Execute safe, reversible, in-scope work autonomously; after each completed work item, select and continue the next Ready/unblocked item.
+5. At a real session/tool boundary, write an exact-SHA checkpoint and resume only after reconciling with live state.
+6. Avoid unnecessary narration; report meaningful outcomes, blockers and decisions concisely.
 6. Establish exact repository, branch, environment and scope; never transfer assumptions between projects.
 7. Inspect current implementation before proposing or changing it.
 8. Mark unknown facts Unknown / Not verified; never fabricate evidence.
