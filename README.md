@@ -2,7 +2,7 @@
 
 نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
 
-> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 تصویب و در `main` ادغام شده‌اند. مرجع تغییرناپذیر نسخه فعلی: `66d6cc02784a8145c165dcae26908dd74da2dedc`. Tag/Release رسمی GitHub هنوز منتشر نشده؛ پروژه‌ها می‌توانند با Pin کردن همین SHA فرآیند Adoption را آغاز کنند. تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست. افزونه POL-19 (کنترل مصرف گیت‌هاب و بودجه CI) در 2026-12-16 تصویب و مؤثر شد؛ افزونه POL-20 (عملیات مستقل Agentها، مستندات‌محور بودن و بهره‌وری API/Token) در 2026-12-18 و POL-21 (مدیریت سبد پروژه‌ها و عملیات اجرایی شرکت) در 2027-01-01 تصویب و مؤثر شدند؛ جزئیات در Policy Register.
+> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12).** سیاست‌های POL-00 تا POL-18 تصویب و در `main` ادغام شده‌اند. مرجع تغییرناپذیر نسخه فعلی: `66d6cc02784a8145c165dcae26908dd74da2dedc`. Tag/Release رسمی GitHub هنوز منتشر نشده؛ پروژه‌ها می‌توانند با Pin کردن همین SHA فرآیند Adoption را آغاز کنند. تصویب مرکزی به معنی انطباق پروژه یا اثبات اجرای کنترل نیست. افزونه POL-19 (کنترل مصرف گیت‌هاب و بودجه CI) در 2026-12-16 تصویب و مؤثر شد؛ POL-20 (عملیات مستقل Agentها، مستندات‌محوری و بهره‌وری API/Token) در 2026-12-18 تصویب و در 2027-01-01 با ACDP v1.0.0 تکمیل شد؛ POL-21 (مدیریت سبد پروژه‌ها و عملیات اجرایی شرکت) در 2027-01-01 تصویب و مؤثر شد؛ جزئیات در Policy Register.
 
 ## هدف
 یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
@@ -44,6 +44,7 @@
 | GitHub Usage & CI Budget Control | [30-github-usage-and-ci-cost-control](docs/30-github-usage-and-ci-cost-control.md) |
 | Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |
 | Company Project Operations & Portfolio Management | [34-project-operations-management](docs/34-project-operations-management.md) |
+| Autonomous Continuous Development | [35-autonomous-continuous-development](docs/35-autonomous-continuous-development.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -59,6 +60,7 @@
 - [Client Acceptance & Handover](templates/client-acceptance.md)
 - [UX/UI Review & Design Handoff](templates/ux-ui-review.md)
 - [Evidence-based Project Status Report](templates/project-status-report.md)
+- [Portable Agent Handoff](templates/agent-handoff.md)
 
 ## Source of truth
 - این Repository: نسخه‌بندی و تاریخچه استانداردهای مشترک مهندسی، کنترل‌ها و Templateها.
@@ -88,18 +90,14 @@
 - GitHub Issue templates: [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/engineering-task.md)
 هر تغییر استاندارد از Branch و PR انجام می‌شود. PR باید دلیل، دامنه، اثر، ریسک، شواهد، مهاجرت سند و اثر بر پروژه‌های موجود را توضیح دهد. سیاست‌های POL-00 تا POL-21 در Policy Register به وضعیت Approved و Effective رسیده‌اند؛ هر تغییر بعدی نیازمند نسخه‌بندی و PR است.
 
-
 ## Company Engineering Skills
 The versioned AI/human skill catalogue is governed by [Skill Governance](docs/17-skills-governance.md) and stored under [`skills/`](skills/). Each skill has a `SKILL.md`, semantic version and explicit authority guardrails.
 
 ## Project Engineering Profiles
 See [Project Profiles](docs/projects/README.md) for current known projects. Profiles distinguish verified facts from unknowns and must be reconciled with each project's live repository and customer approvals.
 
-
 ## Operational Governance Addenda
-
 The v1.0 standards, Policy Register, Skills catalogue and Project Engineering Profiles remain the foundational baseline. These supplemental documents record verified cross-repository operating constraints:
-
 - [Branch Protection and Merge Policy](docs/18-branch-protection-and-merge-policy.md)
 - [Change Control and Evidence Policy](docs/19-change-and-evidence-policy.md)
 - [Repository Register and Cross-Project Baseline](docs/20-repository-register.md)
@@ -108,10 +106,8 @@ The v1.0 standards, Policy Register, Skills catalogue and Project Engineering Pr
 These addenda are approved and effective where recorded in the Policy Register. The Policy Register remains the authoritative approval ledger; adding or merging a document alone does not make it effective.
 
 ## Project Adoption & Independent Audit
-
 - [Central Readiness, Pilot Execution and Portfolio Closure Gates — 2026-12-12](docs/27-central-readiness-and-closure.md)
 - [Portfolio Baseline Audit — 2026-12-12](docs/adoption/2026-12-12-portfolio-baseline-audit.md)
-
 - [Project Adoption, Conformance and Independent Audit](docs/22-project-adoption-and-conformance.md)
 - [Project Control Register template](templates/project-control-register.md)
 - [Dependency and Blocker Register template](templates/project-dependency-register.md)
@@ -122,7 +118,6 @@ These addenda are approved and effective where recorded in the Policy Register. 
 These materials define how each project adopts the shared standards locally and how an independent reviewer verifies actual evidence. They do not imply that any project has already adopted or passed an audit.
 
 ## Universal Risk, Lifecycle and Project Tailoring
-
 - [Risk Classification and Lifecycle Gate Standard](docs/23-risk-classification-and-lifecycle-gates.md)
 - [Project Type Capability Profiles and Tailoring](docs/24-project-type-tailoring.md)
 - [Project Start and Adoption Checklist](templates/project-start-checklist.md)
@@ -133,7 +128,6 @@ These materials define how each project adopts the shared standards locally and 
 These standards provide risk-based gates and composable capability profiles for all current and future projects. They do not mandate a shared technology stack or assert that any project has passed the gates.
 
 ## Standards Versioning and Project Bootstrap
-
 - [Standards Versioning, Adoption and Compatibility Lifecycle](docs/25-standards-versioning-and-adoption.md)
 - [Project Bootstrap Kit](project-bootstrap/README.md)
 
@@ -142,8 +136,8 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 ## Engineering System Maintenance
 - [GitHub usage and CI budget control](docs/30-github-usage-and-ci-cost-control.md)
 - [Agent operating and API efficiency](docs/31-agent-operating-and-api-efficiency.md)
+- [Autonomous Continuous Development Protocol](docs/35-autonomous-continuous-development.md)
 - [Agent Operating Protocol Skill](skills/agent-operating-protocol/SKILL.md)
-
 - [Standards versioning and adoption](docs/25-standards-versioning-and-adoption.md)
 - [Project bootstrap kit](project-bootstrap/README.md)
 - [Repository and PR status register](docs/20-repository-register.md)
@@ -153,7 +147,6 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 The repository register is a dated snapshot, not a live dashboard. Refresh GitHub state before making decisions. Project-specific status must be reverified in the owning repository.
 
 ## Owner Approval and Activation
-
 - [Owner Approval and Engineering System Activation](docs/26-owner-approval-and-activation.md)
 - [Policy Decision Record template](templates/policy-decision-record.md)
 
