@@ -24,3 +24,11 @@ Repository, stack, architecture, data stores, payment provider, integrations, ho
 
 ## Next review
 Continue discovery in the dedicated project conversation; update this profile only from confirmed requirements and repository evidence.
+
+
+## Company Portfolio & Project Operations — 2027-01-01
+
+- Company Portfolio record: https://app.notion.com/p/448b73a448ec814d89b9c01be3315fc4
+- Company operating standard: [POL-21 — Project Operations & Portfolio Management](../34-project-operations-management.md).
+- GitHub Project Discovery view: **NOT CREATED / NOT VERIFIED** as of 2027-01-01; follow central [Issue #58](https://github.com/telar-lab/engineering-system/issues/58).
+- Discovery is the only authorized lifecycle stage until scope and implementation authority are confirmed. Keep the existing Issue #1 as the canonical discovery record; do not create duplicate discovery tasks.
