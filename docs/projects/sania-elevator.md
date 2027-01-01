@@ -35,3 +35,12 @@ Continue discovery in the dedicated project conversation; update this profile on
 - POL-20/POL-21 local adoption [PR #9](https://github.com/telar-lab/sania-elevator-platform/pull/9) and ACDP [PR #10](https://github.com/telar-lab/sania-elevator-platform/pull/10) merged to main at `7694f211354edf14036b673cded6c98772075e14`; exact-head and post-merge Documentation Quality PASS.
 - Discovery Issue #1 remains the canonical work item; client response and authorized decision-maker confirmation are pending. No implementation is authorized.
 - GitHub Discovery Project view remains NOT CREATED / NOT VERIFIED; central adoption tracker is Issue #58.
+
+
+## Public Repository Exposure Boundary — 2027-01-01
+
+- Repository visibility: **PUBLIC** (verified through GitHub metadata on 2027-01-01; `private=false`).
+- Apply central [POL-07 Public Repository Data-Handling Standard](../36-public-repository-data-handling.md) to all source files, Git history, Issues, PRs, comments, releases, assets and artifacts.
+- Do not place secrets, personal contact data, customer records, client-confidential requirements/contracts, private infrastructure details or unapproved client-identifying information in this repository or its public Issues/PRs.
+- Internal GitHub Projects should remain Private; this does not privatize linked public-repository content.
+- Company-wide public-exposure review is open in [Engineering System Issue #67](https://github.com/telar-lab/engineering-system/issues/67). Findings are not yet fully audited; do not infer repository safety from the absence of filename-pattern matches.
