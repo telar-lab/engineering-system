@@ -1,8 +1,8 @@
 # Policy Register & Review Calendar
 
-**Register version:** 1.8.0  
+**Register version:** 1.9.0  
 **Baseline:** Telar Otragh Lab Shared Engineering System v1.0.0  
-**Status:** APPROVED — EFFECTIVE 2026-12-12; POL-19 v1.2.0 addendum APPROVED — EFFECTIVE 2027-01-01; POL-20 v1.1.0 addendum APPROVED — EFFECTIVE 2027-01-01; POL-21 addendum APPROVED — EFFECTIVE 2027-01-01  
+**Status:** APPROVED — EFFECTIVE 2026-12-12; POL-19 v1.2.0 addendum APPROVED — EFFECTIVE 2027-01-01; POL-20 v1.1.0 addendum APPROVED — EFFECTIVE 2027-01-01; POL-21 addendum APPROVED — EFFECTIVE 2027-01-01; POL-07 Public Repository Exposure Boundary addendum APPROVED — EFFECTIVE 2027-01-01  
 **Decision date:** 2026-12-12  
 **Approving authority:** Mohammad Goli Talari, Company Owner / Business & Product Lead  
 **Decision method:** The owner explicitly delegated the review and approval of the complete policy set to the engineering reviewer in the current conversation and expressly confirmed that the reviewer's approval constitutes the owner's approval. The reviewer completed a cross-functional review and recorded the decisions below. This records the delegation truthfully; it is not a cryptographic signature or legal opinion.
@@ -118,3 +118,8 @@ The Company Owner requested a full review and implementation of a company-wide p
 ## POL-19 v1.2.0 approval record — 2027-01-01
 
 The Company Owner clarified that every company repository is public and there are no private repositories. GitHub metadata was independently checked for the four canonical repositories in the company register: `engineering-system`, `otragh`, `hossein-mahdavi-services`, and `sania-elevator-platform`; all returned `visibility=public` and `private=false`. POL-19 v1.2.0 therefore removes private-repository monthly Actions-minute thresholds from the active baseline for standard GitHub-hosted runners on public repositories. Larger GitHub-hosted runners remain billable and prohibited; self-hosted runners remain prohibited. This update does not change required CI gates, repository visibility, or approval boundaries.
+
+
+## POL-07 Public Repository Exposure Boundary addendum — 2027-01-01
+
+The Company Owner confirmed that all company repositories are Public and none are Private. The Company Owner approved a binding company-wide public repository data-handling addendum at `docs/36-public-repository-data-handling.md`. It defines prohibited content, publication review, public Issue/PR visibility, customer-report sanitization, backup/archive review and incident response. It does not change repository visibility or authorize history rewriting, deletion of public assets, credential rotation, or customer communication without the specific approvals required by the incident and change-control policies. Initial exposure audit is tracked in [Issue #67](https://github.com/telar-lab/engineering-system/issues/67).
