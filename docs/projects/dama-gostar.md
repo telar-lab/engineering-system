@@ -114,3 +114,12 @@ Overall outcome remains **PARTIAL**. The project is not declared compliant or Pr
 - POL-19 GitHub-hosted CI correction [PR #121](https://github.com/telar-lab/hossein-mahdavi-services/pull/121), POL-21 [PR #122](https://github.com/telar-lab/hossein-mahdavi-services/pull/122), ACDP [PR #123](https://github.com/telar-lab/hossein-mahdavi-services/pull/123) and evidence synchronization [PR #125](https://github.com/telar-lab/hossein-mahdavi-services/pull/125) merged. Current main SHA `0b9c786190e78f665ab179c241b479ba5e3934c1`; exact-head and post-merge Documentation Quality PASS.
 - Issue #42 remains open for runtime/privacy/security/hosting; PR #119 Backend Quality failure and PR #110 Browser E2E remain product delivery follow-ups. No Staging/Production/client acceptance inferred.
 - GitHub Project execution board remains NOT CREATED / NOT VERIFIED; central adoption tracker is Issue #58.
+
+
+## Public Repository Exposure Boundary — 2027-01-01
+
+- Repository visibility: **PUBLIC** (verified through GitHub metadata on 2027-01-01; `private=false`).
+- Apply central [POL-07 Public Repository Data-Handling Standard](../36-public-repository-data-handling.md) to all source files, Git history, Issues, PRs, comments, releases, assets and artifacts.
+- Do not place secrets, personal contact data, customer records, client-confidential requirements/contracts, private infrastructure details or unapproved client-identifying information in this repository or its public Issues/PRs.
+- Internal GitHub Projects should remain Private; this does not privatize linked public-repository content.
+- Company-wide public-exposure review is open in [Engineering System Issue #67](https://github.com/telar-lab/engineering-system/issues/67). Findings are not yet fully audited; do not infer repository safety from the absence of filename-pattern matches.
