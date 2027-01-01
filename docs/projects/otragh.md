@@ -47,3 +47,12 @@ The owner explicitly authorized resuming Otragh product development on 2026-12-1
 **Not authorized:** merge, release packaging, Staging deployment/QC dispatch, Production promotion/deploy, Production DB/backup/restore changes, cPanel/Cron/env changes, real payment/SMS, external spending, public publication, access/permission changes or secret rotation.
 
 Any such action requires separate owner approval identifying the exact action, target environment, version/SHA and scope.
+
+
+## Company Portfolio & Project Operations — 2027-01-01
+
+- Company Portfolio record: https://app.notion.com/p/448b73a448ec81c39902cf583f9cbb2b
+- Company operating standard: [POL-21 — Project Operations & Portfolio Management](../34-project-operations-management.md).
+- GitHub Project execution board: **NOT CREATED / NOT VERIFIED** as of 2027-01-01; follow central [Issue #58](https://github.com/telar-lab/engineering-system/issues/58).
+- Canonical work remains in this repository's Issues, PRs, CI and project handoff. Do not duplicate tasks in Notion.
+- Development is owner-authorized; Release and Production remain frozen and require separate exact owner approval.
