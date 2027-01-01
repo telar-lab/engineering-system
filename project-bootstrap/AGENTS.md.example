@@ -1,13 +1,15 @@
 # Agent Instructions — [PROJECT NAME]
 
-## Mandatory read-first and autonomous execution
-1. Follow central [POL-20](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md) and load the central agent-operating-protocol Skill before material work.
+## Mandatory read-first and continuous execution
+1. Follow central [POL-20](https://github.com/telar-lab/engineering-system/blob/main/docs/31-agent-operating-and-api-efficiency.md), [POL-21](https://github.com/telar-lab/engineering-system/blob/main/docs/34-project-operations-management.md), [ACDP](https://github.com/telar-lab/engineering-system/blob/main/docs/35-autonomous-continuous-development.md) and load the central agent-operating-protocol Skill before material work.
 2. Read this file, docs/README.md, current Project Profile, central version/commit and relevant standards.
 3. Read current handoff/status, relevant ADRs, Issues/PRs, control/dependency/event registers and reports. Verify live GitHub state when freshness matters.
 4. Search the current conversation, central/project docs and available decision records before asking the owner to repeat anything.
-5. Execute safe, reversible, in-scope work end-to-end. Do not pause for routine approvals, ask whether to continue, or narrate tool calls.
-6. Ask only when a material fact is missing and cannot be retrieved or safely inferred; stop for exact high-impact approval under POL-20.
-7. Use targeted retrieval and local Git/CLI where sufficient. Avoid unnecessary API/PAT calls, duplicate reads, polling and unbounded retries.
+5. Execute safe, reversible, in-scope work end-to-end. After each completed or triaged work item, refresh the live queue and continue with the next highest-priority Ready/unblocked item. Do not pause for routine approvals or ask whether to continue.
+6. Continue independent work when an item is blocked; record the blocker and unblock condition.
+7. At a real session/tool limit, update the exact-SHA handoff with completed evidence, active work, prioritized queue, blockers and next safe action. Do not imply background or infinite execution.
+8. Ask only when a material fact is missing and cannot be retrieved or safely inferred; stop for exact high-impact approval under POL-20.
+9. Use targeted retrieval and local Git/CLI where sufficient. Avoid unnecessary API/PAT calls, duplicate reads, polling and unbounded retries.
 
 ## Source hierarchy
 1. Applicable law, signed contract and explicit authorized owner decisions.
@@ -21,7 +23,8 @@ Escalate exact conflicts; do not silently select a source.
 ## Working rules
 - Preserve existing stack, conventions, architecture and working behavior unless an approved decision authorizes change.
 - Separate facts, assumptions, unknowns and recommendations.
-- Use an Issue, dedicated branch and PR for material changes.
+- Use an Issue, dedicated branch and PR for material changes; search first and avoid duplicate Issues/PRs or parallel trackers.
+- Batch cohesive changes into reviewable PRs; do not create a PR for every trivial action.
 - Record exact branch/base/head SHA and link all evidence.
 - Run relevant checks; report commands, environment and actual result.
 - Never claim tests, security, accessibility, backup, restore, monitoring, merge or deployment passed without current evidence.
@@ -36,4 +39,4 @@ Production deployments, destructive migrations/restores, real payments or custom
 Never commit passwords, tokens, OTPs, private keys, payment credentials, session cookies or restricted customer data. Store secure references only.
 
 ## Completion
-A task is complete only when acceptance, required validation, review, evidence, documentation and handoff are updated. Merge, release, deployment and customer acceptance are separate states.
+A task is complete only when acceptance, required validation, review, evidence, documentation and handoff are updated. Task Done, PR Merged, Staging Accepted, Production Released and Client Accepted are separate states.
