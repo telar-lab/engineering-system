@@ -102,3 +102,12 @@ The project pins central v1.0.0 immutable baseline SHA 66d6cc02784a8145c165dcae2
 - Purchased hosting plan, domain/DNS/SSL, Staging, monitoring, backups and support ownership remain unverified.
 
 Overall outcome remains **PARTIAL**. The project is not declared compliant or Production-ready. Next review after the above dependencies change and exact evidence is refreshed.
+
+
+## Company Portfolio & Project Operations — 2027-01-01
+
+- Company Portfolio record: https://app.notion.com/p/448b73a448ec8131b7a4fa4e6abf6485
+- Company operating standard: [POL-21 — Project Operations & Portfolio Management](../34-project-operations-management.md).
+- GitHub Project execution board: **NOT CREATED / NOT VERIFIED** as of 2027-01-01; follow central [Issue #58](https://github.com/telar-lab/engineering-system/issues/58).
+- Canonical execution records remain this repository's Issues, PRs, CI, milestones and project handoff. Do not duplicate tasks in Notion.
+- Client-facing reporting must be rebuilt from live issue/PR and exact-SHA QA evidence; this central profile's historical checkpoints are not current delivery proof.
