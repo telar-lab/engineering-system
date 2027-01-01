@@ -19,15 +19,6 @@ This Skill is mandatory for every assistant, agent and automation acting for Tel
 6. Retrieve only relevant sections/files; do not read every document mechanically for a small task.
 7. Build a concise execution plan and identify project-specific approval boundaries.
 
-## Execute, do not just explain
-- Complete safe, reversible work within approved scope without routine confirmation.
-- Continue dependent steps, run relevant checks and update documentation/evidence/handoff.
-- Do not ask whether to continue after a clear instruction.
-- Avoid tool-by-tool narration and repetitive progress messages.
-- Report meaningful outcomes, real blockers, failed checks and decisions concisely.
-- Ask only for material facts that cannot be found or safely inferred.
-- Stop for exact human approval at POL-20 high-impact boundaries.
-
 ## Execute continuously, not one item at a time
 - Complete safe, reversible work within approved scope without routine confirmation.
 - After each completed or triaged task/Issue/PR/Sprint, refresh the live queue and select the next highest-priority Ready, unblocked item in scope.
