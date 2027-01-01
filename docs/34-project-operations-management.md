@@ -292,3 +292,15 @@ Automationهای ممنوع:
 - Iteration fields: https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields
 - Built-in automations: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations
 - Project best practices: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects
+
+
+## 15. قالب‌های اجرایی و استفاده روزمره
+
+برای اجرای یکنواخت این سیاست، قالب‌های زیر مرجع مشترک شرکت هستند:
+
+- [Daily Async Update](../templates/daily-async-update.md): ثبت خروجی قابل مشاهده، قدم بعدی و Blocker در Issue/PR مرجع.
+- [Weekly Portfolio & Project Planning](../templates/weekly-planning.md): مرور سبد پروژه‌ها، ظرفیت، WIP، اولویت‌ها، Milestoneها و تصمیم‌ها.
+- [Two-Week Iteration Review](../templates/iteration-review.md): Planned vs Completed، شواهد کیفیت، کارهای منتقل‌شده، ریسک و Retrospective.
+- [Evidence-based Project Status Report](../templates/project-status-report.md): گزارش داخلی و نسخه قابل اشتراک با مشتری پس از بازبینی.
+
+قالب‌ها راهنمای ثبت هستند، نه سامانه موازی تسک. وضعیت فنی همچنان در GitHub Issues/Projects/PR/Actions باقی می‌ماند؛ Notion فقط نمای مدیریتی و مستندات دانش را نگه می‌دارد.

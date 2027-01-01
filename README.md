@@ -60,6 +60,9 @@
 - [Client Acceptance & Handover](templates/client-acceptance.md)
 - [UX/UI Review & Design Handoff](templates/ux-ui-review.md)
 - [Evidence-based Project Status Report](templates/project-status-report.md)
+- [Daily Async Update](templates/daily-async-update.md)
+- [Weekly Portfolio & Project Planning](templates/weekly-planning.md)
+- [Two-Week Iteration Review](templates/iteration-review.md)
 - [Portable Agent Handoff](templates/agent-handoff.md)
 
 ## Source of truth
