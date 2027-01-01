@@ -2,7 +2,7 @@
 
 نظام مشترک مهندسی و تحویل نرم‌افزار برای محصولات و پروژه‌های Telar Otragh Lab.
 
-> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12) + addenda POL-19 تا POL-21.** سیاست‌های پایه POL-00 تا POL-18 در `main` ادغام شده‌اند؛ مرجع تغییرناپذیر نسخه پایه: `66d6cc02784a8145c165dcae26908dd74da2dedc`. افزونه‌های POL-19 (GitHub usage و CI budget)، POL-20 (Agent operating و API efficiency) و POL-21 (Company Project Operations & Portfolio Management) به‌ترتیب در 2026-12-16، 2026-12-18 و 2027-01-01 تصویب و مؤثر شده‌اند و همگی در `main` ثبت شده‌اند. Tag/Release رسمی GitHub برای این مجموعه هنوز منتشر نشده است. تصویب مرکزی به معنی Adoption یا انطباق خودکار پروژه‌ها و اثبات اجرای کنترل نیست؛ هر پروژه باید شواهد Adoption خودش را ثبت کند. جزئیات و تاریخ بازبینی در Policy Register.
+> **وضعیت: Policy Baseline Approved & Merged — v1.0.0 (2026-12-12) + addenda POL-19 تا POL-21.** سیاست‌های پایه POL-00 تا POL-18 در `main` ادغام شده‌اند؛ مرجع تغییرناپذیر نسخه پایه: `66d6cc02784a8145c165dcae26908dd74da2dedc`. افزونه‌های POL-19 (GitHub usage و CI budget)، POL-20 (Agent operating و API efficiency؛ v1.1.0 شامل ACDP) و POL-21 (Company Project Operations & Portfolio Management) تصویب شده‌اند. ACDP حلقه اجرای پیوسته، جلوگیری از کار تکراری و Checkpoint قابل بازیابی را تعریف می‌کند؛ هیچ مجوز Production یا اجرای پس‌زمینه ایجاد نمی‌کند. Tag/Release رسمی GitHub برای این مجموعه هنوز منتشر نشده است. تصویب مرکزی به معنی Adoption یا انطباق خودکار پروژه‌ها و اثبات اجرای کنترل نیست؛ هر پروژه باید شواهد Adoption خودش را ثبت کند. جزئیات و تاریخ بازبینی در Policy Register.
 
 ## هدف
 یک روش سبک، تکرارپذیر و مبتنی بر شواهد برای کشف مسئله، طراحی، توسعه، تست، امنیت، انتشار، عملیات، تحویل مشتری و سیستم‌های AI؛ بدون تحمیل Stack یا زیرساخت یک پروژه به پروژه دیگر.
@@ -44,6 +44,7 @@
 | GitHub Usage & CI Budget Control | [30-github-usage-and-ci-cost-control](docs/30-github-usage-and-ci-cost-control.md) |
 | Agent Operating & API Efficiency | [31-agent-operating-and-api-efficiency](docs/31-agent-operating-and-api-efficiency.md) |
 | Company Project Operations & Portfolio Management | [34-project-operations-management](docs/34-project-operations-management.md) |
+| Autonomous Continuous Development | [35-autonomous-continuous-development](docs/35-autonomous-continuous-development.md) |
 
 ## Templates
 - [Issue](templates/issue.md)
@@ -59,6 +60,7 @@
 - [Client Acceptance & Handover](templates/client-acceptance.md)
 - [UX/UI Review & Design Handoff](templates/ux-ui-review.md)
 - [Evidence-based Project Status Report](templates/project-status-report.md)
+- [Portable Agent Handoff](templates/agent-handoff.md)
 
 ## Source of truth
 - این Repository: نسخه‌بندی و تاریخچه استانداردهای مشترک مهندسی، کنترل‌ها و Templateها.
@@ -142,6 +144,7 @@ The bootstrap kit is stack-neutral and intentionally does not install dependenci
 ## Engineering System Maintenance
 - [GitHub usage and CI budget control](docs/30-github-usage-and-ci-cost-control.md)
 - [Agent operating and API efficiency](docs/31-agent-operating-and-api-efficiency.md)
+- [Autonomous Continuous Development Protocol](docs/35-autonomous-continuous-development.md)
 - [Agent Operating Protocol Skill](skills/agent-operating-protocol/SKILL.md)
 
 - [Standards versioning and adoption](docs/25-standards-versioning-and-adoption.md)

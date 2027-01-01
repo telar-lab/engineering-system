@@ -1,8 +1,8 @@
 # Policy Register & Review Calendar
 
-**Register version:** 1.7.0  
+**Register version:** 1.8.0  
 **Baseline:** Telar Otragh Lab Shared Engineering System v1.0.0  
-**Status:** APPROVED — EFFECTIVE 2026-12-12; POL-19 v1.1.0 addendum APPROVED — EFFECTIVE 2026-12-25; POL-20 addendum APPROVED — EFFECTIVE 2026-12-18; POL-21 addendum APPROVED — EFFECTIVE 2027-01-01  
+**Status:** APPROVED — EFFECTIVE 2026-12-12; POL-19 v1.1.0 addendum APPROVED — EFFECTIVE 2026-12-25; POL-20 v1.1.0 addendum APPROVED — EFFECTIVE 2027-01-01; POL-21 addendum APPROVED — EFFECTIVE 2027-01-01  
 **Decision date:** 2026-12-12  
 **Approving authority:** Mohammad Goli Talari, Company Owner / Business & Product Lead  
 **Decision method:** The owner explicitly delegated the review and approval of the complete policy set to the engineering reviewer in the current conversation and expressly confirmed that the reviewer's approval constitutes the owner's approval. The reviewer completed a cross-functional review and recorded the decisions below. This records the delegation truthfully; it is not a cryptographic signature or legal opinion.
@@ -39,7 +39,7 @@
 | POL-17 | Project Type Capability Profiles and Tailoring | Product + Technical Authority | ACCEPTED | 2026-12-12 | 2027-03-12 |
 | POL-18 | Standards Versioning, Adoption and Compatibility | Engineering System Owner + Project Owners | ACCEPTED | 2026-12-12 | 2027-03-12 |
 | POL-19 | GitHub Usage and CI Budget Control | Company Engineering System Owner + Technical Authority | ACCEPTED | 2026-12-16 | 2027-03-16 |
-| POL-20 | Agent Operating, Documentation-First and API Efficiency | Company Engineering System Owner + all agent/tool operators | ACCEPTED | 2026-12-18 | 2027-03-18 |
+| POL-20 | Agent Operating, Documentation-First and API Efficiency | Company Engineering System Owner + all agent/tool operators | ACCEPTED | 2026-12-18 | 2027-04-01 |
 | POL-21 | Company Project Operations & Portfolio Management | Company Engineering System Owner + Product Lead + Technical Authority | ACCEPTED | 2027-01-01 | 2027-04-01 |
 
 ## Related implementation standards
@@ -48,7 +48,7 @@
 - POL-17: `docs/24-project-type-tailoring.md`
 - POL-18: `docs/25-standards-versioning-and-adoption.md` and `project-bootstrap/`
 - POL-19: `docs/30-github-usage-and-ci-cost-control.md`, `templates/github-usage-checklist.md` and `project-bootstrap/docs/engineering/github-usage.md.example`
-- POL-20: `docs/31-agent-operating-and-api-efficiency.md` and `skills/agent-operating-protocol/SKILL.md`; project adoption requires updating each repository's `AGENTS.md` and handoff/index.
+- POL-20: `docs/31-agent-operating-and-api-efficiency.md`, `docs/35-autonomous-continuous-development.md` and `skills/agent-operating-protocol/SKILL.md`; project adoption requires updating each repository's `AGENTS.md` and handoff/index.
 - POL-21: `docs/34-project-operations-management.md` and `templates/project-status-report.md`; project adoption requires GitHub Projects configuration, Issue/PR traceability and a project-local Portfolio link/status reference. This policy does not imply that any board has already been created or adopted.
 
 ## Decision record
@@ -104,6 +104,10 @@ The Company Owner explicitly directed that all project engineering execution, in
 
 POL-20 delegation note (2026-12-18): the Company Owner explicitly directed company-wide implementation of documentation-first autonomous execution and API/token efficiency under the standing delegated engineering-rule approval. This records the actual instruction and delegation; it is not a cryptographic signature or legal opinion.
 
+
+## POL-20 v1.1.0 approval record — 2027-01-01
+
+The Company Owner requested a reusable operating mechanism so agents continue the approved development path after each completed Issue, PR or Sprint rather than waiting for another “continue” instruction. Under the standing delegated authority for company operating standards, POL-20 v1.1.0 and ACDP-01 were reviewed and accepted on 2027-01-01. The addendum requires live queue reconciliation, next-work selection, duplicate prevention, cohesive PR boundaries and exact-SHA resumable checkpoints. It does not authorize background execution, infinite runtime, Production operations, permission changes or client acceptance.
 
 ## POL-21 approval record — 2027-01-01
 
