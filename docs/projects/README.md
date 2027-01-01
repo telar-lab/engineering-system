@@ -29,7 +29,7 @@ The Notion Company Project Portfolio is the company-wide portfolio index and cur
 - Sania Elevator: POL-20/POL-21 [PR #9](https://github.com/telar-lab/sania-elevator-platform/pull/9) and ACDP [PR #10](https://github.com/telar-lab/sania-elevator-platform/pull/10) merged. Current main: `7694f211354edf14036b673cded6c98772075e14`; exact-head and post-merge Documentation Quality PASS. Discovery-only boundary remains.
 - Four portfolio-only records remain Blocked/Paused until canonical repo, owner and access are verified. No GitHub execution board or progress percentage is created for those records.
 
-GitHub Projects v2 boards, live URLs, fields, Iterations, safe automation and end-to-end adoption verification remain pending in [Issue #58](https://github.com/telar-lab/engineering-system/issues/58). Public-repository exposure audit remains open in [Issue #67](https://github.com/telar-lab/engineering-system/issues/67); current evidence includes an unverified Otragh backup bundle, a phone-shaped value in an environment example, and uninspected Browser E2E screenshot artifacts. No credential leak is confirmed.
+GitHub Projects v2 boards, live URLs, fields, Iterations, safe automation and end-to-end adoption verification remain pending in [Issue #58](https://github.com/telar-lab/engineering-system/issues/58). Public-repository exposure audit remains open in [Issue #67](https://github.com/telar-lab/engineering-system/issues/67); current evidence includes an unverified Otragh backup bundle, a phone-shaped value in an environment example, 52 Otragh Actions artifacts including E2E screenshots, and unverified Secret Scanning alert state. No credential leak is confirmed.
 
 ## 2026-12-12 portfolio baseline audit
 
