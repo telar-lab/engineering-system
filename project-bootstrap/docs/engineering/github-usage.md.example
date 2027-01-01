@@ -2,6 +2,8 @@
 
 - Project:
 - Repository:
+- Repository visibility (verify metadata): PUBLIC / PRIVATE / UNKNOWN:
+- Runner class in use: standard GitHub-hosted / larger runner / self-hosted:
 - Central standard: [GitHub Usage and CI Budget Control Standard](../../../docs/30-github-usage-and-ci-cost-control.md)
 - Central standard version / immutable commit:
 - Adoption owner:
@@ -30,17 +32,26 @@
 - [ ] GHU-12: No test, audit, scan or gate is weakened.
 - [ ] GHU-13: Every former Mac/MSI/UTM/WSL/local-service/third-party CI task is migrated to GitHub Actions or explicitly retired; no local-machine dependency remains.
 
-## Monthly budget check
+## Runner and storage cost review
 
-| Month | Included Actions minutes | Used | Percent | Top workflow | Action taken |
-|---|---|---|---|---|---|
-| | | | | | |
+For a Public repository using standard GitHub-hosted runners, compute is free and does not consume the private-repository included-minute allowance. Larger runners are billable and prohibited by GHU-11; self-hosted runners are prohibited. If repository visibility is Private or changes from Public, stop and reassess POL-19 before relying on this baseline.
+
+| Review date | Repository visibility | Runner class | Standard-runner compute cost | Artifact / package / cache storage review | Non-standard charge or risk | Evidence / action |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
 ## Approved exceptions
 
 | Exception ID | Rule | Scope | Approver | Expiry |
 |---|---|---|---|---|
 | | | | | |
+
+## Public exposure and publication controls
+
+- [ ] POL-07 reviewed for source, Git history, Issues, PRs, comments, releases, artifacts and logs.
+- [ ] No secrets, personal/customer data, client-confidential content or sensitive infrastructure details are published.
+- [ ] Backup bundles, archives, database exports and generated assets are separately inspected; filename checks alone are not sufficient.
+- [ ] Internal GitHub Projects remain Private unless a documented Company Owner approval authorizes public visibility; this does not make linked public repository content private.
 
 ## Notes and deviations
 
